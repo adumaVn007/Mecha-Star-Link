@@ -11,7 +11,7 @@
   GM.RK.push('Thần Giai'); GM.RS.push('Thần Giai');
   GM.rankName = function (i) { return GM.RK[i] || ('Cảnh giới ' + i); };
   GM.rankShort = function (i) { return GM.RS[i] || ('Cảnh giới ' + i); };
-  GM.need = function (lv) { return 60 + (lv - 12) * 30; };
+  GM.need = function (lv) { return Math.round(60 * Math.pow(3, Math.max(0, lv - 12))); }; /* mỗi bậc gấp 3 lần EXP bậc trước (bậc 12 = 60) */
   GM.rnd = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   GM.ri = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   GM.fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -104,7 +104,8 @@
   GM.loadLib = function () {
     return getJSON('database/mecha-studio.json').catch(function () { return null; }).then(function (lib) {
       if (!lib) return lib;
-      return getJSON('database/skills.json').catch(function () { return null; }).then(function (ov) { try { GM.applySkills(lib, ov); } catch (e) {} return lib; });
+      var sol = VG.solomon && VG.solomon.merge ? VG.solomon.merge(lib) : Promise.resolve(lib);
+      return sol.then(function () { return getJSON('database/skills.json'); }).catch(function () { return null; }).then(function (ov) { try { GM.applySkills(lib, ov); } catch (e) {} return lib; });
     });
   };
   /* ===== Quái vật mở rộng (MỚI): database/monsters.json, trộn vào w.monsters theo id (trùng id = ghi đè). =====
