@@ -99,7 +99,8 @@
 <div id="rotate"><div><b>↻</b><br>Xoay ngang màn hình để chơi</div></div>
 
 <script src="vg-github.js?v=202611254"></script>
-<script src="vg-core.js?v=202611282"></script>
+<script src="vg-core.js?v=202611300"></script>
+<script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=202611282"></script>
 <script src="vg-bag.js?v=202611293"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
@@ -129,7 +130,7 @@ function loadScenes(){SC=VG.combatScene.merge(null);return fetch("database/comba
 const GR=["Hoàng Giai","Huyền Giai","Địa Giai","Thiên Giai"],PH=["Sơ kỳ","Trung kỳ","Hậu kỳ"],RK=[],RS=[],MAXR=48;
 (()=>{GR.forEach(g=>PH.forEach(p=>{RK.push(g+" "+p);RS.push(g.split(" ")[0]+" "+p.split(" ")[0])}));for(let t=1;t<=12;t++)PH.forEach(p=>{RK.push("Thánh Giai Tầng "+t+" "+p);RS.push("Thánh T"+t+" "+p.split(" ")[0])});RK.push("Thần Giai");RS.push("Thần Giai")})();
 const rankName=i=>RK[i]||("Cảnh giới "+i),rankShort=i=>RS[i]||("Cảnh giới "+i);
-const need=()=>60+(G.lv-12)*30;
+const need=()=>GM.need(G.lv);
 function SHP(m){const S=["wolf","turtle","tiger"];if(S.indexOf(m.shape)>=0)return m.shape;let h=0;for(const c of String(m.id||m.name||""))h=(h*31+c.charCodeAt(0))>>>0;return S[h%3]}
 const isValidImg=v=>typeof v==="string"&&(v.indexOf("data:image")===0||v.indexOf("https://")===0||v.indexOf("http://")===0||v.indexOf("assets/")===0);
 

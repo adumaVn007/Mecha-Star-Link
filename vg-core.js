@@ -11,7 +11,7 @@
   GM.RK.push('Thần Giai'); GM.RS.push('Thần Giai');
   GM.rankName = function (i) { return GM.RK[i] || ('Cảnh giới ' + i); };
   GM.rankShort = function (i) { return GM.RS[i] || ('Cảnh giới ' + i); };
-  GM.need = function (lv) { return 60 + (lv - 12) * 30; };
+  GM.need = function (lv) { return Math.round(60 * Math.pow(3, Math.max(0, lv - 12))); }; /* mỗi bậc gấp 3 lần EXP bậc trước (bậc 12 = 60) */
   GM.rnd = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   GM.ri = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   GM.fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -123,8 +123,12 @@
       var lib = res[0], sup = res[1], ov = res[2];
       if (!lib && !sup) return null;
       lib = GM.mergeLib(lib || {}, sup);
-      try { GM.applySkills(lib, ov); } catch (e) {}
-      return lib;
+      /* Solomon (main): trộn trang bị Solomon vào lib.equips trước khi áp skills.json */
+      var sol = VG.solomon && VG.solomon.merge ? VG.solomon.merge(lib) : Promise.resolve(lib);
+      return sol.catch(function () { return lib; }).then(function () {
+        try { GM.applySkills(lib, ov); } catch (e) {}
+        return lib;
+      });
     });
   };
   /* ===== Quái vật mở rộng (MỚI): database/monsters.json, trộn vào w.monsters theo id (trùng id = ghi đè). =====
@@ -158,6 +162,11 @@
       });
       return w;
     });
+  };
+  /* Hệ nguyên tố (MỚI): nạp database/elements.json + database/equip-elements.json vào VG.element (cần nạp vg-element.js trước). Trả VG.element hoặc null. */
+  GM.loadElements = function () {
+    if (!VG.element || !VG.element.load) return Promise.resolve(null);
+    return VG.element.load().then(function () { return VG.element; }).catch(function () { return null; });
   };
   GM.nav = function (page) { if (g.__VG_EMBED) g.parent.postMessage({ vggo: page }, '*'); else g.location.href = page; };
 })(typeof window != 'undefined' ? window : globalThis);

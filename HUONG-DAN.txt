@@ -1,0 +1,4 @@
+Giải nén đè lên thư mục gốc repo Mecha-Star-Link (giữ nguyên cấu trúc thư mục), rồi commit.
+Mới: vg-solomon.js, database/solomon-images.json, database/solomon-mecha.json, database/prime-mecha.json
+Sửa: vg-core.js, index.html, battle.html, bag-test.html, AdminEditBlueprint.html, database/blueprints.json (+110 bản vẽ)
+Không đụng: database/mecha-studio.json, save người chơi.
