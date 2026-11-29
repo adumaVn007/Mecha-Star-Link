@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mecha Star Link · Thư viện Mecha</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e33;--line:#344d69;--gold:#e8c47e;--cyan:#79deee;--fg:#eef4fb;--muted:#a9bdd1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100% - 1200px)/2));background:#0c192b;border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:24px}header p{margin:5px 0 0;color:var(--muted)}
+main{max-width:1200px;margin:22px auto;padding:0 16px 36px}
+.section{margin:18px 0 24px}.section h2{font-size:17px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px;color:var(--fg);text-decoration:none}
+.card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.card strong{display:block;color:var(--cyan);font-size:15px;margin-bottom:5px}.card span{display:block;color:var(--muted);font-size:12px}
+.note{margin-top:10px;border-left:3px solid #b98f54;padding:9px 12px;background:#211f25;color:#d9d2c5;font-size:12px;border-radius:4px}
+a{color:var(--cyan)}footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header><h1>✦ MECHA STAR LINK · THƯ VIỆN MECHA</h1><p>Điểm vào được phân nhóm theo chức năng. Model, concept và dữ liệu gameplay được quản lý riêng.</p></header>
+<main>
+<section class="section">
+<h2>1. Mecha Studio · Công cụ dùng chung</h2>
+<div class="cards">
+<a class="card" href="mecha-studio.html"><strong>Mecha Studio</strong><span>Không gian quản lý và chỉnh sửa Mecha modular dùng chung.</span></a>
+</div>
+</section>
+<section class="section">
+<h2>2. Prime Mecha · Hai công cụ riêng</h2>
+<div class="cards">
+<a class="card" href="prime-mecha-lab.html"><strong>Prime Mecha Lab</strong><span>Khu thử nghiệm, lắp ghép và kiểm tra Prime Mecha.</span></a>
+<a class="card" href="prime-mecha-library.html"><strong>Prime Mecha Library</strong><span>Thư viện xem các Prime Mecha và tài nguyên đã có.</span></a>
+</div>
+<div class="note">Prime Lab và Prime Library là hai trang riêng vì một trang phục vụ thử nghiệm/lắp ghép, trang còn lại phục vụ tra cứu thư viện.</div>
+</section>
+<section class="section">
+<h2>3. Solomon · Model 3D và bảng 2.5D đã có trong database</h2>
+<div class="cards">
+<a class="card" href="solomon-hangar.html"><strong>Solomon Hangar · 3D Modular</strong><span>Xem và thử ghép 10 model GLB Solomon từ database/solomon-mecha.json.</span></a>
+<a class="card" href="solomon-isometric-gallery.html"><strong>Solomon Isometric Gallery · 2.5D</strong><span>Gallery tự đọc database/solomon-mecha.json, hiển thị bảng 2.5D, sheet 4 hướng và GLB.</span></a>
+</div>
+<div class="note">Hai trang trên dùng chung database model. Thêm model mới vào database và khai báo asset tương ứng thì gallery sẽ tự cập nhật; không cần viết thêm card HTML thủ công.</div>
+</section>
+<section class="section">
+<h2>4. Solomon · Concept art tham khảo (chưa phải model/gameplay)</h2>
+<div class="cards">
+<a class="card" href="solomon-concept-gallery-02.html"><strong>Concept Set 02</strong><span>Bộ concept 10 Ma Thần tham khảo.</span></a>
+<a class="card" href="solomon-concept-gallery-03.html"><strong>Concept Set 03</strong><span>Bộ concept 10 Ma Thần #20–#31.</span></a>
+<a class="card" href="solomon-concept-gallery-02-part-2.html"><strong>Concept Set 02 · Phần tiếp #35–#44</strong><span>10 concept mới, đọc danh sách từ manifest riêng.</span></a>
+</div>
+<div class="note">Concept-only được giữ trong manifest riêng. Không tự động đưa vào database/solomon-mecha.json, danh sách GLB, trang bị, chiến đấu hoặc save.</div>
+</section>
+<section class="section">
+<h2>5. Dữ liệu nguồn</h2>
+<div class="cards">
+<a class="card" href="database/solomon-mecha.json"><strong>database/solomon-mecha.json</strong><span>Danh mục model Solomon có GLB và tài nguyên 2.5D. Là nguồn dữ liệu cho Hangar và Isometric Gallery.</span></a>
+<a class="card" href="database/solomon-concept-02.json"><strong>database/solomon-concept-02.json</strong><span>Manifest Concept Set 02 (10 bảng); chỉ tham khảo.</span></a>
+<a class="card" href="database/solomon-concept-set-03.json"><strong>database/solomon-concept-set-03.json</strong><span>Manifest Concept Set 03 (#20–#31); chỉ tham khảo.</span></a>
+<a class="card" href="database/solomon-concept-02-part-2.json"><strong>database/solomon-concept-02-part-2.json</strong><span>Manifest concept #35–#44; tách biệt khỏi database model.</span></a>
+<a class="card" href="database/mecha-studio.json"><strong>database/mecha-studio.json</strong><span>Dữ liệu Mecha Studio dùng chung.</span></a>
+<a class="card" href="database/prime-mecha.json"><strong>database/prime-mecha.json</strong><span>Danh mục Prime Mecha.</span></a>
+</div>
+</section>
+<div class="note"><b>Chốt liên kết database:</b> Solomon → <code>database/solomon-mecha.json</code> (Hangar, Gallery 2.5D và game cùng đọc). Prime → <code>database/prime-mecha.json</code> (chỉ Prime Library đọc; Prime Lab chưa nối game). Concept → manifest riêng, không vào gameplay.</div>
+<footer><a href="index.html">← Trở về game</a> · <a href="https://github.com/adumaVn007/Mecha-Star-Link#readme">README dự án</a></footer>
+</main>
+</body>
+</html>
