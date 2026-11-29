@@ -285,6 +285,2096 @@
    "monmats": [],
    "extra": [],
    "desc": "Bản vẽ chế tạo Utopia – Drone. Cân bằng nguyên liệu bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_head",
+   "name": "Bản vẽ Bael – Đầu",
+   "target": "sol_bael_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Đầu (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_body",
+   "name": "Bản vẽ Bael – Thân",
+   "target": "sol_bael_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Thân (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_shoulder",
+   "name": "Bản vẽ Bael – Vai",
+   "target": "sol_bael_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Vai (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_arm",
+   "name": "Bản vẽ Bael – Tay",
+   "target": "sol_bael_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Tay (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_glove",
+   "name": "Bản vẽ Bael – Găng",
+   "target": "sol_bael_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Găng (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_leg",
+   "name": "Bản vẽ Bael – Chân",
+   "target": "sol_bael_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Chân (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_boot",
+   "name": "Bản vẽ Bael – Giày",
+   "target": "sol_bael_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Giày (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_backpack",
+   "name": "Bản vẽ Bael – Ba lô",
+   "target": "sol_bael_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Ba lô (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_wing",
+   "name": "Bản vẽ Bael – Cánh",
+   "target": "sol_bael_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Cánh (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_weapon",
+   "name": "Bản vẽ Bael – Vũ khí",
+   "target": "sol_bael_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Vũ khí (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_bael_drone",
+   "name": "Bản vẽ Bael – Drone",
+   "target": "sol_bael_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Bael – Drone (Solomon #01). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_head",
+   "name": "Bản vẽ Paimon – Đầu",
+   "target": "sol_paimon_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Đầu (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_body",
+   "name": "Bản vẽ Paimon – Thân",
+   "target": "sol_paimon_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Thân (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_shoulder",
+   "name": "Bản vẽ Paimon – Vai",
+   "target": "sol_paimon_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Vai (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_arm",
+   "name": "Bản vẽ Paimon – Tay",
+   "target": "sol_paimon_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Tay (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_glove",
+   "name": "Bản vẽ Paimon – Găng",
+   "target": "sol_paimon_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Găng (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_leg",
+   "name": "Bản vẽ Paimon – Chân",
+   "target": "sol_paimon_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Chân (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_boot",
+   "name": "Bản vẽ Paimon – Giày",
+   "target": "sol_paimon_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Giày (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_backpack",
+   "name": "Bản vẽ Paimon – Ba lô",
+   "target": "sol_paimon_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Ba lô (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_wing",
+   "name": "Bản vẽ Paimon – Cánh",
+   "target": "sol_paimon_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Cánh (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_weapon",
+   "name": "Bản vẽ Paimon – Vũ khí",
+   "target": "sol_paimon_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Vũ khí (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_paimon_drone",
+   "name": "Bản vẽ Paimon – Drone",
+   "target": "sol_paimon_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Paimon – Drone (Solomon #09). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_head",
+   "name": "Bản vẽ Astaroth – Đầu",
+   "target": "sol_astaroth_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Đầu (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_body",
+   "name": "Bản vẽ Astaroth – Thân",
+   "target": "sol_astaroth_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Thân (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_shoulder",
+   "name": "Bản vẽ Astaroth – Vai",
+   "target": "sol_astaroth_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Vai (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_arm",
+   "name": "Bản vẽ Astaroth – Tay",
+   "target": "sol_astaroth_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Tay (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_glove",
+   "name": "Bản vẽ Astaroth – Găng",
+   "target": "sol_astaroth_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Găng (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_leg",
+   "name": "Bản vẽ Astaroth – Chân",
+   "target": "sol_astaroth_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Chân (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_boot",
+   "name": "Bản vẽ Astaroth – Giày",
+   "target": "sol_astaroth_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Giày (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_backpack",
+   "name": "Bản vẽ Astaroth – Ba lô",
+   "target": "sol_astaroth_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Ba lô (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_wing",
+   "name": "Bản vẽ Astaroth – Cánh",
+   "target": "sol_astaroth_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Cánh (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_weapon",
+   "name": "Bản vẽ Astaroth – Vũ khí",
+   "target": "sol_astaroth_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Vũ khí (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_astaroth_drone",
+   "name": "Bản vẽ Astaroth – Drone",
+   "target": "sol_astaroth_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Astaroth – Drone (Solomon #29). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_head",
+   "name": "Bản vẽ Asmoday – Đầu",
+   "target": "sol_asmoday_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Đầu (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_body",
+   "name": "Bản vẽ Asmoday – Thân",
+   "target": "sol_asmoday_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Thân (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_shoulder",
+   "name": "Bản vẽ Asmoday – Vai",
+   "target": "sol_asmoday_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Vai (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_arm",
+   "name": "Bản vẽ Asmoday – Tay",
+   "target": "sol_asmoday_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Tay (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_glove",
+   "name": "Bản vẽ Asmoday – Găng",
+   "target": "sol_asmoday_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Găng (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_leg",
+   "name": "Bản vẽ Asmoday – Chân",
+   "target": "sol_asmoday_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Chân (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_boot",
+   "name": "Bản vẽ Asmoday – Giày",
+   "target": "sol_asmoday_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Giày (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_backpack",
+   "name": "Bản vẽ Asmoday – Ba lô",
+   "target": "sol_asmoday_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Ba lô (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_wing",
+   "name": "Bản vẽ Asmoday – Cánh",
+   "target": "sol_asmoday_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Cánh (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_weapon",
+   "name": "Bản vẽ Asmoday – Vũ khí",
+   "target": "sol_asmoday_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Vũ khí (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_asmoday_drone",
+   "name": "Bản vẽ Asmoday – Drone",
+   "target": "sol_asmoday_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Asmoday – Drone (Solomon #32). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_head",
+   "name": "Bản vẽ Stolas – Đầu",
+   "target": "sol_stolas_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Đầu (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_body",
+   "name": "Bản vẽ Stolas – Thân",
+   "target": "sol_stolas_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Thân (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_shoulder",
+   "name": "Bản vẽ Stolas – Vai",
+   "target": "sol_stolas_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Vai (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_arm",
+   "name": "Bản vẽ Stolas – Tay",
+   "target": "sol_stolas_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Tay (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_glove",
+   "name": "Bản vẽ Stolas – Găng",
+   "target": "sol_stolas_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Găng (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_leg",
+   "name": "Bản vẽ Stolas – Chân",
+   "target": "sol_stolas_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Chân (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_boot",
+   "name": "Bản vẽ Stolas – Giày",
+   "target": "sol_stolas_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Giày (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_backpack",
+   "name": "Bản vẽ Stolas – Ba lô",
+   "target": "sol_stolas_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Ba lô (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_wing",
+   "name": "Bản vẽ Stolas – Cánh",
+   "target": "sol_stolas_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Cánh (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_weapon",
+   "name": "Bản vẽ Stolas – Vũ khí",
+   "target": "sol_stolas_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Vũ khí (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_stolas_drone",
+   "name": "Bản vẽ Stolas – Drone",
+   "target": "sol_stolas_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Stolas – Drone (Solomon #36). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_head",
+   "name": "Bản vẽ Orobas – Đầu",
+   "target": "sol_orobas_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Đầu (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_body",
+   "name": "Bản vẽ Orobas – Thân",
+   "target": "sol_orobas_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Thân (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_shoulder",
+   "name": "Bản vẽ Orobas – Vai",
+   "target": "sol_orobas_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Vai (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_arm",
+   "name": "Bản vẽ Orobas – Tay",
+   "target": "sol_orobas_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Tay (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_glove",
+   "name": "Bản vẽ Orobas – Găng",
+   "target": "sol_orobas_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Găng (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_leg",
+   "name": "Bản vẽ Orobas – Chân",
+   "target": "sol_orobas_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Chân (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_boot",
+   "name": "Bản vẽ Orobas – Giày",
+   "target": "sol_orobas_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Giày (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_backpack",
+   "name": "Bản vẽ Orobas – Ba lô",
+   "target": "sol_orobas_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Ba lô (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_wing",
+   "name": "Bản vẽ Orobas – Cánh",
+   "target": "sol_orobas_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Cánh (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_weapon",
+   "name": "Bản vẽ Orobas – Vũ khí",
+   "target": "sol_orobas_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Vũ khí (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_orobas_drone",
+   "name": "Bản vẽ Orobas – Drone",
+   "target": "sol_orobas_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Orobas – Drone (Solomon #55). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_head",
+   "name": "Bản vẽ Valac – Đầu",
+   "target": "sol_valac_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Đầu (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_body",
+   "name": "Bản vẽ Valac – Thân",
+   "target": "sol_valac_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Thân (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_shoulder",
+   "name": "Bản vẽ Valac – Vai",
+   "target": "sol_valac_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Vai (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_arm",
+   "name": "Bản vẽ Valac – Tay",
+   "target": "sol_valac_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Tay (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_glove",
+   "name": "Bản vẽ Valac – Găng",
+   "target": "sol_valac_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Găng (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_leg",
+   "name": "Bản vẽ Valac – Chân",
+   "target": "sol_valac_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Chân (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_boot",
+   "name": "Bản vẽ Valac – Giày",
+   "target": "sol_valac_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Giày (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_backpack",
+   "name": "Bản vẽ Valac – Ba lô",
+   "target": "sol_valac_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Ba lô (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_wing",
+   "name": "Bản vẽ Valac – Cánh",
+   "target": "sol_valac_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Cánh (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_weapon",
+   "name": "Bản vẽ Valac – Vũ khí",
+   "target": "sol_valac_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Vũ khí (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_valac_drone",
+   "name": "Bản vẽ Valac – Drone",
+   "target": "sol_valac_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Valac – Drone (Solomon #62). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_head",
+   "name": "Bản vẽ Andras – Đầu",
+   "target": "sol_andras_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Đầu (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_body",
+   "name": "Bản vẽ Andras – Thân",
+   "target": "sol_andras_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Thân (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_shoulder",
+   "name": "Bản vẽ Andras – Vai",
+   "target": "sol_andras_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Vai (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_arm",
+   "name": "Bản vẽ Andras – Tay",
+   "target": "sol_andras_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Tay (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_glove",
+   "name": "Bản vẽ Andras – Găng",
+   "target": "sol_andras_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Găng (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_leg",
+   "name": "Bản vẽ Andras – Chân",
+   "target": "sol_andras_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Chân (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_boot",
+   "name": "Bản vẽ Andras – Giày",
+   "target": "sol_andras_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Giày (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_backpack",
+   "name": "Bản vẽ Andras – Ba lô",
+   "target": "sol_andras_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Ba lô (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_wing",
+   "name": "Bản vẽ Andras – Cánh",
+   "target": "sol_andras_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Cánh (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_weapon",
+   "name": "Bản vẽ Andras – Vũ khí",
+   "target": "sol_andras_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Vũ khí (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_andras_drone",
+   "name": "Bản vẽ Andras – Drone",
+   "target": "sol_andras_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Andras – Drone (Solomon #63). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_head",
+   "name": "Bản vẽ Decarabia – Đầu",
+   "target": "sol_decarabia_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Đầu (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_body",
+   "name": "Bản vẽ Decarabia – Thân",
+   "target": "sol_decarabia_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Thân (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_shoulder",
+   "name": "Bản vẽ Decarabia – Vai",
+   "target": "sol_decarabia_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Vai (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_arm",
+   "name": "Bản vẽ Decarabia – Tay",
+   "target": "sol_decarabia_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Tay (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_glove",
+   "name": "Bản vẽ Decarabia – Găng",
+   "target": "sol_decarabia_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Găng (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_leg",
+   "name": "Bản vẽ Decarabia – Chân",
+   "target": "sol_decarabia_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Chân (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_boot",
+   "name": "Bản vẽ Decarabia – Giày",
+   "target": "sol_decarabia_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Giày (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_backpack",
+   "name": "Bản vẽ Decarabia – Ba lô",
+   "target": "sol_decarabia_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Ba lô (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_wing",
+   "name": "Bản vẽ Decarabia – Cánh",
+   "target": "sol_decarabia_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Cánh (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_weapon",
+   "name": "Bản vẽ Decarabia – Vũ khí",
+   "target": "sol_decarabia_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Vũ khí (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_decarabia_drone",
+   "name": "Bản vẽ Decarabia – Drone",
+   "target": "sol_decarabia_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Decarabia – Drone (Solomon #69). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_head",
+   "name": "Bản vẽ Dantalion – Đầu",
+   "target": "sol_dantalion_head",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Đầu (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_body",
+   "name": "Bản vẽ Dantalion – Thân",
+   "target": "sol_dantalion_body",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Thân (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_shoulder",
+   "name": "Bản vẽ Dantalion – Vai",
+   "target": "sol_dantalion_shoulder",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Vai (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_arm",
+   "name": "Bản vẽ Dantalion – Tay",
+   "target": "sol_dantalion_arm",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Tay (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_glove",
+   "name": "Bản vẽ Dantalion – Găng",
+   "target": "sol_dantalion_glove",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Găng (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_leg",
+   "name": "Bản vẽ Dantalion – Chân",
+   "target": "sol_dantalion_leg",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Chân (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_boot",
+   "name": "Bản vẽ Dantalion – Giày",
+   "target": "sol_dantalion_boot",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Giày (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_backpack",
+   "name": "Bản vẽ Dantalion – Ba lô",
+   "target": "sol_dantalion_backpack",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Ba lô (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_wing",
+   "name": "Bản vẽ Dantalion – Cánh",
+   "target": "sol_dantalion_wing",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Cánh (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_weapon",
+   "name": "Bản vẽ Dantalion – Vũ khí",
+   "target": "sol_dantalion_weapon",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Vũ khí (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sol_dantalion_drone",
+   "name": "Bản vẽ Dantalion – Drone",
+   "target": "sol_dantalion_drone",
+   "job": "luyenkhi",
+   "reqLv": 2,
+   "exp": 40,
+   "rarity": 5,
+   "stones": {
+    "thuong": 0,
+    "trung": 5,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "desc": "Bản vẽ chế tạo Dantalion – Drone (Solomon #71). Chi phí tạm, cân bằng bằng AdminEditBlueprint.html."
   }
  ]
 }
