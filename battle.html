@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Vân Giáp – Chiến đấu</title>
-<link rel="stylesheet" href="css/battle.css?v=20261128">
-<link rel="stylesheet" href="css/battle-msl.css?v=20261128">
+<link rel="stylesheet" href="css/battle.css?v=20261129e">
+<link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
 </head>
 <body>
 
@@ -41,50 +41,50 @@
     </div>
   </header>
 
-  <!-- Thứ tự lượt (kiểu Epic Seven): chân dung trượt dọc theo ATB, trên cùng = sắp ra đòn -->
+  <!-- Thứ tự lượt (kiểu Epic Seven), nằm BÊN PHẢI: chân dung trượt dọc theo ATB, trên cùng = sắp ra đòn. Mecha (ô to) + huy hiệu Drone cùng 1 lượt; Pet có ô riêng -->
   <aside id="turn-rail"><div class="rail-title">LƯỢT</div><div class="rail-line"></div></aside>
 
-  <!-- Thông tin mục tiêu (quái đang chọn) -->
+  <!-- Thông tin mục tiêu (quái đang chọn). Hai bảng phe mình / phe địch cùng cấu trúc: tên · trạng thái (buff/debuff) · LC (lá chắn) · HP · ATB -->
   <section id="enemy-panel" class="px">
     <div class="ep-icon" id="epIcon">🐺</div>
-    <div class="ep-col">
-      <div class="ep-name"><span id="epName">—</span><em id="epTag" class="tag"></em></div>
-      <div class="row"><span class="lb">HP</span><span class="slot" id="epHp"></span><span class="num" id="epHpN"></span></div>
-      <div class="row"><span class="lb">ATB</span><span class="slot" id="epAtb"></span><span class="lb" style="width:auto;margin-left:3px">NL</span><span class="num" id="epNl" style="color:#7fe6ff"></span></div>
-      <div class="pp-buffs" id="epBuffs" style="justify-content:flex-start"></div>
-    </div>
+    <div class="pnl-name ep-name"><span id="epName">—</span><em id="epTag" class="tag"></em></div>
+    <div class="st-row" id="epBuffs"></div>
+    <div class="row thin"><span class="lb lc">LC</span><span class="slot" id="epSh"></span><span class="num" id="epShN"></span></div>
+    <div class="row thin"><span class="lb hp">HP</span><span class="slot" id="epHp"></span><span class="num" id="epHpN"></span></div>
+    <div class="row thin atb"><span class="lb">ATB</span><span class="slot" id="epAtb"></span><span class="num side" style="color:#7fe6ff">NL <b id="epNl"></b></span></div>
   </section>
 
-  <!-- Hành động trong lượt (góc dưới trái) -->
-  <nav id="actions">
-    <button id="bBag" class="pxbtn px"><span class="ic">🎒</span>Hành trang</button>
-    <button id="bSum" class="pxbtn px"><span class="ic">🛸</span>Triệu hồi</button>
-    <button id="bRun" class="pxbtn px"><span class="ic">🏃</span>Chạy</button>
+  <!-- Lệnh trong lượt: 1 khung chia 4 nút (góc dưới phải) -->
+  <nav id="cmd" class="px">
+    <button id="bBag" class="cmd-btn"><span class="ic">🎒</span>Bag</button>
+    <button id="bSum" class="cmd-btn"><span class="ic">🛸</span>Summon</button>
+    <button id="bRun" class="cmd-btn"><span class="ic">🏃</span>Run</button>
+    <button id="bEnd" class="cmd-btn" disabled><span class="ic">⏭</span>End Turn</button>
   </nav>
 
-  <!-- Bảng chỉ số phe mình -->
+  <!-- Bảng chỉ số phe mình (góc trên trái, ngang hàng bảng quái). #ppBuffs = thanh trạng thái nằm TRÊN thanh HP -->
   <div id="pp" style="display:contents"><section id="player-panel" class="px">
     <div class="pp-portrait" id="ppIcon">🤖</div>
-    <div class="pp-col1">
-      <div class="pp-name"><span id="ppName">—</span><em id="ppTag" class="tag"></em></div>
-      <div class="row"><span class="lb">HP</span><span class="slot" id="ppHp"></span><span class="num" id="ppHpN"></span></div>
-      <div class="row"><span class="lb">LC</span><span class="slot" id="ppSh"></span><span class="num" id="ppShN"></span></div>
-      <div class="row"><span class="lb">ATB</span><span class="slot" id="ppAtb"></span></div>
-    </div>
-    <div class="pp-col2">
-      <div class="pp-name" style="color:var(--dim);font-size:6px">TÀI NGUYÊN</div>
-      <div class="row"><span class="lb" style="color:#7fe6ff">NL</span><span class="slot" id="ppNl"></span><span class="num" id="ppNlN"></span></div>
-      <div class="row"><span class="lb" style="color:#dcb6ff">HL</span><span class="slot" id="ppHl"></span><span class="num" id="ppHlN"></span></div>
-      <div class="pp-buffs" id="ppBuffs" style="justify-content:flex-start"></div>
-    </div>
+    <div class="pnl-name pp-name"><span id="ppName">—</span><em id="ppTag" class="tag"></em></div>
+    <div class="st-row" id="ppBuffs"></div>
+    <div class="row thin"><span class="lb lc">LC</span><span class="slot" id="ppSh"></span><span class="num" id="ppShN"></span></div>
+    <div class="row thin"><span class="lb hp">HP</span><span class="slot" id="ppHp"></span><span class="num" id="ppHpN"></span></div>
+    <div class="row thin atb"><span class="lb">ATB</span><span class="slot" id="ppAtb"></span><span class="num side spd" id="ppSpd"></span></div>
   </section></div>
+
+  <!-- Tài nguyên (NL/HL) tách khỏi bảng HP để 2 bảng HP hai phe cùng cấu trúc, ngang hàng nhau -->
+  <section id="res-panel" class="px">
+    <div class="row res"><span class="lb" style="color:#7fe6ff">NL</span><span class="slot" id="ppNl"></span><span class="num" id="ppNlN"></span></div>
+    <div class="row res"><span class="lb" style="color:#dcb6ff">HL</span><span class="slot" id="ppHl"></span><span class="num" id="ppHlN"></span></div>
+  </section>
 
   <!-- Lớp 4: bài quạt cong — CHỈ HIỆN SKILL (đánh thường bị ẩn) -->
   <section id="hand">
     <div id="skills"></div>
     <div id="skill-tip" class="px hidden"></div>
   </section>
-  <button id="bEnd" disabled>KẾT<br>LƯỢT</button>
+
+  <div id="status-pop" class="px hidden"></div>
 
   <div id="dp" style="display:none"></div>
 
@@ -101,10 +101,10 @@
 <script src="vg-github.js?v=202611254"></script>
 <script src="vg-core.js?v=202611282"></script>
 <script src="vg-skill.js?v=202611282"></script>
-<script src="vg-bag.js?v=202611283"></script>
+<script src="vg-bag.js?v=202611293"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
-<script src="js/battle-ui.js?v=20261128"></script>
+<script src="js/battle-ui.js?v=20261129e"></script>
 <script>
 const GM=VG.game;let SV,EV,PRACTICE=false;
 const $=s=>document.querySelector(s);
@@ -155,25 +155,36 @@ function monsterSvg(shape){
 /* ===== LỚP HIỂN THỊ: BattleUI (js/battle-ui.js). Logic trận bên dưới không đổi; chỉ các hàm vẽ nối vào BattleUI. ===== */
 const UI=window.BattleUI;
 const UID={pm:"pm",em:"em",dm:"dm",petm:"pet",pet:"pet"};
-const SPR={pm:{w:108,h:148,bodyH:140},em:{w:132,h:126,bodyH:112},dm:{w:44,h:44,bodyH:38},pet:{w:44,h:44,bodyH:38}};
+/* Kích thước sprite trong khung 640×360 (màn điện thoại: không to quá). Mecha PHẢI cao và to hơn quái.
+   dy = đẩy hình xuống để chân chạm đúng vạch đứng (SVG mecha chừa lề dưới). Hình thật ≈ Mecha 89×118 · quái 108×85 · Drone 50×37 · Pet 48×43 */
+const SPR={pm:{w:195,h:198,bodyH:198,dy:22},em:{w:145,h:117,bodyH:117},dm:{w:50,h:37,bodyH:37},pet:{w:48,h:43,bodyH:43}};
 const uid=s=>UID[String(s).replace(/^#/,"")];
 const c01=v=>Math.max(0,Math.min(1,v/1000));
 const pName=()=>{const n=SV.char&&SV.char.name;return n&&n!=="Vân Giáp"?n:"Vân Giáp"};
+/* ---- thanh trạng thái: mỗi buff/debuff = icon tô màu theo HỆ + số tầng (game chưa có hệ nên tạm map theo chỉ số) ---- */
+const STAT_EL={atk:"Hỏa",spd:"Lôi",dmgRed:"Kim",max:"Mộc",hp:"Mộc",sh:"Thủy"};
+function buffStatus(b){
+ const el=b.el||STAT_EL[b.stat]||"Vô";
+ const desc=b.stat==="dmgRed"?"Giảm "+b.pct+"% sát thương nhận vào.":"+"+b.pct+"% "+VG.skill.statName(b.stat)+".";
+ return{id:b.id,label:b.name,kind:"good",el,stacks:b.stacks||1,turns:b.t-1,desc};
+}
 function pState(){
- const bf=G.buffs.map(b=>({label:b.name,turns:b.t-1,kind:"good"}));
- if(G.soul<G.soulMax*.25)bf.unshift({label:"Kiệt sức -30% ATK",kind:"bad"});
- return{name:pName(),tag:rankShort(G.lv),hp:Math.max(0,G.hp),hpMax:G.max,shield:G.sh,shieldMax:Math.max(G.shMax,G.sh),nl:G.en,nlMax:G.enMax,hl:G.soul,hlMax:G.soulMax,atb:c01(G.atb),buffs:bf}}
+ const bf=G.buffs.map(buffStatus);
+ if(G.soul<G.soulMax*.25)bf.unshift({id:"exhaust",label:"Kiệt sức",kind:"bad",el:"Vô",stacks:1,turns:null,desc:"Hồn lực dưới 25%: sát thương gây ra giảm 30%."});
+ return{name:pName(),tag:rankShort(G.lv),spd:G.spd*(1+bp("spd")/100),hp:Math.max(0,G.hp),hpMax:G.max,shield:G.sh,shieldMax:Math.max(G.shMax,G.sh),nl:G.en,nlMax:G.enMax,hl:G.soul,hlMax:G.soulMax,atb:c01(G.atb),buffs:bf}}
 function eState(){const e=G.e;
- return{name:e.name,tag:rankShort(e.lv),hp:Math.max(0,e.hp),hpMax:e.max,shield:e.sh,shieldMax:e.shMax,nl:e.en,atb:c01(e.atb),buffs:e.en>=30?[{label:"Tụ lực",kind:"bad"}]:[]}}
+ return{name:e.name,tag:rankShort(e.lv),hp:Math.max(0,e.hp),hpMax:e.max,shield:e.sh,shieldMax:e.shMax,nl:e.en,atb:c01(e.atb),
+  buffs:e.en>=30?[{id:"charge",label:"Tụ lực",kind:"good",el:"Hỏa",stacks:1,turns:null,desc:"Đủ năng lượng: đòn kế tiếp có thể là đòn nặng (×1,9 sát thương)."}]:[]}}
 function cState(c){return{name:cName(c),icon:cIc(c),hp:Math.max(0,c.hp),hpMax:c.max,atb:c01(c.atb)}}
 
 let lastDroneKey="",lastPetKey="";
 function renderStageActors(){
  UI.addUnit(Object.assign({id:"pm",domId:"pm",team:"ally",icon:"🤖",slot:"ally0",sprite:SPR.pm,hudW:60,
+  railClass:"mecha",noHud:true,
   mount:el=>{if(VG.bag){VG.bag.setLib(LIB);VG.bag.renderModularMecha(el,SV,LIB,{hideCompanions:true})}}},pState()));
  if(pName()!=="Vân Giáp"){const sr=document.createElement("span");sr.className="sr";sr.textContent=" Vân Giáp";$("#pp").appendChild(sr)}
  const m=EV.mon,sh=G.e.shape;
- UI.addUnit(Object.assign({id:"em",domId:"em",team:"enemy",icon:"👾",slot:"enemy0",sprite:SPR.em,hudW:60,
+ UI.addUnit(Object.assign({id:"em",domId:"em",team:"enemy",icon:"👾",slot:"enemy0",sprite:SPR.em,hudW:60,noHud:true,railClass:"foe",
   mount:el=>{
    const put=src=>{el.innerHTML='<div class="mon-wrap"><img class="mon-img" src="'+esc(src)+'" alt="'+esc(G.e.name)+'"></div>'};
    el.innerHTML='<div class="mon-wrap">'+monsterSvg(sh)+'</div>';
@@ -191,7 +202,9 @@ function compUnit(id,type,c){
  if(!c){if(u&&!u.dead)UI.markDead(id);return}
  const opt=type==="drone"&&!c.eq?{forcedType:c.t,name:cName(c)}:null;
  const mount=el=>{el.innerHTML="";if(VG.bag&&VG.bag.renderCompanion){opt?VG.bag.renderCompanion(el,SV,type,LIB,opt):VG.bag.renderCompanion(el,SV,type,LIB)}};
- if(!u)UI.addUnit(Object.assign({id,domId:id==="pet"?"petm":"dm",team:"ally",slot:id==="pet"?"ally1":"ally2",fly:id!=="pet",lift:id==="pet"?0:54,hudW:46,sprite:SPR[id],mount},cState(c)));
+ if(!u)UI.addUnit(Object.assign({id,domId:id==="pet"?"petm":"dm",team:"ally",slot:id==="pet"?"ally1":"ally2",fly:id!=="pet",lift:id==="pet"?0:34,hudW:46,sprite:SPR[id],mount,
+  /* Pet: ô + ATB riêng trên thanh LƯỢT. Drone/Sentry: KHÔNG có ô, chỉ là huy hiệu trên ô Mecha vì đi cùng lượt */
+  railClass:id==="pet"?"pet":undefined,badgeOf:id==="pet"?undefined:"pm"},cState(c)));
  else{UI.revive(id);mount(u.spr);UI.updateUnit(id,cState(c))}
 }
 function syncCompActors(){
@@ -252,7 +265,7 @@ function buildSkills(){
  G.passRed=PAS.reduce((a,s)=>a+(s.type===3&&s.stat==="dmgRed"?s.pct:0),0);
  G.drone=comp("drone");G.pet=comp("pet")}
 function comp(slot){if(!SV.eq||!SV.eq.backpack)return null;const id=SV.eq[slot],q=id&&LIB&&(LIB.equips||[]).find(x=>x.id===id);if(!q)return null;const hp=Math.max(1,+q.hp||60);
- return{t:String(q.dtype||"").toLowerCase()||(slot==="pet"?"pet":"sentry"),slot,eq:q.id,name:q.name,hp,max:hp,atb:300,spd:520,dmg:+q.dmg||0,acc:+q.acc||100,sk:VG.skill.collect(SV,LIB).filter(s=>s.slot===slot)}}
+ return{t:String(q.dtype||"").toLowerCase()||(slot==="pet"?"pet":"sentry"),slot,eq:q.id,name:q.name,hp,max:hp,atb:slot==="pet"?300:0,spd:slot==="pet"?520:0,dmg:+q.dmg||0,acc:+q.acc||100,sk:VG.skill.collect(SV,LIB).filter(s=>s.slot===slot)}}
 const comps=()=>[G.drone,G.pet].filter(Boolean);
 const cName=d=>d.name||(DR[d.t]||DR.sentry).n,cIc=d=>(DR[d.t]||DR.pet).ic;
 function addBuff(s){G.buffs=G.buffs.filter(b=>b.id!==s.id);G.buffs.push({id:s.id,name:s.name,stat:s.stat,pct:s.pct,t:s.turns+1});say(`${s.name}: ${VG.skill.effText(s)}.`);pop("↑ "+s.name,"p","heal");vfxBurst("#pm","#pm","#e5a93c","support")}
@@ -272,7 +285,12 @@ function runSk(s){
  }else supEff(s,s.name)}
 const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=s.en&&G.soul>=s.so;
 function use(i){const s=SK[i];if(!s||!can(s))return;hideTip();clearArmed();G.en-=s.en;G.soul-=s.so;runSk(s);endAct()}
-function endAct(){G.buffs.forEach(b=>b.t--);G.buffs=G.buffs.filter(b=>b.t>0);G.turn=false;G.atb-=1000;renderAll()}
+function endAct(){G.buffs.forEach(b=>b.t--);G.buffs=G.buffs.filter(b=>b.t>0);G.turn=false;G.atb-=1000;
+ /* Drone/Sentry ĐI CÙNG LƯỢT Mecha: ra đòn ngay sau khi Mecha xong (không có ATB riêng). Drone vừa triệu hồi thì nghỉ lượt này. */
+ const d=G.drone;
+ if(d&&d.fresh){d.fresh=false;renderAll()}
+ else if(d&&!G.over){G.lock=true;renderAll();setTimeout(()=>{G.lock=false;if(!G.over&&G.drone===d)compAct(d)},350/G.spdX)}
+ else renderAll()}
 function endTurn(){if(!G.turn||G.modal)return;G.soul=Math.min(G.soulMax,G.soul+12);G.en=Math.min(G.enMax,G.en+10);say("Kết lượt: nghỉ ngơi, hồi 10 năng lượng và 12 hồn lực.");endAct()}
 function win(){const e=G.e,d=EV.def,g=EV.mon.xp||d.xp||40;G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
  while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
@@ -309,7 +327,7 @@ function enemyAct(){const e=G.e;e.atb-=1000;e.en=Math.min(e.enMax,e.en+6);
   if(G.hp<=0){G.hp=0;pace();renderAll();return lose()}
  }
  pace();renderAll()}
-function compAct(d){d.atb-=1000;
+function compAct(d){if(d.slot==="pet")d.atb-=1000;   /* chỉ Pet tốn ATB riêng; Drone theo lượt Mecha */
  const srcId=d.slot==="pet"?"#petm":"#dm";
  lunge(d.slot==="pet"?"petm":"dm","r");
  const nm=cName(d),shoot=(mul,s)=>{if(Math.random()*100>d.acc){say(`${nm}: bắn trượt.`);return}vfxBurst(srcId,"#em","#5eead4","beam");const x=Math.round((d.dmg+.25*G.atk)*mul*(.9+Math.random()*.2));for(let i=0;i<(s?s.hits:1);i++)hitE(x,nm)};
@@ -322,8 +340,8 @@ function compAct(d){d.atb-=1000;
  pace();renderAll()}
 function tick(){
  if(G.over||G.turn||G.lock||G.modal)return;const k=.04*G.spdX;
- G.atb+=G.spd*(1+bp("spd")/100)*k;G.e.atb+=G.e.spd*k;comps().forEach(c=>{c.atb+=c.spd*k});
- const a=[["p",G.atb],["e",G.e.atb]].concat(comps().map(c=>[c,c.atb])).filter(x=>x[1]>=1000).sort((x,y)=>y[1]-x[1])[0];
+ G.atb+=G.spd*(1+bp("spd")/100)*k;G.e.atb+=G.e.spd*k;if(G.pet)G.pet.atb+=G.pet.spd*k;
+ const a=[["p",G.atb],["e",G.e.atb]].concat(G.pet?[[G.pet,G.pet.atb]]:[]).filter(x=>x[1]>=1000).sort((x,y)=>y[1]-x[1])[0];
  if(a){if(a[0]==="p")startTurn();else if(a[0]==="e")enemyAct();else compAct(a[0])}
  tickUI()}
 function autoAct(){
@@ -344,7 +362,7 @@ function item(k){if(!G.turn||G.items[k]<1)return;G.items[k]--;
  if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")G.soul=Math.min(G.soulMax,G.soul+40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
  say(`Dùng ${IT[k][0]}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function sumM(){modal(`<h3>Triệu hồi</h3><div class="mut">Chi phí: 30 năng lượng, 10 hồn lực. Chỉ một drone cùng lúc, triệu hồi mới sẽ thay thế.</div>${Object.entries(DR).map(([k,v])=>`<button ${G.turn&&G.en>=30&&G.soul>=10?"":"disabled"} onclick="summon('${k}')">${v.ic} <b>${v.n}</b><div class="mut">${v.d}</div></button>`).join("")}`)}
-function summon(t){if(!G.turn||G.en<30||G.soul<10)return;G.en-=30;G.soul-=10;G.drone={t,hp:90,max:90,atb:300,spd:520,sk:[]};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
+function summon(t){if(!G.turn||G.en<30||G.soul<10)return;G.en-=30;G.soul-=10;G.drone={t,hp:90,max:90,atb:0,spd:0,sk:[],fresh:true};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function run(){if(!G.turn||G.modal)return;const c=Math.max(.2,Math.min(.85,.45+(G.spd-G.e.spd)/1000));
  if(Math.random()<c){say("Thoát khỏi giao tranh thành công.");G.turn=false;G.over=true;finish("flee");renderAll();setTimeout(toMap,700)}
  else{say("Chạy thất bại, mất lượt.");endAct()}}
@@ -382,7 +400,6 @@ function renderAll(){
 
 function tickUI(){
  UI.updateUnit("pm",{atb:c01(G.atb)});UI.updateUnit("em",{atb:c01(G.e.atb)});
- if(G.drone)UI.updateUnit("dm",{atb:c01(G.drone.atb)});
  if(G.pet)UI.updateUnit("pet",{atb:c01(G.pet.atb)});
 }
 /* tooltip do BattleUI quản; giữ hai hàm rỗng vì use() còn gọi */

@@ -35,18 +35,18 @@
 
   /* Bảng tọa độ neo (%) và thứ tự Z-index (9 tầng: 0 nền -> 8 pet/drone) cho Modular Mecha Renderer */
   BG.ANCHORS = {
-    wing:     { x: 50, y: 31, w: 68, h: 32, z: 1, flipX: false, dotX: 70, dotY: 31 },
-    backpack: { x: 50, y: 36, w: 34, h: 24, z: 2, flipX: false, dotX: 55, dotY: 36 },
-    body:     { x: 50, y: 37, w: 32, h: 24, z: 3, flipX: false, dotX: 46, dotY: 37 },
-    leg:      { x: 50, y: 63, w: 36, h: 28, z: 4, flipX: false, dotX: 58, dotY: 63 },
-    boot:     { x: 50, y: 80, w: 38, h: 18, z: 4, flipX: false, dotX: 60, dotY: 80 },
-    shoulder: { x: 50, y: 31, w: 54, h: 20, z: 5, flipX: false, dotX: 33, dotY: 31 },
-    arm:      { x: 50, y: 42, w: 54, h: 20, z: 5, flipX: false, dotX: 30, dotY: 42 },
-    glove:    { x: 50, y: 53, w: 56, h: 16, z: 5, flipX: false, dotX: 28, dotY: 53 },
-    head:     { x: 50, y: 17, w: 24, h: 18, z: 6, flipX: false, dotX: 50, dotY: 17 },
-    weapon:   { x: 78, y: 48, w: 34, h: 42, z: 7, flipX: false, dotX: 77, dotY: 48 },
-    pet:      { x: 16, y: 78, w: 26, h: 20, z: 8, flipX: false, dotX: 18, dotY: 78 },
-    drone:    { x: 84, y: 18, w: 24, h: 18, z: 8, flipX: false, dotX: 82, dotY: 18 }
+    wing:     { x: 50, y: 28, w: 72, h: 34, z: 1, flipX: false, dotX: 74, dotY: 26 },
+    backpack: { x: 50, y: 34, w: 34, h: 24, z: 2, flipX: false, dotX: 57, dotY: 32 },
+    body:     { x: 50, y: 36, w: 32, h: 26, z: 3, flipX: false, dotX: 46, dotY: 35 },
+    leg:      { x: 50, y: 63, w: 40, h: 30, z: 4, flipX: false, dotX: 60, dotY: 61 },
+    boot:     { x: 50, y: 81, w: 42, h: 18, z: 4, flipX: false, dotX: 63, dotY: 80 },
+    shoulder: { x: 50, y: 27, w: 58, h: 18, z: 5, flipX: false, dotX: 29, dotY: 27 },
+    arm:      { x: 50, y: 39, w: 66, h: 22, z: 5, flipX: false, dotX: 24, dotY: 39 },
+    glove:    { x: 50, y: 51, w: 72, h: 16, z: 5, flipX: false, dotX: 20, dotY: 51 },
+    head:     { x: 50, y: 15, w: 24, h: 18, z: 6, flipX: false, dotX: 50, dotY: 15 },
+    weapon:   { x: 82, y: 46, w: 34, h: 42, z: 7, flipX: false, dotX: 81, dotY: 46 },
+    pet:      { x: 16, y: 78, w: 26, h: 20, z: 10, flipX: false, dotX: 18, dotY: 78 },
+    drone:    { x: 84, y: 18, w: 24, h: 18, z: 10, flipX: false, dotX: 82, dotY: 18 }
   };
 
   var LEG = {}, LIB = null, C = {}, EXTRA = {}, libP = null;
@@ -272,55 +272,161 @@
   }
 
   /* ===== Bộ Render Mecha Modular (9 Layer Z-Index + Fallback 3 tầng) ===== */
-  function baseMechaSvg(eq, findFn, flashSlot) {
+  /* Khung xương Humanoid A-Pose (viewBox 220x300). Ô trống = nét đứt phát sáng (.mm-wire), đã mặc = tấm giáp phát sáng theo phẩm chất (.mm-plate).
+     Khi bật BG.SPRITES (asset modular căn theo khung này) thì slot có sprite sẽ ẩn tấm giáp SVG để sprite hiện thay. */
+  function baseMechaSvg(eq, findFn, flashSlot, spriteSlots, holo) {
+    spriteSlots = spriteSlots || {};
     var slotStyle = function (slot, dPath) {
       var id = eq[slot];
       var locked = NEEDBP[slot] && !eq.backpack;
       if (locked || !id) {
-        return 'class="mm-wire' + (flashSlot === slot ? ' mm-flash' : '') + '" d="' + dPath + '"';
+        return 'class="mm-wire' + (locked ? ' lock' : '') + (flashSlot === slot ? ' mm-flash' : '') + '" d="' + dPath + '"';
       }
+      if (spriteSlots[slot]) return 'class="mm-ghost" d="' + dPath + '"';
       var it = findFn(id);
       var col = it ? RC[it.r] : '#e07a6a';
       return 'class="mm-plate' + (flashSlot === slot ? ' mm-flash' : '') + '" style="--sc:' + col + '" d="' + dPath + '"';
     };
+    var cy = 268, nowS = Date.now() / 1000;
+    var perim = function (a, b) { var h = Math.pow(a - b, 2) / Math.pow(a + b, 2); return Math.PI * (a + b) * (1 + 3 * h / (10 + Math.sqrt(4 - 3 * h))); };
+    /* vành quay: các đoạn nét đứt chạy dọc elip; pha theo đồng hồ nên render lại không bị giật về 0 */
+    var spin = function (cls, rx, ry, n, frac, lap, rev) {
+      var seg = perim(rx, ry) / n, dur = lap / n;
+      return '<ellipse class="' + cls + ' mm-spin" cx="110" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" style="stroke-dasharray:' + (seg * frac).toFixed(2) + ' ' + (seg * (1 - frac)).toFixed(2) +
+        ';--p:' + seg.toFixed(3) + 'px;animation-duration:' + dur.toFixed(3) + 's;animation-delay:-' + (nowS % dur).toFixed(3) + 's' + (rev ? ';animation-direction:reverse' : '') + '"/>';
+    };
+    var ell = function (cls, rx, ry, extra) { return '<ellipse class="' + cls + '" cx="110" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"' + (extra || '') + '/>'; };
     return '<svg class="mm-svg" viewBox="0 0 220 300" aria-hidden="true">' +
       '<defs>' +
-      '<radialGradient id="mmFloor" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#35e0f6" stop-opacity="0.45"/><stop offset="65%" stop-color="#198ca8" stop-opacity="0.16"/><stop offset="100%" stop-color="#0b1822" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="mmFloor" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#35e0f6" stop-opacity="0.5"/><stop offset="60%" stop-color="#198ca8" stop-opacity="0.2"/><stop offset="100%" stop-color="#0b1822" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="mmBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3fe3f7" stop-opacity="0"/><stop offset="70%" stop-color="#3fe3f7" stop-opacity="0.09"/><stop offset="100%" stop-color="#3fe3f7" stop-opacity="0.3"/></linearGradient>' +
       '<linearGradient id="mmMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dce7f2"/><stop offset="55%" stop-color="#90a5b8"/><stop offset="100%" stop-color="#4e6173"/></linearGradient>' +
-      '<linearGradient id="mmDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a4c5e"/><stop offset="100%" stop-color="#1c2733"/></linearGradient>' +
+      '<linearGradient id="mmDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e3f4f"/><stop offset="100%" stop-color="#141e28"/></linearGradient>' +
+      '<linearGradient id="mmJoint" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#485d70"/><stop offset="100%" stop-color="#1c2834"/></linearGradient>' +
       '</defs>' +
-      /* Layer 0: Nền & Bệ đứng */
-      '<ellipse cx="110" cy="264" rx="84" ry="18" fill="url(#mmFloor)"/>' +
-      '<ellipse cx="110" cy="264" rx="68" ry="12" fill="none" stroke="#3be2f7" stroke-opacity="0.6" stroke-width="1.5"/>' +
-      '<ellipse cx="110" cy="264" rx="48" ry="8" fill="none" stroke="#3be2f7" stroke-opacity="0.35" stroke-dasharray="4 3" stroke-width="1"/>' +
-      /* Layer 1: Wing silhouette */
-      '<g data-layer="wing"><path ' + slotStyle('wing', 'M84 96 L34 62 L24 94 L68 120 Z M136 96 L186 62 L196 94 L152 120 Z') + '/></g>' +
-      /* Layer 2: Backpack silhouette */
-      '<g data-layer="backpack"><path ' + slotStyle('backpack', 'M86 82 L134 82 L138 134 L82 134 Z') + '/></g>' +
-      /* Layer 3: Khung sườn + Body */
-      '<g data-layer="frame">' +
-      '<rect x="98" y="68" width="24" height="16" rx="4" fill="url(#mmDark)"/>' +
-      '<rect x="92" y="136" width="36" height="22" rx="5" fill="url(#mmDark)"/>' +
-      '<rect x="64" y="106" width="12" height="44" rx="4" fill="url(#mmDark)"/>' +
-      '<rect x="144" y="106" width="12" height="44" rx="4" fill="url(#mmDark)"/>' +
-      '<rect x="86" y="156" width="18" height="72" rx="5" fill="url(#mmDark)"/>' +
-      '<rect x="116" y="156" width="18" height="72" rx="5" fill="url(#mmDark)"/>' +
+
+      /* Layer 0: Bệ Hologram đa tầng + cột sáng — chỉ vẽ khi options.holo (modal Trang bị); Battle không dùng */
+      (holo ? (
+      '<rect class="mm-beam" x="44" y="26" width="132" height="' + (cy - 26) + '" fill="url(#mmBeam)"/>' +
+      '<path class="mm-beam-ln" d="M44 ' + cy + 'V60M176 ' + cy + 'V60"/>' +
+      ell('mm-floor', 104, 24, ' fill="url(#mmFloor)"') +
+      spin('mm-r-tick', 105, 23.5, 100, 0.25, 80) + ell('mm-r1', 92, 19.5) + spin('mm-r2', 76, 15.5, 8, 0.82, 44, true) + spin('mm-r3', 56, 11, 24, 0.6, 30) + ell('mm-r4', 30, 6) +
+      '<path class="mm-cross" d="M12 ' + cy + 'H208M110 ' + (cy - 28) + 'V' + (cy + 24) + '"/>' +
+      '<path class="mm-diamond" d="M110 ' + (cy - 8) + 'L118 ' + cy + 'L110 ' + (cy + 8) + 'L102 ' + cy + 'Z"/>' +
+      '<g class="mm-spark" transform="translate(0 ' + (cy - 262) + ')"><circle cx="58" cy="236" r="1.2"/><circle cx="168" cy="228" r="1"/><circle cx="84" cy="244" r="0.9"/><circle cx="142" cy="248" r="1.3"/><circle cx="36" cy="256" r="0.9"/><circle cx="188" cy="252" r="0.9"/></g>'
+      ) : '') +
+
+      /* Layer 1: Wing silhouette (Cánh phản lực sau lưng) */
+      '<g data-layer="wing"><path ' + slotStyle('wing',
+        'M82 84 L32 54 L20 74 L48 94 L34 108 L76 114 Z ' +
+        'M138 84 L188 54 L200 74 L172 94 L186 108 L144 114 Z'
+      ) + '/></g>' +
+
+      /* Layer 2: Backpack silhouette (Lõi động cơ lưng) */
+      '<g data-layer="backpack"><path ' + slotStyle('backpack',
+        'M88 74 L132 74 L136 122 L124 130 L96 130 L84 122 Z'
+      ) + '/></g>' +
+
+      /* Layer 3A: Khung xương cơ khí & Khớp nối Humanoid A-Pose (Nội khung) */
+      '<g data-layer="frame" stroke="#1b2a36" stroke-width="0.8">' +
+      /* Cổ & Xương đòn */
+      '<path d="M101 62 L119 62 L122 76 L98 76 Z" fill="url(#mmDark)"/>' +
+      '<line x1="105" y1="64" x2="104" y2="75" stroke="#4c687d" stroke-width="1.2"/>' +
+      '<line x1="115" y1="64" x2="116" y2="75" stroke="#4c687d" stroke-width="1.2"/>' +
+      /* Cột sống & Eo thon */
+      '<path d="M93 116 L127 116 L123 142 L97 142 Z" fill="url(#mmDark)"/>' +
+      '<path d="M99 121 L121 121 M100 128 L120 128 M101 135 L119 135" stroke="#496478" stroke-width="1"/>' +
+      /* Khung chậu & Khớp háng */
+      '<path d="M93 141 L127 141 L132 154 L116 164 L104 164 L88 154 Z" fill="url(#mmJoint)"/>' +
+      '<circle cx="91" cy="155" r="6.5" fill="url(#mmDark)" stroke="#4c687d"/>' +
+      '<circle cx="129" cy="155" r="6.5" fill="url(#mmDark)" stroke="#4c687d"/>' +
+      /* Khớp vai A-Pose */
+      '<circle cx="75" cy="83" r="7.5" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      '<circle cx="145" cy="83" r="7.5" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      /* Xương cánh tay & Khớp khuỷu tay (góc A-Pose ~28 độ) */
+      '<path d="M68 89 L78 93 L66 123 L57 119 Z" fill="url(#mmDark)"/>' +
+      '<path d="M152 89 L142 93 L154 123 L163 119 Z" fill="url(#mmDark)"/>' +
+      '<circle cx="60" cy="123" r="5" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      '<circle cx="160" cy="123" r="5" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      /* Xương cẳng tay & Cổ tay */
+      '<path d="M55 127 L64 130 L53 156 L45 153 Z" fill="url(#mmDark)"/>' +
+      '<path d="M165 127 L156 130 L167 156 L175 153 Z" fill="url(#mmDark)"/>' +
+      /* Khung xương đùi & Khớp gối */
+      '<path d="M85 161 L99 163 L93 203 L80 201 Z" fill="url(#mmDark)"/>' +
+      '<path d="M135 161 L121 163 L127 203 L140 201 Z" fill="url(#mmDark)"/>' +
+      '<circle cx="86" cy="205" r="6" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      '<circle cx="134" cy="205" r="6" fill="url(#mmJoint)" stroke="#4c687d"/>' +
+      /* Khung ống quyển & Cổ chân */
+      '<path d="M80 210 L92 211 L87 251 L76 250 Z" fill="url(#mmDark)"/>' +
+      '<path d="M140 210 L128 211 L133 251 L144 250 Z" fill="url(#mmDark)"/>' +
       '</g>' +
-      '<g data-layer="body"><path ' + slotStyle('body', 'M82 84 L138 84 L132 138 L88 138 Z') + '/>' +
-      '<polygon points="110,98 118,108 110,118 102,108" fill="#3be2f7" opacity="0.88"/></g>' +
-      /* Layer 4: Leg & Boot */
-      '<g data-layer="leg"><path ' + slotStyle('leg', 'M82 154 L104 154 L102 222 L80 222 Z M116 154 L138 154 L140 222 L118 222 Z') + '/></g>' +
-      '<g data-layer="boot"><path ' + slotStyle('boot', 'M76 224 L104 224 L106 254 L70 254 Z M116 224 L144 224 L150 254 L114 254 Z') + '/></g>' +
-      /* Layer 5: Shoulder, Arm, Glove */
-      '<g data-layer="shoulder"><path ' + slotStyle('shoulder', 'M60 80 L84 82 L82 106 L54 102 Z M136 82 L160 80 L166 102 L138 106 Z') + '/></g>' +
-      '<g data-layer="arm"><path ' + slotStyle('arm', 'M58 106 L76 108 L74 146 L54 144 Z M144 108 L162 106 L166 144 L146 146 Z') + '/></g>' +
-      '<g data-layer="glove"><path ' + slotStyle('glove', 'M52 146 L74 146 L72 172 L50 168 Z M146 146 L168 146 L170 168 L148 172 Z') + '/></g>' +
-      /* Layer 6: Head */
-      '<g data-layer="head"><path ' + slotStyle('head', 'M95 40 L110 30 L125 40 L122 68 L98 68 Z') + '/>' +
-      '<rect x="100" y="49" width="20" height="5" rx="2" fill="#3be2f7" opacity="0.9"/></g>' +
-      /* Layer 7: Weapon wireframe/silhouette */
-      '<g data-layer="weapon"><path ' + slotStyle('weapon', 'M166 90 L176 90 L176 196 L166 196 Z M160 156 L182 156 L182 162 L160 162 Z') + '/></g>' +
+
+      /* Layer 3B: Body (Giáp ngực 2 mảnh + Cơ bụng + Giáp hông) */
+      '<g data-layer="body">' +
+      '<path ' + slotStyle('body',
+        'M84 76 L100 73 L110 81 L120 73 L136 76 L140 96 L128 114 L110 118 L92 114 L80 96 Z ' +
+        'M94 117 L126 117 L122 139 L98 139 Z ' +
+        'M90 141 L130 141 L134 152 L115 162 L105 162 L86 152 Z'
+      ) + '/>' +
+      /* Đường chia giáp ngực & Lõi năng lượng */
+      '<path d="M85 88 L104 94 L106 108 L91 105 Z M135 88 L116 94 L114 108 L129 105 Z" fill="none" stroke="#3be2f7" stroke-opacity="0.45" stroke-width="0.9"/>' +
+      '<polygon points="110,89 115,96 110,103 105,96" fill="#3be2f7" opacity="0.9"/>' +
+      '</g>' +
+
+      /* Layer 4: Leg & Boot (Giáp đùi, đầu gối, ống chân & Giày chữ V) */
+      '<g data-layer="leg"><path ' + slotStyle('leg',
+        'M81 156 L101 161 L96 198 L78 195 Z ' +
+        'M139 156 L119 161 L124 198 L142 195 Z ' +
+        'M80 198 L93 198 L92 212 L79 212 Z ' +
+        'M140 198 L127 198 L128 212 L141 212 Z'
+      ) + '/></g>' +
+      '<g data-layer="boot"><path ' + slotStyle('boot',
+        'M76 214 L94 214 L92 248 L72 248 Z ' +
+        'M144 214 L126 214 L128 248 L148 248 Z ' +
+        'M71 249 L93 249 L96 265 L63 265 L66 256 Z ' +
+        'M149 249 L127 249 L124 265 L157 265 L154 256 Z'
+      ) + '/></g>' +
+
+      /* Layer 5: Shoulder, Arm, Glove (Cầu vai tròn, Bắp tay/Cẳng tay A-Pose, Bàn tay mở) */
+      '<g data-layer="shoulder"><path ' + slotStyle('shoulder',
+        'M61 78 Q67 68 83 72 L83 90 L60 93 Z ' +
+        'M159 78 Q153 68 137 72 L137 90 L160 93 Z'
+      ) + '/></g>' +
+      '<g data-layer="arm"><path ' + slotStyle('arm',
+        'M63 94 L79 98 L68 121 L54 116 Z ' +
+        'M157 94 L141 98 L152 121 L166 116 Z ' +
+        'M51 124 L65 129 L54 155 L41 150 Z ' +
+        'M169 124 L155 129 L166 155 L179 150 Z'
+      ) + '/></g>' +
+      '<g data-layer="glove"><path ' + slotStyle('glove',
+        'M41 153 L54 157 L53 173 L46 177 L38 171 L37 161 Z ' +
+        'M179 153 L166 157 L167 173 L174 177 L182 171 L183 161 Z'
+      ) + '/></g>' +
+
+      /* Layer 6: Head (Mũ giáp Humanoid + Kính Visor chữ V) */
+      '<g data-layer="head"><path ' + slotStyle('head',
+        'M97 36 Q110 27 123 36 L125 50 L120 62 L110 65 L100 62 L95 50 Z'
+      ) + '/>' +
+      '<path d="M99 44 L110 47 L121 44 L119 51 L110 53 L101 51 Z" fill="#3be2f7" opacity="0.9"/>' +
+      '<rect x="93" y="42" width="3" height="10" rx="1" fill="#3be2f7" opacity="0.6"/>' +
+      '<rect x="124" y="42" width="3" height="10" rx="1" fill="#3be2f7" opacity="0.6"/>' +
+      '</g>' +
+
+      /* Layer 7: Weapon wireframe/silhouette (Súng/Vũ khí cầm tay phải A-Pose) */
+      '<g data-layer="weapon"><path ' + slotStyle('weapon',
+        'M174 146 L186 146 L186 164 L192 164 L192 172 L185 172 L185 204 L175 204 L175 172 L169 172 L169 164 L174 164 Z'
+      ) + '/></g>' +
       '</svg>';
+  }
+
+  /* Sprite modular thật: render từ GLB Solomon (slot_<modelSlot>), cùng khung toạ độ với khung xương -> xếp chồng full-frame, không cần chỉnh tay */
+  BG.SPRITES = false; /* bật true khi asset sprite đã căn theo khung xương A-Pose hiện tại */
+  var SPRITE_Z = { wing: 1, backpack: 2, leg: 3, boot: 3, body: 4, arm: 5, glove: 6, shoulder: 7, head: 8, weapon: 9 };
+  function spriteUrl(slot, it) {
+    if (!it || !it.d || slot === 'pet' || slot === 'drone') return '';
+    var d = it.d;
+    if (!BG.SPRITES || !d.solomonId || !d.modelSlot || !SPRITE_Z[slot]) return '';
+    return 'assets/mecha-sprites/' + d.solomonId + '/' + d.modelSlot + '.webp';
   }
 
   function renderModularMecha(container, ST, lib, options) {
@@ -334,6 +440,14 @@
     var slots = ['wing', 'backpack', 'body', 'leg', 'boot', 'shoulder', 'arm', 'glove', 'head', 'weapon'];
     if (!hideCompanions) slots.push('pet', 'drone');
 
+    var spriteSlots = {};
+    slots.forEach(function (slot) {
+      var id = eq[slot];
+      if (!id || (NEEDBP[slot] && !eq.backpack)) return;
+      var u = spriteUrl(slot, findFn(id));
+      if (u) spriteSlots[slot] = u;
+    });
+
     var layersHtml = slots.map(function (slot) {
       var id = eq[slot];
       if (!id) return '';
@@ -341,6 +455,10 @@
       var an = BG.ANCHORS[slot];
       if (!an) return '';
       var it = findFn(id);
+      if (spriteSlots[slot]) {
+        return '<div class="mm-layer mm-sprite mm-slot-' + slot + (flashSlot === slot ? ' mm-flash' : '') + '" data-mslot="' + slot + '" style="z-index:' + SPRITE_Z[slot] + ';--rc:' + (it ? RC[it.r] : '#3fe3f7') + '">' +
+          '<img alt="' + esc(it.d.name) + '" src="' + esc(spriteSlots[slot]) + '"></div>';
+      }
       var col = it ? RC[it.r] : '#e07a6a';
       var imgUrl = it && it.d && (isImgSrc(it.d.layerImg) ? it.d.layerImg : (isImgSrc(it.d.img) ? it.d.img : ''));
       var cls = 'mm-layer mm-slot-' + slot + (flashSlot === slot ? ' mm-flash' : '');
@@ -361,10 +479,41 @@
 
     container.innerHTML = '<div class="mm-wrap">' +
       '<div class="mm-halo" aria-hidden="true"></div>' +
-      baseMechaSvg(eq, findFn, flashSlot) +
+      baseMechaSvg(eq, findFn, flashSlot, spriteSlots, options.holo) +
       layersHtml +
       '</div>';
+    var grid = container.closest ? container.closest('.stage-grid') : null;
+    fitLines(grid);
+    if (grid && !container._ro && g.ResizeObserver) {
+      container._ro = new g.ResizeObserver(function () { fitLines(grid); });
+      container._ro.observe(container);
+    }
   }
+  /* Đường nối ô slot -> điểm neo trên khung xương: tính theo kích thước thật của khung, nên luôn trúng điểm dù màn hình đổi cỡ */
+  function fitLines(grid) {
+    if (!grid) return;
+    var svg = grid.querySelector('.vgb-lines'), wrap = grid.querySelector('.mm-wrap');
+    if (!svg || !wrap) return;
+    var lr = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if (!lr.width || !lr.height || !wr.width) return;
+    var sc = lr.width / (grid.clientWidth || lr.width) || 1;
+    var W = lr.width / sc, H = lr.height / sc;
+    svg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1));
+    var X = function (v) { return ((v - lr.left) / sc).toFixed(1); };
+    var Y = function (v) { return ((v - lr.top) / sc).toFixed(1); };
+    [].forEach.call(svg.querySelectorAll('[data-ls]'), function (el) {
+      var slot = el.getAttribute('data-ls'), an = BG.ANCHORS[slot];
+      var btn = grid.querySelector('.sl[data-v="' + slot + '"]');
+      if (!an || an.dotX == null || !btn) return;
+      var br = btn.getBoundingClientRect(), left = LEFT.indexOf(slot) >= 0;
+      var x1 = +X(left ? br.right : br.left), y1 = +Y(br.top + br.height / 2);
+      var tx = +X(wr.left + an.dotX / 100 * wr.width), ty = +Y(wr.top + an.dotY / 100 * wr.height);
+      var mx = left ? x1 + 14 : x1 - 14;
+      if (el.tagName.toLowerCase() === 'polyline') el.setAttribute('points', x1 + ',' + y1 + ' ' + mx + ',' + y1 + ' ' + tx + ',' + ty);
+      else { el.setAttribute('cx', tx); el.setAttribute('cy', ty); }
+    });
+  }
+
   BG.renderModularMecha = renderModularMecha;
 
   function companionFallbackSvg(slot, dtype) {
@@ -451,17 +600,22 @@
     '#vgb .eq-toggle{display:none;min-height:32px;padding:0 10px;border-radius:7px;border:1px solid #2d6f85;background:#132b3a;color:#8ee9fa;font-size:11.5px;font-weight:700;cursor:pointer;flex:none}' +
 
     '#vgb .eq-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;overflow-y:auto}' +
-    '#vgb .stage-grid{position:relative;flex:1;min-height:220px;display:grid;grid-template-columns:minmax(130px,31.5%) 1fr minmax(130px,31.5%);gap:6px;align-items:stretch}' +
+    '#vgb .stage-grid{position:relative;flex:1;min-height:220px;display:grid;grid-template-columns:minmax(112px,24%) 1fr minmax(112px,24%);gap:6px;align-items:stretch;padding:6px;border-radius:10px;border:1px solid #1c4558;background:radial-gradient(ellipse at 50% 70%,#0f3a4d66,transparent 65%),linear-gradient(#3fe3f70d 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#3fe3f70d 1px,transparent 1px) 0 0/22px 22px,#071017}' +
     '#vgb .vgb-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}' +
     '#vgb .slot-col{display:flex;flex-direction:column;justify-content:space-between;gap:4px;z-index:2}' +
-    '#vgb .sl{position:relative;flex:1;min-height:38px;display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;border:1.5px solid var(--rc,#265468);background:linear-gradient(145deg,#122431,#0b1721);color:#e5f5fb;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .15s,box-shadow .15s}' +
-    '#vgb .sl:hover{border-color:#53e3f7}' +
-    '#vgb .sl.on{border-color:#3fe3f7 !important;box-shadow:0 0 0 1px #3fe3f766,0 0 14px #3fe3f744;background:linear-gradient(145deg,#163244,#0d202d)}' +
-    '#vgb .sl.em{border-style:dashed;border-color:#2c596e;background:#0a1620cc;color:#7ca4b8}' +
-    '#vgb .sl.lk{border-style:dashed;border-color:#384956;background:#0a131acc;color:#6f8291;opacity:.85}' +
-    '#vgb .sl.orph{border-color:#d65545;background:#261315}' +
-    '#vgb .sl-th{width:30px;height:30px;border-radius:6px;border:1px solid var(--rc,#2a5c70);background:#081219;display:grid;place-items:center;font-size:15px;flex:none;overflow:hidden}' +
-    '#vgb .sl-th img{width:88%;height:88%;object-fit:contain}' +
+    '#vgb .sl{position:relative;flex:1;min-height:40px;display:flex;align-items:center;gap:7px;padding:5px 7px 5px 6px;border-radius:3px;border:0;box-shadow:inset 0 0 0 1.5px var(--rc,#2a7088);color:#e5f5fb;text-align:left;cursor:pointer;overflow:hidden;transition:box-shadow .15s,background .15s;' +
+      'background:linear-gradient(#e0a92a,#e0a92a) 0 0/9px 2px no-repeat,linear-gradient(#e0a92a,#e0a92a) 0 0/2px 9px no-repeat,linear-gradient(#e0a92a,#e0a92a) 100% 100%/9px 2px no-repeat,linear-gradient(#e0a92a,#e0a92a) 100% 100%/2px 9px no-repeat,linear-gradient(150deg,#0f2f3c,#08171f)}' +
+    '#vgb .sl::before,#vgb .sl::after{content:"";position:absolute;left:50%;width:38%;height:3px;transform:translateX(-50%);background:repeating-linear-gradient(115deg,#d9a21b 0 3px,transparent 3px 6px);opacity:.75;pointer-events:none}' +
+    '#vgb .sl::before{top:0}#vgb .sl::after{bottom:0}' +
+    '#vgb .sl:hover{box-shadow:inset 0 0 0 1.5px #53e3f7}' +
+    '#vgb .sl.on{box-shadow:inset 0 0 0 1.5px #3fe3f7,0 0 14px #3fe3f755;background:linear-gradient(#ffd45a,#ffd45a) 0 0/9px 2px no-repeat,linear-gradient(#ffd45a,#ffd45a) 0 0/2px 9px no-repeat,linear-gradient(#ffd45a,#ffd45a) 100% 100%/9px 2px no-repeat,linear-gradient(#ffd45a,#ffd45a) 100% 100%/2px 9px no-repeat,linear-gradient(150deg,#164357,#0b2330)}' +
+    '#vgb .sl.em{box-shadow:inset 0 0 0 1.5px #25586c;color:#7ca4b8}' +
+    '#vgb .sl.lk{box-shadow:inset 0 0 0 1.5px #34444f;color:#6f8291;opacity:.8}' +
+    '#vgb .sl.orph{box-shadow:inset 0 0 0 1.5px #d65545;background:#261315}' +
+    '#vgb .sl-th{width:32px;height:32px;border-radius:2px;border:1px solid #2a7088aa;background:#06121a;display:grid;place-items:center;font-size:15px;flex:none;overflow:hidden}' +
+    '#vgb .sl-th img{width:90%;height:90%;object-fit:contain}' +
+    '#vgb .sl-th .gly{width:78%;height:78%;fill:none;stroke:#59d8ee;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #3fe3f788)}' +
+    '#vgb .sl.lk .sl-th .gly{stroke:#4b6272;filter:none}' +
     '#vgb .sl-tx{min-width:0;flex:1;line-height:1.18}' +
     '#vgb .sl-tx small{display:block;font-size:10px;color:#8bb6c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#vgb .sl-tx b{display:block;font-size:11px;font-weight:700;color:#eef9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -469,12 +623,62 @@
 
     /* Center Modular Mecha Stage */
     '#vgb .stage-mid{position:relative;display:flex;align-items:center;justify-content:center;min-height:210px;z-index:2;overflow:hidden}' +
-    '#vgb .mm-wrap{position:relative;width:min(100%,210px);height:auto;aspect-ratio:220/300;margin:auto;flex:none}' +
-    '#vgb .mm-halo{position:absolute;left:50%;top:48%;width:84%;height:74%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#26a6c428,#0b192400 72%);pointer-events:none}' +
+    '#vgb .mm-wrap{position:relative;width:min(100%,300px);height:auto;aspect-ratio:220/300;margin:auto;flex:none}' +
+    '#vgb .mm-halo{display:none;position:absolute;left:50%;top:48%;width:84%;height:74%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#26a6c428,#0b192400 72%);pointer-events:none}' +
     '#vgb .mm-svg{position:relative;z-index:1;width:100%;height:100%;display:block}' +
-    '#vgb .mm-wire{fill:#13283655;stroke:#388ca8;stroke-width:1.3;stroke-dasharray:3 2}' +
-    '#vgb .mm-plate{fill:url(#mmMetal);stroke:var(--sc,#3fe3f7);stroke-width:1.6;filter:drop-shadow(0 0 4px var(--sc,#3fe3f7))}' +
+    '#vgb .mm-holo{fill:url(#mmHolo);fill-opacity:.62;stroke:#46d6ec;stroke-opacity:.8;stroke-width:1.2;stroke-dasharray:3 2;stroke-linejoin:round;filter:drop-shadow(0 0 3px #3fe3f7aa)}' +
+    '#vgb .mm-ln{fill:none;stroke:#7fe9f8;stroke-opacity:.5;stroke-width:.9;stroke-dasharray:2 2;stroke-linecap:round;stroke-linejoin:round}' +
+    '#vgb .mm-jt{fill:#0c202b;stroke:#4fdcf0;stroke-opacity:.85;stroke-width:1.1}' +
+    '#vgb .mm-wire{fill:#3fe3f71c;stroke:#8ff3ff;stroke-width:1.6;stroke-dasharray:4 2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #3fe3f7);animation:vgbPulse 2.4s ease-in-out infinite}' +
+    '#vgb .mm-wire.lock{stroke:#3b5666;fill:none;filter:none;animation:none}' +
+    '#vgb .mm-plate{fill:url(#mmMetal);stroke:var(--sc,#3fe3f7);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--sc,#3fe3f7))}' +
+    '#vgb .mm-svg [data-layer=frame]{filter:drop-shadow(0 0 2px #3fe3f755)}' +
+    '#vgb .mm-beam-ln{fill:none;stroke:#3fe3f7;stroke-opacity:.22;stroke-width:1}' +
+    '#vgb .mm-floor{pointer-events:none}' +
+    '#vgb .mm-r-tick{fill:none;stroke:#59d8ee;stroke-opacity:.55;stroke-width:3.2}' +
+    '#vgb .mm-r1{fill:none;stroke:#3fa8c4;stroke-opacity:.55;stroke-width:1}' +
+    '#vgb .mm-r2{fill:none;stroke:#46e6fb;stroke-width:2.2;filter:drop-shadow(0 0 5px #3fe3f7)}' +
+    '#vgb .mm-r3{fill:none;stroke:#59d8ee;stroke-opacity:.6;stroke-width:1}' +
+    '#vgb .mm-r4{fill:#3fe3f730;stroke:#8ff3ff;stroke-opacity:.8;stroke-width:1.2;filter:drop-shadow(0 0 6px #3fe3f7)}' +
+    '#vgb .mm-cross{fill:none;stroke:#7fe9f8;stroke-opacity:.45;stroke-width:.8}' +
+    '#vgb .mm-diamond{fill:#bff8ff;filter:drop-shadow(0 0 6px #3fe3f7)}' +
+    '#vgb .mm-spark circle{fill:#9ff3ff;opacity:.8;animation:vgbFloat 3.2s ease-in-out infinite}' +
+    '#vgb .mm-spark circle:nth-child(2n){animation-delay:-1.1s}#vgb .mm-spark circle:nth-child(3n){animation-delay:-2.1s}' +
+
+    /* Kéo thả / menu chuột phải / số lượng / gỡ tất cả */
+    '#vgb .eq-act{display:flex;align-items:center;gap:6px;flex:none}' +
+    '#vgb .eq-clr{min-height:30px;padding:0 10px;border-radius:7px;border:1px solid #a0483f;background:linear-gradient(180deg,#5c2420,#3a1613);color:#ffd9d4;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap;cursor:pointer}' +
+    '#vgb .eq-clr:hover:not(:disabled){filter:brightness(1.25)}#vgb .eq-clr:disabled{opacity:.4;cursor:not-allowed}' +
+    '#vgb .c[data-k="e"],#vgb .sl[data-drag]{cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
+    '#vgb .c img,#vgb .sl img{-webkit-user-drag:none;user-select:none}' +
+    '#vgb.is-dragging,#vgb.is-dragging *{cursor:grabbing !important;-webkit-user-select:none;user-select:none}' +
+    '#vgb .dragging{opacity:.35}' +
+    '#vgb .vgb-ghost{position:absolute;z-index:99999;width:48px;height:48px;margin:-24px 0 0 -24px;pointer-events:none;display:grid;place-items:center;border:1.5px solid var(--rc,#3fe3f7);border-radius:8px;background:#0c1b26ee;box-shadow:0 8px 20px #000a,0 0 14px var(--rc,#3fe3f7);transform:scale(1.08)}' +
+    '#vgb .vgb-ghost img{width:36px;height:36px;object-fit:contain}' +
+    '#vgb .dz-ok{outline:1.5px dashed #ffd45a;outline-offset:-3px;animation:vgbPulse 1.2s ease-in-out infinite}' +
+    '#vgb .dz-hot{outline:2px solid #3fe3f7 !important;outline-offset:-2px;box-shadow:0 0 16px #3fe3f7aa,inset 0 0 14px #3fe3f744;animation:none !important}' +
+    '#vgb .dz-bad{outline:2px solid #e0584a !important;outline-offset:-2px;box-shadow:0 0 14px #e0584a88}' +
+    '#vgb .ctx{position:absolute;z-index:99998;min-width:176px;max-width:260px;padding:5px;border:1px solid #3fe3f7;border-radius:9px;background:linear-gradient(#10283a,#0a1722);box-shadow:0 10px 28px #000c,0 0 0 1px #000;font-size:12.5px;line-height:1.3}' +
+    '#vgb .ctx-h{padding:3px 8px 6px;margin-bottom:4px;border-bottom:1px solid #1e4b5e;font-weight:700;color:#ffd45a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#vgb .ctx>button{display:flex;width:100%;align-items:center;gap:7px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#d9f6ff;text-align:left;font:inherit;cursor:pointer}' +
+    '#vgb .ctx>button:hover:not(:disabled){background:#1d4f66}#vgb .ctx>button.rm{color:#ffb4aa}#vgb .ctx>button.rm:hover:not(:disabled){background:#5a2420}' +
+    '#vgb .ctx>button:disabled{opacity:.45;cursor:not-allowed}' +
+    '#vgb .ctx .qb{margin:2px 4px 6px}' +
+    '#vgb .qb{display:inline-flex;align-items:center;gap:4px;margin-right:auto}' +
+    '#vgb .qb button{min-width:28px;height:30px;padding:0 7px;border-radius:6px;border:1px solid #2d6f85;background:#132b3a;color:#8ee9fa;font-weight:700;cursor:pointer}' +
+    '#vgb .qb button:hover{background:#1b3c4f;border-color:#53e3f7}#vgb .qb .qmax{font-size:10.5px}' +
+    '#vgb .qb input{width:54px;height:30px;text-align:center;border-radius:6px;border:1px solid #2d6f85;background:#0a1722;color:#fff;font:inherit;font-weight:700;-moz-appearance:textfield}' +
+    '#vgb .qb input::-webkit-outer-spin-button,#vgb .qb input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}' +
+    '@keyframes vgbDash{to{stroke-dashoffset:-40}}' +
+    '#vgb .mm-spin{animation-name:vgbSpin;animation-timing-function:linear;animation-iteration-count:infinite}' +
+    '@keyframes vgbSpin{to{stroke-dashoffset:calc(var(--p) * -1)}}' +
+    '@keyframes vgbPulse{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}' +
+    '@keyframes vgbFloat{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-14px);opacity:.9}}' +
+    '@media (prefers-reduced-motion:reduce){#vgb .mm-spin,#vgb .mm-wire,#vgb .mm-spark circle,#vgb .dz-ok{animation:none}}' +
     '#vgb .mm-layer{position:absolute;pointer-events:none;display:flex;align-items:center;justify-content:center}' +
+    '#vgb .mm-layer.mm-sprite{left:0;top:0;width:100%;height:100%;display:block}' +
+    '#vgb .mm-layer.mm-sprite img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--rc) 70%,transparent))}' +
+    '#vgb .mm-ghost{fill:none;stroke:none}' +
     '#vgb .mm-layer.has-img img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px #000b) drop-shadow(0 0 6px var(--rc,#3fe3f7))}' +
     '#vgb .mm-layer.no-img .mm-aura{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#0a1924dd;border:1.5px solid var(--rc,#ffd96a);box-shadow:0 0 10px var(--rc,#ffd96a);font-size:12px}' +
     '@keyframes vgbFlash{0%{filter:brightness(2.2) drop-shadow(0 0 12px #5ef2ff);transform:scale(1.08)}100%{filter:none;transform:scale(1)}}' +
@@ -554,7 +758,7 @@
     '#vgb .col-eq{flex:none;overflow:visible}' +
     '#vgb .eq-toggle{display:inline-flex;align-items:center}' +
     '#vgb .col-eq.collapsed .eq-body{display:none}' +
-    '#vgb .stage-grid{grid-template-columns:minmax(96px,31%) 1fr minmax(96px,31%);min-height:230px}' +
+    '#vgb .stage-grid{grid-template-columns:minmax(92px,29%) 1fr minmax(92px,29%);min-height:230px}' +
     '#vgb .sl{padding:4px 5px;gap:5px;min-height:42px}' +
     '#vgb .sl-th{width:28px;height:28px;font-size:14px}' +
     '#vgb .sl-tx b{font-size:10.5px}#vgb .sl-tx small{font-size:9.5px}' +
@@ -581,7 +785,7 @@
   function iconHtml(it) {
     var d = it.d || {};
     var src = isImgSrc(d.img) ? d.img : (isImgSrc(d.layerImg) ? d.layerImg : '');
-    if (src) return '<img alt="" src="' + esc(src) + '">';
+    if (src) return '<img alt="" draggable="false" src="' + esc(src) + '">';
     if (it.k === 'e') return SLM[d.slot] ? SLM[d.slot][2] : '⚙';
     return KIC[it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch)] || '📦';
   }
@@ -632,24 +836,41 @@
   function connectorSvgHtml(ST) {
     var eq = ST.eq || {};
     var lines = [];
-    var addLine = function (slot, x1, y1) {
-      var an = BG.ANCHORS[slot];
-      if (!an) return;
-      var tx = 31.5 + (an.dotX / 100) * 37;
-      var ty = an.dotY;
-      var mx = x1 < 50 ? x1 + 4 : x1 - 4;
+    var addLine = function (slot) {
       var id = eq[slot];
       var locked = NEEDBP[slot] && !eq.backpack;
       var it = id && !locked ? BG.findItem(id) : null;
-      var col = it ? RC[it.r] : (locked ? '#3e4f5c' : '#2a566b');
+      var col = it ? RC[it.r] : (locked ? '#3e4f5c' : '#2f7f96');
       var selOn = S.sel && S.sel.slot === slot && S.sel.src !== 'bag' && S.sel.src !== 'pet';
       if (selOn) col = '#3fe3f7';
-      lines.push('<polyline points="' + x1 + ',' + y1 + ' ' + mx + ',' + y1 + ' ' + tx.toFixed(1) + ',' + ty.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (selOn ? '0.65' : '0.42') + '" stroke-opacity="' + (it || selOn ? '0.9' : '0.45') + '"' + (it ? '' : ' stroke-dasharray="1.5 1.2"') + '/>');
-      lines.push('<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="' + (selOn ? '1.3' : '0.95') + '" fill="' + col + '" fill-opacity="' + (it || selOn ? '1' : '0.6') + '"/>');
+      var op = it || selOn ? '0.9' : '0.6';
+      lines.push('<polyline data-ls="' + slot + '" points="0,0 0,0 0,0" fill="none" stroke="' + col + '" stroke-width="' + (selOn ? '1.7' : '1.1') + '" stroke-opacity="' + op + '" stroke-linejoin="round"/>');
+      lines.push('<circle data-ls="' + slot + '" cx="0" cy="0" r="' + (selOn ? '3.6' : '2.6') + '" fill="' + col + '" fill-opacity="' + (it || selOn ? '1' : '0.7') + '"/>');
     };
-    LEFT.forEach(function (s, i) { addLine(s, 31.5, 10 + i * 20); });
-    RIGHT.forEach(function (s, i) { addLine(s, 68.5, 10 + i * 20); });
-    return '<svg class="vgb-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + lines.join('') + '</svg>';
+    LEFT.forEach(addLine);
+    RIGHT.forEach(addLine);
+    return '<svg class="vgb-lines" viewBox="0 0 100 100" aria-hidden="true">' + lines.join('') + '</svg>';
+  }
+
+  /* Biểu tượng nét (blueprint) cho ô trống */
+  var GLY = {
+    head: 'M6 15V10a6 6 0 0 1 12 0v5l-2 3h-2l-1-2h-4l-1 2H8z M9 11h6',
+    body: 'M4 5l5-2h6l5 2v6l-3 2v7H7v-7l-3-2z M12 3v9 M8 13h8',
+    shoulder: 'M3 15c0-6 4-9 10-9l6 2-2 9H7z M12 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+    arm: 'M8 3h7l2 7-2 11H9L7 10z M8 12h8',
+    glove: 'M8 21v-5l-3-4 2-1 2 2V5h2v7V4h2v8V5h2v8V8h2v8l-2 5z',
+    leg: 'M8 3h8l1 7-1 11h-4l-.5-8L10 21H7l1-11z M12 3v7',
+    boot: 'M8 3h5v9l6 4v4H6l1-5z M8 17h10',
+    weapon: 'M12 2l2.5 3v11h-5V5z M7 16h10 M12 16v6',
+    backpack: 'M7 8a5 5 0 0 1 10 0v13H7z M9 13h6 M10 8h4',
+    wing: 'M3 4c7 0 13 3 17 10-5-1-9-1-12 3 1-5-1-9-5-13z',
+    pet: 'M7 11a2 2 0 1 0 0-4a2 2 0 0 0 0 4z M17 11a2 2 0 1 0 0-4a2 2 0 0 0 0 4z M12 20c-4 0-6-2-5-4s3-3 5-3 4 1 5 3-1 4-5 4z',
+    drone: 'M12 9l5 4-5 4-5-4z M3 7h7 M14 7h7 M12 6v3 M12 17v3'
+  };
+  function slotGlyph(slot) {
+    var d = GLY[slot];
+    if (!d) return SLM[slot] ? SLM[slot][2] : '⚙';
+    return '<svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
 
   function slotButtonHtml(ST, s) {
@@ -660,11 +881,11 @@
 
     if (locked && !id) {
       return '<button type="button" class="sl lk' + (selected ? ' on' : '') + '" data-b="slot" data-v="' + s + '">' +
-        '<div class="sl-th">🔒</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>[ 🔒 ] Cần Backpack</b></div></button>';
+        '<div class="sl-th">' + slotGlyph(s) + '</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>[ 🔒 ] Cần Backpack</b></div></button>';
     }
     if (!id) {
       return '<button type="button" class="sl em' + (selected ? ' on' : '') + '" data-b="slot" data-v="' + s + '">' +
-        '<div class="sl-th">' + icSlot + '</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>[ + ] ' + esc(nameSlot) + '</b></div></button>';
+        '<div class="sl-th">' + slotGlyph(s) + '</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>[ + ] ' + esc(nameSlot) + '</b></div></button>';
     }
     var it = BG.findItem(id);
     if (!it || it.k !== 'e') {
@@ -672,7 +893,7 @@
         '<div class="sl-th">⚠</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>(Dữ liệu không tồn tại)</b><em>' + esc(id) + '</em></div></button>';
     }
     var r = it.r, rc = RC[r];
-    return '<button type="button" class="sl' + (selected ? ' on' : '') + '" style="--rc:' + rc + '" data-b="slot" data-v="' + s + '">' +
+    return '<button type="button" class="sl' + (selected ? ' on' : '') + '" style="--rc:' + rc + '" data-b="slot" data-v="' + s + '" data-drag="1">' +
       '<div class="sl-th">' + iconHtml(it) + '</div>' +
       '<div class="sl-tx"><small>' + esc(nameSlot) + (locked ? ' (Khóa)' : '') + '</small><b>' + esc(it.d.name) + '</b><em>' + esc(RN[r]) + '</em></div></button>';
   }
@@ -705,7 +926,7 @@
     var cells = ent.map(function (x) {
       var on = S.sel && S.sel.id === x.id && S.sel.src === (pet ? 'pet' : 'bag');
       var isEqd = !pet && !!eqMap[x.id];
-      return '<button type="button" class="c' + (on ? ' on' : '') + '" style="--rc:' + RC[x.r] + '" data-b="sel" data-src="' + (pet ? 'pet' : 'bag') + '" data-id="' + esc(x.id) + '" aria-label="' + esc(x.d.name) + '">' +
+      return '<button type="button" class="c' + (on ? ' on' : '') + '" style="--rc:' + RC[x.r] + '" data-b="sel" data-src="' + (pet ? 'pet' : 'bag') + '" data-id="' + esc(x.id) + '" data-k="' + x.k + '"' + (x.k === 'e' && x.d.slot ? ' data-slot="' + esc(x.d.slot) + '"' : '') + ' aria-label="' + esc(x.d.name) + '">' +
         (isEqd ? '<span class="eq-tag">ĐANG MẶC</span>' : '') +
         iconHtml(x) +
         '<span class="qty">×' + fmt(x.q) + '</span></button>';
@@ -845,8 +1066,16 @@
       if (sel.src === 'pet') {
         footHtml = '<button type="button" class="btn-act" data-b="frompet">CHUYỂN VỀ TÚI</button>';
       } else {
-        footHtml = (isBattleOnly ? '<span style="font-size:11px;color:#e07a6a">Chỉ dùng khi chiến đấu</span>' : '') +
-          '<button type="button" class="btn-act" data-b="use"' + (isBattleOnly ? ' disabled' : '') + '>SỬ DỤNG</button>';
+        var stk = it.q || 1, qmax = Math.min(99, stk), dropOn = S.confirm === 'drop';
+        S.qty = Math.max(1, Math.min(S.qty || 1, qmax));
+        var qx = function (t) { return t + (S.qty > 1 ? ' ×' + S.qty : ''); };
+        footHtml = (qmax > 1 ? '<div class="qb"><button type="button" data-b="qminus" aria-label="Giảm">−</button>' +
+            '<input type="number" inputmode="numeric" min="1" max="' + qmax + '" value="' + S.qty + '" data-b="qty" placeholder="1-' + qmax + '" aria-label="Số lượng">' +
+            '<button type="button" data-b="qplus" aria-label="Tăng">+</button><button type="button" class="qmax" data-b="qmax">MAX ' + qmax + '</button></div>' : '') +
+          (isBattleOnly ? '<span style="font-size:11px;color:#e07a6a">Chỉ dùng khi chiến đấu</span>' : '') +
+          '<button type="button" class="btn-act" data-b="use"' + (isBattleOnly || dropOn ? ' disabled' : '') + '>' + qx('SỬ DỤNG') + '</button>' +
+          (dropOn ? '<button type="button" class="btn-act rm" data-b="dropgo">' + qx('XÁC NHẬN VỨT') + '</button><button type="button" class="btn-act" data-b="dropcancel">HUỶ</button>'
+                  : '<button type="button" class="btn-act rm" data-b="drop">' + qx('VỨT BỎ') + '</button>');
       }
     } else if (it.k === 'm') {
       var buffs = [
@@ -908,7 +1137,9 @@
       '<span>LÁ CHẮN: <b>' + fmt(e.sh) + '</b>' + (p.gear && num(e.b.sh) ? '<i>+' + fmt(e.b.sh) + '</i>' : '') + '</span>' +
       '<span>NĂNG LƯỢNG: <b>' + fmt(p.en) + '/' + fmt(p.enMax) + '</b></span>' +
       '</div></div>' +
-      '<button type="button" class="eq-toggle" data-b="toggleeq">' + (S.eqCollapsed ? 'Mở rộng Trang bị ▾' : 'Thu gọn ▴') + '</button></div>';
+      '<div class="eq-act"><button type="button" class="eq-clr" data-b="unequipall" title="Tháo toàn bộ trang bị về túi"' +
+      (Object.keys(ST.eq).some(function (k) { return !!ST.eq[k]; }) ? '' : ' disabled') + '>⟲ GỠ TẤT CẢ</button>' +
+      '<button type="button" class="eq-toggle" data-b="toggleeq">' + (S.eqCollapsed ? 'Mở rộng Trang bị ▾' : 'Thu gọn ▴') + '</button></div></div>';
 
     h += '<div class="eq-body">' +
       '<div class="stage-grid">' +
@@ -959,7 +1190,7 @@
     h += '</section></div></div>';
 
     root.innerHTML = h;
-    renderModularMecha(root.querySelector('#vgb-stage'), ST, LIB, { flashSlot: S.flashSlot });
+    renderModularMecha(root.querySelector('#vgb-stage'), ST, LIB, { flashSlot: S.flashSlot, holo: true });
 
     var nb = root.querySelector('.eq-body');
     if (nb) nb.scrollTop = eqScroll;
@@ -994,13 +1225,13 @@
     render();
   }
 
-  function doEquip() {
-    var ST = BG.init(X.get()), id = S.sel && S.sel.id;
+  function doEquip(idArg) {
+    var ST = BG.init(X.get()), id = idArg || (S.sel && S.sel.id);
     var it = BG.findItem(id);
     if (!it || it.k !== 'e' || !SLM[it.d.slot]) return say('Trang bị này chưa có vị trí hợp lệ trong database.');
     var s = it.d.slot;
     if (NEEDBP[s] && !ST.eq.backpack) return say('Cần mặc Ba lô (Backpack) trước khi gắn ' + SLM[s][1] + '.');
-    if (S.sel.src === 'pet') return;
+    if (!idArg && S.sel && S.sel.src === 'pet') return;
     if (num(ST.inv[id]) < 1) return;
 
     var old = ST.eq[s];
@@ -1101,32 +1332,304 @@
     done();
   }
 
-  function doUse() {
+  /* ====== Số lượng cho đồ tiêu hao ====== */
+  function qtyMax(ST) {
+    var sel = S && S.sel;
+    if (!sel || !sel.id) return 1;
+    var q = LEG[sel.id] ? num(ST.items[sel.id]) : num(ST.inv[sel.id]);
+    return Math.max(1, Math.min(99, q));
+  }
+  function qLabel(t, n) { return t + (n > 1 ? ' ×' + n : ''); }
+  function syncQtyUI() {
+    if (!root) return;
+    var set = function (sel, t) { var el = root.querySelector('#vgb-insp [data-b="' + sel + '"]'); if (el) el.textContent = qLabel(t, S.qty); };
+    set('use', 'SỬ DỤNG'); set('drop', 'VỨT BỎ'); set('dropgo', 'XÁC NHẬN VỨT');
+    var inp = root.querySelector('#vgb-insp input[data-b="qty"]');
+    if (inp && document.activeElement !== inp) inp.value = S.qty;
+  }
+  function setQty(v) {
+    var ST = BG.init(X.get());
+    S.qty = Math.max(1, Math.min(qtyMax(ST), Math.floor(num(v)) || 1));
+    var inp = root && root.querySelector('#vgb-insp input[data-b="qty"]');
+    if (inp) inp.value = S.qty;
+    syncQtyUI();
+  }
+
+  function doUse(nArg) {
     var ST = BG.init(X.get()), id = S.sel && S.sel.id;
     if (!id) return;
+    var n = Math.max(1, Math.min(99, Math.floor(num(nArg) || S.qty || 1)));
     if (LEG[id]) {
-      X.useLegacy && X.useLegacy(id);
-      if (num(ST.items[id]) <= 0) S.sel = null;
-      say('Đã dùng: ' + LEG[id][0]);
+      var have = num(ST.items[id]);
+      n = Math.min(n, have);
+      for (var k = 0; k < n; k++) {
+        if (num(BG.init(X.get()).items[id]) <= 0) break;
+        X.useLegacy && X.useLegacy(id);
+      }
+      var used = have - num(BG.init(X.get()).items[id]);
+      if (num(BG.init(X.get()).items[id]) <= 0) S.sel = null;
+      S.qty = 1; S.confirm = '';
+      say('Đã dùng: ' + LEG[id][0] + (used > 1 ? ' ×' + used : ''));
       render();
       return;
     }
     var it = BG.findItem(id);
     if (!it || it.k !== 'i') return;
-    var d = it.d, v = num(d.val), p = ST.p, e = BG.eff(ST);
+    var d = it.d, v = num(d.val), p = ST.p, e = BG.eff(ST), q = num(ST.inv[id]);
     if (d.type === 'shcell') return say('Pin lá chắn chỉ dùng khi chiến đấu.');
-    if (num(ST.inv[id]) < 1) return;
-    if (d.type === 'cell') p.en = Math.min(p.enMax, p.en + v);
-    else if (d.type === 'tonic') p.soul = Math.min(p.soulMax, p.soul + v);
-    else if (d.type === 'nano') p.hp = Math.min(e.max, p.hp + Math.round(e.max * v / 100));
-    else return say('Loại vật phẩm này chưa được hỗ trợ.');
-    ST.inv[id] = num(ST.inv[id]) - 1;
+    if (q < 1) return;
+    if (['cell', 'tonic', 'nano'].indexOf(d.type) < 0) return say('Loại vật phẩm này chưa được hỗ trợ.');
+    n = Math.min(n, q);
+    for (var i = 0; i < n; i++) {
+      if (d.type === 'cell') p.en = Math.min(p.enMax, p.en + v);
+      else if (d.type === 'tonic') p.soul = Math.min(p.soulMax, p.soul + v);
+      else p.hp = Math.min(e.max, p.hp + Math.round(e.max * v / 100));
+    }
+    ST.inv[id] = q - n;
     if (ST.inv[id] <= 0) { delete ST.inv[id]; S.sel = null; }
-    say('Đã dùng: ' + d.name);
+    S.qty = 1; S.confirm = '';
+    say('Đã dùng: ' + d.name + (n > 1 ? ' ×' + n : ''));
     done();
   }
 
+  function doDiscard(nArg) {
+    var ST = BG.init(X.get()), id = S.sel && S.sel.id;
+    if (!id || S.sel.src === 'pet') return;
+    var map = LEG[id] ? ST.items : ST.inv, q = num(map[id]);
+    if (q < 1) return;
+    var n = Math.max(1, Math.min(q, Math.floor(num(nArg) || S.qty || 1)));
+    var name = LEG[id] ? LEG[id][0] : nm(id);
+    map[id] = q - n;
+    if (map[id] <= 0) { delete map[id]; S.sel = null; }
+    S.qty = 1; S.confirm = '';
+    say('Đã vứt bỏ: ' + name + (n > 1 ? ' ×' + n : ''));
+    done();
+  }
+
+  function doUnequipAll() {
+    var ST = BG.init(X.get());
+    var slots = Object.keys(ST.eq).filter(function (k) { return !!ST.eq[k]; });
+    if (!slots.length) return say('Chưa mặc trang bị nào.');
+    if (ST.eq.pet && cnt(ST.petBag) > 0) return say('Túi Pet còn vật phẩm: hãy chuyển về túi chính trước khi gỡ tất cả.');
+    var first = ['wing', 'pet', 'drone'], order = first.concat(slots.filter(function (k) { return first.indexOf(k) < 0 && k !== 'backpack'; }), ['backpack'])
+      .filter(function (k) { return !!ST.eq[k]; });
+    var need = order.length, free = bagFree(ST);
+    var snapInv = Object.assign({}, ST.inv), snapEq = Object.assign({}, ST.eq);
+    for (var i = 0; i < order.length; i++) {
+      var sl = order[i], r = BG.add(ST, ST.eq[sl], 1, { noPet: true });
+      if (!r.ok) {
+        ST.inv = snapInv; ST.eq = snapEq;
+        return say('Không đủ chỗ trong túi để gỡ tất cả (cần tối đa ' + need + ' ô, còn ' + free + ' ô trống).');
+      }
+      delete ST.eq[sl];
+    }
+    sync(ST);
+    S.sel = null; S.fSlot = '';
+    say('Đã gỡ ' + order.length + ' trang bị về túi.');
+    done();
+  }
+
+  /* ====== Chọn ô / vật phẩm (dùng chung cho click và menu) ====== */
+  function selectSlot(s) {
+    var ST = BG.init(X.get());
+    var locked = NEEDBP[s] && !ST.eq.backpack;
+    S.sub = 'main';
+    S.sel = { src: ST.eq[s] ? 'eq' : 'slot', slot: s };
+    S.fSlot = s; S.qty = 1; S.confirm = '';
+    if (s === 'pet' || s === 'drone') S.bagTab = 'companion';
+    else if (S.bagTab !== 'all' && S.bagTab !== 'equip') S.bagTab = 'equip';
+    render();
+    if (locked && !ST.eq[s]) say('Cần mặc Ba lô (Backpack) trước khi lắp ' + (SLM[s] ? SLM[s][1] : s) + '.');
+  }
+  function selectItem(src, id) {
+    S.sel = { src: src, id: id };
+    S.qty = 1; S.confirm = '';
+    render();
+  }
+
+  /* ====== Menu chuột phải ====== */
+  function closeMenu() {
+    var m = root && root.querySelector('.ctx');
+    if (m) m.remove();
+  }
+  function openMenu(ev, html) {
+    closeMenu();
+    var m = document.createElement('div');
+    m.className = 'ctx';
+    m.innerHTML = html;
+    m.style.visibility = 'hidden';
+    root.appendChild(m);
+    var rr = root.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+    var x = Math.max(rr.left + 6, Math.min(ev.clientX, rr.right - w - 6));
+    var y = Math.max(rr.top + 6, Math.min(ev.clientY, rr.bottom - h - 6));
+    m.style.left = (x - rr.left) + 'px';
+    m.style.top = (y - rr.top) + 'px';
+    m.style.visibility = '';
+  }
+  function ctxFor(el) {
+    var ST = BG.init(X.get());
+    var head = function (t) { return '<div class="ctx-h">' + esc(t) + '</div>'; };
+    var btn = function (act, label, attrs, cls) {
+      return '<button type="button" data-b="' + act + '"' + (cls ? ' class="' + cls + '"' : '') + (attrs || '') + '>' + label + '</button>';
+    };
+    var cell = el.closest('.c[data-src]');
+    if (cell) {
+      var id = cell.dataset.id, src = cell.dataset.src, k = cell.dataset.k, it = BG.findItem(id);
+      var name = it && it.d ? it.d.name : 'Vật phẩm không rõ';
+      var ida = ' data-id="' + esc(id) + '"';
+      if (src === 'pet') return head(name) + btn('m-frompet', 'Chuyển về túi', ida);
+      if (k === 'e' && it && SLM[it.d.slot]) {
+        var slot = it.d.slot, lockedBp = NEEDBP[slot] && !ST.eq.backpack;
+        return head(name) + btn('m-equip', (ST.eq[slot] ? 'Hoán đổi' : 'Trang bị') + (lockedBp ? ' (cần Ba lô)' : ''), ida + (lockedBp ? ' disabled' : '')) +
+          btn('m-sel', 'Xem chi tiết', ida + ' data-src="bag"');
+      }
+      if (k === 'i' || k === 'c') {
+        var stock = k === 'c' ? num(ST.items[id]) : num(ST.inv[id]), qmax = Math.max(1, Math.min(99, stock));
+        var battleOnly = (k === 'c' && id === 'shcell') || (k === 'i' && it && it.d.type === 'shcell');
+        return head(name + (stock > 1 ? ' ×' + stock : '')) +
+          (qmax > 1 ? '<div class="qb"><button type="button" data-b="mqminus">−</button><input type="number" inputmode="numeric" min="1" max="' + qmax + '" value="1" data-b="mqty" aria-label="Số lượng">' +
+            '<button type="button" data-b="mqplus">+</button><button type="button" class="qmax" data-b="mqmax">MAX ' + qmax + '</button></div>' : '') +
+          btn('m-use', 'Sử dụng' + (battleOnly ? ' (chỉ khi chiến đấu)' : ''), ida + (battleOnly ? ' disabled' : '')) +
+          btn('m-drop', 'Vứt bỏ', ida, 'rm');
+      }
+      return head(name) + btn('m-sel', 'Xem chi tiết', ida + ' data-src="bag"');
+    }
+    var sl = el.closest('.sl[data-v]');
+    if (sl) {
+      var s = sl.dataset.v, eid = ST.eq[s];
+      if (!eid) return '';
+      var sv = ' data-v="' + esc(s) + '"';
+      if (sl.classList.contains('orph')) return head(String(eid)) + btn('m-purge', 'Gỡ bỏ dữ liệu lỗi', sv, 'rm');
+      return head(nm(eid)) + btn('m-unequip', 'Tháo', sv) + btn('m-slot', 'Xem chi tiết', sv);
+    }
+    return '';
+  }
+  function menuQty(b) {
+    var inp = b.closest('.ctx') && b.closest('.ctx').querySelector('input');
+    if (!inp) return 1;
+    var mx = +inp.max || 1;
+    return Math.max(1, Math.min(mx, parseInt(inp.value, 10) || 1));
+  }
+
+  /* ====== Kéo & thả (chuột + cảm ứng giữ ~0,4s) ====== */
+  var drag = null, lastPT = 'mouse';
+  function dragSrc(el) {
+    var c = el.closest('.c[data-src="bag"][data-k="e"]');
+    if (c && c.dataset.slot) return { type: 'bag', id: c.dataset.id, slot: c.dataset.slot, el: c };
+    var sl = el.closest('.sl[data-drag]');
+    if (sl) { var id = (BG.init(X.get()).eq || {})[sl.dataset.v]; if (id) return { type: 'slot', slot: sl.dataset.v, id: id, el: sl }; }
+    return null;
+  }
+  function clearHot() {
+    if (!root) return;
+    root.querySelectorAll('.dz-ok,.dz-hot,.dz-bad').forEach(function (el) { el.classList.remove('dz-ok', 'dz-hot', 'dz-bad'); });
+  }
+  function moveGhost() {
+    if (!drag || !drag.ghost || !root) return;
+    if (!drag.ghost.isConnected) root.appendChild(drag.ghost);
+    var rr = root.getBoundingClientRect();
+    drag.ghost.style.left = (drag.x - rr.left) + 'px';
+    drag.ghost.style.top = (drag.y - rr.top) + 'px';
+  }
+  function updateHot() {
+    if (!drag || !root) return;
+    clearHot();
+    var t = document.elementFromPoint(drag.x, drag.y);
+    drag.ok = false;
+    var src = drag.src;
+    if (src.type === 'bag') {
+      var own = root.querySelector('.sl[data-v="' + src.slot + '"]');
+      if (own) own.classList.add('dz-ok');
+      if (!t || !root.contains(t)) return;
+      var sl = t.closest('.sl[data-v]');
+      if (sl && sl.dataset.v !== src.slot) { sl.classList.add('dz-bad'); return; }
+      if (t.closest('.col-eq')) { drag.ok = true; if (own) own.classList.add('dz-hot'); }
+    } else {
+      var gw = root.querySelector('#vgb-grid-wrap');
+      if (gw) gw.classList.add('dz-ok');
+      if (t && t.closest('.col-bag')) { drag.ok = true; if (gw) gw.classList.add('dz-hot'); }
+    }
+  }
+  function startDrag() {
+    if (!drag || drag.active) return;
+    drag.active = true;
+    clearTimeout(drag.timer);
+    closeMenu();
+    var it = BG.findItem(drag.src.id);
+    var g = document.createElement('div');
+    g.className = 'vgb-ghost';
+    if (it) { g.style.setProperty('--rc', RC[it.r]); g.innerHTML = iconHtml(it); }
+    root.appendChild(g);
+    drag.ghost = g;
+    drag.src.el.classList.add('dragging');
+    root.classList.add('is-dragging');
+    try { if (drag.pt !== 'mouse' && navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    moveGhost();
+    updateHot();
+  }
+  function endDrag() {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    if (drag.ghost) drag.ghost.remove();
+    if (root) { root.classList.remove('is-dragging'); root.querySelectorAll('.dragging').forEach(function (el) { el.classList.remove('dragging'); }); }
+    clearHot();
+    drag = null;
+    document.removeEventListener('pointermove', onPM);
+    document.removeEventListener('pointerup', onPU);
+    document.removeEventListener('pointercancel', onPC);
+  }
+  function onPD(ev) {
+    lastPT = ev.pointerType || 'mouse';
+    if (!ev.target.closest('.ctx')) closeMenu();
+    if (!ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (ev.target.closest('.ctx') || drag) return;
+    var src = dragSrc(ev.target);
+    if (!src) return;
+    drag = { src: src, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, pt: lastPT, active: false, ghost: null, ok: false, timer: 0 };
+    if (lastPT !== 'mouse') drag.timer = setTimeout(startDrag, 380);
+    document.addEventListener('pointermove', onPM);
+    document.addEventListener('pointerup', onPU);
+    document.addEventListener('pointercancel', onPC);
+  }
+  function onPM(ev) {
+    if (!drag) return;
+    drag.x = ev.clientX; drag.y = ev.clientY;
+    if (!drag.active) {
+      var dist = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
+      if (drag.pt === 'mouse') { if (dist > 5) startDrag(); }
+      else if (dist > 10) endDrag(); /* chạm kéo trước khi giữ đủ lâu = cuộn danh sách */
+      return;
+    }
+    moveGhost();
+    updateHot();
+  }
+  function onPU(ev) {
+    var d = drag;
+    if (!d) return;
+    if (!d.active) return endDrag();
+    d.x = ev.clientX; d.y = ev.clientY;
+    updateHot();
+    var t = document.elementFromPoint(d.x, d.y), slEl = t && t.closest ? t.closest('.sl[data-v]') : null;
+    var src = d.src, ok = d.ok, wrong = src.type === 'bag' && slEl && slEl.dataset.v !== src.slot;
+    endDrag();
+    S.noClickUntil = performance.now() + 400;
+    if (wrong) say('Trang bị này chỉ gắn được vào ô ' + (SLM[src.slot] ? SLM[src.slot][1] : src.slot) + '.');
+    else if (ok) { if (src.type === 'bag') doEquip(src.id); else doUnequip(src.slot); }
+  }
+  function onPC() { endDrag(); }
+  function onTM(e) { if (drag && drag.active && e.cancelable) e.preventDefault(); }
+
+  function onContext(ev) {
+    var tgt = ev.target.closest('.c[data-src]:not(.e), .sl[data-v]');
+    if (!tgt || ev.target.closest('.ctx')) return;
+    ev.preventDefault();
+    if (lastPT === 'touch' && (tgt.dataset.k === 'e' || tgt.hasAttribute('data-drag'))) return; /* cảm ứng: giữ lâu = kéo thả */
+    var html = ctxFor(tgt);
+    if (html) openMenu(ev, html); else closeMenu();
+  }
+
   function onClick(ev) {
+    if (S && performance.now() < (S.noClickUntil || 0)) return;
     var b = ev.target.closest('[data-b]');
     if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
     var a = b.dataset.b;
@@ -1137,6 +1640,7 @@
       S.bagTab = b.dataset.v;
       S.sel = null;
       S.fSlot = '';
+      S.confirm = '';
       render();
       return;
     }
@@ -1144,36 +1648,50 @@
       S.sub = S.sub === 'pet' ? 'main' : 'pet';
       S.sel = null;
       S.fSlot = '';
+      S.confirm = '';
       render();
       return;
     }
-    if (a === 'slot') {
-      var s = b.dataset.v, ST = BG.init(X.get());
-      var locked = NEEDBP[s] && !ST.eq.backpack;
-      S.sub = 'main';
-      S.sel = { src: ST.eq[s] ? 'eq' : 'slot', slot: s };
-      S.fSlot = s;
-      if (s === 'pet' || s === 'drone') S.bagTab = 'companion';
-      else if (S.bagTab !== 'all' && S.bagTab !== 'equip') S.bagTab = 'equip';
-      render();
-      if (locked && !ST.eq[s]) say('Cần mặc Ba lô (Backpack) trước khi lắp ' + (SLM[s] ? SLM[s][1] : s) + '.');
-      return;
-    }
-    if (a === 'sel') {
-      S.sel = { src: b.dataset.src, id: b.dataset.id };
-      render();
-      return;
-    }
+    if (a === 'slot') return selectSlot(b.dataset.v);
+    if (a === 'sel') return selectItem(b.dataset.src, b.dataset.id);
     if (a === 'clrslot') { S.fSlot = ''; render(); return; }
     if (a === 'equip') return doEquip();
     if (a === 'unequip') return doUnequip(b.dataset.v);
+    if (a === 'unequipall') return doUnequipAll();
     if (a === 'purge') return doPurge(b.dataset.v);
     if (a === 'frompet') return doFromPet();
-    if (a === 'use') return doUse();
+    if (a === 'use') return doUse(S.qty);
+    if (a === 'qminus') return setQty(S.qty - 1);
+    if (a === 'qplus') return setQty(S.qty + 1);
+    if (a === 'qmax') return setQty(99);
+    if (a === 'drop') { S.confirm = 'drop'; render(); return; }
+    if (a === 'dropcancel') { S.confirm = ''; render(); return; }
+    if (a === 'dropgo') return doDiscard(S.qty);
+
+    /* --- hành động trong menu chuột phải --- */
+    if (a === 'mqminus' || a === 'mqplus' || a === 'mqmax') {
+      var inp = b.closest('.ctx').querySelector('input'), mx = +inp.max || 1, cur = parseInt(inp.value, 10) || 1;
+      inp.value = a === 'mqmax' ? mx : Math.max(1, Math.min(mx, cur + (a === 'mqplus' ? 1 : -1)));
+      return;
+    }
+    if (a.slice(0, 2) === 'm-') {
+      var n = menuQty(b), id = b.dataset.id, sv = b.dataset.v;
+      closeMenu();
+      if (a === 'm-equip') { S.sel = { src: 'bag', id: id }; return doEquip(id); }
+      if (a === 'm-unequip') return doUnequip(sv);
+      if (a === 'm-purge') return doPurge(sv);
+      if (a === 'm-slot') return selectSlot(sv);
+      if (a === 'm-sel') return selectItem(b.dataset.src || 'bag', id);
+      if (a === 'm-frompet') { S.sel = { src: 'pet', id: id }; return doFromPet(); }
+      if (a === 'm-use') { S.sel = { src: 'bag', id: id }; S.qty = n; return doUse(n); }
+      if (a === 'm-drop') { S.sel = { src: 'bag', id: id }; S.qty = n; S.confirm = 'drop'; render(); return; }
+    }
   }
 
   function onChange(ev) {
     var t = ev.target;
+    if (t.dataset.b === 'qty') { setQty(parseInt(t.value, 10) || 1); return; }
+    if (t.dataset.b === 'mqty') { var mx = +t.max || 1; t.value = Math.max(1, Math.min(mx, parseInt(t.value, 10) || 1)); return; }
     if (t.dataset.b === 'frar') S.fRar = +t.value || 0;
     else if (t.dataset.b === 'sort') S.sort = t.value;
     else return;
@@ -1185,14 +1703,23 @@
     if (t.dataset.b === 'search') {
       S.search = t.value;
       renderGridOnly();
+    } else if (t.dataset.b === 'qty' || t.dataset.b === 'mqty') {
+      var v = parseInt(t.value, 10);
+      if (isNaN(v)) return; /* cho phép ô trống khi đang gõ */
+      var mx = t.dataset.b === 'qty' ? qtyMax(BG.init(X.get())) : (+t.max || 1);
+      v = Math.max(1, Math.min(mx, v));
+      if (String(v) !== t.value) t.value = v;
+      if (t.dataset.b === 'qty') { S.qty = v; syncQtyUI(); }
     }
   }
 
   BG.close = function () {
     if (!root) return;
+    endDrag();
     clearTimeout(tmr);
     clearTimeout(flashTmr);
     document.removeEventListener('keydown', onKey);
+    document.removeEventListener('touchmove', onTM);
     root.remove();
     root = null;
     if (css) { css.remove(); css = null; }
@@ -1200,7 +1727,12 @@
     if (f) f();
   };
 
-  function onKey(e) { if (e.key === 'Escape') BG.close(); }
+  function onKey(e) {
+    if (e.key !== 'Escape') return;
+    if (drag) return endDrag();
+    if (root && root.querySelector('.ctx')) return closeMenu();
+    BG.close();
+  }
 
   /* ctx: { get:()=>ST, persist:fn, toast:fn, IT, loadLib:()=>Promise<lib>, useLegacy:fn(id), after:fn, onClose:fn } */
   BG.open = function (ctx, tab) {
@@ -1219,6 +1751,9 @@
       search: '',
       sel: null,
       flashSlot: '',
+      qty: 1,
+      confirm: '',
+      noClickUntil: 0,
       eqCollapsed: isMobile && tab === 'bag'
     };
 
@@ -1233,7 +1768,12 @@
     root.addEventListener('click', onClick);
     root.addEventListener('change', onChange);
     root.addEventListener('input', onInput);
+    root.addEventListener('pointerdown', onPD);
+    root.addEventListener('contextmenu', onContext);
+    root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    root.addEventListener('scroll', closeMenu, true);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('touchmove', onTM, { passive: false });
     root.addEventListener('click', function (e) { if (e.target === root) BG.close(); });
 
     render();

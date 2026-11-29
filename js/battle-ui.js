@@ -4,6 +4,8 @@
  * Logic chiến đấu (JS hôm nay, server/Godot sau này) chỉ cần gọi API bên dưới:
  *   BattleUI.init({scene, sceneName, round})
  *   BattleUI.addUnit({...}) / updateUnit(id, patch) / setActive(id) / setTarget(id) / markDead(id)
+ *     addUnit: rail:false = không có ô trên thanh LƯỢT · badgeOf:'pm' = đi CÙNG lượt, hiện huy hiệu trên ô của 'pm' · noHud:true = không HUD nổi
+ *     buffs: [{id,label,kind:'good'|'bad',el,stacks,turns,desc}] → thanh trạng thái trên HP (el = hệ, xem BattleUI.elements)
  *   BattleUI.setHand(skills, {nl, hl, canAct}) / setResources(nl, hl) / setCanAct(bool)
  *   BattleUI.fx.{lunge, hit, pop, beam, slash, shake, camera, hitStop}
  *   BattleUI.on('skill'|'end'|'run'|'bag'|'summon'|'auto'|'speed'|'settings'|'target', fn)
@@ -24,23 +26,40 @@
     playerId: 'pm',
     hideBasic: true,                                   // bài quạt CHỈ hiện skill, bỏ đánh thường
     isBasic: s => !!(s.basic || s.cat === 'basic' || !s.r),
-    fan: { flat: true, cx: 320, bottom: 356, radius: 420, spacing: 46, maxSpread: 424, w: 48, h: 68 },   // hàng bài thẳng, giữa màn hình (x≈84..574); flat:false = quạt cong
+    fan: { flat: true, cx: 350, bottom: 353, radius: 420, spacing: 52, maxSpread: 300, w: 48, h: 68 },   // hàng bài thẳng, giữa đáy, giữ trong x≈176..524 (chừa bảng trái + nút phải); nhiều lá thì xếp chồng; flat:false = quạt cong
     scaleMode: Q.get('scale') === 'fit' ? 'fit' : 'int',   // int: từ ×2 trở lên chỉ phóng số nguyên; fit: luôn co dãn vừa màn
     speeds: [1, 2, 3, 5],
-    bgFormats: ['png', 'webp']                         // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
+    bgFormats: ['png', 'webp'],                        // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
+    /* Mỗi trận bốc NGẪU NHIÊN 1 ảnh nền assets/combat-bg/battle_01.png … battle_05.png (không lặp lại ảnh của trận trước).
+       Thiếu file nào thì bỏ qua; không có file nào thì rơi về nền theo địa hình (forest.png …) rồi SVG. Đặt null để tắt.
+       Ép ảnh để thử: battle.html?bg=3 (→ battle_03). */
+    randomBg: { dir: 'assets/combat-bg/', prefix: 'battle_', from: 1, to: 5, pad: 2 }
   };
   /* Tâm chân (feet) của từng vị trí đứng, toạ độ trong khung 640x360 */
   const SLOTS = {
-    ally0: { x: 196, y: 274 }, ally1: { x: 104, y: 282 }, ally2: { x: 108, y: 258 }, ally3: { x: 52, y: 262 },
-    enemy0: { x: 448, y: 266 }, enemy1: { x: 548, y: 238 }, enemy2: { x: 572, y: 276 }, enemy3: { x: 510, y: 284 }
+    ally0: { x: 140, y: 274 },   // Mecha
+    ally1: { x: 64, y: 284 },    // Pet
+    ally2: { x: 214, y: 230 },   // Drone/Sentry: bay cạnh vai Mecha (kèm lift ở addUnit)
+    ally3: { x: 52, y: 262 },
+    enemy0: { x: 440, y: 266 }, enemy1: { x: 585, y: 255 }, enemy2: { x: 572, y: 276 }, enemy3: { x: 510, y: 284 }
   };
   const SCENES = { grass: 'Đồng bằng', forest: 'Rừng', water: 'Mặt nước', rock: 'Núi đá', sand: 'Bãi cát', snow: 'Tuyết sơn',
     swamp: 'Đầm lầy', road: 'Đường mòn', ruin: 'Phế tích', herb: 'Linh thảo', wall: 'Tường thành', city: 'Thành trì' };
   const RC = ['#a89f8d', '#8fb36a', '#4aa3d8', '#a56bd9', '#e0763a', '#d9a21b'];   // màu viền theo phẩm chất
+  /* 7 hệ dùng cho icon buff/debuff (màu theo hệ). Đề xuất — chốt lại khi game có hệ thuộc tính chính thức. */
+  const ELEMENTS = {
+    'Kim':  { c: '#d8dde6', d: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z' },
+    'Mộc':  { c: '#5fd35f', d: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7' },
+    'Thủy': { c: '#3d8ff0', d: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z' },
+    'Hỏa':  { c: '#ff5a3d', d: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 2 5 2-3 1-7 1-10z' },
+    'Thổ':  { c: '#c9963a', d: 'M2 19l7-12 4 7 3-4 6 9z' },
+    'Lôi':  { c: '#b98cff', d: 'M13 2L4 14h7l-1 8 9-12h-7z' },
+    'Vô':   { c: '#8fa3c4', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z' }
+  };
   const typeOf = eff => eff === 'dmg' ? ['ATTACK', 't-attack'] : eff === 'buff' ? ['BUFF', 't-buff'] : ['SUPPORT', 't-support'];
 
   const UI = {
-    cfg: CFG, scale: 1, units: new Map(), targetId: null, activeId: null,
+    cfg: CFG, elements: ELEMENTS, scale: 1, units: new Map(), targetId: null, activeId: null,
     hand: { skills: [], nl: 0, hl: 0, canAct: false }, handlers: {}, auto: false, speed: 1
   };
   global.BattleUI = UI;
@@ -61,17 +80,38 @@
     UI.scale = s;
   }
 
-  /* ============ nền (3 tầng fallback: custom → assets/combat-bg → SVG cũ) ============ */
+  /* ============ nền: ngẫu nhiên battle_NN → custom → assets/combat-bg/<địa hình> → SVG cũ ============ */
+  function randomBgList() {
+    const r = CFG.randomBg; if (!r) return [];
+    const n = r.to - r.from + 1, nm = i => r.prefix + String(i).padStart(r.pad || 2, '0');
+    const forced = parseInt(Q.get('bg'), 10);
+    let order = [];
+    for (let i = r.from; i <= r.to; i++) order.push(i);
+    if (forced >= r.from && forced <= r.to) order = [forced].concat(order.filter(i => i !== forced));
+    else {
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }   // xáo trộn
+      let last = -1; try { last = +localStorage.getItem('msl_last_bg') || -1; } catch (e) {}
+      if (n > 1 && order[0] === last) order.push(order.shift());   // không lặp lại ảnh trận trước
+    }
+    const out = [];
+    order.forEach(i => CFG.bgFormats.forEach(f => out.push({ i, url: r.dir + nm(i) + '.' + f })));
+    return out;
+  }
   UI.setScene = function (key, name, customUrl) {
     $('#sceneName').textContent = name || SCENES[key] || key;
     const bg = $('#bg'), fb = $('#bg-fallback');
-    const list = [customUrl].concat(CFG.bgFormats.map(f => 'assets/combat-bg/' + key + '.' + f)).filter(Boolean);
+    const rnd = randomBgList();
+    const list = rnd.concat([customUrl].concat(CFG.bgFormats.map(f => 'assets/combat-bg/' + key + '.' + f)).filter(Boolean).map(u => ({ url: u })));
     (function next(i) {
       if (i >= list.length) { bg.style.display = 'none'; fb.style.display = ''; emit('bgfallback', key); return; }
       const im = new Image();
-      im.onload = () => { bg.src = list[i]; bg.style.display = ''; fb.style.display = 'none'; $('#letterbox').style.backgroundImage = 'url(' + list[i] + ')'; };
+      im.onload = () => {
+        bg.src = list[i].url; bg.style.display = ''; fb.style.display = 'none'; $('#letterbox').style.backgroundImage = 'url(' + list[i].url + ')';
+        UI.bgUrl = list[i].url;
+        if (list[i].i) { try { localStorage.setItem('msl_last_bg', list[i].i); } catch (e) {} }
+      };
       im.onerror = () => next(i + 1);
-      im.src = list[i];
+      im.src = list[i].url;
     })(0);
   };
   UI.setRound = n => { $('#roundNo').textContent = n; };
@@ -95,13 +135,13 @@
 
     const fly = mk('div', 'u-fly'), body = mk('div', 'u-body'), spr = mk('div', 'u-sprite');
     if (d.domId) spr.id = d.domId;                       // #pm #dm #petm #em (giữ id cũ cho test)
-    Object.assign(spr.style, { width: sp.w + 'px', height: sp.h + 'px', left: (-sp.w / 2) + 'px', top: (-sp.h) + 'px' });
+    Object.assign(spr.style, { width: sp.w + 'px', height: sp.h + 'px', left: (-sp.w / 2) + 'px', top: (-sp.h + (sp.dy || 0)) + 'px' });   // sp.dy: đẩy hình xuống nếu sprite có lề trống ở đáy
     if (typeof d.mount === 'function') d.mount(spr);     // ráp renderer cũ, vd VG.bag.renderModularMecha(spr, SV, LIB)
     else if (sp.src) { const im = new Image(); im.src = sp.src; im.draggable = false; if (d.flip) im.style.transform = 'scaleX(-1)'; spr.appendChild(im); }
     body.appendChild(spr); fly.appendChild(body); el.appendChild(fly);
 
     const hudW = d.hudW || 56;
-    const hud = mk('div', 'hud');
+    const hud = mk('div', 'hud' + (d.noHud ? ' off' : ''));
     hud.style.bottom = (lift + (sp.bodyH || sp.h) + 3) + 'px';
     hud.innerHTML = '<div class="hud-name"><span class="nm"></span></div><div class="hud-bars"></div><div class="hud-buffs"></div>';
     const bars = $('.hud-bars', hud);
@@ -113,10 +153,17 @@
     el.appendChild(hud);
     $('#units').appendChild(el);
 
-    const item = mk('div', 'tr-item ' + team, esc(d.icon));
-    $('#turn-rail').appendChild(item);
+    /* thanh LƯỢT: ô riêng (Mecha, Pet, quái) · hoặc huy hiệu gắn vào ô của đơn vị chủ (Drone đi cùng lượt Mecha) · hoặc không có (rail:false) */
+    let item = null, badge = null;
+    const host = d.badgeOf && UI.units.get(d.badgeOf);
+    if (host && host.rail) {
+      badge = mk('span', 'tr-badge', esc(d.icon)); host.rail.appendChild(badge);
+    } else if (d.rail !== false) {
+      item = mk('div', 'tr-item ' + team + (d.railClass ? ' ' + d.railClass : ''), '<span class="tr-ic">' + esc(d.icon) + '</span>');
+      $('#turn-rail').appendChild(item);
+    }
 
-    const u = { d, el, body, spr, slot, sp, lift, team, hud: { root: hud, hp, sh, atb, name: $('.nm', hud), buffs: $('.hud-buffs', hud) }, rail: item, first: true };
+    const u = { d, el, body, spr, slot, sp, lift, team, hud: { root: hud, hp, sh, atb, name: $('.nm', hud), buffs: $('.hud-buffs', hud) }, rail: item, badge, first: true };
     UI.units.set(d.id, u);
     el.addEventListener('click', () => { if (team === 'enemy' && !u.dead) { UI.setTarget(d.id); emit('target', d.id); } });
     apply(u, null);
@@ -139,10 +186,57 @@
     if (has('shield') || has('shieldMax')) { const on = d.shield > 0; h.sh.show(on); h.sh.set(d.shield, d.shieldMax || d.shield, inst); }
     if (has('atb')) { h.atb.set(d.atb, 1, true); railUpdate(); }
     if (has('buffs')) renderBuffs(h.buffs, d.buffs, 2);
-    if (has('icon')) u.rail.innerHTML = esc(d.icon);
+    if (has('icon')) { if (u.rail) u.rail.querySelector('.tr-ic').textContent = d.icon; if (u.badge) u.badge.textContent = d.icon; }
     if (d.id === CFG.playerId) panelPlayer(u, patch);
     if (d.id === UI.targetId) panelEnemy(u, patch);
   }
+
+  /* ---------- thanh trạng thái (buff/debuff) trên thanh HP: icon theo hệ + số tầng; bấm xem chi tiết ---------- */
+  const STATUS_MAX = 9;
+  const elOf = b => ELEMENTS[b.el] || ELEMENTS['Vô'];
+  function statusSvg(b, size) { const e = elOf(b); return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + e.c + '" fill-rule="evenodd" aria-hidden="true"><path d="' + e.d + '"/></svg>'; }
+  function renderStatus(box, list, ownerId) {
+    box.innerHTML = '';
+    const arr = list || [], shown = arr.slice(0, STATUS_MAX);
+    shown.forEach(b => {
+      const bad = b.kind === 'bad', e = elOf(b);
+      const t = mk('button', 'st ' + (bad ? 'bad' : 'good') + (UI.statusSel && UI.statusSel.owner === ownerId && UI.statusSel.id === b.id ? ' sel' : ''),
+        statusSvg(b, 8) + '<span class="ar">' + (bad ? '▼' : '▲') + '</span><span class="sn">' + (b.stacks || 1) + '</span>');
+      t.type = 'button'; t.style.setProperty('--hc', e.c); t.setAttribute('aria-label', b.label || b.id);
+      t.addEventListener('click', ev => { ev.stopPropagation(); toggleStatusPop(t, b, ownerId); });
+      box.appendChild(t);
+      if (UI.statusSel && UI.statusSel.owner === ownerId && UI.statusSel.id === b.id) { UI.statusSel.tile = t; fillStatusPop(b); placeStatusPop(t); }
+    });
+    if (arr.length > STATUS_MAX) box.appendChild(mk('span', 'st more', '+' + (arr.length - STATUS_MAX)));
+    if (UI.statusSel && UI.statusSel.owner === ownerId && !arr.some(b => b.id === UI.statusSel.id)) hideStatusPop();   // hiệu ứng đã hết
+  }
+  function fillStatusPop(b) {
+    const e = elOf(b), bad = b.kind === 'bad', p = $('#status-pop');
+    p.style.setProperty('--hc', e.c);
+    p.innerHTML = '<div class="sp-t">' + statusSvg(b, 10) + '<b>' + esc(b.label || b.id) + '</b><span class="sp-n">×' + (b.stacks || 1) + '</span></div>' +
+      '<div class="sp-tags"><span class="sp-el">Hệ ' + esc(b.el || 'Vô') + '</span><span class="' + (bad ? 'sp-bad' : 'sp-good') + '">' + (bad ? 'Debuff' : 'Buff') + '</span>' +
+      (b.turns != null ? '<span>Còn ' + b.turns + ' lượt</span>' : '') + '</div>' + (b.desc ? '<p>' + esc(b.desc) + '</p>' : '');
+    p.classList.remove('hidden');
+  }
+  function placeStatusPop(tile) {
+    const p = $('#status-pop'), g = $('#game').getBoundingClientRect(), r = tile.getBoundingClientRect(), s = UI.scale || 1;
+    const x = clamp(Math.round((r.left - g.left) / s) - 4, 4, W - p.offsetWidth - 4);
+    const below = Math.round((r.bottom - g.top) / s) + 3, above = Math.round((r.top - g.top) / s) - p.offsetHeight - 3;
+    p.style.left = x + 'px'; p.style.top = (below + p.offsetHeight > H - 4 ? above : below) + 'px';
+  }
+  function toggleStatusPop(tile, b, ownerId) {
+    const same = UI.statusSel && UI.statusSel.owner === ownerId && UI.statusSel.id === b.id;
+    hideStatusPop();
+    if (same) return;
+    UI.statusSel = { owner: ownerId, id: b.id, tile };
+    tile.classList.add('sel'); fillStatusPop(b); placeStatusPop(tile);
+  }
+  function hideStatusPop() {
+    const p = $('#status-pop'); if (p) p.classList.add('hidden');
+    if (UI.statusSel && UI.statusSel.tile) UI.statusSel.tile.classList.remove('sel');
+    UI.statusSel = null;
+  }
+  UI.hideStatus = hideStatusPop;
 
   function renderBuffs(box, list, max) {
     box.innerHTML = '';
@@ -153,13 +247,16 @@
   /* ---------- panel phe mình / mục tiêu ---------- */
   const P = {};
   function buildPanels() {
-    P.hp = mountBar('#ppHp', { kind: 'slant', color: 'green', width: 52 });
-    P.sh = mountBar('#ppSh', { kind: 'slant', color: 'cyan', width: 52 });
-    P.atb = mountBar('#ppAtb', { kind: 'pill_sm', color: 'silver', width: 52, clipDiv: true, fillId: 'pa' });
-    P.nl = mountBar('#ppNl', { kind: 'pill_lg', color: 'yellow', width: 54, lag: false });
-    P.hl = mountBar('#ppHl', { kind: 'slant', color: 'purple', width: 54 });
-    P.ehp = mountBar('#epHp', { kind: 'slant', color: 'red', width: 110 });
-    P.eatb = mountBar('#epAtb', { kind: 'pill_sm', color: 'silver', width: 80, clipDiv: true, fillId: 'ea' });
+    /* cùng cỡ cho 2 phe: LC (cyan) · HP (xanh lá / đỏ) · ATB (bạc) đều rộng BAR_W, dùng sprite assets/ui/bars */
+    const BAR_W = 100;
+    P.sh = mountBar('#ppSh', { kind: 'slant', color: 'cyan', width: BAR_W });
+    P.hp = mountBar('#ppHp', { kind: 'slant', color: 'green', width: BAR_W });
+    P.atb = mountBar('#ppAtb', { kind: 'pill_sm', color: 'silver', width: BAR_W, clipDiv: true, fillId: 'pa' });
+    P.nl = mountBar('#ppNl', { kind: 'pill_lg', color: 'yellow', width: 70, lag: false });
+    P.hl = mountBar('#ppHl', { kind: 'slant', color: 'purple', width: 70 });
+    P.esh = mountBar('#epSh', { kind: 'slant', color: 'cyan', width: BAR_W });
+    P.ehp = mountBar('#epHp', { kind: 'slant', color: 'red', width: BAR_W });
+    P.eatb = mountBar('#epAtb', { kind: 'pill_sm', color: 'silver', width: BAR_W, clipDiv: true, fillId: 'ea' });
   }
   function panelPlayer(u, patch) {
     const d = u.d, has = k => !patch || k in patch;
@@ -171,7 +268,8 @@
     if (has('atb')) P.atb.set(d.atb, 1, true);
     if (has('nl') || has('nlMax')) { P.nl.set(d.nl, d.nlMax, true); $('#ppNlN').textContent = Math.round(d.nl) + '/' + d.nlMax; }
     if (has('hl') || has('hlMax')) { P.hl.set(d.hl, d.hlMax, u.first); $('#ppHlN').textContent = Math.round(d.hl) + '/' + d.hlMax; }
-    if (has('buffs')) renderBuffs($('#ppBuffs'), d.buffs, 3);
+    if (has('spd')) $('#ppSpd').textContent = d.spd != null ? 'SPD ' + Math.round(d.spd) : '';
+    if (has('buffs')) renderStatus($('#ppBuffs'), d.buffs, d.id);
   }
   function panelEnemy(u, patch) {
     const d = u.d, has = k => !patch || k in patch;
@@ -179,9 +277,10 @@
     if (has('tag')) { $('#epTag').textContent = d.tag || ''; $('#epTag').style.display = d.tag ? '' : 'none'; }
     if (has('icon')) $('#epIcon').textContent = d.icon;
     if (has('hp') || has('hpMax')) { P.ehp.set(d.hp, d.hpMax, !patch); $('#epHpN').textContent = Math.round(d.hp) + '/' + d.hpMax; }
+    if (has('shield') || has('shieldMax')) { P.esh.set(d.shield || 0, d.shieldMax || 1, !patch); $('#epShN').textContent = Math.round(d.shield || 0) + '/' + (d.shieldMax || 0); }
     if (has('atb')) P.eatb.set(d.atb, 1, true);
     if (has('nl')) $('#epNl').textContent = d.nl != null ? Math.round(d.nl) : '';
-    if (has('buffs')) renderBuffs($('#epBuffs'), d.buffs, 3);
+    if (has('buffs')) renderStatus($('#epBuffs'), d.buffs, d.id);
   }
 
   UI.setTarget = function (id) {
@@ -189,33 +288,37 @@
     UI.targetId = id;
     UI.units.forEach(x => x.el.classList.toggle('target', x.d.id === id));
     panelEnemy(u, null);
-    P.ehp.set(u.d.hp, u.d.hpMax, true);
+    P.ehp.set(u.d.hp, u.d.hpMax, true); P.esh.set(u.d.shield || 0, u.d.shieldMax || 1, true);
   };
   UI.setActive = function (id) {
     UI.activeId = id;
-    UI.units.forEach(x => { x.el.classList.toggle('active', x.d.id === id); x.rail.classList.toggle('on', x.d.id === id); });
+    UI.units.forEach(x => { x.el.classList.toggle('active', x.d.id === id); if (x.rail) x.rail.classList.toggle('on', x.d.id === id); });
     railUpdate();
   };
   UI.markDead = function (id) {
     const u = UI.units.get(id); if (!u) return;
-    u.dead = true; u.el.classList.add('dead'); u.rail.classList.add('dead');
+    u.dead = true; u.el.classList.add('dead'); if (u.rail) u.rail.classList.add('dead'); if (u.badge) u.badge.style.display = 'none';
     if (UI.targetId === id) { const n = [...UI.units.values()].find(x => x.team === 'enemy' && !x.dead); if (n) UI.setTarget(n.d.id); }
   };
   UI.revive = function (id) {
     const u = UI.units.get(id); if (!u) return;
-    u.dead = false; u.el.classList.remove('dead'); u.rail.classList.remove('dead');
+    u.dead = false; u.el.classList.remove('dead'); if (u.rail) u.rail.classList.remove('dead'); if (u.badge) u.badge.style.display = '';
   };
 
-  /* ---------- thứ tự lượt: chân dung chạy dọc theo ATB, trên cùng = sắp ra đòn ---------- */
+  /* ---------- thứ tự lượt: chân dung chạy dọc theo ATB, trên cùng = sắp ra đòn ----------
+     Thanh nằm bên PHẢI (#turn-rail). Mecha có ô to hơn (.mecha); Drone là huy hiệu trên ô Mecha; Pet có ô + ATB riêng. */
   function railUpdate() {
-    const track = 256 - 22, list = [...UI.units.values()].filter(u => !u.dead);
+    const RAIL_H = 236, TOP = 12, GAP = 7;
+    const list = [...UI.units.values()].filter(u => u.rail && !u.dead);
     list.sort((a, b) => (b.d.id === UI.activeId) - (a.d.id === UI.activeId) || b.d.atb - a.d.atb);
     let prev = -99;
     list.forEach(u => {
-      let y = Math.round((1 - clamp(u.d.atb, 0, 1)) * track * 0.92) + 4;
-      if (u.d.id === UI.activeId) y = 4;
-      y = Math.max(y, prev + 25); prev = y;
-      u.rail.style.top = Math.min(y, track) + 'px';
+      const h = u.rail.offsetHeight || 22, track = RAIL_H - TOP - h;
+      let y = TOP + Math.round((1 - clamp(u.d.atb, 0, 1)) * track * 0.92);
+      if (u.d.id === UI.activeId) y = TOP;
+      y = Math.max(y, prev + GAP);
+      prev = y + h;
+      u.rail.style.top = Math.min(y, RAIL_H - h) + 'px';
     });
   }
 
@@ -347,6 +450,7 @@
     }
     addEventListener('orientationchange', () => setTimeout(fit, 120));
     $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') UI.modal.close(); });
+    document.addEventListener('click', e => { if (!e.target.closest('#status-pop')) hideStatusPop(); });
     $('#pasv').addEventListener('click', () => $('#pasv').classList.add('hidden'));
     return UI;
   };
