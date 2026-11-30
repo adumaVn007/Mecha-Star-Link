@@ -779,22 +779,50 @@
     /* Toast */
     '#vgb .tt{position:absolute;left:16px;right:16px;top:58px;z-index:20;padding:9px 14px;border-radius:9px;background:#0d212ef5;border:1px solid #3fe3f7;color:#e4f9ff;font-size:12.5px;font-weight:700;box-shadow:0 6px 20px #000c;text-align:center}' +
 
+    /* ===== Gọn: bỏ header, chữ nhỏ, cột túi hẹp để chừa chỗ cho Mecha ===== */
+    '#vgb{font-size:11.5px}' +
+    '#vgb .bx{width:min(1240px,100%);height:min(760px,100%)}' +
+    '#vgb .main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px;padding:6px}' +
+    '#vgb .col-eq,#vgb .col-bag{min-width:0}' +
+    '#vgb .eq-bar{flex-wrap:wrap;padding:5px 8px;gap:5px}' +
+    '#vgb .eq-who > b{font-size:11px}' +
+    '#vgb .eq-stats{font-size:9.5px;gap:1px 8px;margin-top:2px}#vgb .eq-stats span b{font-size:10px}' +
+    '#vgb .eq-clr{min-height:26px;padding:0 8px;font-size:10px}' +
+    '#vgb .eq-toggle{min-height:26px;padding:0 8px;font-size:10px}' +
+    '#vgb .eq-body{padding:6px 8px;gap:4px}' +
+    '#vgb .stage-grid{flex:0 0 auto;height:clamp(200px,52vh,330px);min-height:0;grid-template-columns:minmax(96px,27%) minmax(0,1fr) minmax(96px,27%);gap:5px;padding:5px}' +
+    '#vgb .slot-col{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:3px;min-height:0}' +
+    '#vgb .sl{min-height:0;padding:3px 5px;gap:5px}' +
+    '#vgb .sl-th{width:24px;height:24px;font-size:12px}' +
+    '#vgb .sl-tx small{font-size:8.5px}#vgb .sl-tx b{font-size:9.5px}#vgb .sl-tx em{font-size:8.5px}' +
+    '#vgb .stage-mid{min-height:0}' +
+    '#vgb .mm-wrap{height:100%;width:auto;max-width:100%;aspect-ratio:220/300}' +
+    '#vgb .comp-hd{font-size:9px;margin:3px 0}' +
+    '#vgb .comp-row .sl{min-height:32px}' +
+    '#vgb .bag-top{padding:6px 7px;gap:5px}' +
+    '#vgb .tabs{gap:4px}#vgb .tabs button{min-height:26px;padding:0 7px;font-size:10.5px}' +
+    '#vgb .tabs .x{flex:0 0 auto;width:26px;height:26px;min-height:0;padding:0;font-size:12px;border-radius:7px}' +
+    '#vgb .flt{gap:4px}#vgb .flt select,#vgb .flt input{height:26px;font-size:10.5px;padding:0 6px;min-width:0}#vgb .flt select{flex:1 1 0;max-width:none}#vgb .flt input{flex:1 1 100%}' +
+    '#vgb .chip-row{min-height:0}#vgb .chip{padding:2px 8px;font-size:10px}' +
+    '#vgb .bagcnt{margin-left:auto;font-size:10px;color:#8bb6c9;white-space:nowrap}' +
+    '#vgb .grid-wrap{padding:6px}' +
+    '#vgb .grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}' +
+    '#vgb .c{padding:2px;font-size:17px;border-radius:6px}#vgb .c .qty{font-size:9px;right:3px}#vgb .c .eq-tag{font-size:7px;padding:1px 3px}' +
+    '#vgb .insp{padding:7px 9px}#vgb .insp-empty{font-size:10.5px;padding:6px}' +
+    '#vgb .ov-body{font-size:11.5px}#vgb .ov-body .insp-top{grid-template-columns:56px 1fr}#vgb .ov-body .insp-th{width:56px;height:56px;font-size:26px}#vgb .ov-body .insp-title h4{font-size:14px}' +
+    '#vgb .ov-body .insp-sub{font-size:10.5px}#vgb .ov-body .insp-desc{font-size:11px}#vgb .diff-tbl{font-size:11px}' +
+    '#vgb .ov-foot .btn-act{min-height:38px;font-size:11.5px}' +
+
     /* Responsive Mobile (< 768px) */
     '@media(max-width:767px){' +
     '#vgb{padding:0}' +
     '#vgb .bx{width:100%;height:100%;border-radius:0;border:0}' +
-    '#vgb .hd{padding:8px 10px}' +
-    '#vgb .hd-t b{font-size:13.5px}#vgb .hd-t small{font-size:9.5px}' +
-    '#vgb .pill{padding:3px 7px;font-size:10.5px}' +
-    '#vgb .main{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:8px;overflow-y:auto}' +
+    '#vgb .main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px;padding:6px;overflow-y:auto;overflow-x:hidden}' +
     '#vgb .col-eq{flex:none;overflow:visible}' +
     '#vgb .eq-toggle{display:inline-flex;align-items:center}' +
     '#vgb .col-eq.collapsed .eq-body{display:none}' +
-    '#vgb .stage-grid{grid-template-columns:minmax(92px,29%) 1fr minmax(92px,29%);min-height:230px}' +
-    '#vgb .sl{padding:4px 5px;gap:5px;min-height:42px}' +
-    '#vgb .sl-th{width:28px;height:28px;font-size:14px}' +
-    '#vgb .sl-tx b{font-size:10.5px}#vgb .sl-tx small{font-size:9.5px}' +
-    '#vgb .col-bag{min-height:360px}' +
+    '#vgb .stage-grid{grid-template-columns:minmax(84px,29%) minmax(0,1fr) minmax(84px,29%);height:240px;min-height:0}' +
+    '#vgb .col-bag{min-height:300px}' +
     '#vgb .insp{max-height:none}' +
     '#vgb .ov{padding:8px}#vgb .ov-body .insp-top{grid-template-columns:60px 1fr}#vgb .ov-body .insp-th{width:60px;height:60px;font-size:28px}' +
     '#vgb .diff-tbl{grid-template-columns:1fr}' +
@@ -965,7 +993,7 @@
         '<span class="qty">×' + fmt(x.q) + '</span></button>';
     });
     if (!filt) {
-      var emptyMax = Math.min(cap, Math.max(40, ent.length + 12));
+      var emptyMax = Math.min(cap, Math.max(30, ent.length + 6));
       for (var i = ent.length; i < emptyMax; i++) cells.push('<i class="c e"></i>');
     }
     if (!ent.length && filt) return '<div class="nil">Không có vật phẩm phù hợp bộ lọc.</div>';
@@ -1148,17 +1176,7 @@
     var petUsed = cnt(ST.petBag), petMode = S.sub === 'pet';
 
     var h = '<div class="bx">' +
-      '<header class="hd">' +
-      '<div class="hd-l"><div class="hd-ico">⚙</div><div class="hd-t"><b>VÂN GIÁP · MECHA STAR LINK</b><small>HỆ THỐNG TRANG BỊ &amp; TÚI ĐỒ (MODULAR BUILDER)</small></div></div>' +
-      '<div class="hd-r">' +
-      '<div class="pill" title="Linh Thạch hiện có">Linh Thạch: ' +
-      '<span class="st-v" style="color:#cfd8d6">' + fmt(num(stones.thuong)) + ' T</span> · ' +
-      '<span class="st-v" style="color:#5cc8ff">' + fmt(num(stones.trung)) + ' Tr</span> · ' +
-      '<span class="st-v" style="color:#f08a65">' + fmt(num(stones.cao)) + ' C</span> · ' +
-      '<span class="st-v" style="color:#ffd96a">' + fmt(num(stones.sieu)) + ' S</span></div>' +
-      '<div class="pill">Túi đồ: <b>' + BG.used(ST) + '/' + BG.CAP + ' ô</b></div>' +
-      '<button type="button" class="x" data-b="close" aria-label="Đóng">✕</button>' +
-      '</div></header>';
+      '';
 
     h += '<div class="main">';
     /* Left Column: Equipment + Modular Mecha Stage */
@@ -1201,6 +1219,7 @@
         return '<button type="button" data-b="btab" data-v="' + t[0] + '" class="' + (!petMode && S.bagTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') +
       '<button type="button" data-b="petbag" class="pet-sw' + (petMode ? ' on' : '') + '">🐾 Túi Pet ' + petUsed + '/' + BG.PETCAP + '</button>' +
+      '<button type="button" class="x" data-b="close" aria-label="Đóng">✕</button>' +
       '</div>';
 
     h += '<div class="flt">' +
@@ -1217,11 +1236,11 @@
 
     h += '<div class="chip-row" id="vgb-chips">' +
       (S.fSlot && !petMode ? '<button type="button" class="chip" data-b="clrslot">Đang lọc: ' + esc(SLM[S.fSlot][1]) + ' ✕</button>' : '') +
-      '</div></div>';
+      '<span class="bagcnt">Túi đồ: ' + BG.used(ST) + '/' + BG.CAP + ' ô</span></div></div>';
 
     h += '<div class="grid-wrap" id="vgb-grid-wrap">' + gridHtml(ST) + '</div>';
     var selM = selItem(ST), useModal = !!(selM && !selM.empty), mi = useModal ? inspectorHtml(ST, true) : null;
-    if (!useModal) h += '<div class="insp" id="vgb-insp">' + inspectorHtml(ST) + '</div>';
+    if (!useModal && selM) h += '<div class="insp" id="vgb-insp">' + inspectorHtml(ST) + '</div>';
     h += '</section></div>';
     if (useModal) {
       var mb = typeof mi === 'string' ? mi : mi.body, mf = typeof mi === 'string' ? '' : mi.foot, mrc = typeof mi === 'string' ? '#d65545' : mi.rc;
@@ -1246,7 +1265,7 @@
     var gw = root.querySelector('#vgb-grid-wrap');
     if (gw) gw.innerHTML = gridHtml(ST);
     var ch = root.querySelector('#vgb-chips');
-    if (ch) ch.innerHTML = (S.fSlot && S.sub !== 'pet' ? '<button type="button" class="chip" data-b="clrslot">Đang lọc: ' + esc(SLM[S.fSlot][1]) + ' ✕</button>' : '');
+    if (ch) ch.innerHTML = (S.fSlot && S.sub !== 'pet' ? '<button type="button" class="chip" data-b="clrslot">Đang lọc: ' + esc(SLM[S.fSlot][1]) + ' ✕</button>' : '') + '<span class="bagcnt">Túi đồ: ' + BG.used(ST) + '/' + BG.CAP + ' ô</span>';
   }
 
   function sync(ST) {
@@ -1799,7 +1818,7 @@
       qty: 1,
       confirm: '',
       noClickUntil: 0,
-      eqCollapsed: isMobile && tab === 'bag'
+      eqCollapsed: false
     };
 
     css = document.createElement('style');
