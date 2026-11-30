@@ -6,7 +6,7 @@
   var VG = g.VG = g.VG || {}, Q = VG.quest = { D: { quests: [], factions: [], repLevels: [], achievements: [] }, N: [], C: null, legacy: null, res: {} };
   var ST = function () { return Q.C.ST(); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Hạ', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
+  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Thường', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
 
   function J(p) {
     return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -59,7 +59,7 @@
     if (c.day && c.day.length === 2) { var d = ((S.day - 1) % 30) + 1; if (d < +c.day[0] || d > +c.day[1]) ok = false; }
     return ok;
   };
-  Q.visible = function (n) { return Q.cond(n.showIf); };
+  Q.visible = function (n) { return !Q.off && Q.cond(n.showIf); }; /* Q.off = đang trong bí cảnh: NPC thế giới ngoài không hiện */
   Q.npcAt = function (x, y) {
     if (!Q.C) return null; var now = Date.now();
     return Q.N.filter(function (n) { if (!Q.visible(n)) return false; var p = Q.pos(n, now); return p.x === x && p.y === y; })[0] || null;
@@ -185,6 +185,7 @@
     bump(function (o) { return o.t === 'visit' && (first || o.repeat) && (!o.target || o.target === placeId); }); Q.achCheck();
   };
   Q.move = function () {
+    if (Q.off) return;
     var S = ST(), q = Q.ensure(S), p = S.pos, changed = false;
     Q.D.quests.forEach(function (d) {
       var st = q.st[d.id]; if (!st || st.s !== 'active') return;
