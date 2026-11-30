@@ -56,7 +56,17 @@
     });
   };
   var num = function (v) { v = +v; return isFinite(v) ? v : 0; };
-  var rar = function (d) { var r = Math.round(num(d && d.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
+  var rar = function (d) { if (d && String(d.rarity).toLowerCase() === 'prime') return 5; var r = Math.round(num(d && d.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
+  /* Prime: nhận diện tại MỘT chỗ. Cờ d.prime (true/1/"1"/"true"), rarity = "prime", hoặc tên/ID chứa từ "prime".
+     Nếu database dùng trường khác cho Prime, chỉ cần sửa hàm này. */
+  var PRIME_C = '#e0453a';
+  var isPrime = function (d) {
+    if (!d) return false;
+    var p = d.prime; if (p === true || p === 1 || p === '1' || String(p).toLowerCase() === 'true') return true;
+    if (String(d.rarity).toLowerCase() === 'prime') return true;
+    return /(^|[^a-z0-9])prime($|[^a-z0-9])/i.test(String(d.name || '') + ' ' + String(d.id || ''));
+  };
+  var rcol = function (d, r) { return isPrime(d) ? PRIME_C : (RC[r] || RC[1]); };
   var fmt = function (n) { return GM && GM.fmt ? GM.fmt(n) : String(Math.round(n)); };
   var fold = function (s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -744,6 +754,28 @@
     '#vgb .btn-act.rm{border-color:#c95a4b;background:linear-gradient(180deg,#7a2c26,#4e1b17);color:#ffd9d4}' +
     '#vgb .btn-act:disabled{opacity:.45;cursor:not-allowed}' +
 
+    /* Prime = nền đỏ */
+    '#vgb .c.prime{background:linear-gradient(155deg,#9a2420,#3d0b0a);border-color:#ff5a4d;box-shadow:0 0 8px #e0453a66}' +
+    '#vgb .c.prime:hover{border-color:#ff8a7e}' +
+    '#vgb .sl.prime{background:linear-gradient(#e0a92a,#e0a92a) 0 0/9px 2px no-repeat,linear-gradient(#e0a92a,#e0a92a) 0 0/2px 9px no-repeat,linear-gradient(#e0a92a,#e0a92a) 100% 100%/9px 2px no-repeat,linear-gradient(#e0a92a,#e0a92a) 100% 100%/2px 9px no-repeat,linear-gradient(150deg,#7a1a16,#2f0908)}' +
+    '#vgb .sl.prime .sl-th{background:#3a0c0a;border-color:#ff5a4daa}' +
+
+    /* Chi tiết vật phẩm: bảng nổi giữa màn hình, nút hành động cố định phía dưới */
+    '#vgb .ov{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));background:rgba(3,8,13,.78);backdrop-filter:blur(3px)}' +
+    '#vgb .ov-card{position:relative;width:min(540px,100%);max-height:100%;display:flex;flex-direction:column;border:1.5px solid var(--rc,#3fe3f7);border-radius:12px;background:linear-gradient(180deg,#10283a,#08131c);box-shadow:0 16px 48px #000d,0 0 22px color-mix(in srgb,var(--rc,#3fe3f7) 35%,transparent);overflow:hidden}' +
+    '#vgb .ov-card.prime{background:linear-gradient(180deg,#4a100d,#1b0706)}' +
+    '#vgb .ov-card.prime .insp-th{background:#3a0c0a}' +
+    '#vgb .ov-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 12px}' +
+    '#vgb .ov-body .insp-top{grid-template-columns:72px 1fr;gap:12px;padding-right:34px}' +
+    '#vgb .ov-body .insp-th{width:72px;height:72px;font-size:34px}' +
+    '#vgb .ov-body .insp-title h4{font-size:16px}' +
+    '#vgb .ov-body .insp-desc{font-size:12.5px}' +
+    '#vgb .ov-x{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border-radius:8px;border:1px solid #336d82;background:#132a38;color:#c7eef9;font-size:15px;cursor:pointer}' +
+    '#vgb .ov-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #266076;background:#0a1620}' +
+    '#vgb .ov-card.prime .ov-foot{background:#2a0a08;border-top-color:#9a2420}' +
+    '#vgb .ov-foot .btn-act{min-height:44px;flex:1 1 auto}' +
+    '#vgb .ov-foot .qb{flex:1 1 100%}' +
+
     /* Toast */
     '#vgb .tt{position:absolute;left:16px;right:16px;top:58px;z-index:20;padding:9px 14px;border-radius:9px;background:#0d212ef5;border:1px solid #3fe3f7;color:#e4f9ff;font-size:12.5px;font-weight:700;box-shadow:0 6px 20px #000c;text-align:center}' +
 
@@ -764,6 +796,7 @@
     '#vgb .sl-tx b{font-size:10.5px}#vgb .sl-tx small{font-size:9.5px}' +
     '#vgb .col-bag{min-height:360px}' +
     '#vgb .insp{max-height:none}' +
+    '#vgb .ov{padding:8px}#vgb .ov-body .insp-top{grid-template-columns:60px 1fr}#vgb .ov-body .insp-th{width:60px;height:60px;font-size:28px}' +
     '#vgb .diff-tbl{grid-template-columns:1fr}' +
     '}';
 
@@ -892,10 +925,10 @@
       return '<button type="button" class="sl orph' + (selected ? ' on' : '') + '" data-b="slot" data-v="' + s + '">' +
         '<div class="sl-th">⚠</div><div class="sl-tx"><small>' + esc(nameSlot) + '</small><b>(Dữ liệu không tồn tại)</b><em>' + esc(id) + '</em></div></button>';
     }
-    var r = it.r, rc = RC[r];
-    return '<button type="button" class="sl' + (selected ? ' on' : '') + '" style="--rc:' + rc + '" data-b="slot" data-v="' + s + '" data-drag="1">' +
+    var r = it.r, rc = rcol(it.d, r);
+    return '<button type="button" class="sl' + (selected ? ' on' : '') + (isPrime(it.d) ? ' prime' : '') + '" style="--rc:' + rc + '" data-b="slot" data-v="' + s + '" data-drag="1">' +
       '<div class="sl-th">' + iconHtml(it) + '</div>' +
-      '<div class="sl-tx"><small>' + esc(nameSlot) + (locked ? ' (Khóa)' : '') + '</small><b>' + esc(it.d.name) + '</b><em>' + esc(RN[r]) + '</em></div></button>';
+      '<div class="sl-tx"><small>' + esc(nameSlot) + (locked ? ' (Khóa)' : '') + '</small><b>' + esc(it.d.name) + '</b><em>' + esc(isPrime(it.d) ? 'PRIME' : RN[r]) + '</em></div></button>';
   }
 
   function filteredBagEntries(ST) {
@@ -926,7 +959,7 @@
     var cells = ent.map(function (x) {
       var on = S.sel && S.sel.id === x.id && S.sel.src === (pet ? 'pet' : 'bag');
       var isEqd = !pet && !!eqMap[x.id];
-      return '<button type="button" class="c' + (on ? ' on' : '') + '" style="--rc:' + RC[x.r] + '" data-b="sel" data-src="' + (pet ? 'pet' : 'bag') + '" data-id="' + esc(x.id) + '" data-k="' + x.k + '"' + (x.k === 'e' && x.d.slot ? ' data-slot="' + esc(x.d.slot) + '"' : '') + ' aria-label="' + esc(x.d.name) + '">' +
+      return '<button type="button" class="c' + (on ? ' on' : '') + (isPrime(x.d) ? ' prime' : '') + '" style="--rc:' + rcol(x.d, x.r) + '" data-b="sel" data-src="' + (pet ? 'pet' : 'bag') + '" data-id="' + esc(x.id) + '" data-k="' + x.k + '"' + (x.k === 'e' && x.d.slot ? ' data-slot="' + esc(x.d.slot) + '"' : '') + ' aria-label="' + esc(x.d.name) + '">' +
         (isEqd ? '<span class="eq-tag">ĐANG MẶC</span>' : '') +
         iconHtml(x) +
         '<span class="qty">×' + fmt(x.q) + '</span></button>';
@@ -947,7 +980,7 @@
     return '<span class="eq0">(0)</span>';
   }
 
-  function inspectorHtml(ST) {
+  function inspectorHtml(ST, modal) {
     var sel = selItem(ST);
     if (!sel) {
       return '<div class="insp-empty">Chọn một ô trang bị bên trái hoặc vật phẩm trong túi để xem chi tiết &amp; so sánh chỉ số.</div>';
@@ -960,7 +993,7 @@
         '<div class="insp-sub">' + (needBp ? 'Cần trang bị Ba lô (Backpack) trước khi lắp vào vị trí này.' : 'Chọn trang bị phù hợp ở danh sách phía trên để mặc vào ô này.') + '</div></div></div></div>';
     }
 
-    var it = sel.it, d = it.d || {}, rc = sel.orphan ? '#d65545' : RC[it.r];
+    var it = sel.it, d = it.d || {}, rc = sel.orphan ? '#d65545' : rcol(d, it.r);
     if (sel.orphan) {
       return '<div class="insp-top" style="--rc:' + rc + '"><div class="insp-th">⚠</div><div>' +
         '<div class="insp-title"><h4>(Dữ liệu không tồn tại)</h4>' +
@@ -972,7 +1005,7 @@
     var isE = it.k === 'e';
     var isPD = isE && (d.slot === 'pet' || d.slot === 'drone');
     var sub = '';
-    if (isE) sub = (SLM[d.slot] ? SLM[d.slot][1] : d.slot) + ' · Bậc ' + it.r + ' - ' + RN[it.r];
+    if (isE) sub = (SLM[d.slot] ? SLM[d.slot][1] : d.slot) + ' · Bậc ' + it.r + ' - ' + RN[it.r] + (isPrime(d) ? ' · PRIME' : '');
     else if (it.k === 'i' || it.k === 'c') sub = 'Vật phẩm tiêu hao · Bậc ' + it.r + ' - ' + RN[it.r];
     else if (it.k === 'm') sub = 'Nguyên liệu (' + (BRANCH_NAMES[d.branch] || 'Khác') + ') · Bậc ' + it.r + ' - ' + RN[it.r];
     else sub = 'Vật phẩm · ID ' + it.id;
@@ -1096,14 +1129,15 @@
       footHtml = '<button type="button" class="btn-act" data-b="frompet">CHUYỂN VỀ TÚI</button>';
     }
 
-    return '<div class="insp-top" style="--rc:' + rc + '">' +
+    var html = '<div class="insp-top' + (isPrime(d) ? ' prime' : '') + '" style="--rc:' + rc + '">' +
       '<div class="insp-th">' + iconHtml(it) + '</div>' +
       '<div><div class="insp-hd"><div class="insp-title"><h4>' + esc(d.name || it.id) + '</h4>' +
       '<div class="insp-sub">' + esc(sub) + (it.q > 1 ? ' · Đang có: ×' + fmt(it.q) : '') + '</div>' + stars + '</div></div>' +
       (d.desc ? '<p class="insp-desc">' + esc(d.desc) + '</p>' : '') +
       bodyHtml +
-      (footHtml ? '<div class="insp-foot">' + footHtml + '</div>' : '') +
+      (footHtml && !modal ? '<div class="insp-foot">' + footHtml + '</div>' : '') +
       '</div></div>';
+    return modal ? { body: html, foot: footHtml, rc: rc, prime: isPrime(d) } : html;
   }
 
   function render() {
@@ -1186,8 +1220,16 @@
       '</div></div>';
 
     h += '<div class="grid-wrap" id="vgb-grid-wrap">' + gridHtml(ST) + '</div>';
-    h += '<div class="insp" id="vgb-insp">' + inspectorHtml(ST) + '</div>';
-    h += '</section></div></div>';
+    var selM = selItem(ST), useModal = !!(selM && !selM.empty), mi = useModal ? inspectorHtml(ST, true) : null;
+    if (!useModal) h += '<div class="insp" id="vgb-insp">' + inspectorHtml(ST) + '</div>';
+    h += '</section></div>';
+    if (useModal) {
+      var mb = typeof mi === 'string' ? mi : mi.body, mf = typeof mi === 'string' ? '' : mi.foot, mrc = typeof mi === 'string' ? '#d65545' : mi.rc;
+      h += '<div class="ov" data-b="ovbg"><div class="ov-card' + (mi && mi.prime ? ' prime' : '') + '" id="vgb-insp" style="--rc:' + mrc + '" role="dialog" aria-modal="true">' +
+        '<button type="button" class="ov-x" data-b="ovclose" aria-label="Đóng chi tiết">✕</button>' +
+        '<div class="ov-body">' + mb + '</div>' + (mf ? '<div class="ov-foot">' + mf + '</div>' : '') + '</div></div>';
+    }
+    h += '</div>';
 
     root.innerHTML = h;
     renderModularMecha(root.querySelector('#vgb-stage'), ST, LIB, { flashSlot: S.flashSlot, holo: true });
@@ -1247,7 +1289,7 @@
     }
     ST.eq[s] = id;
     sync(ST);
-    S.sel = { src: 'eq', slot: s };
+    S.sel = null;
     S.fSlot = '';
     triggerFlash(s);
     say((old ? 'Đã hoán đổi: ' : 'Đã mặc: ') + it.d.name);
@@ -1558,7 +1600,7 @@
     var it = BG.findItem(drag.src.id);
     var g = document.createElement('div');
     g.className = 'vgb-ghost';
-    if (it) { g.style.setProperty('--rc', RC[it.r]); g.innerHTML = iconHtml(it); }
+    if (it) { g.style.setProperty('--rc', rcol(it.d, it.r)); g.innerHTML = iconHtml(it); }
     root.appendChild(g);
     drag.ghost = g;
     drag.src.el.classList.add('dragging');
@@ -1634,6 +1676,8 @@
     if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
     var a = b.dataset.b;
     if (a === 'close') return BG.close();
+    if (a === 'ovclose' || (a === 'ovbg' && ev.target === b)) { S.sel = null; S.confirm = ''; render(); return; }
+    if (a === 'ovbg') return;
     if (a === 'toggleeq') { S.eqCollapsed = !S.eqCollapsed; render(); return; }
     if (a === 'btab') {
       S.sub = 'main';
@@ -1731,6 +1775,7 @@
     if (e.key !== 'Escape') return;
     if (drag) return endDrag();
     if (root && root.querySelector('.ctx')) return closeMenu();
+    if (root && root.querySelector('.ov')) { S.sel = null; S.confirm = ''; render(); return; }
     BG.close();
   }
 
