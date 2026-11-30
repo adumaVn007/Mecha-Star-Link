@@ -112,7 +112,7 @@
       return (
         '<div class="mk-wallet">' +
         [
-          ["thuong", "Thường"],
+          ["thuong", "Hạ"],
           ["trung", "Trung"],
           ["cao", "Cao"],
           ["sieu", "Siêu"],
@@ -297,7 +297,7 @@
         (x.side === "buy" ? "mua" : "bán") +
         '</dt><dd class="mk-gold">◆ ' +
         fmt(unit) +
-        " <small>LT Thường</small></dd></div></dl>";
+        " <small>LT Hạ</small></dd></div></dl>";
       var form = "";
       if (x.confirm) {
         var c = x.confirm;
@@ -313,7 +313,7 @@
           fmt(c.total) +
           "</strong></div><p>Đơn giá " +
           fmt(c.unitPrice) +
-          " LT Thường / vật phẩm</p>" +
+          " LT Hạ / vật phẩm</p>" +
           (warn ? '<p class="mk-warning">' + esc(warn) + "</p>" : "") +
           '<button type="button" class="mk-primary" data-mk-action="confirm" ' +
           (x.busy ? "disabled" : "") +
@@ -332,7 +332,7 @@
           (x.side === "buy" ? "Tổng thanh toán" : "Tổng nhận về") +
           "</span><strong>◆ " +
           fmt(q.total || 0) +
-          '</strong><small>LT Thường</small></div><div class="mk-after">Số dư sau giao dịch <b>' +
+          '</strong><small>LT Hạ</small></div><div class="mk-after">Số dư sau giao dịch <b>' +
           fmt(q.balanceAfter || 0) +
           "</b></div>" +
           (q.where === "pet" && x.side === "buy"
@@ -379,7 +379,7 @@
         nav() +
         '</div><div class="mk-workspace"><aside class="mk-nav"><p class="mk-section-label">DANH MỤC</p>' +
         nav() +
-        '<div class="mk-policy"><span>◇</span><b>Giá niêm yết</b><p>Mua 120% · Bán 50%<br>Thanh toán bằng Linh Thạch</p><small>Vật phẩm phẩm cấp 1–3</small></div></aside><section class="mk-browse"><div class="mk-results-heading"><h2>Vật phẩm đang niêm yết</h2><span class="mk-count"></span></div><div class="mk-grid"></div></section><aside class="mk-inspector" aria-label="Chi tiết vật phẩm"></aside></div><footer class="mk-footer"><span><i>●</i> Giao dịch với thương nhân NPC</span><span>1 Trung = 100 Thường</span></footer></section>';
+        '<div class="mk-policy"><span>◇</span><b>Giá niêm yết</b><p>Mua 120% · Bán 50%<br>Thanh toán bằng Linh Thạch</p><small>Vật phẩm phẩm cấp 1–3</small></div></aside><section class="mk-browse"><div class="mk-results-heading"><h2>Vật phẩm đang niêm yết</h2><span class="mk-count"></span></div><div class="mk-grid"></div></section><aside class="mk-inspector" aria-label="Chi tiết vật phẩm"></aside></div><footer class="mk-footer"><span><i>●</i> Giao dịch với thương nhân NPC</span><span>1 Trung = 100 Hạ</span></footer></section>';
       draw();
     }
     function changeFilters() {
@@ -482,7 +482,7 @@
                       ". " +
                       (req.side === "buy" ? "Đã thanh toán " : "Đã nhận ") +
                       fmt(r.total) +
-                      " LT Thường.",
+                      " LT Hạ.",
                 r.persisted === false ? "is-warning" : "is-success",
               );
               x.qty = 1;

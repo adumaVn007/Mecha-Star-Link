@@ -101,6 +101,8 @@
 .bagbox .bg-slot:hover:not(.empty) { filter: brightness(1.25); }
 .bagbox .bg-ic { font-size: 17px; line-height: 1; }
 .bagbox .bg-n { position: absolute; right: 3px; bottom: 1px; font: 800 6.5px/7px var(--font); font-style: normal; color: #ffe9a8; text-shadow: 0 1px 1px #000, 0 0 2px #000; }
+.bagbox .bg-r { position: absolute; left: 3px; top: 2px; font: 700 5.5px/6px var(--font); font-style: normal; color: #f3cf72; text-shadow: 0 1px 1px #000; letter-spacing: -.02em; }
+.bagbox .bg-grid { max-height: 136px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #5b8f86 transparent; }
 .bagbox .bg-dv { background: url(../assets/ui/bag/divider.webp) 50% 0 / 100% 100% no-repeat; }
 .bagbox .bg-insp { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px 4px 4px; text-align: center; }
 .bagbox .bg-big { width: 46px; height: 46px; display: grid; place-items: center; background: url(../assets/ui/bag/slot.webp) 0 0 / 100% 100% no-repeat; }

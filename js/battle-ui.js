@@ -29,7 +29,7 @@
     fan: { flat: true, cx: 350, bottom: 353, radius: 420, spacing: 54, maxSpread: 300, w: 50, h: 80 },   // hàng bài thẳng, giữa đáy, giữ trong x≈176..524 (chừa bảng trái + nút phải); nhiều lá thì xếp chồng; flat:false = quạt cong
     scaleMode: Q.get('scale') === 'fit' ? 'fit' : 'int',   // int: từ ×2 trở lên chỉ phóng số nguyên; fit: luôn co dãn vừa màn
     speeds: [1, 2, 3, 5],
-    bgFormats: ['png', 'webp'],                        // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
+    bgFormats: ['webp', 'png'],                        // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
     /* Mỗi trận bốc NGẪU NHIÊN 1 ảnh nền assets/combat-bg/battle_01.png … battle_05.png (không lặp lại ảnh của trận trước).
        Thiếu file nào thì bỏ qua; không có file nào thì rơi về nền theo địa hình (forest.png …) rồi SVG. Đặt null để tắt.
        Ép ảnh để thử: battle.html?bg=3 (→ battle_03). */

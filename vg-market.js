@@ -6,7 +6,8 @@
   var VG = g.VG = g.VG || {};
   var MAX = Number.MAX_SAFE_INTEGER;
   var TYPES = ['thao', 'dan', 'khi', 'phu', 'khoang'];
-  var MONEY = [['thuong', 1], ['trung', 100], ['cao', 10000], ['sieu', 1000000]];
+  // Siêu là tiền nạp: không tự trừ và không tự đổi lẻ khi giao dịch (chỉ Hạ/Trung/Cao quy đổi với nhau).
+  var MONEY = [['thuong', 1], ['trung', 100], ['cao', 10000]];
   var MAPS = ['inv', 'petBag', 'items', 'stones'];
   var catalog = Object.create(null);
   var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };

@@ -1,10 +1,10 @@
 /* city-ui.js — Giao diện Thành/Làng: Sự vụ, Phường thị, Đấu giá, Vạn Bảo, Sòng bạc, Thư viện
  * Dùng: <script src="city-ui.js"></script>  →  CityUI.open({name:'Hàn Phong Trì', type:'city'})
  * Nối vào game thật: CityUI.configure({ ...ghi đè các hàm của adapter }) (xem cuối file)
- * Đơn vị tiền: quy đổi về "Thường". 1 Trung=100 Thường, 1 Cao=100 Trung, 1 Siêu=100 Cao. */
+ * Đơn vị tiền: quy đổi về "Hạ". 1 Trung=100 Hạ, 1 Cao=100 Trung, 1 Siêu=100 Cao. */
 (function (global) {
 'use strict';
-const ST = [{k:'thuong',n:'Thường',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
+const ST = [{k:'thuong',n:'Hạ',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
 const TIER = ['', 'Phàm phẩm', 'Hạ phẩm', 'Trung phẩm', 'Thượng phẩm', 'Cực phẩm'];
 const TCOL = ['', '#9aa', '#7bc47f', '#5aa9e6', '#b583e8', '#f0b24a'];
 const TYPE = {thao:'Linh Thảo', dan:'Đan Dược', khi:'Pháp Khí', phu:'Phù Chú', khoang:'Khoáng Liệu'};
@@ -21,7 +21,7 @@ function rng(seed) { let h = 1779033703 ^ String(seed).length; const s = String(
 
 /* ===== DATABASE VẬT PHẨM (thêm/sửa tại đây hoặc CityUI.items.push) ===== */
 const ITEMS = [
- // [id, tên, loại, phẩm(1-5), giá trị (Thường), hệ, mô tả]
+ // [id, tên, loại, phẩm(1-5), giá trị (Hạ), hệ, mô tả]
  ['linh_thao','Linh Thảo','thao',1,40,'Mộc','Cỏ linh khí phổ thông, nguyên liệu căn bản.'],
  ['huyet_tam_thao','Huyết Tâm Thảo','thao',1,90,'Hỏa','Lá đỏ như máu, dùng luyện đan hồi huyết.'],
  ['minh_dang_thao','Minh Đăng Thảo','thao',1,142,'Ám · Mộc','Cỏ mọc trên nấm mộ, đêm đến ngọn cỏ sáng lân xanh như đèn.'],
@@ -167,7 +167,7 @@ function auBid(amt) {
   if (amt < minBid(l)) return no('Giá ' + fmt(amt) + ' thấp hơn mức tối thiểu ' + fmt(minBid(l)) + ' (giá hiện tại + 1 nấc). Ra giá không hợp lệ.');
   if (A.wealth() < amt) return no(needMsg(amt, 'để ra giá'));
   l.cur = amt; l.leader = 'player';
-  if (!npcCounter(l)) { closeLot(l, true); ok('Chốt! Bạn đấu giá thành công ' + l.item.name + ' với ' + fmt(l.cur) + '. Đã trừ ' + fmt(l.cur) + ' linh thạch (quy Thường), vật phẩm đã vào túi. ' + wal()); }
+  if (!npcCounter(l)) { closeLot(l, true); ok('Chốt! Bạn đấu giá thành công ' + l.item.name + ' với ' + fmt(l.cur) + '. Đã trừ ' + fmt(l.cur) + ' linh thạch (quy Hạ), vật phẩm đã vào túi. ' + wal()); }
   else { inf(l.leader.npc.name + ' ra giá ' + fmt(l.cur) + ', vượt giá của bạn. Linh thạch chỉ bị trừ khi bạn chốt thắng lô.'); AU.input = minBid(l); } }
 function auPass() { const l = AU.lots[AU.idx]; npcChain(l); closeLot(l, false);
   inf((l.result.who ? l.result.who + ' đấu được ' + l.item.name + ' với ' + fmt(l.result.price) + '.' : 'Lô ' + l.item.name + ' không ai ra giá.') + ' Bạn bỏ qua lô này, không mất linh thạch.'); }
@@ -179,7 +179,7 @@ function auConsign(id) {
   AU.consign--; A.removeItem(id);
   if (!mx.length || mx[0] < start) { A.addItem(id); return inf('Không ai ra giá ' + it.name + '. Vật phẩm đã trả lại túi, đã mất 1 lượt gửi bán, không thu phí.'); }
   const price = Math.min(mx[0], Math.max(start, (mx[1] || 0) + step)), net = Math.round(price * .95);
-  A.earn(net); ok('Đã bán ' + it.name + ' giá ' + fmt(price) + '. Phí 5% (' + fmt(price - net) + '), bạn nhận ' + fmt(net) + ' linh thạch Thường. ' + wal()); }
+  A.earn(net); ok('Đã bán ' + it.name + ' giá ' + fmt(price) + '. Phí 5% (' + fmt(price - net) + '), bạn nhận ' + fmt(net) + ' linh thạch Hạ. ' + wal()); }
 
 function auHtml() {
   const S = auSession(), l = S.lots[S.idx];
@@ -215,7 +215,7 @@ function questsFor(city) {
     {id:'cty:' + city + ':2', city, giver:gs[2], name:'Thám thính các thành lân cận', line:'Ta cần người đi xem tình hình các thành trì khác. Ghé thăm hai nơi rồi về báo.',
       objectives:[{t:'visit', n:2}], rewards:{xp:60, stones:{thuong:400}, items:[{id:'cty_hac_vu_phu_but', q:1}]}, repeat:{days:5}}
   ]; }
-const rewardTxt = w => [w.xp ? '+' + w.xp + ' KN' : '', w.stones && w.stones.thuong ? fmt(w.stones.thuong) + ' Thường' : ''].concat((w.items || []).map(i => (IT(i.id) ? IT(i.id).name : i.id) + ' ×' + (i.q || 1))).filter(Boolean).join(', ');
+const rewardTxt = w => [w.xp ? '+' + w.xp + ' KN' : '', w.stones && w.stones.thuong ? fmt(w.stones.thuong) + ' Hạ' : ''].concat((w.items || []).map(i => (IT(i.id) ? IT(i.id).name : i.id) + ' ×' + (i.q || 1))).filter(Boolean).join(', ');
 const objTxt = o => o.t === 'kill' ? 'Tiêu diệt ' + o.n + ' dị thú bất kỳ' : o.t === 'collect' ? 'Thu thập ' + o.n + ' ' + (IT(o.target) ? IT(o.target).name : o.target) : 'Ghé thăm ' + o.n + ' thành trì';
 function questHtml() {
   return questsFor(cfg.name).map(q => { const st = A.questState ? A.questState(q) : (A.hasQuest(q.id) ? 'active' : 'avail');
@@ -251,7 +251,7 @@ function vbStock() { const key = cfg.name + ':' + A.getDay(); if (VB && VB.key =
   const list = []; for (let i = 0; i < n; i++) { const it = arr[i % arr.length]; if (list.find(x => x.id === it.id)) continue; list.push({id:it.id, qty:1 + Math.floor(r() * 3), price:Math.round(it.price * (1.2 + r() * .2))}); }
   VB = {key, list: list.sort((a, b) => IT(a.id).tier - IT(b.id).tier)}; return VB; }
 function vbHtml() { return '<p class="cu-s">Mỗi phiên bán ' + vbStock().list.length + ' vật phẩm Trung → Cực phẩm. Làm mới mỗi ngày.</p><div class="cu-list">' + vbStock().list.map(s => { const i = IT(s.id);
-  return row(i, 'Còn ' + s.qty + ' · ' + fmt(s.price) + ' Thường', '<button class="cu-sm" data-a="vbuy" data-v="' + s.id + '"' + (s.qty ? '' : ' disabled') + '>Mua</button>'); }).join('') + '</div>'; }
+  return row(i, 'Còn ' + s.qty + ' · ' + fmt(s.price) + ' Hạ', '<button class="cu-sm" data-a="vbuy" data-v="' + s.id + '"' + (s.qty ? '' : ' disabled') + '>Mua</button>'); }).join('') + '</div>'; }
 function alchHtml() { return '<p class="cu-s">Nguyên liệu bị tiêu hao cả khi thất bại.</p><div class="cu-list">' + RECIPES.map((r, n) => { const o = IT(r.out);
   const need = Object.keys(r.in).map(id => { const ok = A.count(id) >= r.in[id]; return '<span class="' + (ok ? 'ok' : 'no') + '">' + IT(id).name + ' ' + A.count(id) + '/' + r.in[id] + '</span>'; }).join(' · ');
   return '<div class="cu-r"><div><b style="color:' + TCOL[o.tier] + '">💊 ' + esc(o.name) + '</b> <small>' + Math.round(r.rate * 100) + '%</small><div class="cu-s">' + need + ' · Phí ' + fmt(r.fee) + '</div></div><span><button class="cu-sm" data-a="alch" data-v="' + n + '">Luyện</button></span></div>'; }).join('') + '</div>'; }
@@ -294,7 +294,7 @@ function play(v) {
 let cfg, root, stack = [], note = '', noteT = 'info';
 const ok = m => (noteT = 'ok', note = m), no = m => (noteT = 'no', note = m), inf = m => (noteT = 'info', note = m);
 const wal = () => { const w = A.getStones(); return 'Số dư: ' + ST.map(x => x.n + ' ' + fmt(w[x.k] || 0)).join(' · ') + '.'; };
-const needMsg = (n, what) => 'Không đủ linh thạch ' + what + ': cần ' + fmt(n) + ', bạn có ' + fmt(A.wealth()) + ' (quy Thường). Chưa bị trừ gì.';
+const needMsg = (n, what) => 'Không đủ linh thạch ' + what + ': cần ' + fmt(n) + ', bạn có ' + fmt(A.wealth()) + ' (quy Hạ). Chưa bị trừ gì.';
 const fullMsg = what => 'Túi đã đầy (0 ô trống), không thể ' + what + '. Cất bớt đồ rồi thử lại.';
 const FEAT = {
   su_vu:['📋','Sự vụ','Nhận nhiệm vụ của ' , () => go({title:'Sự vụ', html:questHtml})],
@@ -366,7 +366,7 @@ const ACT = {
   qclaim(d) { const r = A.claimQuest(d.v); (r && r.ok === false ? no : ok)((r && r.msg) || 'Đã nhận thưởng.'); render(true); },
   vbuy(d) { const s = vbStock().list.find(x => x.id === d.v); if (!s) return;
     if (s.qty < 1) no(IT(s.id).name + ' đã bán hết trong phiên hôm nay. Làm mới vào ngày mai.'); else if (A.bagFree() < 1) no(fullMsg('mua') + ' Chưa bị trừ linh thạch.'); else if (!A.pay(s.price)) no(needMsg(s.price, 'để mua ' + IT(s.id).name));
-    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Thường). ' + wal()); } render(true); },
+    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
   alch(d) { const r = RECIPES[+d.v], o = IT(r.out);
     const miss = Object.keys(r.in).filter(id => A.count(id) < r.in[id]).map(id => (IT(id) ? IT(id).name : id) + ' (cần ' + r.in[id] + ', có ' + A.count(id) + ')');
     if (miss.length) no('Thiếu nguyên liệu: ' + miss.join(', ') + '. Chưa tiêu hao gì.'); else if (A.bagFree() < 1) no(fullMsg('luyện') + ' Chưa tiêu hao gì.'); else if (!A.pay(r.fee)) no(needMsg(r.fee, 'trả phí lò'));
@@ -397,7 +397,7 @@ function setItems(db) { // nạp từ database/city-items.json
 function toDB() { // xuất ITEMS hiện có thành format database của game
   const br = {thao:'herb', dan:'pill', khi:'artifact', phu:'talisman', khoang:'ore'}, use = {cty_hoi_khi_dan:['cell',40], cty_trung_hoi_khi_dan:['cell',150], cty_cao_hoi_khi_dan:['cell',400],
     cty_hoi_huyet_dan:['nano',25], cty_trung_hoi_huyet_dan:['nano',50], cty_cao_hoi_huyet_dan:['nano',100], cty_ngung_hon_dan:['tonic',60], cty_cao_ngung_hon_dan:['tonic',200]};
-  const db = {_note:'Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Thường, cat = thao|dan|khi|phu|khoang.', materials:[], items:[], recipes:RECIPES};
+  const db = {_note:'Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Hạ, cat = thao|dan|khi|phu|khoang.', materials:[], items:[], recipes:RECIPES};
   ITEMS.forEach(i => { const e = {id:i.id, name:i.name, rarity:i.tier, desc:i.desc, price:i.price, he:i.he, cat:i.type};
     if (use[i.id]) { e.type = use[i.id][0]; e.val = use[i.id][1]; db.items.push(e); } else { e.branch = br[i.type]; db.materials.push(e); } });
   return db; }

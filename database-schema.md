@@ -104,7 +104,7 @@ Trong game (bảng Nghề → mục "Bản vẽ chế tạo"): cần đã học 
 
 ## Marketplace NPC — không đổi schema SAVE
 
-Nguồn catalog là `database/city-items.json`: `cat` thuộc thao/dan/khi/phu/khoang, phẩm cấp 1–3; `price` là giá trị quy về Linh Thạch Thường. Không thêm bảng hàng hoặc định giá trang bị Mecha.
+Nguồn catalog là `database/city-items.json`: `cat` thuộc thao/dan/khi/phu/khoang, phẩm cấp 1–3; `price` là giá trị quy về Linh Thạch Hạ. Không thêm bảng hàng hoặc định giá trang bị Mecha.
 
 API `VG.market.setCatalog(items)` nhận `{id,name,type,tier,price,he,desc}` và trả whitelist. `quote(ST,{side,id,qty})` chỉ xem trước; `transact(ST,request)` kiểm tra lại, stage inv/petBag/items/stones rồi commit. Kết quả gồm `ok,code,msg,id,side,qty,unitPrice,total,owned,maxQty,where,balance,balanceAfter`. Truyền `expectedUnitPrice` khi xác nhận; lệch giá trả `PRICE_CHANGED`.
 

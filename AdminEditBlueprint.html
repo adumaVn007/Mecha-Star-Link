@@ -27,7 +27,7 @@ var D={v:1,blueprints:[]},cur=-1,dirty=false,LIB={equips:[],items:[],materials:[
 var QN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'];
 var BR={monster:'Tài liệu từ quái vật (tinh hạch / vật liệu yêu thú)',herb:'Linh dược / quả kì bí',pill:'Đan dược',method:'Công pháp',skill:'Skill',artifact:'Pháp khí',talisman:'Phù chú',ore:'Khoáng liệu'};
 var SLN={head:'Đầu',body:'Thân',shoulder:'Vai',arm:'Tay',glove:'Găng',leg:'Chân',boot:'Giày',weapon:'Vũ khí',backpack:'Ba lô',wing:'Cánh',pet:'Pet',drone:'Drone'};
-var STK=[['thuong','Linh thạch Thường'],['trung','Linh thạch Trung'],['cao','Linh thạch Cao'],['sieu','Linh thạch Siêu']];
+var STK=[['thuong','Linh thạch Hạ'],['trung','Linh thạch Trung'],['cao','Linh thạch Cao'],['sieu','Linh thạch Siêu']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function msg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'er'}
 function uid(p){return p+Math.random().toString(36).slice(2,7)}

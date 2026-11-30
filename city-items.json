@@ -1,5 +1,5 @@
 {
- "_note": "Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Thường, cat = thao|dan|khi|phu|khoang.",
+ "_note": "Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Hạ, cat = thao|dan|khi|phu|khoang.",
  "materials": [
   {
    "id": "cty_linh_thao",

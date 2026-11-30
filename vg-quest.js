@@ -6,7 +6,7 @@
   var VG = g.VG = g.VG || {}, Q = VG.quest = { D: { quests: [], factions: [], repLevels: [], achievements: [] }, N: [], C: null, legacy: null, res: {} };
   var ST = function () { return Q.C.ST(); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Thường', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
+  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Hạ', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
 
   function J(p) {
     return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })

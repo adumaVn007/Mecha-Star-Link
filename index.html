@@ -590,7 +590,7 @@ function jobPanel(){
    `<h5>Trang bị của nghề (${eq.length})</h5>`+(eq.map(e=>`<div class="jr ${(+e.reqLv||1)>lv?'lk':''}">${(+e.reqLv||1)>lv?'🔒 ':''}${esc(e.name)}<small>${esc(e.slot||'')}${(+e.reqLv||1)>1?' · yêu cầu cấp '+(+e.reqLv):''}</small></div>`).join('')||'<div class="jr"><small>Chưa có.</small></div>')+
    `<h5>Bản vẽ chế tạo (${bps.length})</h5>`+(bps.map(x=>bpRow(x,b,lv,learned)).join('')||`<div class="jr"><small>${BPS?'Nghề này chưa có bản vẽ.':'Không đọc được database/blueprints.json.'}</small></div>`)+
     `</div></details>`}).join('')+`<div class="note">Cấp bậc và kinh nghiệm nghề lưu trong bản save của bạn. Chế tạo cần đã học nghề (tìm NPC dạy nghề), đủ cấp nghề, linh thạch và nguyên liệu trong túi; thành công nhận EXP nghề.</div>`}
-const STN={thuong:'Thường',trung:'Trung',cao:'Cao',sieu:'Siêu'};
+const STN={thuong:'Hạ',trung:'Trung',cao:'Cao',sieu:'Siêu'};
 const bpName=id=>VG.bag.nameOf(id)||id;
 const bpHave=id=>(ST.inv&&ST.inv[id]|0)+(ST.petBag&&ST.petBag[id]|0);
 function bpMats(bp){const m={};['cores','monmats','extra'].forEach(k=>(bp[k]||[]).forEach(x=>{if(x&&x.id&&+x.q>0)m[x.id]=(m[x.id]||0)+Math.floor(+x.q)}));return m}
@@ -683,7 +683,7 @@ function mechaRow(){const E=VG.bag.eff(ST),p=ST.p;if(E.max===p.max&&E.atk===p.at
 VG.bag.setLegacy(IT);
 /* ===== Nối City UI (city-ui.js) với dữ liệu game ===== */
 const CTY=()=>{const c=ST.city=ST.city||{};return c};
-const STV=[['thuong',1],['trung',100],['cao',1e4],['sieu',1e6]];
+const STV=[['thuong',1],['trung',100],['cao',1e4]]; /* Siêu = tiền nạp: không tự trừ/đổi lẻ */
 const CTY_WEALTH=()=>STV.reduce((t,x)=>t+(ST.stones[x[0]]||0)*x[1],0);
 let CITY_DATA=null,CITY_LOAD=null;
 function loadCityItems(){
@@ -936,7 +936,7 @@ function boot(){
  const r=ST.result;
  if(r){
   if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
-   const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Thường','Trung','Cao','Siêu'][i])});
+   const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}}
   else if(r.type==='flee')say('Thoát khỏi giao tranh với '+r.name+'.');
   else if(r.type==='lose')say('Mecha bị hạ gục, hồi sinh tại điểm xuất phát.');
