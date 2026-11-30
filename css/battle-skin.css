@@ -1,0 +1,118 @@
+/* battle-skin.css — skin khung tranh (assets/ui/battle/*) cho Battle UI. Nạp SAU battle-msl.css.
+   Chỉ đổi nền/viền/vị trí chữ; không đụng logic. Khung là tranh vẽ (không phải pixel art) → tắt pixelated cho các khung.
+   Mọi số là px trong khung 640×360 (phóng bằng #game). Gỡ file này (và 2 dòng trong battle-ui.js ghi chú "skin") là về giao diện cũ. */
+:root { --BU: url(../assets/ui/battle); }
+.px, .pxbtn, .chipbar, .sk, .sk-face, .tr-item, #cmd, #turn-rail { image-rendering: auto; }
+
+/* ---------- Panel trạng thái: khung xanh (ta) / đỏ (quái) ---------- */
+#player-panel, #enemy-panel {
+  width: 176px; padding: 0 2px 1px; background: none; box-shadow: none;
+  border: 9px solid transparent; border-image: url(../assets/ui/battle/frame_teal.webp) 78 fill / 9px stretch;
+}
+#enemy-panel { border-image-source: url(../assets/ui/battle/frame_red.webp); left: 412px; }
+#player-panel { left: 6px; top: 26px; } #enemy-panel { top: 26px; }
+#player-panel .st-row:empty, #enemy-panel .st-row:empty { display: none; }
+.pnl-name { height: 12px; }
+
+/* ---------- Nút trên cùng + chip hiệp: plaque 3-slice ngang ---------- */
+.pxbtn, .chipbar {
+  background: none; box-shadow: none; text-shadow: 0 1px 1px #000;
+  border: 0 solid transparent; border-width: 0 9px; padding: 0 2px;
+  border-image: url(../assets/ui/battle/plaque_dark.webp) 0 56 fill / 0 9px stretch;
+}
+.pxbtn:hover { background: none; filter: brightness(1.25); }
+.pxbtn.on { background: none; box-shadow: none; color: #d9fff0; text-shadow: 0 1px 1px #000;
+  border-image: url(../assets/ui/battle/plaque_jade.webp) 0 66 fill / 0 9px stretch; }
+.chipbar { min-width: 84px; justify-content: center; }
+#top-hud { top: 3px; }
+
+/* ---------- Thanh LƯỢT (rail) ---------- */
+#turn-rail { background: url(../assets/ui/battle/rail.webp) 0 0 / 100% 100% no-repeat; width: 44px; right: 5px; top: 5px; height: 244px; }
+#turn-rail .rail-line, #turn-rail .rail-title { display: none; }
+.tr-item {
+  background: radial-gradient(circle, color-mix(in srgb, var(--team) 38%, #0a1118) 0 56%, transparent 58%), url(../assets/ui/battle/portrait.webp) 0 0 / 100% 100% no-repeat;
+  box-shadow: none; width: 28px; height: 28px; left: 8px; font-size: 14px;
+}
+.tr-item.mecha {
+  width: 36px; height: 36px; left: 4px; font-size: 19px; box-shadow: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--team) 38%, #0a1118) 0 54%, transparent 56%), url(../assets/ui/battle/octagon.webp) 0 0 / 100% 100% no-repeat;
+}
+.tr-item.on { box-shadow: none; filter: drop-shadow(0 0 3px #ffd34d) drop-shadow(0 0 1px #ffd34d); transform: scale(1.12); }
+.tr-badge { box-shadow: none; background: url(../assets/ui/battle/portrait.webp) 0 0 / 100% 100% no-repeat, #0a1118; right: -9px; bottom: -6px; width: 15px; height: 15px; }
+
+/* ---------- Lệnh trong lượt: khung 4 ô ---------- */
+#cmd {
+  width: 66px; height: 115px; padding: 9px 4px 9px 9px; gap: 3.5px; background: url(../assets/ui/battle/menu4.webp) 0 0 / 100% 100% no-repeat; box-shadow: none;
+  display: grid; grid-template-rows: repeat(4, 1fr); right: 6px; bottom: 6px;
+}
+.cmd-btn { height: auto; box-shadow: none; padding: 0 2px; font-size: 7.5px; gap: 1px; }
+.cmd-btn:hover:not(:disabled) { background: rgba(120, 200, 190, .22); }
+#bEnd { margin: 0; background: linear-gradient(#b8323a99, #6e1a2099); justify-content: center; color: #ffe9c8; }
+#bEnd.ready { animation: pulse 1s steps(2) infinite; }
+
+/* ---------- Bảng NL/HL, tooltip, nhật ký, popup ---------- */
+#res-panel, #skill-tip, #status-pop, #log, #pasv, #modal .box {
+  background: none; box-shadow: none;
+  border: 8px solid transparent; border-image: url(../assets/ui/battle/panel.webp) 62 fill / 8px stretch;
+}
+#res-panel { padding: 0 1px; }
+#skill-tip { padding: 0 2px; } #status-pop { padding: 0 2px; } #log { padding: 0 3px; }
+#modal .box { padding: 2px 4px; }
+#modal .box button { background: rgba(10, 20, 28, .75); box-shadow: inset 0 0 0 1px #5d6f5a; }
+#modal .box button.pri { background: linear-gradient(#b8323acc, #6e1a20cc); box-shadow: inset 0 0 0 1px #d9a21b; }
+
+/* ---------- Thẻ skill: khung theo loại (ATTACK đỏ · BUFF vàng · SUPPORT xanh) ---------- */
+.sk { width: 50px; height: 80px; }
+.sk-face { background: var(--card) 0 0 / 100% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7)); }
+.sk.t-attack { --card: url(../assets/ui/battle/card_red.webp); }
+.sk.t-buff { --card: url(../assets/ui/battle/card_gold.webp); }
+.sk.t-support { --card: url(../assets/ui/battle/card_teal.webp); }
+.sk-cb { box-shadow: none; background: none !important; text-shadow: 0 0 2px #000, 0 1px 0 #000; font-weight: 800; }
+.sk-nl { left: 3px; top: 1.5px; width: 10px; height: 10px; min-width: 0; padding: 0; font-size: 6px; line-height: 10px; text-align: center; color: #9aeaff; }
+.sk-hl { left: 14px; right: 9px; top: 3px; width: auto; height: 5px; min-width: 0; padding: 0; font-size: 4.6px; line-height: 5px; text-align: center; color: #e6c9ff; }
+.sk-ic { left: 8.5px; top: 10px; width: 33px; height: 33px; background: none; box-shadow: none; font-size: 20px; }
+.sk-ic img { width: 28px; height: 28px; }
+.sk-name { left: 6px; right: 6px; top: 47px; height: 9px; overflow: visible; justify-content: center; font: 800 5.6px/9px var(--font); color: #2b1d0e; text-shadow: none; letter-spacing: -.1px; white-space: nowrap; }
+.sk-stars { top: 57.5px; font-size: 5px; line-height: 6px; letter-spacing: 0; }
+.sk-type { left: 6px; right: 6px; top: 64px; height: 7px; background: none; font: 800 4.8px/7px var(--font); letter-spacing: .6px; text-shadow: 0 1px 0 #000; }
+.sk.locked::after { top: 28px; }
+#skill-tip { bottom: 90px; }
+.sk-name.long { font-size: 4.7px; letter-spacing: -.15px; }
+
+/* ---------- Hành Trang (vật phẩm tiêu hao): cửa sổ khung + lưới ô + cột chi tiết, giống túi Trang bị ---------- */
+#modal .box.bagbox {
+  width: 336px; padding: 0 2px 2px; gap: 0; background: none; box-shadow: none; overflow: visible;
+  border: 12px solid transparent; border-image: url(../assets/ui/battle/frame_teal.webp) 78 fill / 12px stretch;
+}
+.bagbox .bg-hd { display: flex; align-items: center; gap: 6px; height: 17px; padding: 0 2px; }
+.bagbox .bg-hd b { font-size: 10px; color: #e8c872; letter-spacing: .08em; text-shadow: 0 1px 1px #000; }
+.bagbox .bg-hd small { flex: 1; font-size: 6px; color: #8fa8a0; letter-spacing: .14em; }
+.bagbox .bg-x { width: 15px; height: 15px; padding: 0; text-align: center !important; font-size: 8px; line-height: 15px;
+  background: none; box-shadow: none; border: 6px solid transparent; border-image: url(../assets/ui/battle/plaque_dark.webp) 0 56 fill / 0 6px stretch; border-width: 0 6px; width: auto; }
+.bagbox .bg-main { display: grid; grid-template-columns: minmax(0, 1fr) 6px 118px; gap: 4px; align-items: stretch; margin-top: 3px; }
+.bagbox .bg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; align-content: start; padding: 3px 2px; }
+.bagbox .bg-slot {
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 1; padding: 0; display: grid; place-items: center;
+  background: url(../assets/ui/bag/slot.webp) 0 0 / 100% 100% no-repeat; box-shadow: none; text-align: center !important;
+}
+.bagbox .bg-slot.on::before { content: ""; position: absolute; inset: -6.5%; z-index: -1; pointer-events: none; background: url(../assets/ui/bag/slot_sel.webp) 0 0 / 100% 100% no-repeat; }
+.bagbox .bg-slot.empty { opacity: .55; }
+.bagbox .bg-slot.none .bg-ic { opacity: .35; filter: grayscale(1); }
+.bagbox .bg-slot:hover:not(.empty) { filter: brightness(1.25); }
+.bagbox .bg-ic { font-size: 17px; line-height: 1; }
+.bagbox .bg-n { position: absolute; right: 3px; bottom: 1px; font: 800 6.5px/7px var(--font); font-style: normal; color: #ffe9a8; text-shadow: 0 1px 1px #000, 0 0 2px #000; }
+.bagbox .bg-dv { background: url(../assets/ui/bag/divider.webp) 50% 0 / 100% 100% no-repeat; }
+.bagbox .bg-insp { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px 4px 4px; text-align: center; }
+.bagbox .bg-big { width: 46px; height: 46px; display: grid; place-items: center; background: url(../assets/ui/bag/slot.webp) 0 0 / 100% 100% no-repeat; }
+.bagbox .bg-big .bg-ic { font-size: 26px; }
+.bagbox h4 { font-size: 10px; color: #f1e3b8; text-shadow: 0 1px 1px #000; margin-top: 1px; }
+.bagbox p { font-size: 7.5px; line-height: 9px; color: #b8c8c2; min-height: 18px; }
+.bagbox .bg-own { font-size: 7.5px; color: #8fa8a0; } .bagbox .bg-own b { color: #ffe9a8; font-size: 9px; }
+.bagbox .bg-note { font-size: 6.5px; line-height: 8px; color: #e8a27a; min-height: 16px; }
+.bagbox .bg-use { margin-top: auto; align-self: stretch; text-align: center !important; font-size: 8.5px; font-weight: 800; letter-spacing: .12em; color: #d9fff0; height: 20px; padding: 0;
+  background: none; box-shadow: none; text-shadow: 0 1px 1px #000; border: 0 solid transparent; border-width: 0 9px; border-image: url(../assets/ui/battle/plaque_jade.webp) 0 66 fill / 0 9px stretch; }
+.bagbox .bg-use:hover:not(:disabled) { filter: brightness(1.2); }
+.bagbox .bg-use:disabled { filter: grayscale(.9) brightness(.55); cursor: default; }
+.bagbox .bg-use { margin: auto 8px 2px; }
+.bagbox .bg-x { height: 14px; min-width: 30px; line-height: 14px; margin-right: 4px; }
+.bagbox .bg-x { display: grid; place-items: center; padding: 0 0 1px; line-height: 1; font-size: 9px; height: 15px; min-width: 32px; }

@@ -102,3 +102,13 @@ Trong game (bảng Nghề → mục "Bản vẽ chế tạo"): cần đã học 
 - `equip-elements.json` (v:1): `tags{<id trang bị trong mecha-studio.json>: {el, fx[], chance, el2, ratio, dmgBonus, pen, resist{hệ:%}, statusResist, durRed}}`. Vắng mục = không hệ (Non type). Vũ khí: `el2/ratio/pen/dmgBonus/chance`; bộ phận: `resist/dmgBonus/statusResist/durRed/pen`; Pet/Drone: `el/fx/chance`. Không sửa `mecha-studio.json`; trường cũ `dmgType:"nontype"` của Pet/Drone giữ nguyên.
 - API: `VG.element.mult(att,def)`, `.audit(strong,declared)`, `.calc(base,att,def)` (nhân hệ số đúng 1 lần), `.wheelSVG({sel})`, `.checkTag(tag)`.
 
+## Marketplace NPC — không đổi schema SAVE
+
+Nguồn catalog là `database/city-items.json`: `cat` thuộc thao/dan/khi/phu/khoang, phẩm cấp 1–3; `price` là giá trị quy về Linh Thạch Thường. Không thêm bảng hàng hoặc định giá trang bị Mecha.
+
+API `VG.market.setCatalog(items)` nhận `{id,name,type,tier,price,he,desc}` và trả whitelist. `quote(ST,{side,id,qty})` chỉ xem trước; `transact(ST,request)` kiểm tra lại, stage inv/petBag/items/stones rồi commit. Kết quả gồm `ok,code,msg,id,side,qty,unitPrice,total,owned,maxQty,where,balance,balanceAfter`. Truyền `expectedUnitPrice` khi xác nhận; lệch giá trả `PRICE_CHANGED`.
+
+CityUI adapter bổ sung `loadMarket,quoteMarket,tradeMarket,marketSnapshot,marketQuestWarning`. Adapter game persist một lần sau thành công rồi refresh HUD/nhiệm vụ; `persisted:false` là chưa xác minh lưu, không phải rollback. Giao diện `VG.marketUI.mount(container,ctx)`/`destroy()` dùng chung cho game và preview.
+
+Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bán; trừ inv trước petBag. Hàng cho nhiệm vụ collect vẫn bán được kèm cảnh báo; tiến độ dựa trên lượng còn lại.
+

@@ -6,12 +6,15 @@
 <meta name="theme-color" content="#0a1117">
 <title>Mecha Star Link · Vân Giáp</title>
 <link rel="stylesheet" href="vg-char.css?v=202611285">
+<link rel="stylesheet" href="css/vn-font.css?v=1">
+<link rel="stylesheet" href="css/marketplace.css?v=202611303">
+<link rel="stylesheet" href="css/marketplace-skin.css?v=10">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
 :root{--bg:#0a1117;--p1:#263e47;--p2:#14242d;--gold:#e4c27b;--bronze:#98794b;--txt:#f3e7c9;--mut:#aab8b7;--jade:#77c5a6;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--txt);font:13px/1.35 Georgia,"Noto Serif","Times New Roman",serif;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--txt);font:13px/1.35 "VGVi",Georgia,"Noto Serif","Times New Roman",serif;user-select:none;-webkit-user-select:none}
 #map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(ellipse at 50% 20%,#304b53,#0a1117 75%)}
 .card{position:relative;background:linear-gradient(145deg,var(--p1),var(--p2));border:1px solid var(--bronze);border-radius:9px;box-shadow:0 2px 10px #000a,inset 0 0 0 1px #e4c27b22}
 .card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--gold);opacity:.7;pointer-events:none}
@@ -131,7 +134,9 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-bag.js?v=202611301"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611271"></script>
-<script src="city-ui.js?v=3"></script>
+<script src="vg-market.js?v=202611301"></script>
+<script src="vg-market-ui.js?v=202611301"></script>
+<script src="city-ui.js?v=202611301"></script>
 <script>
 (function(){
 "use strict";
@@ -168,7 +173,7 @@ let tt=0;
 function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 function say(s){ST.log.unshift(s);if(ST.log.length>40)ST.log.length=40;$('#tLog').textContent='✦ '+s}
 let saveWarn=false;
-function persist(){if(!GM.save(ST)&&!saveWarn){saveWarn=true;toast("Trình duyệt đang chặn lưu dữ liệu: hãy bấm Nhân vật → Xuất file save để giữ tiến trình.")}}
+function persist(){const saved=GM.save(ST);if(!saved&&!saveWarn){saveWarn=true;toast("Trình duyệt đang chặn lưu dữ liệu: hãy bấm Nhân vật → Xuất file save để giữ tiến trình.")}return saved}
 
 function typ(x,y){
  if(x<0||y<0||x>=zone.w||y>=zone.h)return null;
@@ -680,11 +685,48 @@ VG.bag.setLegacy(IT);
 const CTY=()=>{const c=ST.city=ST.city||{};return c};
 const STV=[['thuong',1],['trung',100],['cao',1e4],['sieu',1e6]];
 const CTY_WEALTH=()=>STV.reduce((t,x)=>t+(ST.stones[x[0]]||0)*x[1],0);
-const CITYDB=fetch('database/city-items.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j)CityUI.setItems(j);return j});
-const libMerged=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>CITYDB.then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
+let CITY_DATA=null,CITY_LOAD=null;
+function loadCityItems(){
+ if(CITY_DATA)return Promise.resolve(CITY_DATA);if(CITY_LOAD)return CITY_LOAD;
+ CITY_LOAD=fetch('database/city-items.json?t='+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+  .catch(e=>window.VG&&VG.fetchJSON?VG.fetchJSON('database/city-items.json').then(j=>{if(!j)throw e;return j}):Promise.reject(e))
+  .catch(()=>{throw Error(location.protocol==='file:'?'Không tải được danh mục Phường thị. Đang mở bằng file:// nên cần có mạng (đọc từ GitHub) hoặc chạy qua server: python -m http.server 8080 rồi mở http://127.0.0.1:8080/.':'Không tải được danh mục Phường thị (database/city-items.json). Kiểm tra server và thư mục database.')})
+  .then(j=>{if(!j||!Array.isArray(j.materials)||!Array.isArray(j.items))throw Error('Danh mục Phường thị không hợp lệ.');CityUI.setItems(j);CITY_DATA=j;return j}).finally(()=>{CITY_LOAD=null});return CITY_LOAD;
+}
+loadCityItems().catch(()=>null);
+const libMerged=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>loadCityItems().catch(()=>null).then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
 let libSet=false,LIB_CACHE=null;
 const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.line+' (Giao: '+q.giver[0]+', '+q.giver[1]+')',scope:'country',objectives:q.objectives,rewards:q.rewards,repeat:q.repeat};VG.quest.D.quests.push(d)}return d};
+let MARKET_LOAD=null,MARKET_CATALOG=null;
+function loadMarket(){
+ if(MARKET_CATALOG)return Promise.resolve({ok:true,items:MARKET_CATALOG});if(MARKET_LOAD)return MARKET_LOAD;
+ MARKET_LOAD=Promise.all([loadCityItems(),libMerged()]).then(([,lib])=>{
+  if(!lib||!VG.market||!VG.marketUI)throw Error('Chưa tải được thư viện Marketplace. Vui lòng thử lại.');
+  VG.bag.setLib(lib);LIB_CACHE=lib;libSet=true;
+  const items=VG.market.setCatalog(CityUI.items);if(!items.length)throw Error('Chưa có vật phẩm hợp lệ trong Phường thị.');
+  MARKET_CATALOG=items;return {ok:true,items};
+ }).catch(e=>({ok:false,msg:e.message||'Không tải được Marketplace.'})).finally(()=>{MARKET_LOAD=null});return MARKET_LOAD;
+}
+function marketSnapshot(){
+ VG.bag.init(ST);return {stones:Object.assign({},ST.stones),inv:Object.assign({},ST.inv),petBag:Object.assign({},ST.petBag),items:Object.assign({},ST.items),eq:Object.assign({},ST.eq),used:VG.bag.used(ST),cap:VG.bag.CAP,petUsed:Object.keys(ST.petBag).filter(k=>Number(ST.petBag[k])>0).length,petCap:VG.bag.PETCAP};
+}
+function marketQuestWarning(req){
+ if(req.side!=='sell'||!ST.q||!ST.q.st)return '';const names=[];
+ (VG.quest.D.quests||[]).forEach(d=>{const s=ST.q.st[d.id];if(!s||s.s!=='active')return;
+  if((d.objectives||[]).some(o=>o.t==='collect'&&o.target===req.id))names.push(d.name);
+ });return names.length?'Vật phẩm này đang được thu thập cho nhiệm vụ '+names.slice(0,2).join(', ')+'. Bán sẽ làm giảm số lượng dùng để hoàn thành nhiệm vụ.':'';
+}
+function tradeMarket(req){
+ if(!MARKET_CATALOG)return {ok:false,code:'NOT_READY',msg:'Danh mục đang tải. Vui lòng thử lại.'};
+ const r=VG.market.transact(ST,req);if(!r.ok)return r;
+ const saved=persist();renderHUD();VG.quest.refresh();return Object.assign({},r,{persisted:saved});
+}
 CityUI.configure({
+ loadMarket,
+ quoteMarket:req=>MARKET_CATALOG?VG.market.quote(ST,req):{ok:false,code:'NOT_READY',msg:'Danh mục đang tải.'},
+ tradeMarket,
+ marketSnapshot,
+ marketQuestWarning,
  getStones:()=>ST.stones,
  addStones:(k,n)=>{ST.stones[k]=Math.max(0,(ST.stones[k]||0)+n);persist();renderHUD()},
  wealth:CTY_WEALTH,
@@ -791,7 +833,7 @@ $('#ov').addEventListener('click',e=>{
   i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;VG.char.importSave(f).then(sv=>{GM.setSave(sv);location.reload()}).catch(e=>toast(e.message))};i.click()}
  else if(a==='reset'){if(confirm('Xóa toàn bộ tiến trình VÀ nhân vật để tạo lại từ đầu? (Nên bấm Nhân vật → Xuất file save trước.)')){GM.reset().then(()=>location.reload())}}
  else openPanel(a)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!e.defaultPrevented){if(document.querySelector('.cu-ov'))CityUI.close();else closeModal()}});
 
 const nf=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':GM.fmt(n);
 function renderHUD(){

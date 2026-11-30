@@ -6,6 +6,7 @@
 <title>Vân Giáp – Chiến đấu</title>
 <link rel="stylesheet" href="css/battle.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
+<link rel="stylesheet" href="css/battle-skin.css?v=8">
 </head>
 <body>
 
@@ -105,7 +106,7 @@
 <script src="vg-bag.js?v=202611293"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
-<script src="js/battle-ui.js?v=20261129e"></script>
+<script src="js/battle-ui.js?v=20261130a"></script>
 <script>
 const GM=VG.game;let SV,EV,PRACTICE=false;
 const $=s=>document.querySelector(s);
@@ -358,7 +359,20 @@ function autoAct(){
 const IT={cell:["Pin năng lượng","+60 năng lượng"],tonic:["Tinh dịch hồn lực","+40 hồn lực"],nano:["Gói nano","+30% HP"],shcell:["Pin lá chắn","+80 lá chắn (cần trang bị)"]};
 function modal(h){G.modal=true;$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box">${h}<button onclick="closeM()">Đóng</button></div></div>`;renderAll()}
 function closeM(){G.modal=false;$("#modal").innerHTML="";renderAll();if(G.turn&&G.auto)setTimeout(autoAct,300)}
-function bag(){modal(`<h3>Hành trang</h3>${Object.keys(IT).map(k=>`<button ${G.turn&&G.items[k]>0&&(k!=="shcell"||G.gear)?"":"disabled"} onclick="item('${k}')">${IT[k][0]} ×${G.items[k]}<div class="mut">${IT[k][1]}</div></button>`).join("")}<div class="mut">Dùng vật phẩm tốn một lượt.</div>`)}
+const IT_IC={cell:"🔋",tonic:"🧪",nano:"💊",shcell:"🛡️"};
+let BAGSEL=null;
+function bagRender(){
+ const ks=Object.keys(IT);if(!BAGSEL||!IT[BAGSEL])BAGSEL=ks.find(k=>G.items[k]>0)||ks[0];
+ const ok=k=>G.turn&&G.items[k]>0&&(k!=="shcell"||G.gear);
+ let slots="";for(let i=0;i<12;i++){const k=ks[i];
+  slots+=k?`<button class="bg-slot${k===BAGSEL?" on":""}${G.items[k]>0?"":" none"}" onclick="bagSel('${k}')"><span class="bg-ic">${IT_IC[k]||"✦"}</span><i class="bg-n">${G.items[k]}</i></button>`:`<span class="bg-slot empty"></span>`}
+ const k=BAGSEL,need=k==="shcell"&&!G.gear?"Cần trang bị lá chắn.":!G.turn?"Chưa tới lượt của bạn.":G.items[k]<1?"Đã hết vật phẩm.":"";
+ $("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box bagbox"><div class="bg-hd"><b>HÀNH TRANG</b><small>VẬT PHẨM TIÊU HAO</small><button class="bg-x" onclick="closeM()">✕</button></div>
+ <div class="bg-main"><div class="bg-grid">${slots}</div><div class="bg-dv"></div>
+ <div class="bg-insp"><div class="bg-big"><span class="bg-ic">${IT_IC[k]||"✦"}</span></div><h4>${IT[k][0]}</h4><p>${IT[k][1]}</p><div class="bg-own">Đang có <b>×${G.items[k]}</b></div><div class="bg-note">${need||"Dùng vật phẩm tốn một lượt."}</div>
+ <button class="bg-use" ${ok(k)?"":"disabled"} onclick="item('${k}')">DÙNG</button></div></div></div></div>`}
+function bagSel(k){BAGSEL=k;bagRender()}
+function bag(){G.modal=true;bagRender();renderAll()}
 function item(k){if(!G.turn||G.items[k]<1)return;G.items[k]--;
  if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")G.soul=Math.min(G.soulMax,G.soul+40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
  say(`Dùng ${IT[k][0]}.`);G.modal=false;$("#modal").innerHTML="";endAct()}

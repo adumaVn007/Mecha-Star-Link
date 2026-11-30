@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1117">
+<link rel="icon" href="data:,">
+<title>Marketplace · Phường thị — Mecha Star Link</title>
+<link rel="stylesheet" href="css/vn-font.css?v=1">
+<link rel="stylesheet" href="css/marketplace.css?v=202611303">
+<link rel="stylesheet" href="css/marketplace-skin.css?v=10">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#081219;color:#efe4c9}body{display:flex;flex-direction:column;overflow:hidden;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 20% 0,#203b3d55,transparent 55%),#081219}.preview-bar{min-height:48px;flex:none;display:flex;align-items:center;gap:14px;padding:9px max(20px,env(safe-area-inset-right)) 9px max(20px,env(safe-area-inset-left));border-bottom:1px solid #b9a16c24;color:#a5b8b5;background:#081219}.preview-brand{color:#e4c27b;font:600 13px Georgia,serif;letter-spacing:.12em;white-space:nowrap}.preview-note{flex:1;font-size:11px}.preview-bar button,.preview-bar a{color:#cbb78a;background:#14242d;border:1px solid #a68b5544;border-radius:6px;padding:6px 10px;font:11px system-ui;text-decoration:none;cursor:pointer;min-height:32px;white-space:nowrap}.preview-wrap{display:flex;flex:1;min-height:0;padding:22px 26px}.preview-stage{width:100%;max-width:1440px;min-height:0;display:flex;margin:auto;height:100%;border:1px solid #967c494f;border-radius:14px;overflow:hidden;box-shadow:0 22px 90px #0007;background:#0c171e}.mk-root{min-width:0;min-height:0;width:100%;flex:1;display:flex}#preview-status{padding:40px;color:#d9c799}.preview-dot{color:#77c5a6;margin-right:5px}@media(max-width:639px){.preview-bar{padding:8px 12px;gap:8px;flex-wrap:wrap;min-height:60px}.preview-brand{font-size:11px}.preview-note{font-size:10px;order:3;flex-basis:100%}.preview-bar button{margin-left:auto}.preview-bar a{display:none}.preview-wrap{padding:0}.preview-stage{border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<header class="preview-bar"><span class="preview-brand">MECHA STAR LINK</span><span class="preview-note"><span class="preview-dot">●</span>Bản xem tương tác · Ví thử · Không ghi save game</span><button type="button" id="city-preview">Xem trong menu Thành</button><a href="index.html">Vào game ↗</a></header>
+<div class="preview-wrap"><main class="preview-stage"><div id="market" class="mk-root"><div id="preview-status" role="status">Đang chuẩn bị Phường thị…</div></div></main></div>
+<script src="vg-core.js"></script>
+<script src="vg-bag.js"></script>
+<script src="vg-market.js?v=202611301"></script>
+<script src="vg-market-ui.js?v=202611301"></script>
+<script src="city-ui.js?v=202611301"></script>
+<script>
+(function(){
+'use strict';
+var GM=VG.game,BG=VG.bag,ST=null,loaded=null,loading=null,persistCount=0,tradeCount=0;
+var legacy={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','+40 hồn lực'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn']};
+BG.setLegacy(legacy);
+function fresh(){ST=GM.defaults({id:'market-preview',spawn:{x:1,y:1}});BG.init(ST);ST.items={cell:3,nano:2};ST.stones={thuong:12480,trung:48,cao:2,sieu:0};ST.eq={backpack:'preview_backpack',pet:'preview_pet'};ST.inv={cty_linh_thao:12,cty_hoi_huyet_dan:5,cty_hoi_khi_dan:4};ST.petBag={};persistCount=0;tradeCount=0;}
+fresh();
+function snapshot(){return {stones:Object.assign({},ST.stones),inv:Object.assign({},ST.inv),petBag:Object.assign({},ST.petBag),items:Object.assign({},ST.items),eq:Object.assign({},ST.eq),used:BG.used(ST),cap:BG.CAP,petUsed:Object.keys(ST.petBag).filter(function(k){return ST.petBag[k]>0}).length,petCap:BG.PETCAP};}
+function load(){if(loaded)return Promise.resolve({ok:true,items:loaded});if(loading)return loading;loading=fetch('database/city-items.json').then(function(r){if(!r.ok)throw Error('Không tải được danh mục ('+r.status+').');return r.json()}).then(function(db){CityUI.setItems(db);BG.setLib({materials:db.materials||[],items:db.items||[],equips:[]});loaded=VG.market.setCatalog(CityUI.items);if(!loaded.length)throw Error('Không có vật phẩm hợp lệ.');return {ok:true,items:loaded};}).catch(function(e){return {ok:false,msg:e.message};}).finally(function(){loading=null});return loading;}
+function quote(req){return VG.market.quote(ST,req);}
+function trade(req){var r=VG.market.transact(ST,req);if(r.ok){persistCount++;tradeCount++;return Object.assign({},r,{persisted:true,preview:true});}return r;}
+var ctx={cityName:'Thành Vân Giáp',load:load,quote:quote,trade:trade,getState:snapshot,questWarning:function(req){return req.side==='sell'&&req.id==='cty_linh_thao'?'Linh Thảo đang được thu thập cho nhiệm vụ thử “Dược liệu cho tiền tuyến”. Bán sẽ làm giảm số lượng dùng cho nhiệm vụ.':'';}};
+function mount(){VG.marketUI.mount(document.getElementById('market'),ctx);}
+CityUI.configure({loadMarket:load,quoteMarket:quote,tradeMarket:trade,marketSnapshot:snapshot,marketQuestWarning:ctx.questWarning,getStones:function(){return ST.stones},getBag:function(){var b=Object.assign({},ST.inv);Object.keys(ST.petBag).forEach(function(k){b[k]=(b[k]||0)+ST.petBag[k]});return b;},count:function(id){return (ST.inv[id]||0)+(ST.petBag[id]||0)},getDay:function(){return 1},onRest:function(){return 'Đây là phiên xem thử trong RAM.'},onLeave:mount});
+document.getElementById('city-preview').addEventListener('click',function(){VG.marketUI.destroy();CityUI.open({name:'Thành Vân Giáp',type:'city',features:['phuong_thi']});});
+window.__marketPreview={get ST(){return ST},get persistCount(){return persistCount},get tradeCount(){return tradeCount},ctx:ctx,load:load,snapshot:snapshot,reset:function(){fresh();mount();}};
+mount();
+})();
+</script>
+</body>
+</html>

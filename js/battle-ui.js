@@ -26,7 +26,7 @@
     playerId: 'pm',
     hideBasic: true,                                   // bài quạt CHỈ hiện skill, bỏ đánh thường
     isBasic: s => !!(s.basic || s.cat === 'basic' || !s.r),
-    fan: { flat: true, cx: 350, bottom: 353, radius: 420, spacing: 52, maxSpread: 300, w: 48, h: 68 },   // hàng bài thẳng, giữa đáy, giữ trong x≈176..524 (chừa bảng trái + nút phải); nhiều lá thì xếp chồng; flat:false = quạt cong
+    fan: { flat: true, cx: 350, bottom: 353, radius: 420, spacing: 54, maxSpread: 300, w: 50, h: 80 },   // hàng bài thẳng, giữa đáy, giữ trong x≈176..524 (chừa bảng trái + nút phải); nhiều lá thì xếp chồng; flat:false = quạt cong
     scaleMode: Q.get('scale') === 'fit' ? 'fit' : 'int',   // int: từ ×2 trở lên chỉ phóng số nguyên; fit: luôn co dãn vừa màn
     speeds: [1, 2, 3, 5],
     bgFormats: ['png', 'webp'],                        // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
@@ -346,10 +346,10 @@
       b.style.setProperty('--z', i + 1);
       b.style.setProperty('--rc', RC[clamp(s.r || 1, 0, 5)]);
       b.innerHTML = '<span class="sk-face"></span>' +
-        '<span class="sk-cb sk-nl">⚡' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">✦' + (s.hl || 0) + '</span>' +
+        '<span class="sk-cb sk-nl">' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">✦' + (s.hl || 0) + '</span>' +
         '<span class="sk-stars">' + '★'.repeat(clamp(s.r || 0, 0, 5)) + '</span>' +
         '<span class="sk-ic">' + (s.img ? '<img src="' + esc(s.img) + '" alt="">' : esc(s.ic || '✦')) + '</span>' +
-        '<span class="sk-type">' + label + '</span><span class="sk-name">' + esc(s.n) + '</span>';
+        '<span class="sk-type">' + label + '</span><span class="sk-name' + ((s.n || '').length > 10 ? ' long' : '') + '">' + esc(s.n) + '</span>';
       b._s = s; b._tc = tcls; b._label = label;
       b.addEventListener('mouseenter', () => showTip(b));
       b.addEventListener('mouseleave', hideTip);
@@ -375,7 +375,8 @@
       '<div class="cost">Tiêu hao: <span class="nl">⚡ ' + (s.nl || 0) + ' NL</span> · <span class="hl">✦ ' + (s.hl || 0) + ' HL</span></div>';
     tip.classList.remove('hidden');
     const cx = parseFloat(b.style.getPropertyValue('--x')) + CFG.fan.w / 2;       // căn giữa theo lá bài, giữ trong vùng 330..590
-    tip.style.left = clamp(Math.round(cx - 107), 84, 574 - 214) + 'px';
+    const tw = tip.offsetWidth || 214;                                          // theo bề rộng thật (CSS có thể đổi 214 → 230)
+    tip.style.left = clamp(Math.round(cx - tw / 2), 84, 574 - tw) + 'px';
   }
   function hideTip() { $('#skill-tip').classList.add('hidden'); }
 
