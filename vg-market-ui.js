@@ -12,6 +12,9 @@
     khoang: ["💎", "Khoáng Liệu"],
   };
   var RAR = ["", "Phổ thông", "Tốt", "Hiếm"];
+  var art = function (i) {
+    return i.img && /^assets\/items\/\w+\.png$/.test(i.img) ? '<img class="px" alt="" src="' + i.img + '">' : CAT[i.type][0];
+  };
   var esc = function (v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
       return {
@@ -221,7 +224,7 @@
                 "</small><i>" +
                 (x.sel === i.id ? "✓" : "") +
                 '</i></span><span class="mk-art">' +
-                CAT[i.type][0] +
+                art(i) +
                 "</span><b>" +
                 esc(i.name) +
                 '</b><span class="mk-rarity"><i></i>' +
@@ -282,7 +285,7 @@
         '</span></div><div class="mk-detail-art rarity-' +
         i.tier +
         '">' +
-        CAT[i.type][0] +
+        art(i) +
         "</div><h2>" +
         esc(i.name) +
         '</h2><p class="mk-description">' +

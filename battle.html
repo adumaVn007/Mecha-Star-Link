@@ -6,7 +6,7 @@
 <title>Vân Giáp – Chiến đấu</title>
 <link rel="stylesheet" href="css/battle.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
-<link rel="stylesheet" href="css/battle-skin.css?v=9">
+<link rel="stylesheet" href="css/battle-skin.css?v=10">
 </head>
 <body>
 
@@ -359,7 +359,7 @@ function autoAct(){
 const IT={cell:["Pin năng lượng","+60 năng lượng"],tonic:["Tinh dịch hồn lực","+40 hồn lực"],nano:["Gói nano","+30% HP"],shcell:["Pin lá chắn","+80 lá chắn (cần trang bị)"]};
 function modal(h){G.modal=true;$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box">${h}<button onclick="closeM()">Đóng</button></div></div>`;renderAll()}
 function closeM(){G.modal=false;$("#modal").innerHTML="";renderAll();if(G.turn&&G.auto)setTimeout(autoAct,300)}
-const IT_IC={cell:"🔋",tonic:"🧪",nano:"💊",shcell:"🛡️"};
+const IT_IC={cell:'<img class="px" alt="" src="assets/items/cell.png">',tonic:'<img class="px" alt="" src="assets/items/tonic.png">',nano:'<img class="px" alt="" src="assets/items/nano.png">',shcell:'<img class="px" alt="" src="assets/items/shcell.png">'};
 /* Vật phẩm tiêu hao lấy từ túi (ST.inv / ST.petBag): thuốc mua ở Phường thị, vật phẩm type cell|tonic|nano trong lib. */
 const CONS={},CT_ORD={cell:0,tonic:1,nano:2};
 function consDefs(l){

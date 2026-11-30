@@ -391,7 +391,7 @@ function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'ci
 
 function setItems(db) { // nạp từ database/city-items.json
   const toT = {herb:'thao', pill:'dan', artifact:'khi', talisman:'phu', ore:'khoang'}, L = [];
-  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(5, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || ''}); }));
+  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(5, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
   if (L.length) { ITEMS.length = 0; L.forEach(x => ITEMS.push(x)); }
   if (Array.isArray(db.recipes) && db.recipes.length) { const R = db.recipes.slice(); RECIPES.length = 0; R.forEach(x => RECIPES.push(x)); } }
 function toDB() { // xuất ITEMS hiện có thành format database của game

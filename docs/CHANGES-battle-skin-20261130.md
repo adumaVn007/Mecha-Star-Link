@@ -34,3 +34,8 @@ Khung là tranh vẽ nên các phần tử skin đặt `image-rendering:auto` (k
 - **Sửa lỗi chữ hoa/thường**: code tìm `battle_NN` (chữ thường) nhưng file cũ là `Battle_NN.png` (chữ hoa). Windows bỏ qua phân biệt hoa/thường nên chạy được, còn GitHub Pages thì 404 và rơi về `forest.png`. File mới đặt tên chữ thường nên chạy cả hai nơi.
 - `CFG.bgFormats` đổi thành `['webp', 'png']` (thử webp trước). Thêm nền mới: đặt `battle_06.webp` rồi tăng `randomBg.to` trong `js/battle-ui.js`.
 - Ảnh gốc PNG vẫn còn trong lịch sử git (commit 8f53551) nếu cần lấy lại.
+
+## Cập nhật: icon pixel 16×16 cho vật phẩm tiêu hao
+- Thêm `assets/items/{cell,tonic,nano,shcell}.png` (Pin năng lượng / Tinh dịch hồn lực / Gói nano / Pin lá chắn), render `image-rendering: pixelated`.
+- Dùng ở: Hành Trang trong trận (`battle.html` IT_IC), Trang bị & Túi đồ (`vg-bag.js` ITIMG), Phường thị (`city-ui.js` gán `img` cho món có `type` cell/tonic/nano/shcell, `vg-market-ui.js` hàm `art()`).
+- Món không có icon riêng vẫn dùng emoji cũ. Muốn đổi icon: thay file PNG cùng tên.

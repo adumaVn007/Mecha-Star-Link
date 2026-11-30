@@ -334,3 +334,7 @@
 .mk-root .mk-results-heading { min-height: 32px; }
 .mk-root .mk-grid { padding: 8px 12px 14px 10px; gap: 12px; }
 .mk-root .mk-browse { padding-top: 6px; }
+
+/* icon vật phẩm pixel 16x16 */
+.mk-root img.px{image-rendering:pixelated;width:2em;height:2em;object-fit:contain;display:inline-block;vertical-align:middle}
+.mk-root .mk-detail-art img.px{width:3.2em;height:3.2em}

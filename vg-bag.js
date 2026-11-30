@@ -22,6 +22,7 @@
 
   var RN = ['', 'Phổ thông', 'Tốt', 'Hiếm', 'Sử thi', 'Truyền thuyết'];
   var RC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d9a21b'];
+  var ITIMG = { cell: 'assets/items/cell.png', tonic: 'assets/items/tonic.png', nano: 'assets/items/nano.png', shcell: 'assets/items/shcell.png' };
   var KIC = {
     cell: '🔋', tonic: '💧', nano: '🧪', shcell: '🔰',
     monster: '🦴', herb: '🌿', pill: '💊', artifact: '⚔️',
@@ -621,6 +622,7 @@
     '#vgb .sl.orph{box-shadow:inset 0 0 0 1.5px #d65545;background:#261315}' +
     '#vgb .sl-th{width:32px;height:32px;border-radius:2px;border:1px solid #2a7088aa;background:#06121a;display:grid;place-items:center;font-size:15px;flex:none;overflow:hidden}' +
     '#vgb .sl-th img{width:90%;height:90%;object-fit:contain}' +
+    '#vgb img.px{image-rendering:pixelated}' +
     '#vgb .sl-th .gly{width:78%;height:78%;fill:none;stroke:#59d8ee;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #3fe3f788)}' +
     '#vgb .sl.lk .sl-th .gly{stroke:#4b6272;filter:none}' +
     '#vgb .sl-tx{min-width:0;flex:1;line-height:1.18}' +
@@ -992,7 +994,9 @@
     var src = isImgSrc(d.img) ? d.img : (isImgSrc(d.layerImg) ? d.layerImg : '');
     if (src) return '<img alt="" draggable="false" src="' + esc(src) + '">';
     if (it.k === 'e') return SLM[d.slot] ? SLM[d.slot][2] : '⚙';
-    return KIC[it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch)] || '📦';
+    var kk = it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch);
+    if (ITIMG[kk]) return '<img class="px" alt="" draggable="false" src="' + ITIMG[kk] + '">';
+    return KIC[kk] || '📦';
   }
 
   function selItem(ST) {
