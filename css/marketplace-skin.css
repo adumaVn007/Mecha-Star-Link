@@ -1,0 +1,340 @@
+/* Phường thị — skin khung UI (assets/ui/market/*). Nạp SAU css/marketplace.css.
+   Không đổi layout/logic: chỉ thay nền/viền bằng khung ảnh. Gỡ file này là về giao diện cũ. */
+.mk-root {
+  --mkU: url(../assets/ui/market);
+}
+
+/* ---------- Thẻ vật phẩm theo phẩm cấp (item_ui.png) ---------- */
+.mk-root .mk-product {
+  --card: url(../assets/ui/market/item_1.webp);
+  border: 20px solid transparent;
+  border-image: var(--card) 92 fill / 20px stretch;
+  border-radius: 0;
+  background: none;
+  padding: 0 4px 0;
+  min-height: 214px;
+  isolation: isolate;
+  transition: filter 0.15s, transform 0.15s;
+}
+.mk-root .mk-product.rarity-1 { --card: url(../assets/ui/market/item_1.webp); }
+.mk-root .mk-product.rarity-2 { --card: url(../assets/ui/market/item_2.webp); }
+.mk-root .mk-product.rarity-3 { --card: url(../assets/ui/market/item_3.webp); }
+.mk-root .mk-product.rarity-4 { --card: url(../assets/ui/market/item_4.webp); }
+.mk-root .mk-product.rarity-5 { --card: url(../assets/ui/market/item_5.webp); }
+.mk-root .mk-product:hover {
+  background: none;
+  border-color: transparent;
+  filter: brightness(1.14) saturate(1.1);
+}
+.mk-root .mk-product.is-selected {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  border-image-source: var(--card);
+}
+/* Chọn: khung phát sáng cyan phủ lên (item_sel) */
+.mk-root .mk-product.is-selected::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  z-index: -1;
+  pointer-events: none;
+  background: url(../assets/ui/market/item_sel.webp) 0 0 / 100% 100% no-repeat;
+}
+.mk-root .mk-product .mk-art {
+  width: 56px;
+  height: 52px;
+  font-size: 32px;
+  margin: 4px 0 4px;
+}
+.mk-root .mk-product > b { margin-top: 0; }
+.mk-root .mk-grid { gap: 16px; padding: 14px 16px 18px 14px; }
+
+/* ---------- Cột trái (danh mục) & phải (chi tiết): khung panel ---------- */
+@media (min-width: 900px) {
+  .mk-root .mk-nav {
+    border: 20px solid transparent;
+    border-image: url(../assets/ui/market/panel_l.webp) 70 fill / 20px stretch;
+    padding: 4px 2px 8px;
+    background: none;
+  }
+  .mk-root .mk-inspector {
+    border: 20px solid transparent;
+    border-image: url(../assets/ui/market/panel_r.webp) 70 fill / 20px stretch;
+    padding: 2px 8px 8px;
+    background: none;
+  }
+  .mk-root .mk-workspace { gap: 4px; padding: 4px 4px 0; }
+  .mk-root .mk-browse { padding: 0 4px; }
+}
+.mk-root .mk-policy { border-top: 0; position: relative; }
+.mk-root .mk-policy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: url(../assets/ui/market/strip_h1.webp) center / 100% 100% no-repeat;
+}
+.mk-root .mk-facts,
+.mk-root .mk-total { border-image: none; }
+
+/* Danh mục đang chọn / hover */
+.mk-root .mk-cat.is-on {
+  border: 14px solid transparent;
+  border-image: url(../assets/ui/market/sbtn_dark.webp) 30 fill / 14px stretch;
+  background: none;
+  padding: 0 2px;
+  min-height: 46px;
+}
+.mk-root .mk-cat:hover { background: #2f5a4a30; }
+
+/* ---------- Gọn chiều cao (khung viền ăn chỗ) ---------- */
+.mk-root {
+  --lt-thuong: none;
+  --lt-trung: hue-rotate(-160deg) saturate(1.5) brightness(1.05);
+  --lt-cao: hue-rotate(172deg) saturate(2.2) brightness(.9);
+  --lt-sieu: hue-rotate(60deg) saturate(1.6);
+}
+.mk-root .mk-masthead { padding: 8px 22px; gap: 14px; }
+.mk-root .mk-emblem { width: 40px; height: 42px; font-size: 22px; }
+.mk-root .mk-subtitle { display: none; }
+.mk-root .mk-identity { gap: 12px; }
+.mk-root .mk-identity h1 { font-size: 24px; line-height: 1.1; }
+.mk-root .mk-overline { font-size: 8px; margin: 0; }
+.mk-root .mk-wallet-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+/* Ví: 1 hàng, icon linh thạch của HUD (đổi màu theo bậc), không nhãn chữ */
+.mk-root .mk-wallet { padding: 0; border-width: 7px; border-image-width: 7px; align-items: center; }
+.mk-root .mk-coin { padding: 1px 10px; min-width: 0; gap: 6px; border-right: 0; }
+.mk-root .mk-coin i {
+  flex: none;
+  display: block;
+  height: 22px;
+  aspect-ratio: 26 / 42;
+  font-size: 0;
+  color: transparent;
+  background: url(../assets/ui/hud/linhthach_spin.webp) 0 0 / 600% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: var(--lt, none) drop-shadow(0 0 3px var(--ltg, #0000));
+}
+.mk-root .mk-coin.coin-0 { --lt: var(--lt-thuong); --ltg: #5fd4e866; }
+.mk-root .mk-coin.coin-1 { --lt: var(--lt-trung); --ltg: #ff9a3c66; }
+.mk-root .mk-coin.coin-2 { --lt: var(--lt-cao); --ltg: #ff4a3a66; }
+.mk-root .mk-coin.coin-3 { --lt: var(--lt-sieu); --ltg: #b46cff66; }
+.mk-root .mk-coin b { font-size: 14px; line-height: 1.1; color: #e8d6a0; }
+.mk-root .mk-coin small { display: none; }
+.mk-root .mk-capacity { padding: 0; font-size: 10px; white-space: nowrap; }
+.mk-root .mk-controls { padding: 6px 22px; }
+.mk-root .mk-control-bottom { margin-top: 4px; }
+.mk-root .mk-card-bottom { padding: 6px 4px 8px; margin-top: 6px; }
+.mk-root .mk-product { padding: 0 6px; }
+.mk-root .mk-product-top { padding: 0 2px; }
+
+/* Bộ lọc gọn: từ 640px trở lên gom Mua/Bán + tìm kiếm + lọc vào 1 hàng */
+@media (min-width: 640px) {
+  .mk-root .mk-controls { display: flex; align-items: center; gap: 10px; }
+  .mk-root .mk-control-top { flex: 1; min-width: 0; gap: 10px; }
+  .mk-root .mk-search { max-width: none; }
+  .mk-root .mk-control-bottom { margin: 0; gap: 8px; flex: none; }
+  .mk-root .mk-control-bottom label:not(.mk-afford) { font-size: 0; gap: 0; }
+  .mk-root .mk-afford { font-size: 10px; white-space: nowrap; }
+  .mk-root select { max-width: 160px; min-width: 128px; }
+}
+
+/* ---------- Mua / Bán ---------- */
+.mk-root .mk-side-tabs {
+  border: 0;
+  border-radius: 0;
+  padding: 4px 10px;
+  gap: 4px;
+  background: url(../assets/ui/market/tabbar.webp) 0 0 / 100% 100% no-repeat;
+}
+.mk-root .mk-side-tabs button { border-radius: 0; background: none; min-height: 28px; padding: 0 14px; font-size: 11px; }
+.mk-root .mk-side-tabs .is-on {
+  background: none;
+  box-shadow: none;
+  color: #12281f;
+  font-weight: 700;
+  border: 8px solid transparent;
+  border-image: url(../assets/ui/market/btn_jade.webp) 44 fill / 8px stretch;
+  padding: 0 8px;
+  min-height: 28px;
+}
+
+/* ---------- Ví, ô tìm kiếm, lọc ---------- */
+.mk-root .mk-wallet {
+  border: 7px solid transparent;
+  border-image: url(../assets/ui/market/sbtn_dark.webp) 30 fill / 7px stretch;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+.mk-root .mk-search,
+.mk-root select {
+  border: 6px solid transparent;
+  border-image: url(../assets/ui/market/sbtn_dark.webp) 30 fill / 6px stretch;
+  border-radius: 0;
+  background: none;
+  min-height: 30px;
+}
+.mk-root .mk-search input { background: none; }
+.mk-root select { background-color: transparent; padding: 0 8px; font-size: 11px; }
+.mk-root select option { background: #0f1f26; color: #e8e8db; }
+
+/* Biểu tượng cửa hàng / ô vật phẩm chi tiết */
+.mk-root .mk-emblem {
+  border: 0;
+  border-radius: 0;
+  background: url(../assets/ui/market/sq_cyan.webp) 0 0 / 100% 100% no-repeat;
+}
+.mk-root .mk-detail-art {
+  width: 132px;
+  height: 132px;
+  margin: 8px auto 14px;
+  background: url(../assets/ui/market/sq_dark.webp) 0 0 / 100% 100% no-repeat;
+  filter: none;
+  font-size: 54px;
+}
+.mk-root .mk-detail-art.rarity-2 { background-image: url(../assets/ui/market/sq_cyan.webp); }
+.mk-root .mk-detail-art.rarity-3 { background-image: url(../assets/ui/market/sq_purple.webp); }
+
+/* Tiêu đề danh sách: bảng hiệu trang trí */
+.mk-root .mk-results-heading {
+  position: relative;
+  justify-content: center;
+  min-height: 40px;
+  background: url(../assets/ui/market/title.webp) center / auto 100% no-repeat;
+}
+.mk-root .mk-results-heading h2 { font-size: 13px; letter-spacing: 0.04em; }
+.mk-root .mk-count { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Nút chính / phụ ---------- */
+.mk-root .mk-primary {
+  border: 15px solid transparent;
+  border-image: url(../assets/ui/market/sbtn_gold.webp) 30 fill / 15px stretch;
+  border-radius: 0;
+  background: none;
+  min-height: 52px;
+  padding: 0 10px;
+  color: #21190b !important;
+}
+.mk-root .mk-secondary {
+  border: 15px solid transparent;
+  border-image: url(../assets/ui/market/sbtn_dark.webp) 30 fill / 15px stretch;
+  border-radius: 0;
+  background: none;
+  min-height: 48px;
+  padding: 0 10px;
+  margin-top: 8px;
+  color: #d8d2b5 !important;
+}
+.mk-root .mk-primary:disabled,
+.mk-root .mk-secondary:disabled { filter: grayscale(0.8) brightness(0.7); }
+
+/* ---------- Màn hình nhỏ ---------- */
+@media (max-width: 899px) {
+  .mk-root .mk-product { min-height: 196px; }
+  .mk-root .mk-grid { gap: 12px; padding: 12px 12px 16px; }
+  .mk-root .mk-results-heading { min-height: 38px; }
+}
+@media (max-width: 639px) {
+  .mk-root .mk-product { border-width: 16px; border-image-width: 16px; min-height: 180px; }
+  .mk-root .mk-product.is-selected::before { inset: -20px; }
+  .mk-root .mk-product .mk-art { width: 46px; height: 42px; font-size: 27px; }
+  .mk-root .mk-detail-art { width: 108px; height: 108px; font-size: 44px; }
+  .mk-root .mk-side-tabs { padding: 5px 8px; }
+}
+
+/* ---------- Điện thoại xoay ngang (game khóa ngang): gom gọn để còn chỗ cho danh sách ----------
+   Chiều cao còn lại cho danh sách = màn hình - 34 (header, có ví nằm chung hàng) - 36 (lọc) - 32 (loại). */
+@media (max-height: 600px) and (min-width: 560px) {
+  .cu-ov .cu-box.cu-market { position: relative; width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .cu-ov .cu-market > .cu-hd { min-height: 34px; padding: 2px 10px; }
+  .cu-ov .cu-market > .cu-hd h2 { font-size: 13px; }
+  .cu-ov .cu-market .cu-x, .cu-ov .cu-market .cu-back { width: 28px; height: 28px; min-width: 28px; min-height: 28px; font-size: 13px; }
+
+  /* Ví nổi lên hàng tiêu đề (bỏ hẳn hàng "Marketplace") */
+  .mk-root .mk-masthead {
+    position: absolute; top: 0; right: 46px; height: 34px; z-index: 3;
+    padding: 0; margin: 0; border: 0; background: none; box-shadow: none;
+    display: flex; align-items: center;
+  }
+  .mk-root .mk-identity, .mk-root .mk-emblem, .mk-root .mk-overline, .mk-root .mk-subtitle { display: none; }
+  .mk-root .mk-wallet-area { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .mk-root .mk-wallet { padding: 0; border-width: 6px; border-image-width: 6px; }
+  .mk-root .mk-coin { padding: 0 6px; min-width: 0; gap: 3px; }
+  .mk-root .mk-coin b { font-size: 12px; }
+  .mk-root .mk-coin small { display: none; }
+  .mk-root .mk-capacity { padding: 0; font-size: 9px; white-space: nowrap; }
+
+  .mk-root .mk-controls { display: flex; align-items: center; gap: 8px; padding: 3px 12px; }
+  .mk-root .mk-control-top { flex: 1; min-width: 0; gap: 8px; }
+  .mk-root .mk-control-bottom { margin: 0; gap: 8px; flex: none; }
+  .mk-root .mk-afford { display: none; }
+  .mk-root .mk-control-bottom label:not(.mk-afford) { font-size: 0; gap: 0; }
+  .mk-root .mk-side-tabs { padding: 3px 8px; }
+  .mk-root .mk-side-tabs button { box-sizing: border-box; height: 26px; min-height: 0; padding: 0 10px; font-size: 11px; }
+  .mk-root .mk-side-tabs .is-on { box-sizing: border-box; height: 26px; min-height: 0; border-width: 7px; border-image-width: 7px; padding: 0 4px; }
+  .mk-root .mk-search { box-sizing: border-box; height: 32px; min-height: 0; padding: 0 6px; border-width: 6px; border-image-width: 6px; }
+  .mk-root select { box-sizing: border-box; height: 32px; min-height: 0; border-width: 6px; border-image-width: 6px; font-size: 10px; max-width: 128px; min-width: 96px; }
+
+  .mk-root .mk-mobile-categories { padding: 2px 12px; gap: 5px; }
+  .mk-root .mk-mobile-categories .mk-cat { box-sizing: border-box; height: 28px; min-height: 0; padding: 1px 8px; font-size: 10px !important; }
+  .mk-root .mk-mobile-categories .mk-cat.is-on { box-sizing: border-box; height: 32px; min-height: 0; border-width: 9px; border-image-width: 9px; padding: 0 1px; }
+
+  .mk-root .mk-results-heading { display: none; }
+  .mk-root .mk-footer { display: none; }
+  .mk-root .mk-nav { display: none; }
+  .mk-root .mk-mobile-categories { display: flex; flex: none; overflow: auto; scrollbar-width: none; border-bottom: 1px solid var(--mk-line); }
+  .mk-root .mk-mobile-categories .mk-cat { flex: none; }
+  .mk-root .mk-mobile-categories .mk-cat small { display: none; }
+  .mk-root .mk-browse { padding: 2px 0 0; }
+  .mk-root .mk-workspace { grid-template-columns: minmax(0, 1fr) 196px; gap: 0; padding: 0; }
+  .mk-root .mk-inspector { border: 0; border-left: 1px solid var(--mk-line); border-image: none; background: #0b181e7a; }
+  .mk-root .mk-grid { gap: 8px; padding: 8px 10px 10px; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
+  .mk-root .mk-product { border-width: 14px; border-image-width: 14px; min-height: 126px; padding: 0 2px; }
+  .mk-root .mk-product-top { display: none; }
+  .mk-root .mk-product .mk-art { width: 36px; height: 32px; font-size: 23px; margin: 0; }
+  .mk-root .mk-product > b { font-size: 11px; line-height: 1.15; }
+  .mk-root .mk-card-bottom { padding: 2px; margin-top: 2px; gap: 2px; flex-wrap: nowrap; }
+  .mk-root .mk-card-bottom strong { font-size: 11px; }
+  .mk-root .mk-card-bottom small { display: none; }
+  .mk-root .mk-product.is-selected::before { inset: -17px; }
+  .mk-root .mk-inspector { padding: 6px 10px; }
+  .mk-root .mk-detail-art { width: 64px; height: 64px; font-size: 30px; margin: 2px auto 4px; }
+  .mk-root .mk-inspector h2 { font-size: 16px; }
+}
+/* Màn rất thấp (thanh trình duyệt điện thoại chiếm chỗ): bỏ chữ ở tab loại, giữ biểu tượng; ví gọn hơn */
+@media (max-height: 360px) and (min-width: 560px) {
+  .mk-root .mk-mobile-categories .mk-cat { font-size: 0 !important; gap: 0; padding: 1px 12px; }
+  .mk-root .mk-product { min-height: 118px; }
+  .mk-root .mk-capacity { display: none; }
+}
+@media (max-height: 600px) and (min-width: 560px) and (max-width: 639px) {
+  .mk-root .mk-control-top { flex-direction: row; align-items: center; }
+  .mk-root .mk-side-tabs { width: auto; flex: none; }
+  .mk-root .mk-side-tabs button { flex: none; }
+  .mk-root .mk-search { width: auto; flex: 1; min-width: 0; max-width: none; }
+  .mk-root .mk-control-bottom { flex-wrap: nowrap; margin: 0; }
+  .mk-root .mk-wallet { padding: 0; border-radius: 0; }
+  .mk-root .mk-coin { flex: none; padding: 0 4px; gap: 2px; }
+  .mk-root .mk-coin b { font-size: 11px; }
+  .mk-root .mk-coin i { display: none; }
+  .mk-root .mk-controls { padding: 3px 8px; }
+  .mk-root select { padding-right: 14px; max-width: 92px; min-width: 70px; }
+}
+@media (max-height: 600px) and (min-width: 560px) and (max-width: 760px) {
+  .mk-root .mk-capacity { display: none; }
+  .mk-root select { max-width: 104px; min-width: 84px; }
+}
+
+/* Chốt gọn: ô icon chi tiết, tiêu đề danh sách, lưới */
+.mk-root .mk-detail-art { width: 92px; height: 92px; font-size: 40px; margin: 4px auto 8px; }
+.mk-root .mk-results-heading { min-height: 32px; }
+.mk-root .mk-grid { padding: 8px 12px 14px 10px; gap: 12px; }
+.mk-root .mk-browse { padding-top: 6px; }
+
+/* icon vật phẩm pixel 16x16 */
+.mk-root img.px{image-rendering:pixelated;width:2em;height:2em;object-fit:contain;display:inline-block;vertical-align:middle}
+.mk-root .mk-detail-art img.px{width:3.2em;height:3.2em}

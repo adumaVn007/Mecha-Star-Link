@@ -1,10 +1,10 @@
 /* city-ui.js — Giao diện Thành/Làng: Sự vụ, Phường thị, Đấu giá, Vạn Bảo, Sòng bạc, Thư viện
  * Dùng: <script src="city-ui.js"></script>  →  CityUI.open({name:'Hàn Phong Trì', type:'city'})
  * Nối vào game thật: CityUI.configure({ ...ghi đè các hàm của adapter }) (xem cuối file)
- * Đơn vị tiền: quy đổi về "Thường". 1 Trung=100 Thường, 1 Cao=100 Trung, 1 Siêu=100 Cao. */
+ * Đơn vị tiền: quy đổi về "Hạ". 1 Trung=100 Hạ, 1 Cao=100 Trung, 1 Siêu=100 Cao. */
 (function (global) {
 'use strict';
-const ST = [{k:'thuong',n:'Thường',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
+const ST = [{k:'thuong',n:'Hạ',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
 const TIER = ['', 'Phàm phẩm', 'Hạ phẩm', 'Trung phẩm', 'Thượng phẩm', 'Cực phẩm'];
 const TCOL = ['', '#9aa', '#7bc47f', '#5aa9e6', '#b583e8', '#f0b24a'];
 const TYPE = {thao:'Linh Thảo', dan:'Đan Dược', khi:'Pháp Khí', phu:'Phù Chú', khoang:'Khoáng Liệu'};
@@ -21,7 +21,7 @@ function rng(seed) { let h = 1779033703 ^ String(seed).length; const s = String(
 
 /* ===== DATABASE VẬT PHẨM (thêm/sửa tại đây hoặc CityUI.items.push) ===== */
 const ITEMS = [
- // [id, tên, loại, phẩm(1-5), giá trị (Thường), hệ, mô tả]
+ // [id, tên, loại, phẩm(1-5), giá trị (Hạ), hệ, mô tả]
  ['linh_thao','Linh Thảo','thao',1,40,'Mộc','Cỏ linh khí phổ thông, nguyên liệu căn bản.'],
  ['huyet_tam_thao','Huyết Tâm Thảo','thao',1,90,'Hỏa','Lá đỏ như máu, dùng luyện đan hồi huyết.'],
  ['minh_dang_thao','Minh Đăng Thảo','thao',1,142,'Ám · Mộc','Cỏ mọc trên nấm mộ, đêm đến ngọn cỏ sáng lân xanh như đèn.'],
@@ -167,7 +167,7 @@ function auBid(amt) {
   if (amt < minBid(l)) return no('Giá ' + fmt(amt) + ' thấp hơn mức tối thiểu ' + fmt(minBid(l)) + ' (giá hiện tại + 1 nấc). Ra giá không hợp lệ.');
   if (A.wealth() < amt) return no(needMsg(amt, 'để ra giá'));
   l.cur = amt; l.leader = 'player';
-  if (!npcCounter(l)) { closeLot(l, true); ok('Chốt! Bạn đấu giá thành công ' + l.item.name + ' với ' + fmt(l.cur) + '. Đã trừ ' + fmt(l.cur) + ' linh thạch (quy Thường), vật phẩm đã vào túi. ' + wal()); }
+  if (!npcCounter(l)) { closeLot(l, true); ok('Chốt! Bạn đấu giá thành công ' + l.item.name + ' với ' + fmt(l.cur) + '. Đã trừ ' + fmt(l.cur) + ' linh thạch (quy Hạ), vật phẩm đã vào túi. ' + wal()); }
   else { inf(l.leader.npc.name + ' ra giá ' + fmt(l.cur) + ', vượt giá của bạn. Linh thạch chỉ bị trừ khi bạn chốt thắng lô.'); AU.input = minBid(l); } }
 function auPass() { const l = AU.lots[AU.idx]; npcChain(l); closeLot(l, false);
   inf((l.result.who ? l.result.who + ' đấu được ' + l.item.name + ' với ' + fmt(l.result.price) + '.' : 'Lô ' + l.item.name + ' không ai ra giá.') + ' Bạn bỏ qua lô này, không mất linh thạch.'); }
@@ -179,7 +179,7 @@ function auConsign(id) {
   AU.consign--; A.removeItem(id);
   if (!mx.length || mx[0] < start) { A.addItem(id); return inf('Không ai ra giá ' + it.name + '. Vật phẩm đã trả lại túi, đã mất 1 lượt gửi bán, không thu phí.'); }
   const price = Math.min(mx[0], Math.max(start, (mx[1] || 0) + step)), net = Math.round(price * .95);
-  A.earn(net); ok('Đã bán ' + it.name + ' giá ' + fmt(price) + '. Phí 5% (' + fmt(price - net) + '), bạn nhận ' + fmt(net) + ' linh thạch Thường. ' + wal()); }
+  A.earn(net); ok('Đã bán ' + it.name + ' giá ' + fmt(price) + '. Phí 5% (' + fmt(price - net) + '), bạn nhận ' + fmt(net) + ' linh thạch Hạ. ' + wal()); }
 
 function auHtml() {
   const S = auSession(), l = S.lots[S.idx];
@@ -215,7 +215,7 @@ function questsFor(city) {
     {id:'cty:' + city + ':2', city, giver:gs[2], name:'Thám thính các thành lân cận', line:'Ta cần người đi xem tình hình các thành trì khác. Ghé thăm hai nơi rồi về báo.',
       objectives:[{t:'visit', n:2}], rewards:{xp:60, stones:{thuong:400}, items:[{id:'cty_hac_vu_phu_but', q:1}]}, repeat:{days:5}}
   ]; }
-const rewardTxt = w => [w.xp ? '+' + w.xp + ' KN' : '', w.stones && w.stones.thuong ? fmt(w.stones.thuong) + ' Thường' : ''].concat((w.items || []).map(i => (IT(i.id) ? IT(i.id).name : i.id) + ' ×' + (i.q || 1))).filter(Boolean).join(', ');
+const rewardTxt = w => [w.xp ? '+' + w.xp + ' KN' : '', w.stones && w.stones.thuong ? fmt(w.stones.thuong) + ' Hạ' : ''].concat((w.items || []).map(i => (IT(i.id) ? IT(i.id).name : i.id) + ' ×' + (i.q || 1))).filter(Boolean).join(', ');
 const objTxt = o => o.t === 'kill' ? 'Tiêu diệt ' + o.n + ' dị thú bất kỳ' : o.t === 'collect' ? 'Thu thập ' + o.n + ' ' + (IT(o.target) ? IT(o.target).name : o.target) : 'Ghé thăm ' + o.n + ' thành trì';
 function questHtml() {
   return questsFor(cfg.name).map(q => { const st = A.questState ? A.questState(q) : (A.hasQuest(q.id) ? 'active' : 'avail');
@@ -230,21 +230,18 @@ function whyQ(q, st) {
   if (st === 'claimed') return q.repeat && q.repeat.days ? 'Đã hoàn thành. Nhiệm vụ lặp lại, có thể nhận lại sau ' + q.repeat.days + ' ngày kể từ lần nhận thưởng.' : 'Đã hoàn thành, không thể nhận lại.';
   return 'Chưa đủ điều kiện mở nhiệm vụ này (cấp bậc hoặc nhiệm vụ tiền đề).'; }
 
-/* ===== PHƯỜNG THỊ ===== */
-let PT = 'buy';
-function ptHtml() {
-  const tabs = '<div class="cu-two"><button class="cu-b' + (PT === 'buy' ? '' : ' alt') + '" data-a="pt" data-v="buy">Mua</button><button class="cu-b' + (PT === 'sell' ? '' : ' alt') + '" data-a="pt" data-v="sell">Bán</button></div>';
-  if (PT === 'buy') return tabs + '<div class="cu-list">' + ITEMS.filter(i => i.tier <= 3).map(i => { const p = Math.round(i.price * 1.2);
-    return row(i, fmt(p) + ' Thường', '<button class="cu-sm" data-a="buy" data-v="' + i.id + '|' + p + '|1">Mua</button><button class="cu-sm" data-a="buy" data-v="' + i.id + '|' + p + '|5">×5</button>'); }).join('') + '</div>';
-  const own = Object.keys(A.getBag()).map(IT).filter(i => i && i.tier <= 3);
-  return tabs + '<div class="cu-list">' + (own.map(i => { const p = Math.round(i.price * .5);
-    return row(i, '×' + A.count(i.id) + ' · ' + fmt(p) + ' Thường/cái', '<button class="cu-sm" data-a="sell" data-v="' + i.id + '|' + p + '|1">Bán</button><button class="cu-sm" data-a="sell" data-v="' + i.id + '|' + p + '|all">Hết</button>'); }).join('') || '<p class="cu-m">Không có vật phẩm phù hợp để bán (chỉ nhận phẩm cấp Phàm → Trung).</p>') + '</div>'; }
+/* ===== MARKETPLACE / PHƯỜNG THỊ ===== */
+function marketHtml(){return '<div class="mk-root" aria-label="Marketplace Phường thị"></div>';}
+function marketContext(){return {
+ cityName:cfg.name,
+ load:()=>typeof A.loadMarket==='function'?A.loadMarket():Promise.resolve({ok:false,msg:'Marketplace chưa được nối dữ liệu game.'}),
+ quote:req=>typeof A.quoteMarket==='function'?A.quoteMarket(req):{ok:false,msg:'Marketplace chưa sẵn sàng.'},
+ trade:req=>typeof A.tradeMarket==='function'?A.tradeMarket(req):{ok:false,msg:'Marketplace chưa sẵn sàng.'},
+ getState:()=>typeof A.marketSnapshot==='function'?A.marketSnapshot():{stones:A.getStones(),inv:A.getBag(),petBag:{},items:{},eq:{},used:0,cap:200,petUsed:0,petCap:20},
+ questWarning:req=>typeof A.marketQuestWarning==='function'?A.marketQuestWarning(req):''
+};}
+function unmountMarket(){if(global.VG&&global.VG.marketUI)global.VG.marketUI.destroy();}
 const row = (i, sub, btns) => '<div class="cu-r"><div><b style="color:' + TCOL[i.tier] + '">' + ICON[i.type] + ' ' + esc(i.name) + '</b><div class="cu-s">' + sub + '</div></div><span>' + btns + '</span></div>';
-function buy(id, p, q) { const it = IT(id); q = +q; const t = p * q;
-  if (A.bagFree() < q) return no(fullMsg('mua ×' + q) + ' (cần ' + q + ' ô trống, còn ' + Math.max(0, A.bagFree()) + '). Chưa bị trừ linh thạch.');
-  if (!A.pay(t)) return no(needMsg(t, 'để mua ' + it.name + ' ×' + q));
-  A.addItem(id, q); ok('Đã mua ' + it.name + ' ×' + q + '. Đã trừ ' + fmt(t) + ' linh thạch (quy Thường). ' + wal()); }
-function sell(id, p, q) { const have = A.count(id); q = q === 'all' ? have : +q; if (!q || have < q) return no('Không thể bán: bạn chỉ có ' + have + ' ' + IT(id).name + '.'); A.removeItem(id, q); A.earn(p * q); ok('Đã bán ' + IT(id).name + ' ×' + q + ', nhận ' + fmt(p * q) + ' linh thạch Thường. ' + wal()); }
 
 /* ===== VẠN BẢO ===== */
 let VB = null;
@@ -254,7 +251,7 @@ function vbStock() { const key = cfg.name + ':' + A.getDay(); if (VB && VB.key =
   const list = []; for (let i = 0; i < n; i++) { const it = arr[i % arr.length]; if (list.find(x => x.id === it.id)) continue; list.push({id:it.id, qty:1 + Math.floor(r() * 3), price:Math.round(it.price * (1.2 + r() * .2))}); }
   VB = {key, list: list.sort((a, b) => IT(a.id).tier - IT(b.id).tier)}; return VB; }
 function vbHtml() { return '<p class="cu-s">Mỗi phiên bán ' + vbStock().list.length + ' vật phẩm Trung → Cực phẩm. Làm mới mỗi ngày.</p><div class="cu-list">' + vbStock().list.map(s => { const i = IT(s.id);
-  return row(i, 'Còn ' + s.qty + ' · ' + fmt(s.price) + ' Thường', '<button class="cu-sm" data-a="vbuy" data-v="' + s.id + '"' + (s.qty ? '' : ' disabled') + '>Mua</button>'); }).join('') + '</div>'; }
+  return row(i, 'Còn ' + s.qty + ' · ' + fmt(s.price) + ' Hạ', '<button class="cu-sm" data-a="vbuy" data-v="' + s.id + '"' + (s.qty ? '' : ' disabled') + '>Mua</button>'); }).join('') + '</div>'; }
 function alchHtml() { return '<p class="cu-s">Nguyên liệu bị tiêu hao cả khi thất bại.</p><div class="cu-list">' + RECIPES.map((r, n) => { const o = IT(r.out);
   const need = Object.keys(r.in).map(id => { const ok = A.count(id) >= r.in[id]; return '<span class="' + (ok ? 'ok' : 'no') + '">' + IT(id).name + ' ' + A.count(id) + '/' + r.in[id] + '</span>'; }).join(' · ');
   return '<div class="cu-r"><div><b style="color:' + TCOL[o.tier] + '">💊 ' + esc(o.name) + '</b> <small>' + Math.round(r.rate * 100) + '%</small><div class="cu-s">' + need + ' · Phí ' + fmt(r.fee) + '</div></div><span><button class="cu-sm" data-a="alch" data-v="' + n + '">Luyện</button></span></div>'; }).join('') + '</div>'; }
@@ -297,11 +294,11 @@ function play(v) {
 let cfg, root, stack = [], note = '', noteT = 'info';
 const ok = m => (noteT = 'ok', note = m), no = m => (noteT = 'no', note = m), inf = m => (noteT = 'info', note = m);
 const wal = () => { const w = A.getStones(); return 'Số dư: ' + ST.map(x => x.n + ' ' + fmt(w[x.k] || 0)).join(' · ') + '.'; };
-const needMsg = (n, what) => 'Không đủ linh thạch ' + what + ': cần ' + fmt(n) + ', bạn có ' + fmt(A.wealth()) + ' (quy Thường). Chưa bị trừ gì.';
+const needMsg = (n, what) => 'Không đủ linh thạch ' + what + ': cần ' + fmt(n) + ', bạn có ' + fmt(A.wealth()) + ' (quy Hạ). Chưa bị trừ gì.';
 const fullMsg = what => 'Túi đã đầy (0 ô trống), không thể ' + what + '. Cất bớt đồ rồi thử lại.';
 const FEAT = {
   su_vu:['📋','Sự vụ','Nhận nhiệm vụ của ' , () => go({title:'Sự vụ', html:questHtml})],
-  phuong_thi:['🏮','Phường thị tu sĩ','Mua bán vật phẩm cơ bản → trung bình', () => go({title:'Phường thị tu sĩ', html:ptHtml})],
+  phuong_thi:['🏮','Marketplace · Phường thị','Mua bán Linh Thảo, Đan Dược, Pháp Khí và nguyên liệu', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
   dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
   van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
@@ -313,7 +310,7 @@ function menuHtml() {
     f.map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
     '<button class="cu-b" data-a="close">Rời thành</button>'; }
 function css() { if (document.getElementById('cu-css')) return; const s = document.createElement('style'); s.id = 'cu-css'; s.textContent = `
-.cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
+.cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:"VGVi",Georgia,'Times New Roman',serif}
 .cu-box{width:min(96vw,560px);max-height:94vh;display:flex;flex-direction:column;background:linear-gradient(#1b3a4a,#14283a);border:2px solid #c9a24d;border-radius:18px;color:#d9d2bd;padding:14px;box-sizing:border-box}
 .cu-box.parch{background:#efe6cf;color:#3b3226;border-color:#8b2a24}
 .cu-hd{display:flex;align-items:center;gap:8px}.cu-hd h2{flex:1;margin:0;font-size:22px;color:#e8c872}.parch .cu-hd h2{color:#8b2a24}
@@ -334,18 +331,29 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
 .cu-tabs{display:flex;flex-wrap:wrap;gap:2px;margin:6px 0}.cu-note{background:rgba(201,162,77,.2);border:1px solid #c9a24d;border-radius:8px;padding:8px;margin:6px 0;font-size:14px}
 .cu-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cu-card2{font-size:26px;padding:14px 0;border-radius:8px;border:1px solid #888;background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
 .cu-nt{display:none;align-items:flex-start;gap:8px;margin:4px 0;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.35;border:1px solid #c9a24d;background:rgba(201,162,77,.22)}.cu-nt.show{display:flex}.cu-nt div{flex:1}.cu-nt span{font-weight:bold}.cu-nt button{background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;min-width:32px;min-height:32px}.cu-nt.ok{border-color:#3f9b55;background:rgba(63,155,85,.2)}.cu-nt.no{border-color:#c0443b;background:rgba(192,68,59,.2)}.cu-why{font-style:italic}
-.cu-res{margin:10px 0;padding:10px;border-radius:8px;background:rgba(201,162,77,.2);font-size:16px}`; document.head.appendChild(s); }
+.cu-res{margin:10px 0;padding:10px;border-radius:8px;background:rgba(201,162,77,.2);font-size:16px}
+.cu-box.cu-market{width:min(96vw,1280px);height:min(94dvh,920px);max-height:94dvh;padding:0;overflow:hidden;background:#0b171e;border:1px solid #806b48;border-radius:16px}
+.cu-market>.cu-hd{padding:10px 16px;border-bottom:1px solid #b69a6130;min-height:58px;flex:none}
+.cu-market>.cu-hd h2{font-size:15px;letter-spacing:.02em}
+.cu-market .cu-x,.cu-market .cu-back{width:44px;height:44px;min-width:44px;min-height:44px}
+.cu-market>.cu-wal,.cu-market>.cu-nt{display:none}
+.cu-market>.cu-bd{display:flex;min-height:0;overflow:hidden}
+.cu-market .mk-root{display:flex;flex:1;min-width:0;min-height:0;width:100%}
+@media(max-width:639px){.cu-box.cu-market{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.cu-market>.cu-hd{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;min-height:52px}.cu-market>.cu-hd h2{font-size:13px}}`; document.head.appendChild(s); }
 function render(keep) {
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
+  unmountMarket();
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
+  root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);
   root.querySelector('h2').textContent = s.title; root.querySelector('.cu-back').style.display = stack.length > 1 ? '' : 'none';
   const w = A.getStones(); root.querySelector('.cu-wal').innerHTML = (s.sub ? esc(s.sub) + ' · ' : '') + '💎 ' + ST.map(x => x.n + ' ' + fmt(w[x.k] || 0)).join(' · ');
   const nt = root.querySelector('.cu-nt'); nt.className = 'cu-nt' + (note ? ' show ' + noteT : ''); nt.innerHTML = note ? '<span>' + (noteT === 'ok' ? '✔' : noteT === 'no' ? '✖' : 'ℹ') + '</span><div>' + esc(note) + '</div><button data-a="nclose">×</button>' : '';
-  bd.innerHTML = s.html(); bd.scrollTop = top; }
+  bd.innerHTML = s.html(); bd.scrollTop = top;
+  if(s.market){if(global.VG&&global.VG.marketUI)global.VG.marketUI.mount(bd.querySelector('.mk-root'),marketContext());else bd.innerHTML='<p class="cu-note">Chưa tải được giao diện Marketplace. Hãy tải lại trang.</p>';} }
 function go(s) { note = ''; stack.push(s); render(); }
 const ACT = {
   nclose() { note = ''; render(true); },
-  close() { root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
+  close() { unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
@@ -356,10 +364,9 @@ const ACT = {
     else { const r = A.acceptQuest(q); (r && r.ok === false ? no : ok)(((r && r.msg) || 'Đã nhận nhiệm vụ: ' + q.name + '.') + (r && r.ok === false ? '' : ' Nhiệm vụ không tốn linh thạch; xem tiến độ ở thanh Nhiệm vụ.')); }
     render(true); },
   qclaim(d) { const r = A.claimQuest(d.v); (r && r.ok === false ? no : ok)((r && r.msg) || 'Đã nhận thưởng.'); render(true); },
-  pt(d) { PT = d.v; render(); }, buy(d) { const [i, p, q] = d.v.split('|'); buy(i, +p, q); render(true); }, sell(d) { const [i, p, q] = d.v.split('|'); sell(i, +p, q); render(true); },
   vbuy(d) { const s = vbStock().list.find(x => x.id === d.v); if (!s) return;
     if (s.qty < 1) no(IT(s.id).name + ' đã bán hết trong phiên hôm nay. Làm mới vào ngày mai.'); else if (A.bagFree() < 1) no(fullMsg('mua') + ' Chưa bị trừ linh thạch.'); else if (!A.pay(s.price)) no(needMsg(s.price, 'để mua ' + IT(s.id).name));
-    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Thường). ' + wal()); } render(true); },
+    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
   alch(d) { const r = RECIPES[+d.v], o = IT(r.out);
     const miss = Object.keys(r.in).filter(id => A.count(id) < r.in[id]).map(id => (IT(id) ? IT(id).name : id) + ' (cần ' + r.in[id] + ', có ' + A.count(id) + ')');
     if (miss.length) no('Thiếu nguyên liệu: ' + miss.join(', ') + '. Chưa tiêu hao gì.'); else if (A.bagFree() < 1) no(fullMsg('luyện') + ' Chưa tiêu hao gì.'); else if (!A.pay(r.fee)) no(needMsg(r.fee, 'trả phí lò'));
@@ -373,23 +380,24 @@ const ACT = {
   cbet(d) { CS.bet = d.v === 'max' ? MAXBET : d.v === '/2' ? Math.max(1, Math.floor(CS.bet / 2)) : Math.min(MAXBET, CS.bet * 2); render(true); },
   play(d) { play(d.v); if (CS.game !== 'the') CS.cards = null; render(true); }
 };
-function open(c) { cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
+function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
   root = document.createElement('div'); root.className = 'cu-ov';
   root.innerHTML = '<div class="cu-box"><div class="cu-hd"><button class="cu-back" data-a="back">‹</button><h2></h2><button class="cu-x" data-a="close">✕</button></div><div class="cu-wal"></div><div class="cu-nt"></div><div class="cu-bd"></div></div>';
   const openedAt = Date.now(); /* chạm ô thành mở bảng ngay lúc nhấc tay; cú click theo sau sẽ rơi trúng nút bên dưới ngón tay (vd. Đấu giá) → bỏ qua click trong 600ms đầu */
   root.addEventListener('click', e => { if (Date.now() - openedAt < 600) { e.preventDefault(); e.stopPropagation(); return; } const t = e.target.closest('[data-a]'); if (!t || t.disabled) return; const f = ACT[t.dataset.a]; f && f(t.dataset); });
   root.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'au') AU.input = +t.value; else if (k === 'bet') CS.bet = Math.max(0, Math.min(MAXBET, Math.floor(+t.value || 0))); else if (k === 'lib') { LB.q = t.value; root.querySelector('#cu-lib').innerHTML = libList(); } });
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();ACT.close();}});
   if (AU) AU.consigning = false; document.body.appendChild(root); note = ''; noteT = 'info'; stack = [{title:cfg.name, html:menuHtml}]; render(); }
 
 function setItems(db) { // nạp từ database/city-items.json
   const toT = {herb:'thao', pill:'dan', artifact:'khi', talisman:'phu', ore:'khoang'}, L = [];
-  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(5, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || ''}); }));
+  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(5, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
   if (L.length) { ITEMS.length = 0; L.forEach(x => ITEMS.push(x)); }
   if (Array.isArray(db.recipes) && db.recipes.length) { const R = db.recipes.slice(); RECIPES.length = 0; R.forEach(x => RECIPES.push(x)); } }
 function toDB() { // xuất ITEMS hiện có thành format database của game
   const br = {thao:'herb', dan:'pill', khi:'artifact', phu:'talisman', khoang:'ore'}, use = {cty_hoi_khi_dan:['cell',40], cty_trung_hoi_khi_dan:['cell',150], cty_cao_hoi_khi_dan:['cell',400],
     cty_hoi_huyet_dan:['nano',25], cty_trung_hoi_huyet_dan:['nano',50], cty_cao_hoi_huyet_dan:['nano',100], cty_ngung_hon_dan:['tonic',60], cty_cao_ngung_hon_dan:['tonic',200]};
-  const db = {_note:'Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Thường, cat = thao|dan|khi|phu|khoang.', materials:[], items:[], recipes:RECIPES};
+  const db = {_note:'Vật phẩm của hệ thống Thành/Làng (city-ui.js). Có thể sửa tay: price = giá trị quy về linh thạch Hạ, cat = thao|dan|khi|phu|khoang.', materials:[], items:[], recipes:RECIPES};
   ITEMS.forEach(i => { const e = {id:i.id, name:i.name, rarity:i.tier, desc:i.desc, price:i.price, he:i.he, cat:i.type};
     if (use[i.id]) { e.type = use[i.id][0]; e.val = use[i.id][1]; db.items.push(e); } else { e.branch = br[i.type]; db.materials.push(e); } });
   return db; }

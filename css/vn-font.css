@@ -1,0 +1,8 @@
+/* Georgia (Windows) thiếu một số chữ tiếng Việt có hai dấu (ồ, ế, ...) nên trình duyệt vẽ dấu lệch.
+   Khai báo font "VGVi" chỉ phủ vùng chữ Việt mở rộng (U+1EA0-1EF9) lấy từ font máy có sẵn;
+   mọi ký tự khác vẫn dùng Georgia. Nếu máy không có font nào trong danh sách thì tự bỏ qua. */
+@font-face {
+  font-family: "VGVi";
+  src: local("Cambria"), local("Times New Roman"), local("Noto Serif"), local("Droid Serif"), local("DejaVu Serif");
+  unicode-range: U+1EA0-1EF9;
+}

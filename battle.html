@@ -6,6 +6,7 @@
 <title>Vân Giáp – Chiến đấu</title>
 <link rel="stylesheet" href="css/battle.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
+<link rel="stylesheet" href="css/battle-skin.css?v=10">
 </head>
 <body>
 
@@ -105,7 +106,7 @@
 <script src="vg-bag.js?v=202611293"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
-<script src="js/battle-ui.js?v=20261129e"></script>
+<script src="js/battle-ui.js?v=20261130b"></script>
 <script>
 const GM=VG.game;let SV,EV,PRACTICE=false;
 const $=s=>document.querySelector(s);
@@ -219,7 +220,7 @@ function syncCompActors(){
 function newGame(){
  const p=SV.p,B=SV.eqB||{};
  G={b:{max:+B.max||0,atk:+B.atk||0,spd:+B.spd||0,sh:+B.sh||0},lv0:p.lv,lv:p.lv,xp:p.xp,hp:p.hp,max:p.max+(+B.max||0),atk:p.atk+(+B.atk||0),en:p.en,enMax:p.enMax,reg:p.reg,soul:p.soul,soulMax:p.soulMax,sh:p.gear?p.shMax+(+B.sh||0):0,shMax:p.gear?p.shMax+(+B.sh||0):0,gear:p.gear,spd:p.spd+(+B.spd||0),atb:650,
- items:Object.assign({},SV.items),drone:null,pet:null,buffs:[],passRed:0,spdX:5,auto:SV.autoSet?!!SV.auto:true,turn:false,over:false,lock:false,modal:false,od:false,round:0,log:[]};
+ items:Object.assign({},SV.items),cons:consOwned(),used:{},drone:null,pet:null,buffs:[],passRed:0,spdX:5,auto:SV.autoSet?!!SV.auto:true,turn:false,over:false,lock:false,modal:false,od:false,round:0,log:[]};
  spawn();say(PRACTICE?"Chế độ luyện tập: kết quả không được lưu.":"Chiến đấu bắt đầu. Vân Giáp sẵn sàng.");}
 function spawn(){
  const d=EV.def,m=EV.mon,own=m.rank!=null,lv=own?Math.min(MAXR,Math.max(0,m.rank)):Math.min(MAXR,Math.max(0,G.lv+(d.lvDelta||0))),i=own?0:lv-12,f=k=>Math.max(.5,1+k*i),hm=own?1:(d.hpMul||1),am=own?1:(d.atkMul||1);
@@ -297,12 +298,12 @@ function win(){const e=G.e,d=EV.def,g=EV.mon.xp||d.xp||40;G.xp+=g;say(`${e.name}
  while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
  finish("win",g,st);G.over=true;G.turn=false;renderAll();
- const nm={thuong:"Thường",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");
+ const nm={thuong:"Hạ",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");
  box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
  const n=G.lv-G.lv0,B=G.b;Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),max:G.max-Math.round(B.max*Math.pow(1.1,n)),atk:G.atk-Math.round(B.atk*Math.pow(1.08,n)),en:Math.round(G.en),enMax:G.enMax,reg:G.reg,soul:Math.round(G.soul),soulMax:G.soulMax,spd:G.spd-B.spd,gear:G.gear});
- if(G.gear)p.shMax=G.shMax-B.sh;SV.items=Object.assign({},G.items);
+ if(G.gear)p.shMax=G.shMax-B.sh;SV.items=Object.assign({},G.items);commitCons();
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
  if(type==="lose"){p.hp=p.max;p.en=p.enMax;p.soul=p.soulMax;SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
@@ -358,10 +359,46 @@ function autoAct(){
 const IT={cell:["Pin năng lượng","+60 năng lượng"],tonic:["Tinh dịch hồn lực","+40 hồn lực"],nano:["Gói nano","+30% HP"],shcell:["Pin lá chắn","+80 lá chắn (cần trang bị)"]};
 function modal(h){G.modal=true;$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box">${h}<button onclick="closeM()">Đóng</button></div></div>`;renderAll()}
 function closeM(){G.modal=false;$("#modal").innerHTML="";renderAll();if(G.turn&&G.auto)setTimeout(autoAct,300)}
-function bag(){modal(`<h3>Hành trang</h3>${Object.keys(IT).map(k=>`<button ${G.turn&&G.items[k]>0&&(k!=="shcell"||G.gear)?"":"disabled"} onclick="item('${k}')">${IT[k][0]} ×${G.items[k]}<div class="mut">${IT[k][1]}</div></button>`).join("")}<div class="mut">Dùng vật phẩm tốn một lượt.</div>`)}
+const IT_IC={cell:'<img class="px" alt="" src="assets/items/cell.png">',tonic:'<img class="px" alt="" src="assets/items/tonic.png">',nano:'<img class="px" alt="" src="assets/items/nano.png">',shcell:'<img class="px" alt="" src="assets/items/shcell.png">'};
+/* Vật phẩm tiêu hao lấy từ túi (ST.inv / ST.petBag): thuốc mua ở Phường thị, vật phẩm type cell|tonic|nano trong lib. */
+const CONS={},CT_ORD={cell:0,tonic:1,nano:2};
+function consDefs(l){
+ const add=e=>{if(e&&e.id&&CT_ORD[e.type]!==undefined&&!IT[e.id]&&!CONS[e.id])CONS[e.id]={name:e.name||e.id,type:e.type,val:+e.val||0,desc:e.desc||"",r:+(e.rarity||e.tier)||1}};
+ ((l&&l.items)||[]).forEach(add);
+ const city=fetch("database/city-items.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON("database/city-items.json"):null);
+ return city.then(j=>{((j&&j.items)||[]).forEach(add)}).catch(()=>{})}
+function consOwned(){
+ const o={};[SV.inv,SV.petBag].forEach(m=>Object.keys(m||{}).forEach(k=>{if(CONS[k]&&(m[k]|0)>0)o[k]=(o[k]||0)+(m[k]|0)}));return o}
+function commitCons(){
+ for(const id in G.used){let n=G.used[id]|0;["inv","petBag"].forEach(m=>{const o=SV[m];if(!o||n<=0)return;const t=Math.min(n,o[id]|0);if(t>0){o[id]-=t;n-=t;if(o[id]<=0)delete o[id]}})}
+ G.used={}}
+let BAGSEL=null;
+function bagList(){
+ const L=Object.keys(IT).map(k=>({k,t:k,n:IT[k][0],d:IT[k][1],c:G.items[k]|0}));
+ Object.keys(G.cons).sort((a,b)=>CT_ORD[CONS[a].type]-CT_ORD[CONS[b].type]||CONS[a].r-CONS[b].r||CONS[a].val-CONS[b].val).forEach(id=>{const d=CONS[id];
+  L.push({k:id,t:d.type,r:d.r,n:d.name,d:d.desc||(d.type==="nano"?`+${d.val}% HP`:d.type==="cell"?`+${d.val} năng lượng`:`+${d.val} hồn lực`),c:G.cons[id]|0})});
+ return L}
+function bagFull(t){return t==="cell"?G.en>=G.enMax:t==="tonic"?G.soul>=G.soulMax:t==="nano"?G.hp>=G.max:t==="shcell"?G.sh>=250:false}
+function bagRender(){
+ const L=bagList();if(!BAGSEL||!L.some(x=>x.k===BAGSEL))BAGSEL=(L.find(x=>x.c>0)||L[0]).k;
+ const total=Math.max(12,Math.ceil(L.length/4)*4);
+ let slots="";for(let i=0;i<total;i++){const x=L[i];
+  slots+=x?`<button class="bg-slot${x.k===BAGSEL?" on":""}${x.c>0?"":" none"}" onclick="bagSel('${x.k}')" title="${x.n}"><span class="bg-ic">${IT_IC[x.t]||"✦"}</span>${x.r?`<i class="bg-r">${"★".repeat(Math.min(5,x.r))}</i>`:""}<i class="bg-n">${x.c}</i></button>`:`<span class="bg-slot empty"></span>`}
+ const x=L.find(y=>y.k===BAGSEL),need=x.t==="shcell"&&!G.gear?"Cần trang bị lá chắn.":!G.turn?"Chưa tới lượt của bạn.":x.c<1?"Đã hết vật phẩm.":bagFull(x.t)?"Chỉ số này đã đầy.":"",ok=!need;
+ $("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box bagbox"><div class="bg-hd"><b>HÀNH TRANG</b><small>VẬT PHẨM TIÊU HAO</small><button class="bg-x" onclick="closeM()">✕</button></div>
+ <div class="bg-main"><div class="bg-grid">${slots}</div><div class="bg-dv"></div>
+ <div class="bg-insp"><div class="bg-big"><span class="bg-ic">${IT_IC[x.t]||"✦"}</span></div><h4>${x.n}</h4><p>${x.d}</p><div class="bg-own">Đang có <b>×${x.c}</b></div><div class="bg-note">${need||"Dùng vật phẩm tốn một lượt."}</div>
+ <button class="bg-use" ${ok?"":"disabled"} onclick="useAny('${x.k}')">DÙNG</button></div></div></div></div>`}
+function bagSel(k){BAGSEL=k;bagRender()}
+function bag(){G.modal=true;bagRender();renderAll()}
+function useAny(k){IT[k]?item(k):useCons(k)}
 function item(k){if(!G.turn||G.items[k]<1)return;G.items[k]--;
  if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")G.soul=Math.min(G.soulMax,G.soul+40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
  say(`Dùng ${IT[k][0]}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
+function useCons(id){const d=CONS[id];if(!G.turn||!d||(G.cons[id]|0)<1||bagFull(d.type))return;
+ G.cons[id]--;G.used[id]=(G.used[id]|0)+1;
+ if(d.type==="cell")G.en=Math.min(G.enMax,G.en+d.val);else if(d.type==="tonic")G.soul=Math.min(G.soulMax,G.soul+d.val);else heal(d.val/100);
+ say(`Dùng ${d.name}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function sumM(){modal(`<h3>Triệu hồi</h3><div class="mut">Chi phí: 30 năng lượng, 10 hồn lực. Chỉ một drone cùng lúc, triệu hồi mới sẽ thay thế.</div>${Object.entries(DR).map(([k,v])=>`<button ${G.turn&&G.en>=30&&G.soul>=10?"":"disabled"} onclick="summon('${k}')">${v.ic} <b>${v.n}</b><div class="mut">${v.d}</div></button>`).join("")}`)}
 function summon(t){if(!G.turn||G.en<30||G.soul<10)return;G.en-=30;G.soul-=10;G.drone={t,hp:90,max:90,atb:0,spd:0,sk:[],fresh:true};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function run(){if(!G.turn||G.modal)return;const c=Math.max(.2,Math.min(.85,.45+(G.spd-G.e.spd)/1000));
@@ -429,7 +466,7 @@ GM.loadWorld().then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().th
  if(!def||!mon){PRACTICE=true;def=GM.rnd(w.events);mon=w.monsters.find(m=>m.id===GM.rnd(def.monsters))||w.monsters[0]}
  EV={def,mon,tier:w.tiers[def.tier]||{name:"?"},uid:pd&&pd.uid,from:pd&&pd.from,spawn:z.spawn};
  SCENE=new URLSearchParams(location.search).get("scene")||(pd&&pd.ter)||"grass";
- return Promise.all([GM.loadLib().catch(()=>null),loadScenes()]).then(([l])=>{LIB=l;if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();setInterval(tick,100)})}).catch(e=>{document.body.innerHTML='<p style="padding:20px;color:#fff">Không tải được dữ liệu: '+e.message+' <a href="index.html" style="color:#5eead4">Về bản đồ</a></p>'});
+ return Promise.all([GM.loadLib().catch(()=>null),loadScenes()]).then(([l])=>consDefs(l).then(()=>l)).then(l=>{LIB=l;if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();setInterval(tick,100)})}).catch(e=>{document.body.innerHTML='<p style="padding:20px;color:#fff">Không tải được dữ liệu: '+e.message+' <a href="index.html" style="color:#5eead4">Về bản đồ</a></p>'});
 </script>
 </body>
 </html>
