@@ -89,28 +89,36 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.g2 .btn{margin-top:0;text-align:center;font-size:13px}
 @media(max-height:430px){.zm{flex-direction:row;margin-top:4px}.zm button{width:34px;height:34px}.rt{width:clamp(150px,28vw,200px)}.stat{padding:5px 6px}.tb button{height:38px}.tb button small{display:none}.tb button em{font-size:18px}.bl p{display:none}}
 </style>
+<link rel="stylesheet" href="css/hud.css?v=4">
 </head>
 <body>
 <canvas id="map"></canvas>
-<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span></div>
+<header id="hdr" class="hud">
+  <div class="hl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span></div>
+  <div class="cur" id="cur"></div>
+  <div class="hr" id="hbtns"></div>
+</header>
 <div class="hud card" id="qtrack"></div>
-<div class="hud zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div></div>
-<div class="hud rt">
-  <section class="card stat" id="stat">
-    <div class="id" id="idrow"><div class="av" id="av">⚔</div><div class="nm"><b id="sName">Vân Giáp</b><small id="sRealm"></small></div></div>
-    <div class="bars">
-      <div class="brow"><span>KN</span><div class="bar xp"><i id="bXp"></i></div><span id="tXp"></span></div>
-      <div class="brow"><span>HP</span><div class="bar hp"><i id="bHp"></i></div><span id="tHp"></span></div>
-      <div class="brow"><span>LL</span><div class="bar ll"><i id="bLl"></i></div><span id="tLl"></span></div>
+<div class="hud zm" id="zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div>
+<footer id="bar" class="hud">
+  <div class="barart" aria-hidden="true"><i class="cl"></i><i class="fl"></i><i class="cm"></i><i class="fr"></i><i class="cr"></i></div>
+  <div id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="46.5" pathLength="100"/><circle class="hp" cx="50" cy="50" r="46.5" pathLength="100"/><circle class="t" cx="50" cy="50" r="38" pathLength="100"/><circle class="ll" cx="50" cy="50" r="38" pathLength="100"/></svg><div class="av" id="av">⚔</div></div>
+  <section id="stat">
+    <div class="id" id="idrow">
+      <div class="nm"><b id="sName">Vân Giáp</b><small id="sRealm"></small></div>
+      <div class="bars">
+        <div class="brow"><span>KN</span><div class="bar xp"><i id="bXp"></i></div><span id="tXp"></span></div>
+        <div class="brow"><span>HP</span><div class="bar hp"><i id="bHp"></i></div><span id="tHp"></span></div>
+        <div class="brow"><span>LL</span><div class="bar ll"><i id="bLl"></i></div><span id="tLl"></span></div>
+      </div>
     </div>
-    <div class="cur" id="cur"></div>
   </section>
-  <section class="card tbwrap" id="tbwrap">
-    <div class="tbhead" id="tbhead"><span>Thanh chức năng</span><span id="tbarrow">▾</span></div>
-    <div class="tb" id="tb"></div>
-  </section>
-</div>
-<div class="hud card bl" id="bl"><h4 id="tName">—</h4><p id="tDesc"></p><div class="co" id="tCo"></div><div class="lg" id="tLog"></div></div>
+  <nav class="tbg" id="tbL"></nav>
+  <div id="orb" aria-hidden="true"><img src="assets/ui/hud/orb.webp" alt=""><canvas id="orbCv" width="404" height="349"></canvas><b id="orbN">1</b></div>
+  <nav class="tbg" id="tbR"></nav>
+  <button id="mm" title="Bản đồ (khu vực hiện tại)" aria-label="Bản đồ"><i class="pic"></i><img src="assets/ui/hud/minimap.webp" alt=""><span class="mmd" id="mmDay"></span><b class="mma" id="mmArea"></b></button>
+</footer>
+<section id="bl"><h4 id="tName">—</h4><p id="tDesc"></p><div class="co" id="tCo"></div><div class="lg" id="tLog"></div></section>
 <div class="hud" id="toast"></div>
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
@@ -120,7 +128,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-skill.js?v=202611282"></script>
 <script src="vg-char-presets.js?v=202611281"></script>
 <script src="vg-char.js?v=202611284"></script>
-<script src="vg-bag.js?v=202611282"></script>
+<script src="vg-bag.js?v=202611301"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611271"></script>
 <script src="city-ui.js?v=3"></script>
@@ -146,7 +154,7 @@ let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null;
 const isTown=p=>p&&(p.kind==='city'||p.kind==='capital'||p.kind==='fortress'||p.kind==='village');
 const cv=$('#map'),g=cv.getContext('2d');
 const CFGK='vg_cfg_v1',MSK='vg_manual_save';
-const CFG=(()=>{const d={gfx:'high',orient:'auto',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
+const CFG=(()=>{const d={gfx:'high',orient:'landscape',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);if(d.orient==='portrait')d.orient='landscape';d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
 const GFX={low:{cap:1,fr:50,n:'Thấp'},mid:{cap:1.5,fr:33,n:'Vừa'},high:{cap:2.5,fr:30,n:'Cao'}};
 const gfx=()=>GFX[CFG.gfx]||GFX.high;
 function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
@@ -403,13 +411,89 @@ function drawNpc(o,now){
  else{g.font=Math.max(10,r*1.2)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(NPC_ICON[n.role]||'🧑',cx,by+.5*z)}
  if(mk){g.font='bold '+Math.max(13,15*Math.min(z,1.3))+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#0a1117';const my2=by-r-4*z-2*pulse*z;g.strokeText(mk,cx,my2);g.fillStyle=mk==='!'?'#ffd34d':'#7fe0ff';g.fillText(mk,cx,my2)}
  if(z>=.55){const fs=Math.max(10,11*Math.min(z,1.2));g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(n.name,cx,cy+11*z+fs*.6);g.fillStyle='#9fe6c8';g.fillText(n.name,cx,cy+11*z+fs*.6)}}
-function drawMe(now){
+/* ===== Mecha di chuyển trên worldmap (A → B): 1 sprite pixel 64×64, lơ lửng + lướt. Dáng skill chỉ dùng trong Battle =====
+   Hình theo bộ Solomon: mặc món Body của bộ nào (vd solomon-bael-body) thì dùng assets/map/solomon/<id>/front.png + back.png.
+   front = mặt trước, quay xuống-trái (Tây Nam trên màn hình); back = sau lưng, quay lên-phải (Đông Bắc). 2 hướng còn lại lật ngang.
+   Chưa mặc Body Solomon, hoặc thiếu file hình -> dùng hình mặc định assets/map/mecha-idle.png (1 hình cho mọi hướng).
+   Ảnh nền xanh lá (chroma key) được tự xóa nền lúc tải, không cần xử lý trước. */
+const ME_DEF='assets/map/mecha-idle.png',ME_SOL_DIR='assets/map/solomon/',ME_PX=64,meImgs={};
+function meKey(im){
+ const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);
+ try{const d=x.getImageData(0,0,w,h),p=d.data,bg=new Uint8Array(w*h),q=[];
+  /* ảnh đã có nền trong suốt (góc trong suốt) -> giữ nguyên, tránh xóa nhầm màu xanh lá trên giáp (Valac, Astaroth) */
+  if(p[3]<255||p[(w-1)*4+3]<255||p[(w*(h-1))*4+3]<255||p[(w*h-1)*4+3]<255)return c;
+  const green=i=>{const r=p[i*4],g=p[i*4+1],b=p[i*4+2];return g>110&&g-r>70&&g-b>45};
+  const pure=i=>Math.abs(p[i*4])+Math.abs(p[i*4+1]-172)+Math.abs(p[i*4+2]-62)<70;
+  for(let i=0;i<w;i++){q.push(i,(h-1)*w+i)}for(let j=0;j<h;j++){q.push(j*w,j*w+w-1)}
+  while(q.length){const i=q.pop();if(bg[i]||!green(i))continue;bg[i]=1;const X=i%w,Y=(i/w)|0;if(X>0)q.push(i-1);if(X<w-1)q.push(i+1);if(Y>0)q.push(i-w);if(Y<h-1)q.push(i+w)}
+  for(let i=0;i<w*h;i++)if(bg[i]||pure(i)){bg[i]=1;p[i*4+3]=0}
+  for(let i=0;i<w*h;i++){if(bg[i])continue;const X=i%w,Y=(i/w)|0;
+   const near=(X>0&&bg[i-1])||(X<w-1&&bg[i+1])||(Y>0&&bg[i-w])||(Y<h-1&&bg[i+w]);
+   if(near){const r=p[i*4],b=p[i*4+2];if(p[i*4+1]>Math.max(r,b)+30)p[i*4+1]=Math.max(r,b)}}
+  x.putImageData(d,0,0)}catch(e){/* mở file:// -> canvas bị khóa, dùng ảnh gốc */}
+ return c}
+function meLoad(srcs){const k=srcs[0];let o=meImgs[k];
+ if(!o){o=meImgs[k]={el:null,fail:false};let n=0;const im=new Image();
+  im.onload=()=>{o.el=meKey(im)};im.onerror=()=>{n++;if(n<srcs.length)im.src=srcs[n];else o.fail=true};im.src=srcs[0]}
+ return o.el}
+function meSolomonId(){const id=ST&&ST.eq&&ST.eq.body;if(!id)return null;
+ const it=VG.bag&&VG.bag.findItem?VG.bag.findItem(id):null,sid=it&&it.d&&it.d.solomonId;if(sid)return String(sid).toLowerCase();
+ const m=/^(?:cty_)?solomon-([a-z0-9]+)-body$/i.exec(String(id));return m?m[1].toLowerCase():null}
+function meSprite(){const sid=meSolomonId();
+ if(sid){const f=meLoad([ME_SOL_DIR+sid+'/front.png']),b=meLoad([ME_SOL_DIR+sid+'/back.png']);if(f)return{front:f,back:b||f,k:.8,dir:true}}
+ const d=meLoad([ME_DEF]);return d?{front:d,back:d,k:ME_PX*.78/d.height,dir:false}:null}
+const meFx={form:0,tilt:0,face:-1,dir:'sw',trail:[],lastPush:0,lastNow:0,wasMv:false,arriveT:-1e9};
+function drawMeFallback(now){
  const z=zoom,px=toSX(wx(pv.x,pv.y)),py=toSY(wy(pv.x,pv.y))+TH/2*z,b=mv?Math.abs(Math.sin(now/90))*2*z:0;
  g.fillStyle='#0006';g.beginPath();g.ellipse(px,py,10*z,4.5*z,0,0,7);g.fill();
  g.fillStyle='#20313a';g.fillRect(px-5*z,py-12*z-b,10*z,13*z);
  g.fillStyle='#e4c27b';g.fillRect(px-5*z,py-12*z-b,10*z,2.5*z);
  g.fillStyle='#f2d28b';g.beginPath();g.arc(px,py-17*z-b,6.5*z,0,7);g.fill();
  g.fillStyle='#77c5a6';g.beginPath();g.arc(px,py-6*z-b,2.2*z,0,7);g.fill()}
+function drawMe(now){
+ const SP=meSprite();
+ if(!SP){drawMeFallback(now);return}
+ const z=zoom,F=meFx,dt=Math.min(.1,(now-(F.lastNow||now))/1000);F.lastNow=now;
+ const moving=!!(mv||route.length);
+ if(F.wasMv&&!moving)F.arriveT=now;F.wasMv=moving;
+ /* mức lướt: 0 = đứng, 1 = đang đi (chỉ đổi hiệu ứng, không đổi dáng) */
+ F.form+=((moving?1:0)-F.form)*Math.min(1,dt*10);
+ /* hướng lướt trên màn hình: nghiêng người theo hướng đi */
+ let sdx=0;if(mv){const gx=mv.tx-mv.fx,gy=mv.ty-mv.fy;sdx=gx-gy;
+  /* lưới iso: x+1 = xuống-phải (ĐN), y+1 = xuống-trái (TN), x-1 = lên-trái (TB), y-1 = lên-phải (ĐB) */
+  if(gx>0)F.dir='se';else if(gy>0)F.dir='sw';else if(gx<0)F.dir='nw';else if(gy<0)F.dir='ne';
+  F.face=(F.dir==='se'||F.dir==='ne')?1:-1}
+ F.tilt+=((mv?sdx*.12:0)-F.tilt)*Math.min(1,dt*12);
+ const wxp=wx(pv.x,pv.y),wyp=wy(pv.x,pv.y);
+ /* vệt bóng mờ khi lướt */
+ if(moving&&now-F.lastPush>45){F.trail.push({x:wxp,y:wyp,t:now});F.lastPush=now}
+ F.trail=F.trail.filter(t=>now-t.t<200);
+ const px=toSX(wxp),py=toSY(wyp)+TH/2*z;
+ const hover=(5+4*F.form)*z,bob=Math.sin(now/(moving?140:420))*(moving?1.2:2)*z;
+ const land=Math.max(0,1-(now-F.arriveT)/260),dip=Math.sin(land*Math.PI)*3*z;
+ const lift=hover+bob-dip,back=F.dir==='ne'||F.dir==='nw',imI=back?SP.back:SP.front;
+ /* front gốc quay trái, back gốc quay phải -> lật khi hướng ngược lại; hình mặc định chỉ lật theo trái/phải */
+ const flip=SP.dir?(F.dir==='se'||F.dir==='nw'?-1:1):(F.face>0?1:-1);
+ /* bóng đổ: càng bay cao càng nhỏ, nhạt */
+ const sh=1-Math.min(.45,lift/(40*z));
+ g.fillStyle='rgba(0,0,0,'+(.42*sh).toFixed(3)+')';g.beginPath();g.ellipse(px,py,13*z*sh,5*z*sh,0,0,7);g.fill();
+ /* lửa đẩy dưới chân */
+ const fl=(.35+.65*F.form)*(.8+.2*Math.sin(now/45)),fy=py-lift+2*z;
+ g.save();g.globalCompositeOperation='lighter';
+ let gr=g.createRadialGradient(px,fy,0,px,fy,12*z*fl+2*z);gr.addColorStop(0,'rgba(170,250,255,.85)');gr.addColorStop(.4,'rgba(60,200,255,.45)');gr.addColorStop(1,'rgba(30,120,255,0)');
+ g.fillStyle=gr;g.beginPath();g.ellipse(px,fy+3*z,12*z*fl+2*z,(6+8*F.form)*z*fl,0,0,7);g.fill();g.restore();
+ const prevSm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+ const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const w=im.width*SP.k*z,h=im.height*SP.k*z;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
+ /* afterimage: tông lam, cộng sáng */
+ if(F.trail.length>1){g.save();g.globalCompositeOperation='lighter';
+  F.trail.forEach(t=>{const a=(1-(now-t.t)/200)*.16*F.form;blit(imI,toSX(t.x),toSY(t.y)+TH/2*z-lift,a,F.tilt)});g.restore()}
+ /* thân chính */
+ const x=px,y=py-lift;
+ blit(imI,x,y,1,F.tilt);
+ /* gió lướt 2 bên */
+ if(F.form>.3){g.save();g.globalAlpha=F.form*.5;g.strokeStyle='#bff6ff';g.lineWidth=Math.max(1,z);
+  for(let i=0;i<3;i++){const ph=((now/90+i*.33)%1),lx=x-F.face*(10+ph*22)*z,ly=y-(10+i*12)*z;g.beginPath();g.moveTo(lx,ly);g.lineTo(lx-F.face*8*z,ly);g.stroke()}g.restore()}
+ g.imageSmoothingEnabled=prevSm}
 
 function bfs(a,b){
  if(blocked(tiles[b.x][b.y]))return null;
@@ -648,7 +732,7 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
   <button class="btn" data-a="savefile">⬇ Xuất file save<small>Tải về máy</small></button><button class="btn" data-a="loadfile">⬆ Nạp file save<small>Từ file đã xuất</small></button></div>
   <p style="margin-top:6px;font-size:11px">Game vẫn tự lưu liên tục. Bản "Lưu game" là điểm lưu riêng để bạn quay lại khi cần.</p>
   <div class="cs">MÀN HÌNH</div>
-  <div class="cr"><span>Hướng màn hình</span>${seg('orient',[['auto','Tự do'],['portrait','Dọc'],['landscape','Ngang']],CFG.orient)}</div>
+  <div class="cr"><span>Hướng màn hình</span>${seg('orient',[['auto','Tự động'],['landscape','Khóa ngang']],CFG.orient)}</div>
   <div class="cr"><span>Toàn màn hình</span><div class="seg"><button data-a="cfg:fs" class="${fsEl()?'on':''}">${fsEl()?'Đang bật':'Bật / Tắt'}</button></div></div>
   <div class="cs">ỨNG DỤNG</div>
   <div class="g2"><button class="btn" data-a="cfg:refresh">🔄 Làm mới game<small>Tải lại, giữ tiến trình</small></button><button class="btn" data-a="cfg:howto">❓ Cách chơi</button>
@@ -718,23 +802,28 @@ function renderHUD(){
  $('#bXp').style.width=Math.min(100,xpv*100)+'%';$('#tXp').textContent=p.lv>=GM.MAXR?'MAX':p.xp+'/'+need;
  $('#bHp').style.width=Math.min(100,p.hp/EM()*100)+'%';$('#tHp').textContent=Math.round(p.hp)+'/'+EM();
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
- const S=ST.stones;$('#cur').innerHTML=[['thuong','Thường','#cfd8d6'],['trung','Trung','#8fd0ff'],['cao','Cao','#d9a6ff'],['sieu','Siêu','#ffb16b']].map(c=>`<div title="Linh Thạch ${c[1]}"><b style="color:${c[2]}">${nf(S[c[0]])}</b><small>${c[1]}</small></div>`).join('');
+ const S=ST.stones;$('#cur').innerHTML=[['thuong','Hạ'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']].map(c=>`<div data-k="${c[0]}" class="${c[0]==='sieu'&&!S.sieu?'off':''}" title="Linh Thạch ${c[1]}"><i class="lt"></i><span class="fr"><small>${c[1]}</small><b>${nf(S[c[0]])}</b></span></div>`).join('');
  const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
  $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}}
 function buildTaskbar(){
- const tb=$('#tb');
- tb.innerHTML=FUNCS.map(f=>`<button data-f="${f[0]}" title="${f[2]}"><em>${f[1]}</em><small>${f[2]}</small></button>`).join('')+
-  `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><em>○</em><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><em>🏕</em><small>Nghỉ ngơi</small></button><button class="fsb" id="bFs" title="Toàn màn hình"><em>⛶</em><small>Toàn màn hình</small></button>`;
- tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
+ const L=$('#tbL'),R=$('#tbR'),hb=$('#hbtns'),
+  IC={tinhchu:'tieuvutru',char:'tuluyen',bag:'trangbi',sect:'psect',craft:'pcraft',quest:'pquest',ach:'danam'},
+  fn=k=>FUNCS.find(f=>f[0]===k),
+  B=k=>{const f=fn(k);return `<button data-f="${f[0]}" title="${f[2]}"><i class="ic ic-${IC[k]||'blank'}"></i><small>${f[2]}</small></button>`};
+ L.innerHTML=['tinhchu','char','bag'].map(B).join('');
+ R.innerHTML=['sect','craft','quest','ach'].map(B).join('')+
+  `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><i class="ic ic-ring"><em>○</em></i><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><i class="ic ic-ythuat"></i><small>Nghỉ ngơi</small></button>`;
+ hb.innerHTML=`<button data-f="setting" title="Cấu hình"><em>⚙</em></button><button id="bFs" title="Toàn màn hình"><em>⛶</em></button>`;
+ const onTb=e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
   if(b.dataset.f)openPanel(b.dataset.f);
   else if(b.dataset.sk)skillTap(SKILLS.find(s=>s.id===b.dataset.sk));
   else if(b.id==='bAuto'){ST.auto=!ST.auto;ST.autoSet=1;persist();renderHUD();toast('Auto chiến đấu: '+(ST.auto?'BẬT':'TẮT')+' (ưu tiên, áp dụng mọi trận)')}
   else if(b.id==='bRest')rest(false);
-   else if(b.id==='bFs')toggleFS()})}
-$('#tbhead').onclick=()=>{const w=$('#tbwrap');w.classList.toggle('off');$('#tbarrow').textContent=w.classList.contains('off')?'▸':'▾'};
-$('#idrow').onclick=()=>$('#stat').classList.toggle('mini');
+  else if(b.id==='bFs')toggleFS()};
+ L.addEventListener('click',onTb);R.addEventListener('click',onTb);hb.addEventListener('click',onTb);
+ $('#mm').addEventListener('click',()=>{if(!modal&&ST)openPanel('map')})}
 $('#zIn').onclick=()=>zoomAt(cw/2,ch/2,1.2);$('#zOut').onclick=()=>zoomAt(cw/2,ch/2,1/1.2);
 $('#zMe').onclick=()=>{follow=true;focusPlayer()};
 
@@ -806,7 +895,7 @@ function boot(){
  if(r){
   if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Thường','Trung','Cao','Siêu'][i])});
-   say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.')}
+   say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}}
   else if(r.type==='flee')say('Thoát khỏi giao tranh với '+r.name+'.');
   else if(r.type==='lose')say('Mecha bị hạ gục, hồi sinh tại điểm xuất phát.');
   ST.result=null}
@@ -826,8 +915,11 @@ VG.quest.init({ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
 loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
-window.__vg={get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
+const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
+window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
 })();
 </script>
+<script src="js/hud.js?v=5"></script>
+<script src="js/rotate-lock.js?v=2"></script>
 </body>
 </html>
