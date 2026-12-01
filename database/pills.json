@@ -1,0 +1,2720 @@
+{
+ "v": 1,
+ "_note": "130 đan dược MSL (nguồn: MSL_Danh_Sach_130_Dan_Duoc.txt). Sửa bằng AdminEditPill.html. type: exp (+% EXP), brk (đột phá – chưa nối), stat (chỉ số vĩnh viễn, giới hạn lim/viên), bat (buff chiến đấu theo số trận), nano/cell/tonic (hồi HP%/năng lượng/hồn lực, dùng được cả trong chiến đấu). Đan KHÔNG có cat/price bán chợ: chỉ chế tạo/nhặt được. price = giá trị tham khảo.",
+ "craft": {
+  "baseByTier": {
+   "1": 85,
+   "2": 75,
+   "3": 65,
+   "4": 55,
+   "5": 45,
+   "6": 35
+  },
+  "perLv": 6,
+  "min": 5,
+  "max": 95,
+  "failExpPct": 50,
+  "failKeepPct": 0
+ },
+ "combat": {
+  "maxActive": 2
+ },
+ "items": [
+  {
+   "id": "pill_001",
+   "stt": 1,
+   "name": "Tụ Khí Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 4,
+   "desc": "Tụ Khí Đan: dùng để tăng 4% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_002",
+   "stt": 2,
+   "name": "Ngưng Khí Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 14,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 6,
+   "desc": "Ngưng Khí Đan: dùng để tăng 6% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_003",
+   "stt": 3,
+   "name": "Dưỡng Khí Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 15,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 8,
+   "desc": "Dưỡng Khí Đan: dùng để tăng 8% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_004",
+   "stt": 4,
+   "name": "Tăng Nguyên Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 17,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 10,
+   "desc": "Tăng Nguyên Đan: dùng để tăng 10% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_005",
+   "stt": 5,
+   "name": "Tụ Linh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 18,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 12,
+   "desc": "Tụ Linh Đan: dùng để tăng 12% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_006",
+   "stt": 6,
+   "name": "Hóa Linh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 20,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 15,
+   "desc": "Hóa Linh Đan: dùng để tăng 15% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_007",
+   "stt": 7,
+   "name": "Tinh Nguyên Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 21,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 18,
+   "desc": "Tinh Nguyên Đan: dùng để tăng 18% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_008",
+   "stt": 8,
+   "name": "Thanh Tâm Tụ Khí Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 23,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 22,
+   "desc": "Thanh Tâm Tụ Khí Đan: dùng để tăng 22% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_009",
+   "stt": 9,
+   "name": "Huyền Nguyên Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 25,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 26,
+   "desc": "Huyền Nguyên Đan: dùng để tăng 26% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_010",
+   "stt": 10,
+   "name": "Địa Nguyên Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 26,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 30,
+   "desc": "Địa Nguyên Đan: dùng để tăng 30% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_011",
+   "stt": 11,
+   "name": "Thiên Nguyên Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 28,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 36,
+   "desc": "Thiên Nguyên Đan: dùng để tăng 36% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_012",
+   "stt": 12,
+   "name": "Tử Phủ Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 29,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 42,
+   "desc": "Tử Phủ Đan: dùng để tăng 42% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_013",
+   "stt": 13,
+   "name": "Kim Đan Ngọc Lộ",
+   "rarity": 4,
+   "tier": 4,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 31,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 50,
+   "desc": "Kim Đan Ngọc Lộ: dùng để tăng 50% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_014",
+   "stt": 14,
+   "name": "Nguyên Anh Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 33,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 60,
+   "desc": "Nguyên Anh Đan: dùng để tăng 60% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_015",
+   "stt": 15,
+   "name": "Hóa Thần Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 34,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 70,
+   "desc": "Hóa Thần Đan: dùng để tăng 70% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_016",
+   "stt": 16,
+   "name": "Thông Thiên Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 36,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 80,
+   "desc": "Thông Thiên Đan: dùng để tăng 80% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_017",
+   "stt": 17,
+   "name": "Cửu Chuyển Linh Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 37,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 100,
+   "desc": "Cửu Chuyển Linh Đan: dùng để tăng 100% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_018",
+   "stt": 18,
+   "name": "Vạn Niên Tinh Nguyên Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 39,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 125,
+   "desc": "Vạn Niên Tinh Nguyên Đan: dùng để tăng 125% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_019",
+   "stt": 19,
+   "name": "Thái Cổ Tụ Linh Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 40,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 150,
+   "desc": "Thái Cổ Tụ Linh Đan: dùng để tăng 150% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_020",
+   "stt": 20,
+   "name": "Hỗn Nguyên Đạo Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "exp",
+   "groupName": "Tăng EXP tu luyện",
+   "branch": "pill",
+   "minLv": 42,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "exp",
+   "val": 200,
+   "desc": "Hỗn Nguyên Đạo Đan: dùng để tăng 200% kinh nghiệm cần có để lên cảnh giới kế tiếp."
+  },
+  {
+   "id": "pill_021",
+   "stt": 21,
+   "name": "Phá Cảnh Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 5,
+   "prot": false,
+   "desc": "Phá Cảnh Đan: hỗ trợ đột phá, tăng 5% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_022",
+   "stt": 22,
+   "name": "Trúc Cơ Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 8,
+   "prot": false,
+   "desc": "Trúc Cơ Đan: hỗ trợ đột phá, tăng 8% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_023",
+   "stt": 23,
+   "name": "Ngưng Đan Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 10,
+   "prot": false,
+   "desc": "Ngưng Đan Đan: hỗ trợ đột phá, tăng 10% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_024",
+   "stt": 24,
+   "name": "Kết Anh Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 12,
+   "prot": false,
+   "desc": "Kết Anh Đan: hỗ trợ đột phá, tăng 12% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_025",
+   "stt": 25,
+   "name": "Hóa Thần Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 15,
+   "prot": false,
+   "desc": "Hóa Thần Đan: hỗ trợ đột phá, tăng 15% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.) (Khác Hóa Thần Đan PILL_015 là đan tăng EXP.)"
+  },
+  {
+   "id": "pill_026",
+   "stt": 26,
+   "name": "Thông Mạch Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 10,
+   "prot": false,
+   "desc": "Thông Mạch Đan: hỗ trợ đột phá, tăng 10% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_027",
+   "stt": 27,
+   "name": "Cố Nguyên Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 12,
+   "prot": false,
+   "desc": "Cố Nguyên Đan: hỗ trợ đột phá, tăng 12% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_028",
+   "stt": 28,
+   "name": "Trấn Tâm Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 15,
+   "prot": false,
+   "desc": "Trấn Tâm Đan: hỗ trợ đột phá, tăng 15% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_029",
+   "stt": 29,
+   "name": "Thanh Tâm Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 18,
+   "prot": false,
+   "desc": "Thanh Tâm Đan: hỗ trợ đột phá, tăng 18% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_030",
+   "stt": 30,
+   "name": "Định Hồn Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 20,
+   "prot": false,
+   "desc": "Định Hồn Đan: hỗ trợ đột phá, tăng 20% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_031",
+   "stt": 31,
+   "name": "Hộ Mạch Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 10,
+   "prot": false,
+   "desc": "Hộ Mạch Đan: hỗ trợ đột phá, tăng 10% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_032",
+   "stt": 32,
+   "name": "Dưỡng Căn Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 12,
+   "prot": false,
+   "desc": "Dưỡng Căn Đan: hỗ trợ đột phá, tăng 12% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_033",
+   "stt": 33,
+   "name": "Tẩy Tủy Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 15,
+   "prot": false,
+   "desc": "Tẩy Tủy Đan: hỗ trợ đột phá, tăng 15% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_034",
+   "stt": 34,
+   "name": "Hoán Cốt Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 20,
+   "prot": false,
+   "desc": "Hoán Cốt Đan: hỗ trợ đột phá, tăng 20% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_035",
+   "stt": 35,
+   "name": "Thông Khiếu Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 25,
+   "prot": false,
+   "desc": "Thông Khiếu Đan: hỗ trợ đột phá, tăng 25% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_036",
+   "stt": 36,
+   "name": "Thiên Kiếp Hộ Thể Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 30,
+   "prot": true,
+   "desc": "Thiên Kiếp Hộ Thể Đan: hỗ trợ đột phá, tăng 30% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_037",
+   "stt": 37,
+   "name": "Lôi Kiếp Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 35,
+   "prot": true,
+   "desc": "Lôi Kiếp Đan: hỗ trợ đột phá, tăng 35% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_038",
+   "stt": 38,
+   "name": "Nghịch Mệnh Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 40,
+   "prot": true,
+   "desc": "Nghịch Mệnh Đan: hỗ trợ đột phá, tăng 40% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_039",
+   "stt": 39,
+   "name": "Cửu Chuyển Phá Cảnh Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 45,
+   "prot": true,
+   "desc": "Cửu Chuyển Phá Cảnh Đan: hỗ trợ đột phá, tăng 45% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_040",
+   "stt": 40,
+   "name": "Đại Đạo Chân Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "brk",
+   "groupName": "Hỗ trợ đột phá",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "brk",
+   "val": 50,
+   "prot": false,
+   "desc": "Đại Đạo Chân Đan: hỗ trợ đột phá, tăng 50% tỉ lệ thành công. (Hệ đột phá chưa có nên chưa dùng được.)"
+  },
+  {
+   "id": "pill_041",
+   "stt": 41,
+   "name": "Cường Thể Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 20
+   },
+   "lim": 10,
+   "desc": "Cường Thể Đan: tăng vĩnh viễn chỉ số cơ bản (HP +20). Tối đa 10 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_042",
+   "stt": 42,
+   "name": "Tẩy Cốt Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 14,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 35
+   },
+   "lim": 10,
+   "desc": "Tẩy Cốt Đan: tăng vĩnh viễn chỉ số cơ bản (HP +35). Tối đa 10 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_043",
+   "stt": 43,
+   "name": "Long Tượng Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 15,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "atk": 3
+   },
+   "lim": 10,
+   "desc": "Long Tượng Đan: tăng vĩnh viễn chỉ số cơ bản (Công kích +3). Tối đa 10 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_044",
+   "stt": 44,
+   "name": "Bạo Huyết Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 17,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "atk": 4
+   },
+   "lim": 10,
+   "desc": "Bạo Huyết Đan: tăng vĩnh viễn chỉ số cơ bản (Công kích +4). Tối đa 10 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_045",
+   "stt": 45,
+   "name": "Tật Phong Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 18,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "spd": 20
+   },
+   "lim": 6,
+   "desc": "Tật Phong Đan: tăng vĩnh viễn chỉ số cơ bản (Tốc độ +20). Tối đa 6 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_046",
+   "stt": 46,
+   "name": "Linh Ảnh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 20,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "spd": 25
+   },
+   "lim": 6,
+   "desc": "Linh Ảnh Đan: tăng vĩnh viễn chỉ số cơ bản (Tốc độ +25). Tối đa 6 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_047",
+   "stt": 47,
+   "name": "Phi Vũ Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 21,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "spd": 30
+   },
+   "lim": 6,
+   "desc": "Phi Vũ Đan: tăng vĩnh viễn chỉ số cơ bản (Tốc độ +30). Tối đa 6 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_048",
+   "stt": 48,
+   "name": "Huyễn Ảnh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 23,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "spd": 35
+   },
+   "lim": 6,
+   "desc": "Huyễn Ảnh Đan: tăng vĩnh viễn chỉ số cơ bản (Tốc độ +35). Tối đa 6 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_049",
+   "stt": 49,
+   "name": "Ngưng Thần Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 25,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "soulMax": 6
+   },
+   "lim": 4,
+   "desc": "Ngưng Thần Đan: tăng vĩnh viễn chỉ số cơ bản (Hồn lực tối đa +6). Tối đa 4 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_050",
+   "stt": 50,
+   "name": "Khai Trí Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 26,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "soulMax": 8
+   },
+   "lim": 4,
+   "desc": "Khai Trí Đan: tăng vĩnh viễn chỉ số cơ bản (Hồn lực tối đa +8). Tối đa 4 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_051",
+   "stt": 51,
+   "name": "Linh Tuệ Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 28,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "enMax": 8
+   },
+   "lim": 4,
+   "desc": "Linh Tuệ Đan: tăng vĩnh viễn chỉ số cơ bản (Năng lượng tối đa +8). Tối đa 4 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_052",
+   "stt": 52,
+   "name": "Thiên Diễn Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 29,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "enMax": 10,
+    "soulMax": 5
+   },
+   "lim": 4,
+   "desc": "Thiên Diễn Đan: tăng vĩnh viễn chỉ số cơ bản (Năng lượng tối đa +10, Hồn lực tối đa +5). Tối đa 4 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_053",
+   "stt": 53,
+   "name": "Kim Cương Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 31,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "shMax": 12
+   },
+   "lim": 2,
+   "desc": "Kim Cương Đan: tăng vĩnh viễn chỉ số cơ bản (Giáp +12). Tối đa 2 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_054",
+   "stt": 54,
+   "name": "Huyền Giáp Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 33,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "shMax": 18
+   },
+   "lim": 2,
+   "desc": "Huyền Giáp Đan: tăng vĩnh viễn chỉ số cơ bản (Giáp +18). Tối đa 2 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_055",
+   "stt": 55,
+   "name": "Ngọc Tủy Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 34,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 50
+   },
+   "lim": 2,
+   "desc": "Ngọc Tủy Đan: tăng vĩnh viễn chỉ số cơ bản (HP +50). Tối đa 2 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_056",
+   "stt": 56,
+   "name": "Linh Hải Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 36,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "enMax": 15
+   },
+   "lim": 2,
+   "desc": "Linh Hải Đan: tăng vĩnh viễn chỉ số cơ bản (Năng lượng tối đa +15). Tối đa 2 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_057",
+   "stt": 57,
+   "name": "Hộ Tâm Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 37,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 40,
+    "shMax": 10
+   },
+   "lim": 1,
+   "desc": "Hộ Tâm Đan: tăng vĩnh viễn chỉ số cơ bản (HP +40, Giáp +10). Tối đa 1 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_058",
+   "stt": 58,
+   "name": "Nguyên Hồn Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 39,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "soulMax": 15
+   },
+   "lim": 1,
+   "desc": "Nguyên Hồn Đan: tăng vĩnh viễn chỉ số cơ bản (Hồn lực tối đa +15). Tối đa 1 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_059",
+   "stt": 59,
+   "name": "Thiên Mệnh Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 40,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 60,
+    "atk": 5,
+    "spd": 30
+   },
+   "lim": 1,
+   "desc": "Thiên Mệnh Đan: tăng vĩnh viễn chỉ số cơ bản (HP +60, Công kích +5, Tốc độ +30). Tối đa 1 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_060",
+   "stt": 60,
+   "name": "Hỗn Độn Thánh Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "stat",
+   "groupName": "Tăng chỉ số cơ bản",
+   "branch": "pill",
+   "minLv": 42,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "stat",
+   "stats": {
+    "max": 100,
+    "atk": 8,
+    "spd": 50,
+    "enMax": 15,
+    "soulMax": 15,
+    "shMax": 20
+   },
+   "lim": 1,
+   "desc": "Hỗn Độn Thánh Đan: tăng vĩnh viễn chỉ số cơ bản (HP +100, Công kích +8, Tốc độ +50, Năng lượng tối đa +15, Hồn lực tối đa +15, Giáp +20). Tối đa 1 viên mỗi nhân vật."
+  },
+  {
+   "id": "pill_061",
+   "stt": 61,
+   "name": "Cuồng Chiến Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Cuồng Chiến Đan: tăng sức chiến đấu (Công kích +15%) trong 3 trận."
+  },
+  {
+   "id": "pill_062",
+   "stt": 62,
+   "name": "Phá Quân Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 14,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 20
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Phá Quân Đan: tăng sức chiến đấu (Công kích +20%) trong 3 trận."
+  },
+  {
+   "id": "pill_063",
+   "stt": 63,
+   "name": "Liệt Dương Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 15,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 18
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Liệt Dương Đan: tăng sức chiến đấu (Công kích +18%) trong 3 trận."
+  },
+  {
+   "id": "pill_064",
+   "stt": 64,
+   "name": "Hàn Băng Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 17,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 12
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Hàn Băng Đan: tăng sức chiến đấu (Giảm sát thương +12%) trong 3 trận."
+  },
+  {
+   "id": "pill_065",
+   "stt": 65,
+   "name": "Lôi Đình Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 18,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 22
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Lôi Đình Đan: tăng sức chiến đấu (Công kích +22%) trong 3 trận."
+  },
+  {
+   "id": "pill_066",
+   "stt": 66,
+   "name": "Phong Linh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 20,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "spd",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Phong Linh Đan: tăng sức chiến đấu (Tốc độ +15%) trong 3 trận."
+  },
+  {
+   "id": "pill_067",
+   "stt": 67,
+   "name": "Bạo Linh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 21,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Bạo Linh Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận."
+  },
+  {
+   "id": "pill_068",
+   "stt": 68,
+   "name": "Phá Giáp Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 23,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 22
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Phá Giáp Đan: tăng sức chiến đấu (Công kích +22%) trong 3 trận."
+  },
+  {
+   "id": "pill_069",
+   "stt": 69,
+   "name": "Bạo Kích Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 25,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 28
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Bạo Kích Đan: tăng sức chiến đấu (Công kích +28%) trong 3 trận."
+  },
+  {
+   "id": "pill_070",
+   "stt": 70,
+   "name": "Cuồng Bạo Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 26,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 35
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Cuồng Bạo Đan: tăng sức chiến đấu (Công kích +35%) trong 3 trận."
+  },
+  {
+   "id": "pill_071",
+   "stt": 71,
+   "name": "Thiết Bích Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 28,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Thiết Bích Đan: tăng sức chiến đấu (Giảm sát thương +15%) trong 3 trận."
+  },
+  {
+   "id": "pill_072",
+   "stt": 72,
+   "name": "Kim Chung Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 29,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 20
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Kim Chung Đan: tăng sức chiến đấu (Giảm sát thương +20%) trong 3 trận."
+  },
+  {
+   "id": "pill_073",
+   "stt": 73,
+   "name": "Hộ Thể Linh Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 31,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 18
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Hộ Thể Linh Đan: tăng sức chiến đấu (Giảm sát thương +18%) trong 3 trận."
+  },
+  {
+   "id": "pill_074",
+   "stt": 74,
+   "name": "Tật Hành Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 33,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "spd",
+     "pct": 20
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Tật Hành Đan: tăng sức chiến đấu (Tốc độ +20%) trong 3 trận."
+  },
+  {
+   "id": "pill_075",
+   "stt": 75,
+   "name": "Phản Chấn Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 34,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Phản Chấn Đan: tăng sức chiến đấu (Giảm sát thương +25%) trong 3 trận."
+  },
+  {
+   "id": "pill_076",
+   "stt": 76,
+   "name": "Nhiên Hồn Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 36,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Nhiên Hồn Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận."
+  },
+  {
+   "id": "pill_077",
+   "stt": 77,
+   "name": "Huyết Chiến Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 37,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 32
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Huyết Chiến Đan: tăng sức chiến đấu (Công kích +32%) trong 3 trận."
+  },
+  {
+   "id": "pill_078",
+   "stt": 78,
+   "name": "Tụ Sát Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 39,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 34
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Tụ Sát Đan: tăng sức chiến đấu (Công kích +34%) trong 3 trận."
+  },
+  {
+   "id": "pill_079",
+   "stt": 79,
+   "name": "Vạn Pháp Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 40,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 15
+    },
+    {
+     "stat": "spd",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [],
+   "desc": "Vạn Pháp Đan: tăng sức chiến đấu (Công kích +15%, Tốc độ +25%) trong 3 trận."
+  },
+  {
+   "id": "pill_080",
+   "stt": 80,
+   "name": "Chiến Thần Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "bat",
+   "groupName": "Chiến đấu tổng quát",
+   "branch": "pill",
+   "minLv": 42,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 40
+    },
+    {
+     "stat": "spd",
+     "pct": 20
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 20
+    }
+   ],
+   "battles": 5,
+   "el": [],
+   "desc": "Chiến Thần Đan: tăng sức chiến đấu (Công kích +40%, Tốc độ +20%, Giảm sát thương +20%) trong 5 trận."
+  },
+  {
+   "id": "pill_081",
+   "stt": 81,
+   "name": "Hồi Xuân Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 15,
+   "desc": "Hồi Xuân Đan: hồi 15% HP."
+  },
+  {
+   "id": "pill_082",
+   "stt": 82,
+   "name": "Bổ Huyết Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 25,
+   "desc": "Bổ Huyết Đan: hồi 25% HP."
+  },
+  {
+   "id": "pill_083",
+   "stt": 83,
+   "name": "Sinh Cơ Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 35,
+   "desc": "Sinh Cơ Đan: hồi 35% HP."
+  },
+  {
+   "id": "pill_084",
+   "stt": 84,
+   "name": "Dưỡng Thương Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 45,
+   "desc": "Dưỡng Thương Đan: hồi 45% HP."
+  },
+  {
+   "id": "pill_085",
+   "stt": 85,
+   "name": "Tục Mệnh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 60,
+   "desc": "Tục Mệnh Đan: hồi 60% HP."
+  },
+  {
+   "id": "pill_086",
+   "stt": 86,
+   "name": "Hồi Khí Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "cell",
+   "val": 60,
+   "desc": "Hồi Khí Đan: hồi 60 năng lượng."
+  },
+  {
+   "id": "pill_087",
+   "stt": 87,
+   "name": "Ngưng Thần Hồi Khí Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "cell",
+   "val": 120,
+   "desc": "Ngưng Thần Hồi Khí Đan: hồi 120 năng lượng."
+  },
+  {
+   "id": "pill_088",
+   "stt": 88,
+   "name": "Hộ Mạch Dưỡng Thương Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 50,
+   "desc": "Hộ Mạch Dưỡng Thương Đan: hồi 50% HP."
+  },
+  {
+   "id": "pill_089",
+   "stt": 89,
+   "name": "Tiếp Cốt Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 30,
+   "desc": "Tiếp Cốt Đan: hồi 30% HP."
+  },
+  {
+   "id": "pill_090",
+   "stt": 90,
+   "name": "Hoạt Cốt Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 40,
+   "desc": "Hoạt Cốt Đan: hồi 40% HP."
+  },
+  {
+   "id": "pill_091",
+   "stt": 91,
+   "name": "Thanh Độc Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 10,
+   "fx": "cleanse_poison",
+   "desc": "Thanh Độc Đan: hồi 10% HP. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_092",
+   "stt": 92,
+   "name": "Giải Chướng Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 10,
+   "fx": "cleanse_debuff",
+   "desc": "Giải Chướng Đan: hồi 10% HP. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_093",
+   "stt": 93,
+   "name": "Phá Tà Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "tonic",
+   "val": 40,
+   "fx": "cleanse_curse",
+   "desc": "Phá Tà Đan: hồi 40 hồn lực. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_094",
+   "stt": 94,
+   "name": "An Hồn Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "tonic",
+   "val": 40,
+   "desc": "An Hồn Đan: hồi 40 hồn lực."
+  },
+  {
+   "id": "pill_095",
+   "stt": 95,
+   "name": "Dưỡng Hồn Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "tonic",
+   "val": 80,
+   "desc": "Dưỡng Hồn Đan: hồi 80 hồn lực."
+  },
+  {
+   "id": "pill_096",
+   "stt": 96,
+   "name": "Trấn Hồn Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "tonic",
+   "val": 150,
+   "desc": "Trấn Hồn Đan: hồi 150 hồn lực."
+  },
+  {
+   "id": "pill_097",
+   "stt": 97,
+   "name": "Tẩy Tủy Hồi Nguyên Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 70,
+   "fx": "cleanse_all",
+   "desc": "Tẩy Tủy Hồi Nguyên Đan: hồi 70% HP. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_098",
+   "stt": 98,
+   "name": "Niết Bàn Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 100,
+   "fx": "revive",
+   "desc": "Niết Bàn Đan: hồi 100% HP. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_099",
+   "stt": 99,
+   "name": "Cửu Chuyển Hoàn Hồn Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "tonic",
+   "val": 300,
+   "fx": "revive_soul",
+   "desc": "Cửu Chuyển Hoàn Hồn Đan: hồi 300 hồn lực. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_100",
+   "stt": 100,
+   "name": "Sinh Sinh Bất Tức Đạo Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "heal",
+   "groupName": "Hồi phục & trị thương",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "nano",
+   "val": 100,
+   "fx": "full_restore",
+   "desc": "Sinh Sinh Bất Tức Đạo Đan: hồi 100% HP. (Hiệu ứng phụ chưa nối hệ trạng thái.)"
+  },
+  {
+   "id": "pill_101",
+   "stt": 101,
+   "name": "Hỏa Linh Chiến Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "fire"
+   ],
+   "he": "Hỏa",
+   "desc": "Hỏa Linh Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Hỏa."
+  },
+  {
+   "id": "pill_102",
+   "stt": 102,
+   "name": "Viêm Long Bạo Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 13,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 40
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "fire"
+   ],
+   "he": "Hỏa",
+   "desc": "Viêm Long Bạo Đan: tăng sức chiến đấu (Công kích +40%, Giảm sát thương +10%) trong 3 trận. Hệ Hỏa."
+  },
+  {
+   "id": "pill_103",
+   "stt": 103,
+   "name": "Thủy Linh Hộ Thể Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 15,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "water"
+   ],
+   "he": "Thủy",
+   "desc": "Thủy Linh Hộ Thể Đan: tăng sức chiến đấu (Giảm sát thương +25%) trong 3 trận. Hệ Thủy."
+  },
+  {
+   "id": "pill_104",
+   "stt": 104,
+   "name": "Huyền Triều Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 16,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    },
+    {
+     "stat": "spd",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "water"
+   ],
+   "he": "Thủy",
+   "desc": "Huyền Triều Đan: tăng sức chiến đấu (Công kích +30%, Tốc độ +10%) trong 3 trận. Hệ Thủy."
+  },
+  {
+   "id": "pill_105",
+   "stt": 105,
+   "name": "Thanh Mộc Chiến Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 17,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "grass"
+   ],
+   "he": "Mộc",
+   "desc": "Thanh Mộc Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Mộc."
+  },
+  {
+   "id": "pill_106",
+   "stt": 106,
+   "name": "Vạn Độc Linh Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 19,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "grass"
+   ],
+   "he": "Mộc",
+   "desc": "Vạn Độc Linh Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Mộc."
+  },
+  {
+   "id": "pill_107",
+   "stt": 107,
+   "name": "Địa Long Chiến Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 20,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "ground"
+   ],
+   "he": "Thổ",
+   "desc": "Địa Long Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Thổ."
+  },
+  {
+   "id": "pill_108",
+   "stt": 108,
+   "name": "Sơn Nhạc Trấn Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 21,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "ground"
+   ],
+   "he": "Thổ",
+   "desc": "Sơn Nhạc Trấn Đan: tăng sức chiến đấu (Giảm sát thương +30%) trong 3 trận. Hệ Thổ."
+  },
+  {
+   "id": "pill_109",
+   "stt": 109,
+   "name": "Kim Cương Phá Giáp Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 22,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "steel"
+   ],
+   "he": "Kim",
+   "desc": "Kim Cương Phá Giáp Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Kim."
+  },
+  {
+   "id": "pill_110",
+   "stt": 110,
+   "name": "Huyền Thiết Hộ Thân Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 24,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "steel"
+   ],
+   "he": "Kim",
+   "desc": "Huyền Thiết Hộ Thân Đan: tăng sức chiến đấu (Giảm sát thương +30%) trong 3 trận. Hệ Kim."
+  },
+  {
+   "id": "pill_111",
+   "stt": 111,
+   "name": "U Minh Chiến Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 25,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "dark"
+   ],
+   "he": "Ám",
+   "desc": "U Minh Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Ám."
+  },
+  {
+   "id": "pill_112",
+   "stt": 112,
+   "name": "Thôn Linh Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 26,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "dark"
+   ],
+   "he": "Ám",
+   "desc": "Thôn Linh Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Ám."
+  },
+  {
+   "id": "pill_113",
+   "stt": 113,
+   "name": "Lôi Thần Chiến Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 28,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    },
+    {
+     "stat": "spd",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "electric"
+   ],
+   "he": "Điện",
+   "desc": "Lôi Thần Chiến Đan: tăng sức chiến đấu (Công kích +25%, Tốc độ +10%) trong 3 trận. Hệ Điện."
+  },
+  {
+   "id": "pill_114",
+   "stt": 114,
+   "name": "Cửu Tiêu Lôi Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 29,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 40
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "electric"
+   ],
+   "he": "Điện",
+   "desc": "Cửu Tiêu Lôi Đan: tăng sức chiến đấu (Công kích +40%) trong 3 trận. Hệ Điện."
+  },
+  {
+   "id": "pill_115",
+   "stt": 115,
+   "name": "Hàn Nguyệt Chiến Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 30,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "ice"
+   ],
+   "he": "Băng",
+   "desc": "Hàn Nguyệt Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Băng."
+  },
+  {
+   "id": "pill_116",
+   "stt": 116,
+   "name": "Vạn Niên Hàn Phách Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 32,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 25
+    },
+    {
+     "stat": "atk",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "ice"
+   ],
+   "he": "Băng",
+   "desc": "Vạn Niên Hàn Phách Đan: tăng sức chiến đấu (Giảm sát thương +25%, Công kích +10%) trong 3 trận. Hệ Băng."
+  },
+  {
+   "id": "pill_117",
+   "stt": 117,
+   "name": "Thánh Quang Chiến Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 33,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "light"
+   ],
+   "he": "Quang",
+   "desc": "Thánh Quang Chiến Đan: tăng sức chiến đấu (Công kích +25%) trong 3 trận. Hệ Quang."
+  },
+  {
+   "id": "pill_118",
+   "stt": 118,
+   "name": "Thiên Nhãn Linh Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 34,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "spd",
+     "pct": 20
+    },
+    {
+     "stat": "atk",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "light"
+   ],
+   "he": "Quang",
+   "desc": "Thiên Nhãn Linh Đan: tăng sức chiến đấu (Tốc độ +20%, Công kích +15%) trong 3 trận. Hệ Quang."
+  },
+  {
+   "id": "pill_119",
+   "stt": 119,
+   "name": "Phóng Xạ Chiến Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 35,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "radiation"
+   ],
+   "he": "Phóng xạ",
+   "desc": "Phóng Xạ Chiến Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Phóng xạ."
+  },
+  {
+   "id": "pill_120",
+   "stt": 120,
+   "name": "Hạt Nhân Bạo Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 37,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 45
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "radiation"
+   ],
+   "he": "Phóng xạ",
+   "desc": "Hạt Nhân Bạo Đan: tăng sức chiến đấu (Công kích +45%) trong 3 trận. Hệ Phóng xạ."
+  },
+  {
+   "id": "pill_121",
+   "stt": 121,
+   "name": "Plasma Chiến Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 38,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "plasma"
+   ],
+   "he": "Plasma",
+   "desc": "Plasma Chiến Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Plasma."
+  },
+  {
+   "id": "pill_122",
+   "stt": 122,
+   "name": "Thiên Nhiệt Bạo Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 39,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 45
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "plasma"
+   ],
+   "he": "Plasma",
+   "desc": "Thiên Nhiệt Bạo Đan: tăng sức chiến đấu (Công kích +45%) trong 3 trận. Hệ Plasma."
+  },
+  {
+   "id": "pill_123",
+   "stt": 123,
+   "name": "Hư Không Chiến Đan",
+   "rarity": 5,
+   "tier": 5,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 41,
+   "price": 150000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "void"
+   ],
+   "he": "Hư Không",
+   "desc": "Hư Không Chiến Đan: tăng sức chiến đấu (Công kích +30%) trong 3 trận. Hệ Hư Không."
+  },
+  {
+   "id": "pill_124",
+   "stt": 124,
+   "name": "Hư Vô Phá Giới Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "elem",
+   "groupName": "Chiến đấu theo hệ",
+   "branch": "pill",
+   "minLv": 42,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 45
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 10
+    }
+   ],
+   "battles": 4,
+   "el": [
+    "void"
+   ],
+   "he": "Hư Không",
+   "desc": "Hư Vô Phá Giới Đan: tăng sức chiến đấu (Công kích +45%, Giảm sát thương +10%) trong 4 trận. Hệ Hư Không."
+  },
+  {
+   "id": "pill_125",
+   "stt": 125,
+   "name": "Hỏa Lôi Bạo Nguyên Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 12,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 35
+    },
+    {
+     "stat": "spd",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "fire",
+    "electric"
+   ],
+   "he": "Hỏa/Điện",
+   "desc": "Hỏa Lôi Bạo Nguyên Đan: tăng sức chiến đấu (Công kích +35%, Tốc độ +10%) trong 3 trận. Hệ Hỏa/Điện."
+  },
+  {
+   "id": "pill_126",
+   "stt": 126,
+   "name": "Băng Thủy Huyền Sát Đan",
+   "rarity": 1,
+   "tier": 1,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 18,
+   "price": 300,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 30
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "ice",
+    "water"
+   ],
+   "he": "Băng/Thủy",
+   "desc": "Băng Thủy Huyền Sát Đan: tăng sức chiến đấu (Công kích +30%, Giảm sát thương +15%) trong 3 trận. Hệ Băng/Thủy."
+  },
+  {
+   "id": "pill_127",
+   "stt": 127,
+   "name": "Kim Thổ Bất Động Đan",
+   "rarity": 2,
+   "tier": 2,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 24,
+   "price": 1200,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "dmgRed",
+     "pct": 35
+    },
+    {
+     "stat": "atk",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "steel",
+    "ground"
+   ],
+   "he": "Kim/Thổ",
+   "desc": "Kim Thổ Bất Động Đan: tăng sức chiến đấu (Giảm sát thương +35%, Công kích +15%) trong 3 trận. Hệ Kim/Thổ."
+  },
+  {
+   "id": "pill_128",
+   "stt": 128,
+   "name": "Mộc Ám Thôn Sinh Đan",
+   "rarity": 3,
+   "tier": 3,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 30,
+   "price": 6000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 35
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 10
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "grass",
+    "dark"
+   ],
+   "he": "Mộc/Ám",
+   "desc": "Mộc Ám Thôn Sinh Đan: tăng sức chiến đấu (Công kích +35%, Giảm sát thương +10%) trong 3 trận. Hệ Mộc/Ám."
+  },
+  {
+   "id": "pill_129",
+   "stt": 129,
+   "name": "Quang Hư Song Cực Đan",
+   "rarity": 4,
+   "tier": 4,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 36,
+   "price": 30000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 40
+    },
+    {
+     "stat": "spd",
+     "pct": 15
+    }
+   ],
+   "battles": 3,
+   "el": [
+    "light",
+    "void"
+   ],
+   "he": "Quang/Hư Không",
+   "desc": "Quang Hư Song Cực Đan: tăng sức chiến đấu (Công kích +40%, Tốc độ +15%) trong 3 trận. Hệ Quang/Hư Không."
+  },
+  {
+   "id": "pill_130",
+   "stt": 130,
+   "name": "Vạn Hệ Hỗn Nguyên Chiến Đan",
+   "rarity": 5,
+   "tier": 6,
+   "group": "multi",
+   "groupName": "Chiến đấu đa hệ",
+   "branch": "pill",
+   "minLv": 42,
+   "price": 600000,
+   "note": "Tạm – chỉ số cần cân bằng bằng AdminEditPill.html",
+   "type": "bat",
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 50
+    },
+    {
+     "stat": "dmgRed",
+     "pct": 20
+    },
+    {
+     "stat": "spd",
+     "pct": 20
+    }
+   ],
+   "battles": 5,
+   "el": [
+    "fire",
+    "water",
+    "grass",
+    "ground",
+    "steel",
+    "dark",
+    "electric",
+    "ice",
+    "light",
+    "radiation",
+    "plasma",
+    "void"
+   ],
+   "he": "Vạn hệ",
+   "desc": "Vạn Hệ Hỗn Nguyên Chiến Đan: tăng sức chiến đấu (Công kích +50%, Giảm sát thương +20%, Tốc độ +20%) trong 5 trận. Hệ Hỏa/Thủy/Mộc/Thổ/Kim/Ám/Điện/Băng/Quang/Phóng xạ/Plasma/Hư Không."
+  }
+ ]
+}
