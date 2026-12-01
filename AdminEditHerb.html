@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><title>Vân Giáp – Admin: Linh dược</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="vg-admin.css?v=202611262">
+<script src="vg-admin.js?v=202612011" defer></script>
+<style>.hl{border-bottom:1px dotted #8a7a58;padding:8px 0}.hl b{font-size:14px}.hl small{display:block;color:#7a6a48}.hl .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.hl input{width:100%;box-sizing:border-box}.t1{color:#7a6a58}.t2{color:#2f8a4a}.t3{color:#2f6fc0}.t4{color:#8c52d6}.t5{color:#c08a10}.t6{color:#d03030}</style></head><body class="ed">
+<h1>🌿 Vân Giáp – Admin: Linh dược</h1>
+<div class="card mu" id="src">Đang tải dữ liệu…</div>
+<div class="card">
+<h2>Danh sách 100 linh dược</h2>
+<div class="row"><div><label>Phẩm cấp</label><select id="ft"><option value="0">Tất cả</option><option value="1">Hoàng Giai</option><option value="2">Huyền Giai</option><option value="3">Địa Giai</option><option value="4">Thiên Giai</option><option value="5">Thánh Giai</option><option value="6">Thần Giai</option></select></div><div><label>Tìm theo tên / hệ</label><input id="fq" placeholder="Nhập tên" autocomplete="off"></div></div>
+<div class="mu" id="cnt"></div><div id="list"></div>
+</div>
+<div class="card">
+<h2>Đồng bộ</h2>
+<label>Token GitHub (chỉ lưu tạm trong phiên, không ghi vào code)</label><input id="tk" type="password" placeholder="ghp_… hoặc github_pat_…" autocomplete="off">
+<div class="row" style="margin-top:8px"><button class="btn" id="bUp">⬆ Lưu LÊN GitHub</button><button class="btn g" id="bDn">⬇ Lấy TỪ GitHub</button></div>
+<div class="row" style="margin-top:8px"><button class="btn g" id="bEx">Tải JSON xuống</button></div>
+<div id="msg"></div>
+<div class="mu" style="margin-top:8px">Dữ liệu ghi vào <code>database/linh-duoc.json</code>. Trong game: linh dược nằm trong Túi đồ (nhóm nguyên liệu), chợ/đấu giá thành (trừ Thần Giai), và trồng ở <b>Linh điền</b> (cần <code>growH</code> = giờ thật, 2–168). Thần Giai chỉ rơi ở bí cảnh / sự kiện siêu cấp. Cấu hình ô trồng &amp; giá thuê: <code>database/linh-dien.json</code>.</div>
+</div>
+<script src="vg-github.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},PATH='database/linh-duoc.json',D={materials:[]},dirty=false;
+var TN=['','Hoàng Giai','Huyền Giai','Địa Giai','Thiên Giai','Thánh Giai','Thần Giai'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(t,ok){$('msg').innerHTML='<div class="'+(ok?'ok':'er')+'" style="margin-top:8px;padding:8px;border-radius:8px;border:1px solid '+(ok?'#2e8a4a':'#c0392b')+'">'+esc(t)+'</div>'}
+function render(){var t=+$('ft').value,q=$('fq').value.trim().toLowerCase(),L=D.materials.filter(function(m){return(!t||m.tier===t)&&(!q||(m.name+' '+(m.he||'')).toLowerCase().indexOf(q)>=0)});
+ $('cnt').textContent='Hiển thị '+L.length+'/'+D.materials.length+(dirty?' · ⚠ có thay đổi chưa lưu':'');
+ $('list').innerHTML=L.map(function(m){var i=D.materials.indexOf(m),th=m.tier===6;
+  return'<div class="hl"><b class="t'+m.tier+'">#'+m.stt+' '+esc(m.name)+'</b> <small style="display:inline">'+TN[m.tier]+' · '+esc(m.appear||'')+' · Hệ '+esc(m.he||'—')+'</small><small>'+esc(m.desc||'')+'</small>'+
+  '<div class="g3"><div><label>'+(th?'Chợ':'Giá (LT Thường)')+'</label>'+(th?'<input value="Không bán" disabled>':'<input type="number" min="1" data-i="'+i+'" data-f="price" value="'+(+m.price||0)+'">')+'</div><div><label>'+(th?'Trồng':'Giờ mọc (2–168)')+'</label>'+(th?'<input value="Không trồng" disabled>':'<input type="number" min="1" max="168" data-i="'+i+'" data-f="growH" value="'+(+m.growH||0)+'">')+'</div><div><label>Ghi chú</label><input data-i="'+i+'" data-f="note" value="'+esc(m.note||'')+'"></div></div></div>'}).join('')||'<div class="mu">Không có kết quả.</div>'}
+$('list').oninput=function(e){var t=e.target,i=t.dataset.i;if(i==null)return;var m=D.materials[+i],f=t.dataset.f;m[f]=f==='note'?t.value:Math.max(1,Math.round(+t.value)||1);if(f==='growH')m[f]=Math.min(168,m[f]);dirty=true;$('cnt').textContent=$('cnt').textContent.replace(/ · ⚠.*/,'')+' · ⚠ có thay đổi chưa lưu'};
+$('ft').onchange=render;$('fq').oninput=render;
+function load(j,from){if(!j||!Array.isArray(j.materials))throw Error('File không đúng định dạng');D=j;dirty=false;$('src').textContent='Đã đọc '+D.materials.length+' linh dược từ '+from;render()}
+fetch(PATH+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON(PATH)}).then(function(j){load(j,PATH)}).catch(function(e){$('src').textContent='Không đọc được '+PATH+' (chưa upload lên GitHub?)'});
+$('tk').value=VG.getToken();
+$('bUp').onclick=function(){var tk=$('tk').value.trim();if(!tk)return msg('Chưa nhập token GitHub.',0);if(!confirm('Ghi đè database/linh-duoc.json trên GitHub?'))return;VG.setToken(tk);msg('Đang lưu…',1);VG.save(PATH,D,'Cập nhật linh dược (AdminEditHerb)').then(function(){dirty=false;render();msg('✔ Đã lưu '+D.materials.length+' linh dược lên GitHub.',1)}).catch(function(e){msg('✘ Thất bại: '+e.message,0)})};
+$('bDn').onclick=function(){if(dirty&&!confirm('Có thay đổi chưa lưu. Lấy từ GitHub sẽ ghi đè?'))return;VG.fetchJSON(PATH).then(function(j){load(j,'GitHub');msg('✔ Đã lấy từ GitHub.',1)}).catch(function(e){msg('✘ '+e.message,0)})};
+$('bEx').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='linh-duoc.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)};
+})();
+</script></body></html>

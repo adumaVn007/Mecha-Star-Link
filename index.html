@@ -123,6 +123,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-bag.js?v=202611282"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611301"></script>
+<script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=3"></script>
 <script>
 (function(){
@@ -372,7 +373,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
    else{g.fillStyle=col;g.beginPath();g.arc(cx,by,rad,0,7);g.fill();g.fillStyle='#10181e';g.font='bold '+(Math.max(10,rad*1.3))+'px Georgia';g.textAlign='center';g.textBaseline='middle';const GL={wolf:'🐺',turtle:'🐢',tiger:'🐯'}[m&&m.shape];g.fillText(boss?'☠':(GL||'!'),cx,by+.5*z)}
    if(m&&z>=.55){const fs=Math.max(10,11*Math.min(z,1.2)),ty=by-rad-5*z;g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(m.name,cx,ty);g.fillStyle=boss?'#ff9a8f':'#f2e2b0';g.fillText(m.name,cx,ty)}}}
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
- if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
+ if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130)continue;
    L.push({p,px,py:py-(p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,col:p.country?wmap.cols[p.country]:'#77c5a6'})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
@@ -455,7 +456,9 @@ function arrive(){
  if(ev)return openEvent(ev);
  if(pl)VG.quest.reach(pl.id);
  if(isTown(pl)){VG.quest.visit(pl.id);return openCity(pl)}
+ if(pl&&pl.kind==='farm')return openFarm(pl);
  if(pl)return openRealm(pl)}
+function openFarm(pl){if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}VG.farm.open(pl)}
 function openEvent(ev){
  /* mỗi lần giao chiến có xác suất gặp loại quái khác (cùng cỡ ô); boss thì cố định */
  if(!ev.rolled&&!ev.boss){ev.rolled=1;const cur=monOf(ev);
@@ -677,7 +680,8 @@ VG.bag.setLegacy(IT);
 const CTY=()=>{const c=ST.city=ST.city||{};return c};
 const STV=[['thuong',1],['trung',100],['cao',1e4],['sieu',1e6]];
 const CTY_WEALTH=()=>STV.reduce((t,x)=>t+(ST.stones[x[0]]||0)*x[1],0);
-const CITYDB=fetch('database/city-items.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j)CityUI.setItems(j);return j});
+const jget=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const CITYDB=Promise.all([jget('database/city-items.json'),jget('database/linh-duoc.json')]).then(([a,b])=>{let j=a;if(b&&Array.isArray(b.materials)){j=Object.assign({},a||{});const ld={};b.materials.forEach(e=>{if(e&&e.id)ld[e.id]=1});j.materials=(j.materials||[]).filter(e=>!ld[e.id]).concat(b.materials.filter(e=>e&&e.id))}if(j)CityUI.setItems(j);return j});
 const libMerged=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>CITYDB.then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
 let libSet=false,LIB_CACHE=null;
 const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.line+' (Giao: '+q.giver[0]+', '+q.giver[1]+')',scope:'country',objectives:q.objectives,rewards:q.rewards,repeat:q.repeat};VG.quest.D.quests.push(d)}return d};
@@ -700,6 +704,7 @@ CityUI.configure({
  loadNpcs:()=>CTY().npcs||null,
  saveNpcs:n=>{CTY().npcs=n;persist()},
  onRest:()=>{rest(true);return 'Đã nghỉ ngơi. Hồi đầy HP, linh lực, hồn lực. Qua một ngày.'},
+ onBuy:(id,n)=>VG.quest.buy(id,n),
  onLeave:()=>{modal=false;renderHUD()}
 });
 
@@ -780,6 +785,7 @@ $('#ov').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
  if(a.indexOf('cfg:')===0){if(a==='cfg:fs'){toggleFS();setTimeout(()=>openCfg(),400);return}cfgAct(a);return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
+  if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}
  else if(a.indexOf('use:')===0)useItem(a.slice(4));
   else if(a.indexOf('craft:')===0)craftBp(a.slice(6));
@@ -890,7 +896,8 @@ function boot(){
  if(r){
   if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Thường','Trung','Cao','Siêu'][i])});
-   say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.')}
+   say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
+   {const ed=world.events.find(v=>v.id===(ST.pending&&ST.pending.id)),dr=[];((ed&&ed.drops)||[]).forEach(it=>{if(it&&it.id&&Math.random()*100<(it.chance==null||it.chance===''?100:+it.chance))dr.push({id:String(it.id),q:Math.max(1,Math.round(+it.q)||1)})});dr.forEach(it=>{const g=VG.quest.grant({items:[it]});say(g.ok?'Nhặt được '+g.msg+'.':'Không nhặt được '+it.id+' ('+g.msg+')')})}}
   else if(r.type==='flee')say('Thoát khỏi giao tranh với '+r.name+'.');
   else if(r.type==='lose')say('Mecha bị hạ gục, hồi sinh tại điểm xuất phát.');
   ST.result=null}
@@ -902,14 +909,15 @@ function boot(){
  if(!ST.realm)ensureBosses();rebuildEv();spawnEvents();persist();
  if(ST.realm){const rr=r&&r.type;if(rr==='lose')exitRealm('lose');else if(!ST.events.length)exitRealm('win')}
  pv={x:ST.pos.x,y:ST.pos.y};zoom=Math.min(cw,ch)<520?.85:1;focusPlayer();select({x:ST.pos.x,y:ST.pos.y});
- $('#pZone').textContent=zone.name;renderHUD();VG.quest.refresh();VG.quest.achCheck();
+ $('#pZone').textContent=zone.name;renderHUD();VG.quest.refresh();VG.farm.load().catch(()=>0).then(()=>VG.farm.watch());VG.quest.achCheck();
  if(realmMsg){const m=realmMsg;realmMsg='';openModal('Rời bí cảnh',`<p>${esc(m)}</p><button class="btn pri" data-a="close">Tiếp tục</button>`)}
  !ST.char&&GM.loadLib().then(l=>{const h=l&&l.humans&&l.humans[0];if(h&&typeof h.img==='string'&&h.img.indexOf('data:image')===0){const i=new Image();i.src=h.img;$('#av').textContent='';$('#av').appendChild(i)}}).catch(()=>{})}
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-VG.quest.init({ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
+VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
+VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 window.__vg={get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};

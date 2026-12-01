@@ -93,3 +93,5 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. Có `.nojekyl
 - Chưa nối vào `battle.html` (xem `database-schema.md`, mục “Hệ nguyên tố”).
 
 https://adumavn007.github.io/Mecha-Star-Link/editSecretReam.html Edit bí cảnh (kích thước, số quái, phần thưởng)
+
+https://adumavn007.github.io/Mecha-Star-Link/AdminEditHerb.html Xem/sửa danh sách 100 linh dược (database/linh-duoc.json)

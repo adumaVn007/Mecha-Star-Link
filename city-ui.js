@@ -157,7 +157,7 @@ function npcChain(l) {
   for (let i = 0; i < 80 && npcCounter(l); i++); }
 function closeLot(l, byPlayer) {
   l.done = true;
-  if (byPlayer) { A.pay(l.cur); A.addItem(l.item.id); l.result = {who:'Bạn', price:l.cur, me:true}; }
+  if (byPlayer) { A.pay(l.cur); A.addItem(l.item.id); A.onBuy && A.onBuy(l.item.id, 1); l.result = {who:'Bạn', price:l.cur, me:true}; }
   else if (l.leader) { l.leader.npc.budget = Math.max(0, l.leader.npc.budget - l.cur); A.saveNpcs(npcs()); l.result = {who:l.leader.npc.name, price:l.cur}; }
   else l.result = {who:null, price:0};
   const n = AU.lots.findIndex(x => !x.done); if (n < 0) AU.finished = true; else { AU.idx = n; AU.input = minBid(AU.lots[n]); } }
@@ -366,7 +366,7 @@ const ACT = {
   qclaim(d) { const r = A.claimQuest(d.v); (r && r.ok === false ? no : ok)((r && r.msg) || 'Đã nhận thưởng.'); render(true); },
   vbuy(d) { const s = vbStock().list.find(x => x.id === d.v); if (!s) return;
     if (s.qty < 1) no(IT(s.id).name + ' đã bán hết trong phiên hôm nay. Làm mới vào ngày mai.'); else if (A.bagFree() < 1) no(fullMsg('mua') + ' Chưa bị trừ linh thạch.'); else if (!A.pay(s.price)) no(needMsg(s.price, 'để mua ' + IT(s.id).name));
-    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
+    else { s.qty--; A.addItem(s.id); A.onBuy && A.onBuy(s.id, 1); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
   alch(d) { const r = RECIPES[+d.v], o = IT(r.out);
     const miss = Object.keys(r.in).filter(id => A.count(id) < r.in[id]).map(id => (IT(id) ? IT(id).name : id) + ' (cần ' + r.in[id] + ', có ' + A.count(id) + ')');
     if (miss.length) no('Thiếu nguyên liệu: ' + miss.join(', ') + '. Chưa tiêu hao gì.'); else if (A.bagFree() < 1) no(fullMsg('luyện') + ' Chưa tiêu hao gì.'); else if (!A.pay(r.fee)) no(needMsg(r.fee, 'trả phí lò'));

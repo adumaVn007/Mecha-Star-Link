@@ -213,7 +213,7 @@ function draw(){
    labels.push({p:p,px:px,py:py-(p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,col:cc})}
   else if(o.sp){var px=sx(wx(M.spawn.x,M.spawn.y)),py=sy(wy(M.spawn.x,M.spawn.y))+h;if(px<-40||px>cw+40||py<-20||py>ch+40)return;g.fillStyle='#8fe3cf';g.beginPath();g.moveTo(px,py-4*Math.max(z,.5)-18*Math.max(z,.5));g.lineTo(px+7*Math.max(z,.5),py-18*Math.max(z,.5));g.lineTo(px-7*Math.max(z,.5),py-18*Math.max(z,.5));g.fill();g.strokeStyle='#8fe3cf';g.lineWidth=2;g.beginPath();g.ellipse(px,py,10*Math.max(z,.5),5*Math.max(z,.5),0,0,7);g.stroke()}});
  /* nhãn nổi — thành/tông môn/hang động hiện chữ để người chơi biết đi đâu */
- var pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,other:7},minZ={capital:.12,city:.2,fortress:.28,sect:.22,realm:.22,cave:.28,village:.5,other:.5};
+ var pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.12,city:.2,fortress:.28,sect:.22,realm:.22,cave:.28,village:.5,farm:.5,other:.5};
  labels.sort(function(a,b){return(sel&&sel.p===b.p)-(sel&&sel.p===a.p)||pr[a.p.kind]-pr[b.p.kind]});
  var taken=[],s=Math.max(.75,Math.min(1.25,z+.3));
  labels.forEach(function(L){var on=sel&&sel.p===L.p;if(!on&&z<minZ[L.p.kind])return;g.font='bold '+(12*s)+'px Georgia';var tw=g.measureText(L.p.name).width+14*s,r=[L.px-tw/2,L.py-22*s,tw,22*s];
