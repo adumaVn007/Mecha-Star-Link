@@ -95,3 +95,5 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. Có `.nojekyl
 https://adumavn007.github.io/Mecha-Star-Link/editSecretReam.html Edit bí cảnh (kích thước, số quái, phần thưởng)
 
 https://adumavn007.github.io/Mecha-Star-Link/AdminEditHerb.html Xem/sửa danh sách 100 linh dược (database/linh-duoc.json)
+
+https://adumavn007.github.io/Mecha-Star-Link/AdminEditPill.html Edit 130 đan dược (database/pills.json); bản vẽ đan: AdminEditBlueprint.html (bp_pill_001…130); trong game: thành trì → ⚗ Lò luyện đan

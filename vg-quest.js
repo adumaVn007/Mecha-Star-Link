@@ -254,6 +254,7 @@
     }
     if (p.lv >= G.MAXR) p.xp = 0;
   }
+  Q.levelUp = levelUp; /* dùng chung cho vg-pill.js (đan tăng EXP) */
   function merge(a, b) {
     var r = JSON.parse(JSON.stringify(a || {})); b = b || {};
     if (b.xp) r.xp = (r.xp | 0) + (+b.xp | 0);

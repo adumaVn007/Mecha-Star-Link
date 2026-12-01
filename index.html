@@ -120,7 +120,8 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-skill.js?v=202611282"></script>
 <script src="vg-char-presets.js?v=202611281"></script>
 <script src="vg-char.js?v=202611284"></script>
-<script src="vg-bag.js?v=202611282"></script>
+<script src="vg-bag.js?v=202612011"></script>
+<script src="vg-pill.js?v=202612011"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611301"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -586,38 +587,43 @@ function jobPanel(){
    `<h5>Bản vẽ chế tạo (${bps.length})</h5>`+(bps.map(x=>bpRow(x,b,lv,learned)).join('')||`<div class="jr"><small>${BPS?'Nghề này chưa có bản vẽ.':'Không đọc được database/blueprints.json.'}</small></div>`)+
     `</div></details>`}).join('')+`<div class="note">Cấp bậc và kinh nghiệm nghề lưu trong bản save của bạn. Chế tạo cần đã học nghề (tìm NPC dạy nghề), đủ cấp nghề, linh thạch và nguyên liệu trong túi; thành công nhận EXP nghề.</div>`}
 const STN={thuong:'Thường',trung:'Trung',cao:'Cao',sieu:'Siêu'};
-const bpName=id=>VG.bag.nameOf(id)||id;
+const bpName=id=>VG.bag.nameOf(id)||(VG.pill.by[id]&&VG.pill.by[id].name)||id;
 const bpHave=id=>(ST.inv&&ST.inv[id]|0)+(ST.petBag&&ST.petBag[id]|0);
 function bpMats(bp){const m={};['cores','monmats','extra'].forEach(k=>(bp[k]||[]).forEach(x=>{if(x&&x.id&&+x.q>0)m[x.id]=(m[x.id]||0)+Math.floor(+x.q)}));return m}
 function bpRow(x,b,lv,learned){const req=+x.reqLv||1,lock=req>lv,st=x.stones||{},mt=bpMats(x),
   sc=Object.keys(STN).filter(k=>+st[k]>0).map(k=>`<span style="color:${(ST.stones[k]|0)>=+st[k]?'inherit':'#e07a6a'}">${GM.fmt(+st[k])} LT ${STN[k]}</span>`),
   mc=Object.keys(mt).map(id=>`<span style="color:${bpHave(id)>=mt[id]?'inherit':'#e07a6a'}">${esc(bpName(id))} ${bpHave(id)}/${mt[id]}</span>`);
- return`<div class="jr ${lock?'lk':''}">${lock?'🔒 ':''}${esc(x.name)}<small>→ ${esc(bpName(x.target))}${req>1?' · yêu cầu cấp nghề '+req:''} · +${+x.exp||0} EXP</small><small>${sc.concat(mc).join(' · ')||'Không tốn nguyên liệu'}</small>`+
+ return`<div class="jr ${lock?'lk':''}">${lock?'🔒 ':''}${esc(x.name)}<small>→ ${esc(bpName(x.target))}${req>1?' · yêu cầu cấp nghề '+req:''} · +${+x.exp||0} EXP${VG.pill&&VG.pill.isPillId(x.target)?' · Thành công '+Math.round(VG.pill.rate(x,lv)*100)+'%':''}</small><small>${sc.concat(mc).join(' · ')||'Không tốn nguyên liệu'}</small>`+
   (lock?'':`<button class="btn cb" data-a="craft:${esc(x.id)}">⚒ Chế tạo${learned?'':' (cần học nghề)'}</button>`)+`</div>`}
-function craftBp(id){
- const bp=BPS&&BPS.blueprints.find(x=>x.id===id);if(!bp)return toast('Không tìm thấy bản vẽ trong database.');
- const job=JOBS&&JOBS.jobs.find(j=>j.id===bp.job);if(!job)return toast('Nghề của bản vẽ này không tồn tại trong database/jobs.json.');
+function craftBp(id,quiet){
+ const out=m=>{if(!quiet)toast(m);return{ok:false,msg:m}};
+ const bp=BPS&&BPS.blueprints.find(x=>x.id===id);if(!bp)return out('Không tìm thấy bản vẽ trong database.');
+ const job=JOBS&&JOBS.jobs.find(j=>j.id===bp.job);if(!job)return out('Nghề của bản vẽ này không tồn tại trong database/jobs.json.');
  ST.jobs=ST.jobs||{};const pr=ST.jobs[job.id];
- if(!pr)return toast('Chưa thể chế tạo: bạn chưa học nghề '+job.name+'. Hãy tìm NPC dạy nghề.');
+ if(!pr)return out('Chưa thể chế tạo: bạn chưa học nghề '+job.name+'. Hãy tìm NPC dạy nghề.');
  const lvs=job.levels||[],lv=Math.max(1,Math.min(lvs.length||1,pr.lv|0||1)),req=+bp.reqLv||1;
- if(lv<req)return toast('Chưa thể chế tạo: cần cấp nghề '+req+' (hiện cấp '+lv+').');
- if(!VG.bag.nameOf(bp.target))return toast('Chưa thể chế tạo: trang bị đích chưa có trong database (hoặc dữ liệu đang tải, thử lại sau giây lát).');
+ if(lv<req)return out('Chưa thể chế tạo: cần cấp nghề '+req+' (hiện cấp '+lv+').');
+ if(!VG.bag.nameOf(bp.target)&&!VG.pill.isPillId(bp.target))return out('Chưa thể chế tạo: trang bị đích chưa có trong database (hoặc dữ liệu đang tải, thử lại sau giây lát).');
  VG.bag.init(ST);const st=bp.stones||{},mt=bpMats(bp);
  const lackS=Object.keys(STN).filter(k=>(ST.stones[k]|0)<(+st[k]||0));
- if(lackS.length)return toast('Không đủ linh thạch: '+lackS.map(k=>'cần '+GM.fmt(+st[k])+' '+STN[k]+' (có '+GM.fmt(ST.stones[k]|0)+')').join('; ')+'.');
+ if(lackS.length)return out('Không đủ linh thạch: '+lackS.map(k=>'cần '+GM.fmt(+st[k])+' '+STN[k]+' (có '+GM.fmt(ST.stones[k]|0)+')').join('; ')+'.');
  const lackM=Object.keys(mt).filter(i=>bpHave(i)<mt[i]);
- if(lackM.length)return toast('Thiếu nguyên liệu: '+lackM.map(i=>bpName(i)+' '+bpHave(i)+'/'+mt[i]).join(', ')+'.');
+ if(lackM.length)return out('Thiếu nguyên liệu: '+lackM.map(i=>bpName(i)+' '+bpHave(i)+'/'+mt[i]).join(', ')+'.');
  const snap=JSON.stringify({inv:ST.inv,petBag:ST.petBag,items:ST.items,stones:ST.stones,jobs:ST.jobs});
  Object.keys(STN).forEach(k=>{if(+st[k]>0)ST.stones[k]=(ST.stones[k]|0)-Math.floor(+st[k])});
  Object.keys(mt).forEach(i=>{let n=mt[i];['inv','petBag'].forEach(k=>{if(n>0&&ST[k][i]){const d=Math.min(n,ST[k][i]);ST[k][i]-=d;n-=d;if(ST[k][i]<=0)delete ST[k][i]}})});
- const r=VG.bag.add(ST,bp.target,1);
- if(!r.ok){const o=JSON.parse(snap);ST.inv=o.inv;ST.petBag=o.petBag;ST.items=o.items;ST.stones=o.stones;ST.jobs=o.jobs;return toast('Chế tạo thất bại, không mất nguyên liệu: '+(r.msg||'túi đầy.'))}
- pr.lv=lv;pr.xp=(pr.xp|0)+(+bp.exp||0);
+ const rate=VG.pill?VG.pill.rate(bp,lv):1,win=Math.random()<rate;
+ let r={ok:true};
+ if(win){r=VG.bag.add(ST,bp.target,1);
+  if(!r.ok){const o=JSON.parse(snap);ST.inv=o.inv;ST.petBag=o.petBag;ST.items=o.items;ST.stones=o.stones;ST.jobs=o.jobs;return out('Chế tạo thất bại, không mất nguyên liệu: '+(r.msg||'túi đầy.'))}}
+ const full=+bp.exp||0,gain=win?full:(full>0?Math.max(1,Math.round(full*(VG.pill?VG.pill.failExpPct(bp):0)/100)):0);
+ pr.lv=lv;pr.xp=(pr.xp|0)+gain;
  while(pr.lv<lvs.length&&(+lvs[pr.lv-1].exp>0)&&pr.xp>=+lvs[pr.lv-1].exp){pr.xp-=+lvs[pr.lv-1].exp;pr.lv++}
  if(pr.lv>=lvs.length)pr.xp=0;
  persist();renderHUD();JOBOPEN=job.id;
- toast('Chế tạo thành công: '+bpName(bp.target)+' · +'+(+bp.exp||0)+' EXP '+job.name+(pr.lv>lv?' · Lên cấp nghề '+pr.lv+'!':'')+(r.msg?' '+r.msg:''));
- openPanel('craft')}
+ const msg=(win?'Chế tạo thành công: '+bpName(bp.target):'Chế tạo THẤT BẠI (nguyên liệu và linh thạch đã mất): '+bpName(bp.target))+(VG.pill&&VG.pill.isPillId(bp.target)?' · tỉ lệ '+Math.round(rate*100)+'%':'')+' · +'+gain+' EXP '+job.name+(pr.lv>lv?' · Lên cấp nghề '+pr.lv+'!':'')+(r.msg?' '+r.msg:'');
+ if(!quiet){toast(msg);openPanel('craft')}
+ return{ok:true,win,msg}}
 function ensureLib(){if(libSet)return;libSet=true;libMerged().then(l=>{if(l){LIB_CACHE=l;VG.bag.setLib(l);if($('#ov').classList.contains('show')){const t=$('#oT').textContent;if(t==='Nghề')openPanel('craft');else if(t==='Nhân vật')openPanel('char')}}}).catch(()=>{libSet=false})}
 function charIdentityHtml(){
  const c=ST.char,p=ST.p,G=c&&VG.char.GENDERS[c.gender];
@@ -682,7 +688,9 @@ const STV=[['thuong',1],['trung',100],['cao',1e4],['sieu',1e6]];
 const CTY_WEALTH=()=>STV.reduce((t,x)=>t+(ST.stones[x[0]]||0)*x[1],0);
 const jget=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
 const CITYDB=Promise.all([jget('database/city-items.json'),jget('database/linh-duoc.json')]).then(([a,b])=>{let j=a;if(b&&Array.isArray(b.materials)){j=Object.assign({},a||{});const ld={};b.materials.forEach(e=>{if(e&&e.id)ld[e.id]=1});j.materials=(j.materials||[]).filter(e=>!ld[e.id]).concat(b.materials.filter(e=>e&&e.id))}if(j)CityUI.setItems(j);return j});
-const libMerged=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>CITYDB.then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
+const PILLP=VG.pill.load().catch(()=>null);
+const libMerged0=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>CITYDB.then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
+const libMerged=()=>libMerged0().then(l=>PILLP.then(()=>{if(!VG.pill.items.length)return l;l=l||{};const have={};(l.items||[]).forEach(e=>{have[e.id]=1});return Object.assign({},l,{items:(l.items||[]).concat(VG.pill.items.filter(e=>!have[e.id]))})}));
 let libSet=false,LIB_CACHE=null;
 const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.line+' (Giao: '+q.giver[0]+', '+q.giver[1]+')',scope:'country',objectives:q.objectives,rewards:q.rewards,repeat:q.repeat};VG.quest.D.quests.push(d)}return d};
 CityUI.configure({
@@ -705,7 +713,17 @@ CityUI.configure({
  saveNpcs:n=>{CTY().npcs=n;persist()},
  onRest:()=>{rest(true);return 'Đã nghỉ ngơi. Hồi đầy HP, linh lực, hồn lực. Qua một ngày.'},
  onBuy:(id,n)=>VG.quest.buy(id,n),
- onLeave:()=>{modal=false;renderHUD()}
+ onLeave:()=>{modal=false;renderHUD()},
+ pillList:()=>{
+  if(!VG.pill.items.length)return{ready:false,msg:'Chưa đọc được database/pills.json.'};
+  if(!BPS||!JOBS)return{ready:false,msg:'Đang tải dữ liệu nghề / bản vẽ…'};
+  const job=JOBS.jobs.find(j=>j.id==='luyendan');if(!job)return{ready:false,msg:'Chưa có nghề Luyện đan trong database/jobs.json.'};
+  const pr=(ST.jobs||{}).luyendan,lvs=job.levels||[],lv=pr?Math.max(1,Math.min(lvs.length||1,pr.lv|0||1)):0,L=lvs[lv-1]||{},nd=+L.exp||0;
+  const rows=BPS.blueprints.filter(b=>b.job==='luyendan'&&VG.pill.isPillId(b.target)).map(b=>{const it=VG.pill.by[b.target],mt=bpMats(b),st=b.stones||{},req=+b.reqLv||1;
+   const mats=Object.keys(mt).map(i=>({name:bpName(i),have:bpHave(i),need:mt[i]})),stones=Object.keys(STN).filter(k=>+st[k]>0).map(k=>({name:STN[k],have:ST.stones[k]|0,need:+st[k]}));
+   return{id:b.id,name:it.name,group:it.group,groupName:it.groupName,tier:it.tier,rarity:it.rarity,reqLv:req,lock:req>lv,rate:VG.pill.rate(b,Math.max(lv,req)),exp:+b.exp||0,mats,stones,can:!!pr&&req<=lv&&mats.every(m=>m.have>=m.need)&&stones.every(s=>s.have>=s.need)}});
+  return{ready:true,learned:!!pr,jobName:job.name,lv,lvName:L.name||'',max:lv>=lvs.length||nd<=0,xp:pr?pr.xp|0:0,nd,rows}},
+ pillCraft:id=>craftBp(id,true)
 });
 
 function openBag(tab){modal=true;VG.bag.open({get:()=>ST,persist,toast,IT,loadLib:libMerged,useLegacy:useItem,after:renderHUD,onClose:()=>{modal=false;renderHUD()}},tab)}
@@ -860,8 +878,8 @@ function init(w){
  world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(p=>{pmap[p.x*1000+p.y]=p});
  tiles=[];for(let x=0;x<zone.w;x++){tiles[x]=[];for(let y=0;y<zone.h;y++)tiles[x][y]=typ(x,y)}
  ST=GM.load(zone);
- if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter'].forEach(x=>{if(k[x])ST[x]=k[x]})}
- VG.quest.ensure(ST);
+ if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill'].forEach(x=>{if(k[x])ST[x]=k[x]})}
+ VG.quest.ensure(ST);VG.pill.ensure(ST);
  if(ST.realm){if(realmOK(ST.realm))useRealm(ST.realm);else{const R=ST.realm;ST.events=(R.stash&&R.stash.events)||[];if(R.stash&&R.stash.pos)ST.pos=R.stash.pos;ST.realm=null}}
  if(VG.bag.grantStarter(ST))GM.save(ST);
  if(!ST.char)return startCreate();

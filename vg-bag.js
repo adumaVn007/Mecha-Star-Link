@@ -24,7 +24,7 @@
   var RC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d9a21b'];
   var ITIMG = { cell: 'assets/items/cell.png', tonic: 'assets/items/tonic.png', nano: 'assets/items/nano.png', shcell: 'assets/items/shcell.png' };
   var KIC = {
-    cell: '🔋', tonic: '💧', nano: '🧪', shcell: '🔰',
+    cell: '🔋', tonic: '💧', nano: '🧪', shcell: '🔰', exp: '💊', stat: '💊', bat: '💊', brk: '💊',
     monster: '🦴', herb: '🌿', pill: '💊', artifact: '⚔️',
     talisman: '📜', ore: '💎', method: '📜', skill: '✨'
   };
@@ -1259,8 +1259,9 @@
     } else if (it.k === 'c' || it.k === 'i') {
       var isBattleOnly = (it.k === 'c' && it.id === 'shcell') || (it.k === 'i' && d.type === 'shcell');
       var effLabel = { cell: 'Hồi Năng lượng', tonic: 'Hồi Hồn lực', nano: 'Hồi HP (%)', shcell: 'Nạp Lá chắn' }[d.type] || d.type || 'Hồi phục';
+      var pillTxt = it.k === 'i' && VG.pill && VG.pill.handles(d) ? VG.pill.label(d) : '';
       if (it.k === 'i') {
-        bodyHtml += '<div class="diff-tbl"><div class="diff-row"><span>Tác dụng</span><b>' + esc(effLabel) + (d.val ? ' +' + fmt(num(d.val)) + (d.type === 'nano' ? '%' : '') : '') + '</b></div></div>';
+        bodyHtml += '<div class="diff-tbl"><div class="diff-row"><span>Tác dụng</span><b>' + esc(pillTxt || effLabel) + (!pillTxt && d.val ? ' +' + fmt(num(d.val)) + (d.type === 'nano' ? '%' : '') : '') + '</b></div></div>';
       }
       if (sel.src === 'pet') {
         footHtml = '<button type="button" class="btn-act" data-b="frompet">CHUYỂN VỀ TÚI</button>';
@@ -1578,9 +1579,11 @@
     var d = it.d, v = num(d.val), p = ST.p, e = BG.eff(ST), q = num(ST.inv[id]);
     if (d.type === 'shcell') return say('Pin lá chắn chỉ dùng khi chiến đấu.');
     if (q < 1) return;
-    if (['cell', 'tonic', 'nano'].indexOf(d.type) < 0) return say('Loại vật phẩm này chưa được hỗ trợ.');
-    n = Math.min(n, q);
-    for (var i = 0; i < n; i++) {
+    var pu = VG.pill && VG.pill.handles(d) ? VG.pill.use(ST, d, Math.min(n, q)) : null;
+    if (pu && !pu.ok) return say(pu.msg);
+    if (!pu && ['cell', 'tonic', 'nano'].indexOf(d.type) < 0) return say('Loại vật phẩm này chưa được hỗ trợ.');
+    n = pu ? pu.used : Math.min(n, q);
+    for (var i = 0; !pu && i < n; i++) {
       if (d.type === 'cell') p.en = Math.min(p.enMax, p.en + v);
       else if (d.type === 'tonic') p.soul = Math.min(p.soulMax, p.soul + v);
       else p.hp = Math.min(e.max, p.hp + Math.round(e.max * v / 100));
@@ -1588,7 +1591,7 @@
     ST.inv[id] = q - n;
     if (ST.inv[id] <= 0) { delete ST.inv[id]; S.sel = null; }
     S.qty = 1; S.confirm = '';
-    say('Đã dùng: ' + d.name + (n > 1 ? ' ×' + n : ''));
+    say(pu ? pu.msg : 'Đã dùng: ' + d.name + (n > 1 ? ' ×' + n : ''));
     done();
   }
 

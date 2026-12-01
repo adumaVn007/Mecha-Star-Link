@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><head><title>Vân Giáp – Admin: Đan dược</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="vg-admin.css?v=202611262">
+<script src="vg-admin.js?v=202612011" defer></script>
+<style>.hl{border-bottom:1px dotted #8a7a58;padding:8px 0}.hl b{font-size:14px}.hl small{display:block;color:#7a6a48}.hl .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.hl .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}.hl input,.hl select,.hl textarea{width:100%;box-sizing:border-box}.r1{color:#7a6a58}.r2{color:#2f8a4a}.r3{color:#2f6fc0}.r4{color:#8c52d6}.r5{color:#c08a10}</style></head><body class="ed">
+<h1>💊 Vân Giáp – Admin: Đan dược</h1>
+<div class="card mu" id="src">Đang tải dữ liệu…</div>
+<div class="card">
+<h2>Công thức thành công khi luyện</h2>
+<div class="mu">Tỉ lệ = nền theo bậc + (cấp nghề − cấp yêu cầu của bản vẽ) × mỗi cấp, kẹp trong [tối thiểu, tối đa]. Thất bại vẫn nhận % EXP nghề. Từng đan có thể ghi đè bên dưới.</div>
+<div class="g3" id="cf"></div>
+</div>
+<div class="card">
+<h2>Danh sách đan dược</h2>
+<div class="row"><div><label>Nhóm</label><select id="fg"><option value="">Tất cả</option><option value="exp">Tăng EXP</option><option value="brk">Đột phá</option><option value="stat">Chỉ số cơ bản</option><option value="bat">Chiến đấu tổng quát</option><option value="heal">Hồi phục</option><option value="elem">Chiến đấu theo hệ</option><option value="multi">Đa hệ</option></select></div><div><label>Tìm theo tên</label><input id="fq" placeholder="Nhập tên" autocomplete="off"></div></div>
+<div class="mu" id="cnt"></div><div id="list"></div>
+</div>
+<div class="card">
+<h2>Đồng bộ</h2>
+<label>Token GitHub (chỉ lưu tạm trong phiên, không ghi vào code)</label><input id="tk" type="password" placeholder="ghp_… hoặc github_pat_…" autocomplete="off">
+<div class="row" style="margin-top:8px"><button class="btn" id="bUp">⬆ Lưu LÊN GitHub</button><button class="btn g" id="bDn">⬇ Lấy TỪ GitHub</button></div>
+<div class="row" style="margin-top:8px"><button class="btn g" id="bEx">Tải JSON xuống</button></div>
+<div id="msg"></div>
+<div class="mu" style="margin-top:8px">Ghi vào <code>database/pills.json</code>. Bản vẽ + nguyên liệu: <a href="AdminEditBlueprint.html">AdminEditBlueprint.html</a> (id <code>bp_pill_001…130</code>, nghề Luyện đan). Cấp nghề: <a href="EditJobMSL.html">EditJobMSL.html</a>. Linh dược: <a href="AdminEditHerb.html">AdminEditHerb.html</a>. Loại <code>brk</code> (đột phá) chưa dùng được vì game chưa có hệ đột phá. <code>nano/cell/tonic</code> = hồi HP%/năng lượng/hồn lực, dùng được cả khi chiến đấu.</div>
+</div>
+<script src="vg-github.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},PATH='database/pills.json',D={items:[],craft:{baseByTier:{}}},dirty=false;
+var RN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'],TN=['','Hoàng','Huyền','Địa','Thiên','Thánh','Thần'],TY=[['exp','exp – +% EXP'],['brk','brk – đột phá (chưa nối)'],['stat','stat – chỉ số vĩnh viễn'],['bat','bat – buff chiến đấu'],['nano','nano – hồi HP %'],['cell','cell – hồi năng lượng'],['tonic','tonic – hồi hồn lực']];
+var STS=['max','atk','spd','enMax','soulMax','shMax'],BFS=['atk','spd','dmgRed'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(t,ok){$('msg').innerHTML='<div style="margin-top:8px;padding:8px;border-radius:8px;border:1px solid '+(ok?'#2e8a4a':'#c0392b')+'">'+esc(t)+'</div>'}
+function mark(){dirty=true;var c=$('cnt').textContent.replace(/ · ⚠.*/,'');$('cnt').textContent=c+' · ⚠ có thay đổi chưa lưu'}
+function inp(i,f,v,t,ex){return'<input '+(t||'type="number"')+' data-i="'+i+'" data-f="'+f+'" value="'+esc(v==null?'':v)+'" '+(ex||'')+'>'}
+function cfg(){var c=D.craft=D.craft||{baseByTier:{}};c.baseByTier=c.baseByTier||{};var h='';for(var t=1;t<=6;t++)h+='<div><label>Nền bậc '+TN[t]+' (%)</label><input type="number" data-c="b'+t+'" value="'+(+c.baseByTier[t]||0)+'"></div>';
+ h+=[['perLv','+% mỗi cấp nghề vượt yêu cầu'],['min','Tối thiểu %'],['max','Tối đa %'],['failExpPct','EXP khi thất bại (% EXP gốc)']].map(function(x){return'<div><label>'+x[1]+'</label><input type="number" data-c="'+x[0]+'" value="'+(+c[x[0]]||0)+'"></div>'}).join('');
+ h+='<div><label>Tối đa đan chiến đấu cùng lúc</label><input type="number" data-c="maxActive" value="'+((D.combat&&+D.combat.maxActive)||2)+'"></div>';$('cf').innerHTML=h}
+$('cf').oninput=function(e){var k=e.target.dataset.c;if(!k)return;var v=+e.target.value||0,c=D.craft;if(k==='maxActive'){D.combat=D.combat||{};D.combat.maxActive=Math.max(1,Math.round(v))}else if(k[0]==='b'&&k.length===2)c.baseByTier[k[1]]=v;else c[k]=v;mark()};
+function row(m,i){
+ var h='<div class="hl"><b class="r'+m.rarity+'">#'+m.stt+' '+esc(m.name)+'</b> <small style="display:inline">'+esc(m.groupName||'')+' · '+RN[m.rarity]+' · bậc '+TN[m.tier]+' · '+esc(m.id)+'</small>';
+ h+='<div class="g3"><div><label>Tên</label>'+inp(i,'name',m.name,'type="text"')+'</div><div><label>Phẩm (1–5)</label>'+inp(i,'rarity',m.rarity,null,'min="1" max="5"')+'</div><div><label>Bậc (1–6)</label>'+inp(i,'tier',m.tier,null,'min="1" max="6"')+'</div></div>';
+ h+='<div class="g3"><div><label>Loại</label><select data-i="'+i+'" data-f="type">'+TY.map(function(t){return'<option value="'+t[0]+'"'+(m.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></div><div><label>Cảnh giới tối thiểu (0–48)</label>'+inp(i,'minLv',m.minLv)+'</div><div><label>Giá tham khảo (LT Thường)</label>'+inp(i,'price',m.price)+'</div></div>';
+ if(m.type==='stat'){h+='<div class="g3"><div><label>Tối đa viên/nhân vật</label>'+inp(i,'lim',m.lim)+'</div></div><div class="g3">'+STS.map(function(s){return'<div><label>+'+s+'</label><input type="number" data-i="'+i+'" data-st="'+s+'" value="'+((m.stats&&m.stats[s])||0)+'"></div>'}).join('')+'</div>'}
+ else if(m.type==='bat'){h+='<div class="g3"><div><label>Số trận hiệu lực</label>'+inp(i,'battles',m.battles)+'</div><div><label>Hệ (id, cách nhau dấu phẩy)</label>'+inp(i,'elTxt',(m.el||[]).join(','),'type="text"')+'</div></div><div class="g3">'+BFS.map(function(s){var b=(m.buff||[]).filter(function(x){return x.stat===s})[0];return'<div><label>% '+s+'</label><input type="number" data-i="'+i+'" data-bf="'+s+'" value="'+(b?b.pct:0)+'"></div>'}).join('')+'</div>'}
+ else h+='<div class="g3"><div><label>'+(m.type==='exp'?'% EXP cần cho cảnh giới kế':m.type==='brk'?'% tỉ lệ đột phá':m.type==='nano'?'% HP hồi':'Lượng hồi')+'</label>'+inp(i,'val',m.val)+'</div></div>';
+ h+='<div class="g3"><div><label>Ghi đè tỉ lệ nền % (trống = theo bậc)</label>'+inp(i,'rate0',m.rate0)+'</div><div><label>Ghi đè +%/cấp</label>'+inp(i,'perLv',m.perLv)+'</div><div><label>Ghi đè EXP thất bại %</label>'+inp(i,'failExpPct',m.failExpPct)+'</div></div>';
+ h+='<label>Mô tả</label><textarea rows="2" data-i="'+i+'" data-f="desc">'+esc(m.desc||'')+'</textarea><label>Ghi chú</label>'+inp(i,'note',m.note,'type="text"')+'</div>';return h}
+function render(){var g=$('fg').value,q=$('fq').value.trim().toLowerCase(),L=D.items.filter(function(m){return(!g||m.group===g)&&(!q||m.name.toLowerCase().indexOf(q)>=0)});
+ $('cnt').textContent='Hiển thị '+L.length+'/'+D.items.length+(dirty?' · ⚠ có thay đổi chưa lưu':'');
+ $('list').innerHTML=L.slice(0,60).map(function(m){return row(m,D.items.indexOf(m))}).join('')+(L.length>60?'<div class="mu">Chỉ hiện 60 đầu — lọc theo nhóm hoặc tìm tên để thấy tiếp.</div>':'')||'<div class="mu">Không có kết quả.</div>'}
+$('list').oninput=function(e){var t=e.target,i=t.dataset.i;if(i==null)return;var m=D.items[+i];
+ if(t.dataset.st){m.stats=m.stats||{};var v=+t.value||0;if(v)m.stats[t.dataset.st]=v;else delete m.stats[t.dataset.st]}
+ else if(t.dataset.bf){var s=t.dataset.bf,v2=+t.value||0;m.buff=(m.buff||[]).filter(function(x){return x.stat!==s});if(v2)m.buff.push({stat:s,pct:v2})}
+ else{var f=t.dataset.f;if(f==='elTxt')m.el=t.value.split(',').map(function(x){return x.trim()}).filter(Boolean);
+  else if(f==='name'||f==='desc'||f==='note')m[f]=t.value;
+  else if(f==='type'){m.type=t.value;if(t.tagName==='SELECT'){mark();render();return}}
+  else if(['rate0','perLv','failExpPct'].indexOf(f)>=0){if(t.value==='')delete m[f];else m[f]=+t.value||0}
+  else m[f]=+t.value||0}
+ mark()};
+$('list').onchange=function(e){if(e.target.dataset.f==='type'){}};
+$('fg').onchange=render;$('fq').oninput=render;
+function load(j,from){if(!j||!Array.isArray(j.items))throw Error('File không đúng định dạng');D=j;dirty=false;$('src').textContent='Đã đọc '+D.items.length+' đan dược từ '+from;cfg();render()}
+fetch(PATH+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON(PATH)}).then(function(j){load(j,PATH)}).catch(function(){$('src').textContent='Không đọc được '+PATH+' (chưa upload lên GitHub?)'});
+$('tk').value=VG.getToken();
+$('bUp').onclick=function(){var tk=$('tk').value.trim();if(!tk)return msg('Chưa nhập token GitHub.',0);if(!confirm('Ghi đè database/pills.json trên GitHub?'))return;VG.setToken(tk);msg('Đang lưu…',1);VG.save(PATH,D,'Cập nhật đan dược (AdminEditPill)').then(function(){dirty=false;render();msg('✔ Đã lưu '+D.items.length+' đan dược lên GitHub.',1)}).catch(function(e){msg('✘ Thất bại: '+e.message,0)})};
+$('bDn').onclick=function(){if(dirty&&!confirm('Có thay đổi chưa lưu. Lấy từ GitHub sẽ ghi đè?'))return;VG.fetchJSON(PATH).then(function(j){load(j,'GitHub');msg('✔ Đã lấy từ GitHub.',1)}).catch(function(e){msg('✘ '+e.message,0)})};
+$('bEx').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='pills.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)};
+})();
+</script></body></html>
