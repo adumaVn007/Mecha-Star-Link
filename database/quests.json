@@ -501,6 +501,153 @@
    },
    "choices": [],
    "next": []
+  },
+  {
+   "id": "rq_herb_buy",
+   "name": "Thu mua linh dược",
+   "type": "repeat",
+   "scope": "system",
+   "grade": 1,
+   "desc": "Thương hội cần {n} {target}. Hãy mua đủ số lượng rồi nhận thưởng.",
+   "giver": "",
+   "turnIn": "",
+   "req": {},
+   "objectives": [
+    {
+     "t": "buy",
+     "target": "@herb",
+     "tiers": [
+      1,
+      2
+     ],
+     "nMin": 2,
+     "nMax": 5
+    }
+   ],
+   "rewards": {
+    "xp": 25,
+    "stones": {
+     "thuong": 60
+    },
+    "rep": {}
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   },
+   "onDone": "Cảm ơn. Linh dược này rất hữu ích."
+  },
+  {
+   "id": "rq_herb_give",
+   "name": "Giao linh dược",
+   "type": "repeat",
+   "scope": "system",
+   "grade": 2,
+   "desc": "Mang {n} {target} giao cho {to} ở {o1.at}.",
+   "giver": "",
+   "turnIn": "",
+   "req": {},
+   "objectives": [
+    {
+     "t": "give",
+     "target": "@herb",
+     "tiers": [
+      1,
+      2,
+      3
+     ],
+     "nMin": 1,
+     "nMax": 3,
+     "to": "@npc"
+    }
+   ],
+   "rewards": {
+    "xp": 40,
+    "stones": {
+     "thuong": 120
+    },
+    "rep": {}
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   },
+   "onDone": "Cảm ơn. Linh dược này rất hữu ích."
+  },
+  {
+   "id": "rq_herb_plant",
+   "name": "Gieo linh dược",
+   "type": "repeat",
+   "scope": "system",
+   "grade": 1,
+   "desc": "Gieo {n} cây {target} tại Linh điền.",
+   "giver": "",
+   "turnIn": "",
+   "req": {},
+   "objectives": [
+    {
+     "t": "plant",
+     "target": "@herb",
+     "tiers": [
+      1,
+      2
+     ],
+     "nMin": 1,
+     "nMax": 3
+    }
+   ],
+   "rewards": {
+    "xp": 30,
+    "stones": {
+     "thuong": 80
+    },
+    "rep": {}
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   },
+   "onDone": "Cảm ơn. Linh dược này rất hữu ích."
+  },
+  {
+   "id": "rq_herb_harvest",
+   "name": "Thu hoạch linh dược",
+   "type": "repeat",
+   "scope": "system",
+   "grade": 2,
+   "desc": "Thu hoạch {n} cây {target} tại Linh điền.",
+   "giver": "",
+   "turnIn": "",
+   "req": {},
+   "objectives": [
+    {
+     "t": "harvest",
+     "target": "@herb",
+     "tiers": [
+      1,
+      2,
+      3
+     ],
+     "nMin": 1,
+     "nMax": 3
+    }
+   ],
+   "rewards": {
+    "xp": 45,
+    "stones": {
+     "thuong": 150
+    },
+    "rep": {}
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   },
+   "onDone": "Cảm ơn. Linh dược này rất hữu ích."
   }
  ],
  "achievements": [

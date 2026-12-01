@@ -226,7 +226,34 @@
      1,
      3
     ]
-   }
+   },
+   "drops": [
+    {
+     "id": "ld_hong_mong_tu_khi_chi",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_bat_tu_than_duoc_tien_dan_thao",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_the_gioi_thu_chi_diep",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_sang_the_thanh_lien",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_phi_thang_tien_qua",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "ev_x2",
@@ -252,7 +279,34 @@
      1,
      3
     ]
-   }
+   },
+   "drops": [
+    {
+     "id": "ld_hong_mong_tu_khi_chi",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_bat_tu_than_duoc_tien_dan_thao",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_the_gioi_thu_chi_diep",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_sang_the_thanh_lien",
+     "q": 1,
+     "chance": 1
+    },
+    {
+     "id": "ld_phi_thang_tien_qua",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   }
  ],
  "zones": [
