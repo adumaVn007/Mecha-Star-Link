@@ -1,0 +1,204 @@
+DANH SÁCH 130 LOẠI ĐAN DƯỢC MECHA STAR LINK (MSL)
+Bản danh mục đã chốt – chia theo 5 nhóm công dụng
+
+TỔNG QUAN
+- Tổng số: 130 đan dược
+- Nhóm 1: Tăng EXP tu luyện – 20 loại
+- Nhóm 2: Hỗ trợ đột phá – 20 loại
+- Nhóm 3: Tăng chỉ số cơ bản – 20 loại
+- Nhóm 4: Chiến đấu – 50 loại
+  + Chiến đấu tổng quát: 20 loại
+  + Chiến đấu theo 12 hệ: 24 loại
+  + Chiến đấu đa hệ: 6 loại
+- Nhóm 5: Hồi phục và trị thương – 20 loại
+
+============================================================
+NHÓM 1 – ĐAN DƯỢC TĂNG EXP TU LUYỆN (PILL_001–PILL_020)
+============================================================
+001. Tụ Khí Đan
+002. Ngưng Khí Đan
+003. Dưỡng Khí Đan
+004. Tăng Nguyên Đan
+005. Tụ Linh Đan
+006. Hóa Linh Đan
+007. Tinh Nguyên Đan
+008. Thanh Tâm Tụ Khí Đan
+009. Huyền Nguyên Đan
+010. Địa Nguyên Đan
+011. Thiên Nguyên Đan
+012. Tử Phủ Đan
+013. Kim Đan Ngọc Lộ
+014. Nguyên Anh Đan
+015. Hóa Thần Đan
+016. Thông Thiên Đan
+017. Cửu Chuyển Linh Đan
+018. Vạn Niên Tinh Nguyên Đan
+019. Thái Cổ Tụ Linh Đan
+020. Hỗn Nguyên Đạo Đan
+
+============================================================
+NHÓM 2 – ĐAN DƯỢC HỖ TRỢ ĐỘT PHÁ (PILL_021–PILL_040)
+============================================================
+021. Phá Cảnh Đan
+022. Trúc Cơ Đan
+023. Ngưng Đan Đan
+024. Kết Anh Đan
+025. Hóa Thần Đan
+026. Thông Mạch Đan
+027. Cố Nguyên Đan
+028. Trấn Tâm Đan
+029. Thanh Tâm Đan
+030. Định Hồn Đan
+031. Hộ Mạch Đan
+032. Dưỡng Căn Đan
+033. Tẩy Tủy Đan
+034. Hoán Cốt Đan
+035. Thông Khiếu Đan
+036. Thiên Kiếp Hộ Thể Đan
+037. Lôi Kiếp Đan
+038. Nghịch Mệnh Đan
+039. Cửu Chuyển Phá Cảnh Đan
+040. Đại Đạo Chân Đan
+
+============================================================
+NHÓM 3 – ĐAN DƯỢC TĂNG CHỈ SỐ CƠ BẢN (PILL_041–PILL_060)
+============================================================
+041. Cường Thể Đan
+042. Tẩy Cốt Đan
+043. Long Tượng Đan
+044. Bạo Huyết Đan
+045. Tật Phong Đan
+046. Linh Ảnh Đan
+047. Phi Vũ Đan
+048. Huyễn Ảnh Đan
+049. Ngưng Thần Đan
+050. Khai Trí Đan
+051. Linh Tuệ Đan
+052. Thiên Diễn Đan
+053. Kim Cương Đan
+054. Huyền Giáp Đan
+055. Ngọc Tủy Đan
+056. Linh Hải Đan
+057. Hộ Tâm Đan
+058. Nguyên Hồn Đan
+059. Thiên Mệnh Đan
+060. Hỗn Độn Thánh Đan
+
+============================================================
+NHÓM 4 – ĐAN DƯỢC CHIẾN ĐẤU (50 LOẠI)
+============================================================
+
+A. ĐAN DƯỢC CHIẾN ĐẤU TỔNG QUÁT (PILL_061–PILL_080)
+------------------------------------------------------------
+061. Cuồng Chiến Đan
+062. Phá Quân Đan
+063. Liệt Dương Đan
+064. Hàn Băng Đan
+065. Lôi Đình Đan
+066. Phong Linh Đan
+067. Bạo Linh Đan
+068. Phá Giáp Đan
+069. Bạo Kích Đan
+070. Cuồng Bạo Đan
+071. Thiết Bích Đan
+072. Kim Chung Đan
+073. Hộ Thể Linh Đan
+074. Tật Hành Đan
+075. Phản Chấn Đan
+076. Nhiên Hồn Đan
+077. Huyết Chiến Đan
+078. Tụ Sát Đan
+079. Vạn Pháp Đan
+080. Chiến Thần Đan
+
+B. ĐAN DƯỢC CHIẾN ĐẤU THEO 12 HỆ (PILL_101–PILL_124)
+------------------------------------------------------------
+HỎA HỆ
+101. Hỏa Linh Chiến Đan
+102. Viêm Long Bạo Đan
+
+THỦY HỆ
+103. Thủy Linh Hộ Thể Đan
+104. Huyền Triều Đan
+
+MỘC HỆ
+105. Thanh Mộc Chiến Đan
+106. Vạn Độc Linh Đan
+
+THỔ HỆ
+107. Địa Long Chiến Đan
+108. Sơn Nhạc Trấn Đan
+
+KIM HỆ
+109. Kim Cương Phá Giáp Đan
+110. Huyền Thiết Hộ Thân Đan
+
+ÁM HỆ
+111. U Minh Chiến Đan
+112. Thôn Linh Đan
+
+ĐIỆN HỆ
+113. Lôi Thần Chiến Đan
+114. Cửu Tiêu Lôi Đan
+
+BĂNG HỆ
+115. Hàn Nguyệt Chiến Đan
+116. Vạn Niên Hàn Phách Đan
+
+QUANG HỆ
+117. Thánh Quang Chiến Đan
+118. Thiên Nhãn Linh Đan
+
+PHÓNG XẠ HỆ
+119. Phóng Xạ Chiến Đan
+120. Hạt Nhân Bạo Đan
+
+PLASMA HỆ
+121. Plasma Chiến Đan
+122. Thiên Nhiệt Bạo Đan
+
+HƯ KHÔNG HỆ
+123. Hư Không Chiến Đan
+124. Hư Vô Phá Giới Đan
+
+C. ĐAN DƯỢC CHIẾN ĐẤU ĐA HỆ (PILL_125–PILL_130)
+------------------------------------------------------------
+125. Hỏa Lôi Bạo Nguyên Đan (Hỏa + Điện)
+126. Băng Thủy Huyền Sát Đan (Băng + Thủy)
+127. Kim Thổ Bất Động Đan (Kim + Thổ)
+128. Mộc Ám Thôn Sinh Đan (Mộc + Ám)
+129. Quang Hư Song Cực Đan (Quang + Hư Không)
+130. Vạn Hệ Hỗn Nguyên Chiến Đan (Đa hệ)
+
+============================================================
+NHÓM 5 – ĐAN DƯỢC HỒI PHỤC VÀ TRỊ THƯƠNG (PILL_081–PILL_100)
+============================================================
+081. Hồi Xuân Đan
+082. Bổ Huyết Đan
+083. Sinh Cơ Đan
+084. Dưỡng Thương Đan
+085. Tục Mệnh Đan
+086. Hồi Khí Đan
+087. Ngưng Thần Hồi Khí Đan
+088. Hộ Mạch Dưỡng Thương Đan
+089. Tiếp Cốt Đan
+090. Hoạt Cốt Đan
+091. Thanh Độc Đan
+092. Giải Chướng Đan
+093. Phá Tà Đan
+094. An Hồn Đan
+095. Dưỡng Hồn Đan
+096. Trấn Hồn Đan
+097. Tẩy Tủy Hồi Nguyên Đan
+098. Niết Bàn Đan
+099. Cửu Chuyển Hoàn Hồn Đan
+100. Sinh Sinh Bất Tức Đạo Đan
+
+============================================================
+GHI CHÚ
+============================================================
+- Danh mục có 130 ID từ PILL_001 đến PILL_130.
+- Thứ tự ID được giữ nguyên theo danh mục đã chốt.
+- Nhóm chiến đấu được trình bày tách thành: tổng quát, theo 12 hệ và đa hệ.
+- Hóa Thần Đan xuất hiện ở cả nhóm tăng EXP tu luyện (PILL_015) và nhóm hỗ trợ đột phá (PILL_025); giữ nguyên hai ID/chức năng riêng theo danh mục, cần rà soát khi tích hợp database để tránh nhập nhầm.
+- Tài liệu này là danh sách tên và phân nhóm; chỉ số, thời lượng, tỷ lệ kích hoạt và công thức hiệu ứng cần được đối chiếu hệ thống hiện có của MSL trước khi triển khai.
