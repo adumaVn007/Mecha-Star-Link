@@ -1,27 +1,72 @@
-/* Diện mạo nhân vật (Pilot): ảnh 2D vẽ sẵn; độc lập với xuất thân, chỉ số, kỹ năng.
-   img = toàn thân nền trong suốt, av = avatar mặt (assets/pilot/). Thêm nhân vật: bỏ 2 ảnh vào assets/pilot/ rồi thêm 1 dòng vào list. */
+/* Cosmetic adult human appearances; independent of origins, stats, and skills. */
 (function (g) {
   'use strict';
   var VG = g.VG = g.VG || {};
-  function P(id, gender, number, name, desc, color) {
-    return { id: id, gender: gender, number: number, style: 'art', name: name, desc: desc,
-      img: 'assets/pilot/' + id + '.webp', av: 'assets/pilot/' + id + '_av.webp', colors: { primary: color, secondary: '#243549', accent: '#d6b778', hair: '#1c1a20', skin: '#e8d3c4' } };
-  }
   var list = [
-    P('nam_01', 'nam', 1, 'Bạch Y', 'Nam trưởng thành, trường bào trắng giản dị, búi tóc cài trâm. Mộc mạc, thuần hậu.', '#e6e6e6'),
-    P('nam_02', 'nam', 2, 'Mặc Vân', 'Nam trưởng thành, giáp vải xanh than thêu sóng mây, ngọc bội, tay đặt chuôi kiếm. Trầm ổn.', '#5a6b80'),
-    P('nam_03', 'nam', 3, 'Hàn Kiếm', 'Nam trưởng thành, trường bào xanh thép, hộ uyển da, kiếm đã rút khỏi vỏ. Sắc lạnh.', '#6f9aa0'),
-    P('nu_01', 'nu', 1, 'Xích Phiến', 'Nữ trưởng thành, hồng y thêu hạc vàng, tay cầm quạt giấy vẽ mai. Đài các, ung dung.', '#c8553d'),
-    P('nu_02', 'nu', 2, 'Thanh Kiếm', 'Nữ trưởng thành, võ phục xanh ngọc khoác áo chàm, hộ uyển da, tay nắm trường kiếm. Quả quyết.', '#7fae98'),
-    P('nu_03', 'nu', 3, 'Mặc Long', 'Nữ trưởng thành, cung trang xanh mực thêu rồng vàng, viền đỏ son. Uy nghi, kiêu sa.', '#2f5a55'),
-    P('nu_04', 'nu', 4, 'Huyết Nguyệt', 'Nữ trưởng thành, xiêm y đỏ rượu khoác sa tím than, đai đồng chạm hoa. Lạnh lùng, bí ẩn.', '#8e2c3e'),
-    P('nu_05', 'nu', 5, 'Băng Hạc', 'Nữ trưởng thành, bạch y lam nhạt thêu hạc, dải lụa mỏng bay quanh người, tay cầm quạt. Thanh khiết.', '#8fa9d6'),
-    P('nu_06', 'nu', 6, 'U Lan', 'Nữ trưởng thành, sa y đỏ thẫm phủ lam đen, dải lụa tung bay, ngọc bội xanh. Phiêu dật.', '#5b2a3a'),
-    P('nu_07', 'nu', 7, 'Thư Ngọc', 'Nữ trưởng thành, bạch y học giả, đeo kính bạc, tay cầm sách. Điềm tĩnh, uyên bác.', '#c9d2dc')
+    {
+      id: 'nam_01', gender: 'nam', number: 1, style: 'traveler',
+      name: 'Lữ khách Thanh Vân',
+      desc: 'Nam trưởng thành, tóc rẽ ngôi, áo khoác chàm, khăn choàng và túi da.',
+      colors: { primary: '#345c70', secondary: '#243549', accent: '#d6b778', hair: '#25232a', skin: '#bd8c6b' }
+    },
+    {
+      id: 'nam_02', gender: 'nam', number: 2, style: 'martial',
+      name: 'Võ phục Xích Sa',
+      desc: 'Nam trưởng thành, tóc búi cao, võ phục đỏ đất, quần rộng và đai vải.',
+      colors: { primary: '#924a43', secondary: '#343344', accent: '#e0bc7a', hair: '#211e25', skin: '#c79774' }
+    },
+    {
+      id: 'nam_03', gender: 'nam', number: 3, style: 'scholar',
+      name: 'Trường bào Mặc Lam',
+      desc: 'Nam trưởng thành, tóc dài buộc nửa, trường bào xanh mực, tay áo rộng.',
+      colors: { primary: '#374b76', secondary: '#b1b9b3', accent: '#c5ac75', hair: '#302b30', skin: '#d5ab8c' }
+    },
+    {
+      id: 'nam_04', gender: 'nam', number: 4, style: 'engineer',
+      name: 'Kỹ sư Đồng Phong',
+      desc: 'Nam trưởng thành, tóc ngắn, kính trán, áo xắn tay và tạp dề da đồng.',
+      colors: { primary: '#9c7148', secondary: '#354e57', accent: '#72c6c3', hair: '#49362e', skin: '#b88462' }
+    },
+    {
+      id: 'nam_05', gender: 'nam', number: 5, style: 'guardian',
+      name: 'Giáp nhẹ Ngân Vệ',
+      desc: 'Nam trưởng thành, tóc buộc thấp, giáp bạc gọn trên áo dài xanh than.',
+      colors: { primary: '#344d5b', secondary: '#88989f', accent: '#d9bd7e', hair: '#25252a', skin: '#c49a7d' }
+    },
+    {
+      id: 'nu_01', gender: 'nu', number: 1, style: 'traveler',
+      name: 'Lữ khách Lam Khê',
+      desc: 'Nữ trưởng thành, tóc ngang vai lệch ngôi, áo choàng lam và túi da.',
+      colors: { primary: '#3c727b', secondary: '#303d54', accent: '#e0bf83', hair: '#35292c', skin: '#c89a7b' }
+    },
+    {
+      id: 'nu_02', gender: 'nu', number: 2, style: 'martial',
+      name: 'Võ phục Chu Tước',
+      desc: 'Nữ trưởng thành, tóc đuôi ngựa cao, võ phục đỏ son kín đáo và đai vải.',
+      colors: { primary: '#a04c56', secondary: '#3c354c', accent: '#e6c28a', hair: '#29222b', skin: '#d0a07f' }
+    },
+    {
+      id: 'nu_03', gender: 'nu', number: 3, style: 'scholar',
+      name: 'Trường bào Ngọc Trúc',
+      desc: 'Nữ trưởng thành, tóc búi cài trâm, trường bào ngọc xanh với tay áo rộng.',
+      colors: { primary: '#416d69', secondary: '#c0c8b8', accent: '#d7bb80', hair: '#27262b', skin: '#d8b295' }
+    },
+    {
+      id: 'nu_04', gender: 'nu', number: 4, style: 'engineer',
+      name: 'Kỹ sư Tinh Đồng',
+      desc: 'Nữ trưởng thành, tóc tém, kính trán, áo xắn tay và tạp dề nhiều túi.',
+      colors: { primary: '#aa7b51', secondary: '#36545e', accent: '#84d1c9', hair: '#603f32', skin: '#b88768' }
+    },
+    {
+      id: 'nu_05', gender: 'nu', number: 5, style: 'guardian',
+      name: 'Giáp nhẹ Nguyệt Vệ',
+      desc: 'Nữ trưởng thành, tóc tết dài, giáp bạc nhẹ và vạt áo tím than viền vàng.',
+      colors: { primary: '#56516f', secondary: '#96a8ac', accent: '#e1c48a', hair: '#322b36', skin: '#cda88b' }
+    }
   ];
 
   VG.charPresets = {
-    version: 2,
+    version: 1,
     list: list,
     find: function (id) {
       for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];

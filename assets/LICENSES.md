@@ -7,4 +7,3 @@
 | `units/_placeholder/*.png` | vẽ bằng script `tools/`, chỉ để giữ chỗ | tự tạo | thay bằng sprite thật | — |
 
 Cách tìm lại license thanh máu: itch.io → avatar → **My Library** (các asset từng tải/nhận, kể cả đồ free) → mở trang asset → mục license ở cuối trang.
-| `pilot/*.webp` (10 diện mạo nhân vật + avatar mặt) | tạo bằng AI, đã tách nền, xóa logo ở góc, cắt avatar, đổi sang webp | n/a | **Steam yêu cầu khai báo nội dung AI**; Kickstarter cũng có quy định riêng | — |
