@@ -72,6 +72,19 @@
 #ring .ll{stroke:#58a8de;stroke-dasharray:var(--ll,100) 100;transition:stroke-dasharray .3s;filter:drop-shadow(0 0 2px #58a8de88)}
 #ring .av{position:absolute;inset:15%;width:auto;height:auto;border:2px solid #b89556;background:#34534d;font-size:calc(var(--bh)*.36)}
 
+/* nhân vật "nhô" ra khỏi vòng: đầu + thân trên nhô lên trên khung tròn, phần dưới cắt theo vòng tròn */
+#ring .pop{display:none;position:absolute;z-index:3;pointer-events:none;left:7%;right:7%;bottom:7%;height:calc(var(--D)*1.4);
+ -webkit-mask-image:radial-gradient(circle at 50% calc(100% - var(--D)*.43),#000 calc(var(--D)*.43 - 1px),#0000 calc(var(--D)*.43)),linear-gradient(#000,#000);
+ -webkit-mask-size:100% 100%,100% calc(100% - var(--D)*.43);-webkit-mask-position:0 0,0 0;-webkit-mask-repeat:no-repeat;
+ mask-image:radial-gradient(circle at 50% calc(100% - var(--D)*.43),#000 calc(var(--D)*.43 - 1px),#0000 calc(var(--D)*.43)),linear-gradient(#000,#000);
+ mask-size:100% 100%,100% calc(100% - var(--D)*.43);mask-position:0 0,0 0;mask-repeat:no-repeat}
+#ring .pop img{position:absolute;left:50%;bottom:calc(var(--D)*-1.05);height:calc(var(--D)*2.45);width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 2px 4px #000a)}
+body.has-pop #ring .pop{display:block}
+body.has-pop #ring svg{display:none}
+body.has-pop #ring .av{inset:7%;border-width:0;background:radial-gradient(circle at 50% 35%,#2b4a52,#0d181d 80%)}
+body.has-pop #ring .av img{visibility:hidden}
+body.has-pop #bl{left:calc(var(--A)*.9 + var(--sal))}
+
 /* thông tin nhân vật (chỉ phần chữ + thanh) */
 #stat{position:static;flex:none;width:calc(var(--bh)*2.1);margin:0 0 0 calc(var(--sc)*300 + var(--sal));padding:0;background:none;border:0;box-shadow:none;min-width:0}
 #stat::before,#stat::after{display:none}
