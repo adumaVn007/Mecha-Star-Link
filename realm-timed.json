@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "note": "Đặt file này vào database/realm-timed.json. Bí cảnh tạm thời xuất hiện theo giờ thật. Xóa file = dùng mặc định.",
+ "enabled": true,
+ "intervalMin": 120,
+ "durationMin": 120,
+ "danger": 1,
+ "enterMax": 3,
+ "names": ["Linh Tuyền Tiểu Cảnh", "Thanh Mộc Tiểu Giới", "Vân Hà Động Thiên", "Tàn Cảnh Sơ Khai", "Thạch Lâm Mật Cảnh"]
+}
