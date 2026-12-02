@@ -483,14 +483,14 @@ function openCity(pl){
  if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}
  modal=true;$('#ov').classList.remove('show');
  CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city'})}
-/* ===== Bí cảnh: mini world map riêng (20×20 ở mức nguy hiểm thấp nhất, lớn dần theo mức nguy hiểm). Chỉ rời khi THẮNG (hạ hết dị thú) hoặc THUA (bị hạ gục). ===== */
+/* ===== Bí cảnh: mini world map riêng (20×20 ở mức nguy hiểm thấp nhất, lớn dần theo mức nguy hiểm). Chỉ rời khi THẮNG (hạ hết dị thú), có bảng thông báo trước khi truyền tống; THUA thì hồi sinh tại điểm vào. ===== */
 const RLM={names:['','Thấp','Trung bình','Cao','Rất cao','Cực hiểm'],tiers:[null,['small'],['small','medium'],['medium','large'],['large'],['large','super']],size:[0,20,26,32,38,44],count:[0,10,24,46,79,126]};
 let RCFG=null;
 const RL=d=>(RCFG&&Array.isArray(RCFG.levels)&&RCFG.levels.find(l=>+l.d===d))||null;
 const clampN=(v,a,b,df)=>{v=Math.round(+v);return isFinite(v)&&v>0?Math.max(a,Math.min(b,v)):df};
 const realmSize=d=>clampN((RL(d)||{}).size,12,80,RLM.size[d]);
 const realmCount=d=>clampN((RL(d)||{}).count,1,400,RLM.count[d]);
-const realmName=d=>(RL(d)&&RL(d).name)||realmName(d);
+const realmName=d=>(RL(d)&&RL(d).name)||RLM.names[d];
 const realmTiers=d=>{const l=RL(d),t=l&&Array.isArray(l.tiers)?l.tiers.filter(x=>TIERS_ORDER.indexOf(x)>=0):[];return t.length?t:RLM.tiers[d]};
 function loadRealmCfg(){return fetch('database/secret-realms.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON('database/secret-realms.json'):null).then(j=>{RCFG=j&&Array.isArray(j.levels)?j:null}).catch(()=>{RCFG=null})}
 function realmDanger(pl){let d=Math.round(+(RCFG&&RCFG.places&&RCFG.places[pl.id]));if(!(d>=1))d=Math.round(+pl.danger);if(d>=1)return Math.min(5,d);let h=0;for(const c of String(pl.id))h=(h*31+c.charCodeAt(0))>>>0;return 1+h%5}
@@ -502,7 +502,7 @@ function realmRewardTxt(d){const rw=(RL(d)||{}).rewards||{},a=[];if(+rw.xp>0)a.p
  STK.forEach(k=>{const r=rw.stones&&rw.stones[k[0]];if(Array.isArray(r)&&(+r[1]>0))a.push((+r[0]||0)===(+r[1])?(+r[1]):(+r[0]||0)+'–'+(+r[1])+' LT '+k[1])});
  (rw.items||[]).forEach(it=>{if(it&&it.id)a.push((it.q||1)+'× '+(VG.bag.nameOf(it.id)||it.id)+(it.chance!=null&&it.chance!==''&&+it.chance<100?' ('+(+it.chance)+'%)':''))});return a.join(', ')||'—'}
 function rlmRng(s){let a=s>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-let MAINCTX=null,realmMsg='';
+let MAINCTX=null,realmNote='';
 const realmOK=R=>R&&R.w>=10&&R.w===R.h&&R.seed!=null&&R.stash;
 function useRealm(R){
  if(!MAINCTX)MAINCTX={zone,wmap,tiles,pmap,res:VG.quest.res};
@@ -543,31 +543,37 @@ function enterRealm(id){ensureLib();
  const keep=ST.events;useRealm(R);ST.pos={x:W>>1,y:W>>1};
  const ev=genRealmEvents(R),sp=ev.length?randSpot(7,4000):null;
  if(!ev.length||!sp){leaveRealmCtx();ST.events=keep;rebuildEv();return toast('Bí cảnh chưa có dị thú phù hợp trong database, chưa thể vào.')}
- R.total=ev.length;ST.realm=R;ST.pos=sp;ST.prev=null;ST.pending=null;ST.result=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
+ R.total=ev.length;R.start={x:sp.x,y:sp.y};ST.realm=R;ST.pos=sp;ST.prev=null;ST.pending=null;ST.result=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
  route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;focusPlayer();select({x:sp.x,y:sp.y});persist();renderHUD();
- say('Tiến vào '+R.name+' (nguy hiểm: '+realmName(d)+', '+W+'×'+W+' ô, '+ev.length+' dị thú).');toast('Đã vào '+R.name+': hạ hết dị thú để thắng. Bị hạ gục cũng sẽ bị đẩy ra.')}
-/* Rời bí cảnh (chỉ gọi khi thắng/thua) -> về worldmap ngoài tại ô ngẫu nhiên */
+ say('Tiến vào '+R.name+' (nguy hiểm: '+realmName(d)+', '+W+'×'+W+' ô, '+ev.length+' dị thú).');toast('Đã vào '+R.name+': hạ hết dị thú mới được truyền tống ra. Bị hạ gục sẽ hồi sinh tại điểm vào.')}
+/* Rời bí cảnh: CHỈ gọi sau khi đã thanh trừ hết dị thú và người chơi bấm "Truyền tống" ở bảng thông báo (realmClear). */
 function exitRealm(type){
  const R=ST.realm;if(!R)return;
  ST.events=(R.stash&&R.stash.events)||[];ST.realm=null;leaveRealmCtx();rebuildEv();
  const sp=randSpot(3,6000)||(R.stash&&R.stash.pos)||{x:zone.spawn.x,y:zone.spawn.y};
  ST.pos={x:sp.x,y:sp.y};ST.prev=null;ST.pending=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
- route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;
- const msg=type==='win'?'Bí cảnh '+R.name+' đã được thanh trừ ('+(R.total||0)+' dị thú). Bạn xuất hiện ngẫu nhiên tại ô ('+sp.x+', '+sp.y+').':'Mecha gục ngã trong '+R.name+'. Bạn bị đẩy ra và xuất hiện ngẫu nhiên tại ô ('+sp.x+', '+sp.y+').';
- let gt='';
- if(type==='win'){const rw=realmReward(R.danger),g1=VG.quest.grant({xp:rw.xp,stones:rw.stones}),pt=[];if(g1.ok&&g1.msg)pt.push(g1.msg);
-  rw.items.forEach(it=>{const g=VG.quest.grant({items:[it]});pt.push(g.ok?g.msg:'không nhận được '+(VG.bag.nameOf(it.id)||it.id)+' ('+g.msg+')')});if(pt.length)gt=' Phần thưởng: '+pt.join('; ')+'.'}
- realmMsg=msg+gt;say(msg+gt);persist();renderHUD()}
+ route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;focusPlayer();select({x:sp.x,y:sp.y});
+ say('Rời '+R.name+', xuất hiện tại ô ('+sp.x+', '+sp.y+').');persist();renderHUD();return sp}
+/* Thanh trừ xong: trao thưởng đúng 1 lần (R.paid), thông báo, chờ người chơi bấm truyền tống */
+function realmClear(){
+ const R=ST.realm;if(!R)return;
+ if(!R.paid){const rw=realmReward(R.danger),g1=VG.quest.grant({xp:rw.xp,stones:rw.stones}),pt=[];if(g1.ok&&g1.msg)pt.push(g1.msg);
+  rw.items.forEach(it=>{const g=VG.quest.grant({items:[it]});pt.push(g.ok?g.msg:'không nhận được '+(VG.bag.nameOf(it.id)||it.id)+' ('+g.msg+')')});
+  R.paid=1;R.rewardTxt=pt.join('; ');say('Hoàn thành '+R.name+(R.rewardTxt?': '+R.rewardTxt:'')+'.');persist();renderHUD()}
+ openModal('🏆 Hoàn thành bí cảnh',`<p style="text-align:center;font-size:1.1em"><b style="color:var(--gold)">${esc(R.name)}</b> đã được thanh trừ!</p><div class="row"><span>Dị thú đã hạ</span><span>${R.total||0}</span></div><div class="row"><span>Phần thưởng</span><span>${esc(R.rewardTxt||'—')}</span></div><div class="note">Bấm nút dưới đây để truyền tống ra thế giới bên ngoài (xuất hiện ở ô ngẫu nhiên).</div><button class="btn pri" data-a="realmout">🌀 Truyền tống ra ngoài</button>`)}
+function realmLose(){
+ const R=ST.realm;if(!R)return;
+ openModal('✖ Thất bại',`<p style="text-align:center"><b style="color:#ff9a8f">Mecha bị hạ gục trong ${esc(R.name)}.</b></p><div class="row"><span>Dị thú còn lại</span><span>${ST.events.length}/${R.total||'?'}</span></div><div class="note">Bạn được hồi phục và hồi sinh tại điểm vào bí cảnh. Chỉ khi hạ hết dị thú bạn mới được truyền tống ra ngoài.</div><button class="btn pri" data-a="close">Tiếp tục</button><button class="btn" data-a="realmquit">🚪 Bỏ cuộc, ra ngoài worldmap</button>`)}
 function realmLabel(){return ST&&ST.realm?'🌀 '+ST.realm.name+' · '+realmName(ST.realm.danger)+' · còn '+ST.events.length+'/'+(ST.realm.total||'?'):null}
 function openRealm(pl){
  if(pl.kind==='realm'){const d=realmDanger(pl),W=realmSize(d);
   return openModal(pl.name,`<p>${esc(pl.desc||'')}</p><div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d))}</span></div>
-  <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ ra được khi <b>thắng</b> (hạ hết dị thú) hoặc <b>thua</b> (bị hạ gục); chạy trốn khỏi trận không rời bí cảnh. Sau khi ra bạn xuất hiện ở ô ngẫu nhiên ngoài thế giới.</div>
+  <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Sau khi ra bạn xuất hiện ở ô ngẫu nhiên ngoài thế giới.</div>
   <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
  openModal(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
 function openModal(t,h){modal=true;$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0}
-function closeModal(){if(ambushing&&!window.__vgGoed){ambushing=false;if(ST){ST.pending=null;ST.aggroCd=Date.now()+15000;persist()}}modal=false;$('#ov').classList.remove('show');renderHUD()}
+function closeModal(){if(ambushing&&!window.__vgGoed){ambushing=false;if(ST){ST.pending=null;ST.aggroCd=Date.now()+15000;persist()}}modal=false;$('#ov').classList.remove('show');renderHUD();if(ST&&ST.realm&&ST.realm.paid&&!ST.events.length)setTimeout(realmClear,0)}
 const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
 const soon=d=>`<p>${d}</p><div class="note">⚠ Chưa kết nối hệ thống thật: mục này chưa có dữ liệu trong database nên chưa hoạt động. Không dùng số liệu giả.</div>`;
 function idRows(){const c=ST.char;if(!c)return'';const G=VG.char.GENDERS[c.gender];
@@ -680,7 +686,7 @@ function panel(k){
   const cn=wmap?wmap.names.slice(1).map((n,i)=>`<div class="row"><span><i class="sw" style="background:${wmap.cols[i+1]}"></i>${esc(n)}</span><span>Quốc gia</span></div>`).join(''):'';
   const lg=Object.keys(COL).map(t=>`<div class="row"><span><i class="sw" style="background:${COL[t]}"></i>${TN[t][0]}</span><span>${blocked(t)?'⛔ chặn':'✔ đi được'}</span></div>`).join('');
   const ev=TIERS_ORDER.filter(t=>world.tiers[t]).map(t=>`<div class="row"><span><i class="sw" style="background:${world.tiers[t].color}"></i>Sự kiện ${world.tiers[t].name}</span><span>${cnt[t]||0}</span></div>`).join('');
-  return['Bản đồ',`<p><b style="color:var(--gold)">${esc(zone.name)}</b> · ${zone.w}×${zone.h} ô</p>`+ev+cn+lg+`<h2 style="font-size:13px;margin:12px 0 4px">Nhật ký hành trình</h2>`+(ST.log.slice(0,15).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" style="margin-top:12px" data-a="reset">Làm lại từ đầu (xóa bản lưu)</button>`]}
+  return['Bản đồ',(ST.realm&&!ST.realm.paid?`<button class="btn" data-a="realmquit">🚪 Bỏ cuộc, ra ngoài worldmap<small>Rời bí cảnh, không nhận thưởng.</small></button>`:'')+`<p><b style="color:var(--gold)">${esc(zone.name)}</b> · ${zone.w}×${zone.h} ô</p>`+ev+cn+lg+`<h2 style="font-size:13px;margin:12px 0 4px">Nhật ký hành trình</h2>`+(ST.log.slice(0,15).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" style="margin-top:12px" data-a="reset">Làm lại từ đầu (xóa bản lưu)</button>`]}
  return['','']}
 const EM=()=>VG.bag.eff(ST).max;
 function mechaRow(){const E=VG.bag.eff(ST),p=ST.p;if(E.max===p.max&&E.atk===p.atk&&E.spd===p.spd&&(!p.gear||E.sh===p.shMax))return'';return row('Mecha khi mặc trang bị','HP '+E.max+' · ATK '+E.atk+' · SPD '+E.spd+' · Giáp '+(p.gear?E.sh:0))}
@@ -811,6 +817,8 @@ $('#ov').addEventListener('click',e=>{
  else if(a.indexOf('use:')===0)useItem(a.slice(4));
   else if(a.indexOf('craft:')===0)craftBp(a.slice(6));
   else if(a.indexOf('realm:')===0){closeModal();enterRealm(a.slice(6))}
+ else if(a==='realmquit'){if(!ST.realm)return closeModal();if(!confirm('Bỏ cuộc và rời bí cảnh? Bạn sẽ không nhận phần thưởng, bí cảnh sẽ được tạo lại khi vào lần sau.'))return;exitRealm('quit');closeModal();toast('Đã bỏ cuộc, quay về thế giới bên ngoài.')}
+ else if(a==='realmout'){exitRealm('win');closeModal();toast('Đã truyền tống ra thế giới bên ngoài.')}
  else if(a==='savefile'){const n=VG.char.exportSave(ST);toast('Đã xuất file: '+n)}
  else if(a==='loadfile'){if(!confirm('Nạp file sẽ ghi đè bản save hiện tại. Tiếp tục?'))return;const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
   i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;VG.char.importSave(f).then(sv=>{GM.setSave(sv);location.reload()}).catch(e=>toast(e.message))};i.click()}
@@ -928,10 +936,10 @@ function boot(){
  ST.events=ST.events.filter(e=>world.events.some(v=>v.id===e.id)&&world.monsters.some(m=>m.id===e.mon)&&tiles[e.x]&&!blocked(tiles[e.x][e.y]));
  if(blocked(tiles[ST.pos.x]&&tiles[ST.pos.x][ST.pos.y]))ST.pos={x:zone.spawn.x,y:zone.spawn.y};
  if(!ST.realm)ensureBosses();rebuildEv();spawnEvents();persist();
- if(ST.realm){const rr=r&&r.type;if(rr==='lose')exitRealm('lose');else if(!ST.events.length)exitRealm('win')}
+ if(ST.realm){const rr=r&&r.type;if(!ST.events.length||ST.realm.paid)realmNote='clear';else if(rr==='lose'){const R=ST.realm,s0=R.start&&tiles[R.start.x]&&!blocked(tiles[R.start.x][R.start.y])?R.start:(randSpot(0,3000)||{x:zone.w>>1,y:zone.h>>1});ST.pos={x:s0.x,y:s0.y};ST.prev=null;persist();realmNote='lose'}}
  pv={x:ST.pos.x,y:ST.pos.y};zoom=Math.min(cw,ch)<520?.85:1;focusPlayer();select({x:ST.pos.x,y:ST.pos.y});
  $('#pZone').textContent=zone.name;renderHUD();VG.quest.refresh();VG.farm.load().catch(()=>0).then(()=>VG.farm.watch());VG.quest.achCheck();
- if(realmMsg){const m=realmMsg;realmMsg='';openModal('Rời bí cảnh',`<p>${esc(m)}</p><button class="btn pri" data-a="close">Tiếp tục</button>`)}
+ if(realmNote){const k=realmNote;realmNote='';if(k==='clear')realmClear();else realmLose()}
  !ST.char&&GM.loadLib().then(l=>{const h=l&&l.humans&&l.humans[0];if(h&&typeof h.img==='string'&&h.img.indexOf('data:image')===0){const i=new Image();i.src=h.img;$('#av').textContent='';$('#av').appendChild(i)}}).catch(()=>{})}
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
