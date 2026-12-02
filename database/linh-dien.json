@@ -1,0 +1,28 @@
+{
+ "_note": "Cấu hình Linh điền (vg-farm.js). Số liệu cân bằng TẠM, sửa tay được. slots: 2 ô cơ bản, mở thêm tới tối đa 10; unlock[i] là phí mở ô thứ (base+1+i), phẩm linh thạch tăng dần. rent: các gói thuê theo thời gian thật. yield: sản lượng = base + floor(giờ_mọc/24 * perDay) — trồng 1 cây ra tối thiểu 2, càng mọc lâu càng nhiều. Thời gian mọc từng linh dược là trường growH (giờ) trong linh-duoc.json (2 giờ → 7 ngày). Thần Giai không trồng được.",
+ "v": 1,
+ "slots": {
+  "base": 2,
+  "max": 10,
+  "unlock": [
+   {"thuong": 300},
+   {"thuong": 1000},
+   {"trung": 30},
+   {"trung": 100},
+   {"cao": 3},
+   {"cao": 10},
+   {"cao": 30},
+   {"sieu": 1}
+  ]
+ },
+ "rent": {
+  "maxDays": 30,
+  "options": [
+   {"days": 3, "cost": {"thuong": 100}},
+   {"days": 7, "cost": {"thuong": 200}},
+   {"days": 30, "cost": {"trung": 8}}
+  ]
+ },
+ "yield": {"base": 2, "perDay": 1},
+ "plantTiers": [1, 2, 3, 4, 5]
+}

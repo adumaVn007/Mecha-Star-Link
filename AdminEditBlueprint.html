@@ -116,7 +116,7 @@ function setLib(db,city){var m=[],it=[],have={};(db&&db.materials||[]).forEach(f
  LIB={equips:(db&&db.equips||[]).filter(function(e){return e&&e.id}),items:it,materials:m};EQ={};MT={};
  LIB.equips.forEach(function(e){EQ[e.id]=e;MT[e.id]=e});m.concat(it).forEach(function(e){MT[e.id]=e})}
 function init(){var dr=null;try{dr=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
- Promise.all([ld('database/mecha-studio.json').catch(function(){return null}),ld('city-items.json').catch(function(){return null}),ld('database/jobs.json').catch(function(){return null}),ld(PATH).catch(function(){return null}),(window.VG&&VG.solomon?VG.solomon.load():Promise.resolve(null)).catch(function(){return null})]).then(function(r){
+ Promise.all([ld('database/mecha-studio.json').catch(function(){return null}),ld('city-items.json').catch(function(){return null}).then(function(c){return ld('database/pills.json').catch(function(){return null}).then(function(p){if(!p||!p.items)return c;c=c||{};c.items=(c.items||[]).concat(p.items);return c})}),ld('database/jobs.json').catch(function(){return null}),ld(PATH).catch(function(){return null}),(window.VG&&VG.solomon?VG.solomon.load():Promise.resolve(null)).catch(function(){return null})]).then(function(r){
   if(r[0]&&r[4]){try{VG.solomon.augment(r[0],r[4])}catch(e){}}
   libOK=!!r[0];setLib(r[0],r[1]);if(r[2]&&Array.isArray(r[2].jobs)){JOBS=r[2].jobs;jobsOK=true}fjRender();
   var s=[];s.push(libOK?'mecha-studio.json: '+LIB.equips.length+' trang bị':'⚠ không đọc được mecha-studio.json');s.push(jobsOK?JOBS.length+' nghề':'⚠ không đọc được jobs.json');

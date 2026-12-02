@@ -112,3 +112,8 @@ CityUI adapter bổ sung `loadMarket,quoteMarket,tradeMarket,marketSnapshot,mark
 
 Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bán; trừ inv trước petBag. Hàng cho nhiệm vụ collect vẫn bán được kèm cảnh báo; tiến độ dựa trên lượng còn lại.
 
+## database/pills.json — 130 đan dược (MỚI)
+`{v, craft, combat, items[]}`. Mỗi item: `id pill_001…130, stt, name, rarity 1-5, tier 1-6, group (exp|brk|stat|bat|heal|elem|multi), type, minLv, price (tham khảo, không bán chợ), desc, note`.
+- `type:exp` val = % EXP cần cho cảnh giới kế · `stat` stats{max,atk,spd,enMax,soulMax,shMax} + lim (số viên tối đa/nhân vật) · `bat` buff[{stat:atk|spd|dmgRed,pct}] + battles (số trận) + el[] (id hệ, lưu sẵn, chưa tác động) · `brk` val (CHƯA nối) · `nano|cell|tonic` hồi HP%/năng lượng/hồn lực (dùng được cả trong chiến đấu), `fx` = hiệu ứng phụ dự phòng (chưa nối).
+- `craft`: baseByTier, perLv, min, max, failExpPct. Tỉ lệ = nền(bậc) + perLv×(cấp nghề − reqLv bản vẽ), kẹp [min,max]; đan có thể ghi đè `rate0, perLv, failExpPct`. Thất bại: mất nguyên liệu + linh thạch, nhận failExpPct% EXP nghề.
+- Save: `ST.pill = {used:{id:n}, buff:[{id,name,battles,fx,el}]}`. Bản vẽ: `bp_pill_NNN` (nghề `luyendan`, nguyên liệu = linh dược trong linh-duoc.json). Nghề Luyện đan mở rộng 10 cấp trong jobs.json.

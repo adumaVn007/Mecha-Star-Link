@@ -157,7 +157,7 @@ function npcChain(l) {
   for (let i = 0; i < 80 && npcCounter(l); i++); }
 function closeLot(l, byPlayer) {
   l.done = true;
-  if (byPlayer) { A.pay(l.cur); A.addItem(l.item.id); l.result = {who:'Bạn', price:l.cur, me:true}; }
+  if (byPlayer) { A.pay(l.cur); A.addItem(l.item.id); A.onBuy && A.onBuy(l.item.id, 1); l.result = {who:'Bạn', price:l.cur, me:true}; }
   else if (l.leader) { l.leader.npc.budget = Math.max(0, l.leader.npc.budget - l.cur); A.saveNpcs(npcs()); l.result = {who:l.leader.npc.name, price:l.cur}; }
   else l.result = {who:null, price:0};
   const n = AU.lots.findIndex(x => !x.done); if (n < 0) AU.finished = true; else { AU.idx = n; AU.input = minBid(AU.lots[n]); } }
@@ -301,9 +301,28 @@ const FEAT = {
   phuong_thi:['🏮','Marketplace · Phường thị','Mua bán Linh Thảo, Đan Dược, Pháp Khí và nguyên liệu', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
   dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
   van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
+  lo_dan:['⚗️','Lò luyện đan','Chế 130 loại đan dược từ bản vẽ · cấp Luyện đan càng cao càng dễ thành · thất bại vẫn nhận EXP nghề', () => { PF.g = PF.g || ''; go({title:'Lò luyện đan · '+cfg.name, html:pillHtml}); }],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
   thu_vien:['📚','Thư viện','Tra cứu Đan dược, Linh thảo, Vật phẩm...', () => go({title:'Thư viện', html:libHtml})]
 };
+/* ===== Lò luyện đan (nối nghề Luyện đan + database/pills.json + database/blueprints.json) ===== */
+const PF = {g:'', can:false, q:''}, PG = [['','Tất cả'],['exp','EXP'],['brk','Đột phá'],['stat','Chỉ số'],['bat','Chiến đấu'],['elem','Theo hệ'],['multi','Đa hệ'],['heal','Hồi phục']];
+function pillHtml() {
+  const d = A.pillList ? A.pillList() : {ready:false, msg:'Chưa nối hệ thống nghề.'};
+  if (!d.ready) return '<p class="cu-note">' + esc(d.msg || 'Chưa sẵn sàng.') + '</p>';
+  let h = '<div class="cu-card col"><b>⚗ ' + esc(d.jobName) + '</b>' + (d.learned ? '<span>' + esc(d.lvName || 'Cấp ' + d.lv) + ' · Cấp ' + d.lv + ' · EXP ' + (d.max ? 'Tối đa' : d.xp + '/' + d.nd) + '</span><small>Cấp nghề càng cao, tỉ lệ thành công càng lớn. Thất bại mất nguyên liệu và linh thạch nhưng vẫn nhận một phần EXP nghề.</small>' : '<span style="color:#e07a6a">Bạn chưa học nghề Luyện đan — hãy tìm NPC dạy nghề.</span>') + '</div>';
+  h += '<input class="cu-q" data-i="pill" placeholder="Tìm đan dược..." value="' + esc(PF.q) + '"><div class="cu-tabs">' + PG.map(g => '<button class="cu-sm' + (PF.g === g[0] ? ' on' : '') + '" data-a="pgrp" data-v="' + g[0] + '">' + g[1] + '</button>').join('') + '<button class="cu-sm' + (PF.can ? ' on' : '') + '" data-a="pcan">✔ Chế được</button></div>';
+  return h + '<div id="cu-pl">' + pillRows(d) + '</div>';
+}
+function pillRows(d) {
+  let h = '';
+  const q = PF.q.trim().toLowerCase(), L = d.rows.filter(r => (!PF.g || r.group === PF.g) && (!PF.can || r.can) && (!q || r.name.toLowerCase().indexOf(q) >= 0));
+  h += '<p class="cu-note">' + L.length + '/' + d.rows.length + ' bản vẽ</p>';
+  h += L.map(r => '<div class="cu-card col"><b>' + (r.lock ? '🔒 ' : '') + esc(r.name) + '</b><small>' + esc(r.groupName) + ' · Phẩm ' + r.rarity + ' · yêu cầu cấp nghề ' + r.reqLv + ' · Thành công ' + Math.round(r.rate * 100) + '% · +' + r.exp + ' EXP</small><small>' +
+    (r.stones.concat(r.mats).map(m => '<span class="' + (m.have >= m.need ? 'ok' : 'no') + '">' + esc(m.name) + ' ' + (m.have) + '/' + m.need + '</span>').join(' · ') || 'Không tốn nguyên liệu') + '</small>' +
+    '<button class="cu-sm" data-a="pcraft" data-v="' + esc(r.id) + '"' + (r.lock || !d.learned ? ' disabled' : '') + '>⚗ Luyện</button></div>').join('') || '<p class="cu-note">Không có bản vẽ phù hợp.</p>';
+  return h;
+}
 function menuHtml() {
   const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
   return '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>' +
@@ -357,6 +376,9 @@ const ACT = {
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
+  pgrp(d) { PF.g = d.v; render(true); },
+  pcan() { PF.can = !PF.can; render(true); },
+  pcraft(d) { const r = A.pillCraft ? A.pillCraft(d.v) : {ok:false, msg:'Chưa nối hệ thống chế tạo.'}; (r.ok ? (r.win ? ok : no) : no)(r.msg); render(true); },
   go(d) { go({vb:{title:'Vạn Bảo · Vật phẩm', html:vbHtml}, alch:{title:'Lò luyện đan', html:alchHtml}, lib:{title:'Thư viện', html:libHtml}}[d.v]); },
   quest(d) { const q = questsFor(cfg.name).find(x => x.id === d.v); if (!q) { no('Không tìm thấy nhiệm vụ.'); return render(true); }
     const st = A.questState ? A.questState(q) : 'avail';
@@ -366,7 +388,7 @@ const ACT = {
   qclaim(d) { const r = A.claimQuest(d.v); (r && r.ok === false ? no : ok)((r && r.msg) || 'Đã nhận thưởng.'); render(true); },
   vbuy(d) { const s = vbStock().list.find(x => x.id === d.v); if (!s) return;
     if (s.qty < 1) no(IT(s.id).name + ' đã bán hết trong phiên hôm nay. Làm mới vào ngày mai.'); else if (A.bagFree() < 1) no(fullMsg('mua') + ' Chưa bị trừ linh thạch.'); else if (!A.pay(s.price)) no(needMsg(s.price, 'để mua ' + IT(s.id).name));
-    else { s.qty--; A.addItem(s.id); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
+    else { s.qty--; A.addItem(s.id); A.onBuy && A.onBuy(s.id, 1); ok('Đã mua ' + IT(s.id).name + '. Đã trừ ' + fmt(s.price) + ' linh thạch (quy Hạ). ' + wal()); } render(true); },
   alch(d) { const r = RECIPES[+d.v], o = IT(r.out);
     const miss = Object.keys(r.in).filter(id => A.count(id) < r.in[id]).map(id => (IT(id) ? IT(id).name : id) + ' (cần ' + r.in[id] + ', có ' + A.count(id) + ')');
     if (miss.length) no('Thiếu nguyên liệu: ' + miss.join(', ') + '. Chưa tiêu hao gì.'); else if (A.bagFree() < 1) no(fullMsg('luyện') + ' Chưa tiêu hao gì.'); else if (!A.pay(r.fee)) no(needMsg(r.fee, 'trả phí lò'));
@@ -385,7 +407,7 @@ function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'ci
   root.innerHTML = '<div class="cu-box"><div class="cu-hd"><button class="cu-back" data-a="back">‹</button><h2></h2><button class="cu-x" data-a="close">✕</button></div><div class="cu-wal"></div><div class="cu-nt"></div><div class="cu-bd"></div></div>';
   const openedAt = Date.now(); /* chạm ô thành mở bảng ngay lúc nhấc tay; cú click theo sau sẽ rơi trúng nút bên dưới ngón tay (vd. Đấu giá) → bỏ qua click trong 600ms đầu */
   root.addEventListener('click', e => { if (Date.now() - openedAt < 600) { e.preventDefault(); e.stopPropagation(); return; } const t = e.target.closest('[data-a]'); if (!t || t.disabled) return; const f = ACT[t.dataset.a]; f && f(t.dataset); });
-  root.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'au') AU.input = +t.value; else if (k === 'bet') CS.bet = Math.max(0, Math.min(MAXBET, Math.floor(+t.value || 0))); else if (k === 'lib') { LB.q = t.value; root.querySelector('#cu-lib').innerHTML = libList(); } });
+  root.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'au') AU.input = +t.value; else if (k === 'bet') CS.bet = Math.max(0, Math.min(MAXBET, Math.floor(+t.value || 0))); else if (k === 'pill') { PF.q = t.value; const b = root.querySelector('#cu-pl'); if (b && A.pillList) b.innerHTML = pillRows(A.pillList()); } else if (k === 'lib') { LB.q = t.value; root.querySelector('#cu-lib').innerHTML = libList(); } });
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();ACT.close();}});
   if (AU) AU.consigning = false; document.body.appendChild(root); note = ''; noteT = 'info'; stack = [{title:cfg.name, html:menuHtml}]; render(); }
 

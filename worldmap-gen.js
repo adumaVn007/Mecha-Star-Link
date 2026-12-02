@@ -32,6 +32,7 @@
     { k: 'cave',     name: 'Hang động',   glyph: '🕳' },
     { k: 'realm',    name: 'Bí cảnh',     glyph: '🌀' },
     { k: 'village',  name: 'Thôn làng',   glyph: '🏘' },
+    { k: 'farm',     name: 'Linh điền',   glyph: '🌾' },
     { k: 'other',    name: 'Khác',        glyph: '📍' }
   ];
   /* Biểu tượng trang trí 2.5D (vẽ bằng canvas, có thể thay bằng ảnh qua công cụ Đồ họa) */

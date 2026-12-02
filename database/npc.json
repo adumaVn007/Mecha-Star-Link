@@ -137,6 +137,156 @@
      "price": {
       "thuong": 40
      }
+    },
+    {
+     "id": "ld_ngung_khi_thao",
+     "price": {
+      "thuong": 48
+     }
+    },
+    {
+     "id": "ld_huyet_tinh_qua",
+     "price": {
+      "thuong": 60
+     }
+    },
+    {
+     "id": "ld_xich_hoa_qua",
+     "price": {
+      "thuong": 72
+     }
+    },
+    {
+     "id": "ld_giai_doc_thao",
+     "price": {
+      "thuong": 96
+     }
+    },
+    {
+     "id": "ld_lo_thuy_lien",
+     "price": {
+      "thuong": 108
+     }
+    },
+    {
+     "id": "ld_dia_long_can",
+     "price": {
+      "thuong": 120
+     }
+    },
+    {
+     "id": "ld_me_diep_hoa",
+     "price": {
+      "thuong": 144
+     }
+    },
+    {
+     "id": "ld_thanh_phong_qua",
+     "price": {
+      "thuong": 156
+     }
+    },
+    {
+     "id": "ld_hoa_tao",
+     "price": {
+      "thuong": 168
+     }
+    },
+    {
+     "id": "ld_truc_co_thao",
+     "price": {
+      "thuong": 480
+     }
+    },
+    {
+     "id": "ld_u_minh_thao",
+     "price": {
+      "thuong": 552
+     }
+    },
+    {
+     "id": "ld_kim_cuong_qua",
+     "price": {
+      "thuong": 624
+     }
+    },
+    {
+     "id": "ld_xich_luyen_xa_qua",
+     "price": {
+      "thuong": 708
+     }
+    },
+    {
+     "id": "ld_hoa_linh_chi",
+     "price": {
+      "thuong": 780
+     }
+    },
+    {
+     "id": "ld_hoan_huyet_dang",
+     "price": {
+      "thuong": 852
+     }
+    },
+    {
+     "id": "ld_thien_nien_ha_thu_o",
+     "price": {
+      "thuong": 936
+     }
+    },
+    {
+     "id": "ld_am_duong_lien",
+     "price": {
+      "thuong": 1008
+     }
+    },
+    {
+     "id": "ld_van_vu_tra",
+     "price": {
+      "thuong": 1080
+     }
+    },
+    {
+     "id": "ld_ket_kim_dan_thao",
+     "price": {
+      "thuong": 3600
+     }
+    },
+    {
+     "id": "ld_cuu_diep_linh_chi",
+     "price": {
+      "thuong": 4200
+     }
+    },
+    {
+     "id": "ld_u_minh_quy_dien_hoa",
+     "price": {
+      "thuong": 4680
+     }
+    },
+    {
+     "id": "ld_huyet_bo_de",
+     "price": {
+      "thuong": 5280
+     }
+    },
+    {
+     "id": "ld_huyen_bang_tuy",
+     "price": {
+      "thuong": 5880
+     }
+    },
+    {
+     "id": "ld_thien_kiem_thao",
+     "price": {
+      "thuong": 6480
+     }
+    },
+    {
+     "id": "ld_kho_moc_phung_xuan_dang",
+     "price": {
+      "thuong": 6960
+     }
     }
    ]
   },
@@ -276,6 +426,144 @@
      "price": {
       "thuong": 40
      }
+    },
+    {
+     "id": "ld_chi_huyet_hoa",
+     "price": {
+      "thuong": 48
+     }
+    },
+    {
+     "id": "ld_tu_linh_can",
+     "price": {
+      "thuong": 72
+     }
+    },
+    {
+     "id": "ld_thiet_cot_dang",
+     "price": {
+      "thuong": 84
+     }
+    },
+    {
+     "id": "ld_khinh_than_diep",
+     "price": {
+      "thuong": 96
+     }
+    },
+    {
+     "id": "ld_hac_diep_thao",
+     "price": {
+      "thuong": 108
+     }
+    },
+    {
+     "id": "ld_nguyet_quang_hoa",
+     "price": {
+      "thuong": 132
+     }
+    },
+    {
+     "id": "ld_tu_van_dang",
+     "price": {
+      "thuong": 144
+     }
+    },
+    {
+     "id": "ld_huyen_thiet_moc",
+     "price": {
+      "thuong": 156
+     }
+    },
+    {
+     "id": "ld_tay_tuy_hoa",
+     "price": {
+      "thuong": 504
+     }
+    },
+    {
+     "id": "ld_loi_kich_moc",
+     "price": {
+      "thuong": 576
+     }
+    },
+    {
+     "id": "ld_duong_hon_moc",
+     "price": {
+      "thuong": 660
+     }
+    },
+    {
+     "id": "ld_dia_tam_nhu",
+     "price": {
+      "thuong": 732
+     }
+    },
+    {
+     "id": "ld_han_ngoc_thao",
+     "price": {
+      "thuong": 804
+     }
+    },
+    {
+     "id": "ld_tu_khi_dong_lai_thao",
+     "price": {
+      "thuong": 876
+     }
+    },
+    {
+     "id": "ld_phong_loi_qua",
+     "price": {
+      "thuong": 960
+     }
+    },
+    {
+     "id": "ld_bich_hai_san_ho",
+     "price": {
+      "thuong": 1032
+     }
+    },
+    {
+     "id": "ld_long_huyet_thao",
+     "price": {
+      "thuong": 3840
+     }
+    },
+    {
+     "id": "ld_bang_hoa_luong_nghi_thao",
+     "price": {
+      "thuong": 4320
+     }
+    },
+    {
+     "id": "ld_thai_at_thanh_moc",
+     "price": {
+      "thuong": 4920
+     }
+    },
+    {
+     "id": "ld_that_thai_bao_lien",
+     "price": {
+      "thuong": 5520
+     }
+    },
+    {
+     "id": "ld_xich_diem_hong_lien",
+     "price": {
+      "thuong": 6120
+     }
+    },
+    {
+     "id": "ld_hoa_hinh_thao",
+     "price": {
+      "thuong": 6600
+     }
+    },
+    {
+     "id": "ld_thien_co_thao",
+     "price": {
+      "thuong": 7200
+     }
     }
    ]
   },
@@ -414,6 +702,138 @@
      "id": "shcell",
      "price": {
       "thuong": 40
+     }
+    },
+    {
+     "id": "ld_thanh_tam_diep",
+     "price": {
+      "thuong": 60
+     }
+    },
+    {
+     "id": "ld_bang_tam_thao",
+     "price": {
+      "thuong": 72
+     }
+    },
+    {
+     "id": "ld_an_than_hoa",
+     "price": {
+      "thuong": 84
+     }
+    },
+    {
+     "id": "ld_hoang_tinh_chi",
+     "price": {
+      "thuong": 108
+     }
+    },
+    {
+     "id": "ld_kim_ti_cuc",
+     "price": {
+      "thuong": 120
+     }
+    },
+    {
+     "id": "ld_duong_viem_thao",
+     "price": {
+      "thuong": 132
+     }
+    },
+    {
+     "id": "ld_bach_ngoc_sam",
+     "price": {
+      "thuong": 144
+     }
+    },
+    {
+     "id": "ld_tinh_thuy_binh_bong",
+     "price": {
+      "thuong": 168
+     }
+    },
+    {
+     "id": "ld_huyet_lan_chi",
+     "price": {
+      "thuong": 528
+     }
+    },
+    {
+     "id": "ld_bang_phach_qua",
+     "price": {
+      "thuong": 600
+     }
+    },
+    {
+     "id": "ld_that_tinh_thao",
+     "price": {
+      "thuong": 684
+     }
+    },
+    {
+     "id": "ld_thanh_linh_qua",
+     "price": {
+      "thuong": 756
+     }
+    },
+    {
+     "id": "ld_kiem_y_thao",
+     "price": {
+      "thuong": 828
+     }
+    },
+    {
+     "id": "ld_mong_yem_hoa",
+     "price": {
+      "thuong": 900
+     }
+    },
+    {
+     "id": "ld_ngoc_tuy_chi",
+     "price": {
+      "thuong": 984
+     }
+    },
+    {
+     "id": "ld_thiet_huyet_hoa",
+     "price": {
+      "thuong": 1056
+     }
+    },
+    {
+     "id": "ld_thien_hon_hoa",
+     "price": {
+      "thuong": 3960
+     }
+    },
+    {
+     "id": "ld_pha_chuong_qua",
+     "price": {
+      "thuong": 4560
+     }
+    },
+    {
+     "id": "ld_tu_loi_qua",
+     "price": {
+      "thuong": 5160
+     }
+    },
+    {
+     "id": "ld_khai_khieu_qua",
+     "price": {
+      "thuong": 5640
+     }
+    },
+    {
+     "id": "ld_van_doc_vuong_qua",
+     "price": {
+      "thuong": 6240
+     }
+    },
+    {
+     "id": "ld_tinh_than_sa_qua",
+     "price": {
+      "thuong": 6840
      }
     }
    ]

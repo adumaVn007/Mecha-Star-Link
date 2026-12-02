@@ -68,6 +68,38 @@
     {
      "name": "Đan sư",
      "exp": 300
+    },
+    {
+     "name": "Đan sư Huyền Giai",
+     "exp": 700
+    },
+    {
+     "name": "Đan sư Địa Giai",
+     "exp": 1500
+    },
+    {
+     "name": "Đại Đan sư",
+     "exp": 3000
+    },
+    {
+     "name": "Đan Tôn",
+     "exp": 6000
+    },
+    {
+     "name": "Đan Thánh",
+     "exp": 12000
+    },
+    {
+     "name": "Đan Đế",
+     "exp": 25000
+    },
+    {
+     "name": "Đan Thần",
+     "exp": 50000
+    },
+    {
+     "name": "Đan Tổ",
+     "exp": 0
     }
    ],
    "equips": [

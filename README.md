@@ -8,7 +8,6 @@ Trang chính (GitHub Pages): https://adumavn007.github.io/Mecha-Star-Link/
 - https://adumavn007.github.io/Mecha-Star-Link/play.html — đường dẫn ngắn, tự chuyển vào game
 - https://adumavn007.github.io/Mecha-Star-Link/battle.html — màn chiến đấu (game tự mở, không vào trực tiếp)
 - https://adumavn007.github.io/Mecha-Star-Link/bag-test.html — test Túi đồ & Trang bị (không đụng save thật)
-- https://adumavn007.github.io/Mecha-Star-Link/market-test.html — xem thử Marketplace · Phường thị (ví giả, không đụng save thật)
 
 ## 🛠 Công cụ chỉnh sửa
 - https://adumavn007.github.io/Mecha-Star-Link/admin.html — Mecha Studio (admin)
@@ -80,19 +79,8 @@ File lớn (xem trên GitHub):
 - https://github.com/adumaVn007/Mecha-Star-Link/blob/main/MSL-npc-nhiemvu.zip
 - https://github.com/adumaVn007/Mecha-Star-Link/blob/main/database-schema.md — định dạng dữ liệu
 
-## 🏮 Marketplace NPC — Phường thị
-
-Trong game: vào Thành/Làng → **Marketplace · Phường thị**. Có tab Mua/Bán, tìm tên có hoặc không dấu, lọc nhóm/phẩm cấp, sắp xếp và xác nhận trước giao dịch. Phường thị giữ 34 mặt hàng phẩm cấp 1–3 trong `database/city-items.json`; mua = round(giá gốc × 1,2), bán = round(giá gốc × 0,5) mỗi đơn vị.
-
-- **Xem thử an toàn:** mở [market-test.html](market-test.html) qua HTTP. Ví/túi giả chạy trong RAM, không đọc hoặc ghi save game thật; tải lại đặt lại phiên thử. Nút “Xem trong menu Thành” kiểm tra đường vào CityUI.
-- **Chạy local:** `python -m http.server 8093 --bind 127.0.0.1`, rồi mở `http://127.0.0.1:8093/market-test.html`.
-- **Kiểm thử logic:** `node --test tests/marketplace.test.mjs tests/marketplace-adapter.test.mjs`.
-- Logic: `vg-market.js`; giao diện dùng chung: `vg-market-ui.js` và `css/marketplace.css`. Không cần build hoặc framework bổ sung.
-- Một ID chiếm một ô, cộng dồn số lượng. Túi chính đầy có thể chuyển Pet theo quy tắc Ba lô + Pet. Giao dịch lỗi trước commit giữ nguyên tiền/đồ; thành công mới lưu một lần.
-- Nếu trình duyệt chưa xác minh lưu, giao dịch đã áp dụng trong phiên và cần xuất save để dự phòng. Không tự chạy lại giao dịch. Chưa có giao dịch người chơi hoặc đồng bộ nhiều tab.
-
 ## 🧩 Module dùng chung
-vg-skill.js · vg-combat-scene.js · vg-core.js · vg-github.js · vg-char.js · vg-bag.js · vg-market.js · vg-market-ui.js · vg-quest.js · vg-mapart.js · vg-admin.js/.css · worldmap-gen.js · city-ui.js
+vg-skill.js · vg-combat-scene.js · vg-core.js · vg-github.js · vg-char.js · vg-bag.js · vg-quest.js · vg-mapart.js · vg-admin.js/.css · worldmap-gen.js · city-ui.js
 
 ## Triển khai
 Settings → Pages → Deploy from a branch → `main` / `(root)`. Có `.nojekyll` để Pages không chạy Jekyll.
@@ -103,3 +91,9 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. Có `.nojekyl
 - Dữ liệu: `database/elements.json` (12 hệ, 24 hiệu ứng, ma trận khắc chế) · `database/equip-elements.json` (gắn hệ lên trang bị) · module dùng chung `vg-element.js`
 - Hệ số: khắc chế ×1.5 · bình thường ×1.0 · bị khắc ×0.75. Ma trận khắc chế ĐÃ DUYỆT ngày 2026-11-28 (3 thay đổi so với bảng gốc, xem `matrixProposed.changes`).
 - Chưa nối vào `battle.html` (xem `database-schema.md`, mục “Hệ nguyên tố”).
+
+https://adumavn007.github.io/Mecha-Star-Link/editSecretReam.html Edit bí cảnh (kích thước, số quái, phần thưởng)
+
+https://adumavn007.github.io/Mecha-Star-Link/AdminEditHerb.html Xem/sửa danh sách 100 linh dược (database/linh-duoc.json)
+
+https://adumavn007.github.io/Mecha-Star-Link/AdminEditPill.html Edit 130 đan dược (database/pills.json); bản vẽ đan: AdminEditBlueprint.html (bp_pill_001…130); trong game: thành trì → ⚗ Lò luyện đan

@@ -6,7 +6,7 @@
   var VG = g.VG = g.VG || {}, Q = VG.quest = { D: { quests: [], factions: [], repLevels: [], achievements: [] }, N: [], C: null, legacy: null, res: {} };
   var ST = function () { return Q.C.ST(); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Hạ', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
+  var SN = ['thuong', 'trung', 'cao', 'sieu'], SL = { thuong: 'Thường', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
 
   function J(p) {
     return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -14,8 +14,8 @@
   }
   /* ===== Nạp dữ liệu ===== */
   Q.load = function () {
-    return Promise.all([J('database/quests.json'), J('database/npc.json')]).then(function (a) {
-      var q = a[0], n = a[1];
+    return Promise.all([J('database/quests.json'), J('database/npc.json'), J('database/linh-duoc.json')]).then(function (a) {
+      var q = a[0], n = a[1]; Q.H = {}; ((a[2] && a[2].materials) || []).forEach(function (m) { if (m && m.id) Q.H[m.id] = m; });
       if (q && Array.isArray(q.quests)) Q.D = Object.assign({ factions: [], repLevels: [], achievements: [] }, q);
       Q.N = n && Array.isArray(n.npcs) ? n.npcs.filter(function (x) { return x && x.id && x.x !== '' && x.y !== '' && !isNaN(x.x) && !isNaN(x.y); }) : [];
       Q.res = {};
@@ -39,7 +39,7 @@
   Q.ensure = function (S) {
     var q = S.q = (S.q && typeof S.q === 'object') ? S.q : {};
     q.st = q.st || {}; q.flags = q.flags || {}; q.rep = q.rep || {}; q.ach = q.ach || {};
-    var t = q.track = q.track || {}; t.kills = t.kills || {}; t.boss = t.boss || 0; t.visited = t.visited || {}; t.talk = t.talk || {}; t.seen = t.seen || {};
+    var t = q.track = q.track || {}; t.kills = t.kills || {}; t.boss = t.boss || 0; t.visited = t.visited || {}; t.talk = t.talk || {}; t.seen = t.seen || {}; q.hist = q.hist || {};
     return q;
   };
 
@@ -59,7 +59,7 @@
     if (c.day && c.day.length === 2) { var d = ((S.day - 1) % 30) + 1; if (d < +c.day[0] || d > +c.day[1]) ok = false; }
     return ok;
   };
-  Q.visible = function (n) { return Q.cond(n.showIf); };
+  Q.visible = function (n) { return !Q.off && Q.cond(n.showIf); }; /* Q.off = đang trong bí cảnh: NPC thế giới ngoài không hiện */
   Q.npcAt = function (x, y) {
     if (!Q.C) return null; var now = Date.now();
     return Q.N.filter(function (n) { if (!Q.visible(n)) return false; var p = Q.pos(n, now); return p.x === x && p.y === y; })[0] || null;
@@ -74,14 +74,44 @@
   };
 
   /* ===== Trạng thái nhiệm vụ ===== */
+  /* Mục tiêu thực tế: nhiệm vụ ngẫu nhiên lưu bản đã bốc (st.ov) khi đang làm */
+  Q.objs = function (q) { var s = q && Q.C && Q.ensure(ST()).st[q.id]; return (s && s.ov && s.s === 'active') ? s.ov : (q && q["objectives"]) || []; };
+  var HT = { buy: 1, plant: 1, harvest: 1 };
+  Q.herbList = function (o, forPlant) {
+    var tiers = (Array.isArray(o.tiers) && o.tiers.length ? o.tiers : [1, 2]).map(Number);
+    return Object.keys(Q.H || {}).map(function (k) { return Q.H[k]; }).filter(function (h) { return h.tier <= 5 && tiers.indexOf(h.tier) >= 0 && (!forPlant || +h.growH > 0); });
+  };
+  /* Bốc ngẫu nhiên khi nhận: linh dược (@herb) / NPC (@npc), tránh trùng các lần nhận trước (hist), hết kho thì làm lại vòng mới */
+  Q.resolve = function (q) {
+    var src = q["objectives"] || [];
+    if (!src.some(function (o) { return o.target === '@herb' || o.to === '@npc'; })) return null;
+    var S = ST(), H = Q.ensure(S).hist, h = H[q.id] = H[q.id] || { herb: [], npc: [] }, inq = {};
+    function fresh(list, key) {
+      var used = h[key]; var f = list.filter(function (x) { return used.indexOf(x) < 0 && !inq[x]; });
+      if (!f.length) { h[key] = used = []; f = list.filter(function (x) { return !inq[x]; }); } if (!f.length) f = list;
+      var c = f[Math.floor(Math.random() * f.length)]; h[key].push(c); if (h[key].length > 200) h[key].shift(); inq[c] = 1; return c;
+    }
+    return src.map(function (o) {
+      var r = JSON.parse(JSON.stringify(o));
+      if (r.target === '@herb') {
+        var L = Q.herbList(r, r.t === 'plant' || r.t === 'harvest').map(function (x) { return x.id; });
+        if (L.length) r.target = fresh(L, 'herb'); else r.target = '*';
+        if (+r.nMax > 0) { var a = Math.max(1, +r.nMin || 1), b = Math.max(a, +r.nMax); r.n = a + Math.floor(Math.random() * (b - a + 1)); }
+      }
+      if (r.to === '@npc') {
+        var N = Q.N.map(function (x) { return x.id; }); if (N.length) { r.to = fresh(N, 'npc'); var nn = Q.npc(r.to); if (nn && Q.C.nearPlace) r.at = Q.C.nearPlace(+nn.x, +nn.y) || r.at || ''; } else r.to = '';
+      }
+      delete r.tiers; delete r.nMin; delete r.nMax; return r;
+    });
+  };
   Q.objN = function (o) { return o.t === 'deliver' ? 2 : Math.max(1, +o.n || 1); };
   Q.have = function (id) { var S = ST(); return (S.inv && S.inv[id] | 0) + (S.petBag && S.petBag[id] | 0) + (S.items && S.items[id] | 0); };
   Q.prog = function (q, i) {
-    var o = q.objectives[i], st = Q.ensure(ST()).st[q.id], n = Q.objN(o);
+    var o = Q.objs(q)[i], st = Q.ensure(ST()).st[q.id], n = Q.objN(o);
     if (o.t === 'collect') return Math.min(n, Q.have(o.target));
     return Math.min(n, st && st.p ? st.p[i] | 0 : 0);
   };
-  Q.complete = function (q) { return (q.objectives || []).every(function (o, i) { return Q.prog(q, i) >= Q.objN(o); }); };
+  Q.complete = function (q) { return (Q.objs(q) || []).every(function (o, i) { return Q.prog(q, i) >= Q.objN(o); }); };
   Q.parents = function (id) { return Q.D.quests.filter(function (p) { return (p.next || []).indexOf(id) >= 0; }); };
   /* locked | avail | active | done (đủ mục tiêu, chưa nhận thưởng) | claimed */
   Q.state = function (q) {
@@ -103,7 +133,8 @@
     var q = Q.def(id), S = ST(); if (!q) return { ok: false, msg: 'Không tìm thấy nhiệm vụ.' };
     if (Q.state(q) !== 'avail') return { ok: false, msg: 'Nhiệm vụ chưa thể nhận.' };
     var old = Q.ensure(S).st[id];
-    S.q.st[id] = { s: 'active', p: (q.objectives || []).map(function () { return 0; }), d: S.day, n: old ? old.n | 0 : 0, ch: -1 };
+    var ov = Q.resolve(q), ob = ov || q["objectives"] || [];
+    S.q.st[id] = { s: 'active', p: ob.map(function () { return 0; }), d: S.day, n: old ? old.n | 0 : 0, ch: -1 }; if (ov) S.q.st[id].ov = ov;
     if (!S.q.pin || !Q.def(S.q.pin) || Q.state(Q.def(S.q.pin)) === 'claimed') S.q.pin = id;
     Q.C.say('Nhận nhiệm vụ: ' + q.name + '.'); Q.C.persist(); Q.move(); Q.refresh();
     if (Q.C.placeHere) Q.reach(Q.C.placeHere());
@@ -114,6 +145,8 @@
   Q.nameOf = function (id) {
     if (id === '*' || id === '' || id == null) return '';
     if (id === 'boss') return 'Boss';
+    if (id === '@herb') return 'linh dược ngẫu nhiên'; if (id === '@npc') return 'một NPC ngẫu nhiên';
+    if (Q.H && Q.H[id]) return Q.H[id].name;
     var n = Q.npc(id); if (n) return n.name;
     var C = Q.C, v = C.placeName && C.placeName(id); if (v) return v;
     v = C.monName && C.monName(id); if (v) return v;
@@ -121,23 +154,23 @@
   };
   Q.vars = function (q) {
     var V = { name: q.name || '', giver: Q.nameOf(q.giver) || 'bảng nhiệm vụ', turnIn: Q.nameOf(q.turnIn || q.giver) || 'bảng nhiệm vụ', reward: Q.rewardText(q.rewards) };
-    (q.objectives || []).forEach(function (o, i) {
-      var tg = o.t === 'kill' && (!o.target || o.target === '*') ? 'dị thú bất kỳ' : (o.t === 'visit' && !o.target ? 'thành trì bất kỳ' : Q.nameOf(o.target)),
-        m = { n: Q.objN(o), target: tg, from: Q.nameOf(o.from) || o.from || '?', to: Q.nameOf(o.to) || o.to || '?', item: o.itemName || Q.nameOf(o.item) || o.item || 'vật phẩm', x: o.x, y: o.y, fn: o.fn || '' };
+    (Q.objs(q) || []).forEach(function (o, i) {
+      var tg = o.t === 'kill' && (!o.target || o.target === '*') ? 'dị thú bất kỳ' : (HT[o.t] || o.t === 'give') && (!o.target || o.target === '*') ? 'linh dược bất kỳ' : (o.t === 'visit' && !o.target ? 'thành trì bất kỳ' : Q.nameOf(o.target)),
+        m = { n: Q.objN(o), target: tg, from: Q.nameOf(o.from) || o.from || '?', to: Q.nameOf(o.to) || o.to || '?', item: o.itemName || Q.nameOf(o.item) || o.item || 'vật phẩm', x: o.x, y: o.y, fn: o.fn || '', at: Q.nameOf(o.at) || '' };
       if (o.t === 'deliver') m.n = 1;
       for (var k in m) { V['o' + (i + 1) + '.' + k] = m[k]; if (i === 0) V[k] = m[k]; }
     });
     return V;
   };
   Q.fmt = function (t, V) { return String(t == null ? '' : t).replace(/\{([A-Za-z0-9_.]+)\}/g, function (a, k) { return V && V[k] != null ? V[k] : a; }); };
-  var DEF = { kill: 'Tiêu diệt {n} {target}', collect: 'Thu thập {n} {target}', talk: 'Trò chuyện với {target}', use: 'Dùng chức năng {fn} của {target}', explore: 'Đến ô ({x}, {y})', visit: 'Ghé thăm {n} thành trì', deliver: 'Giao {item} từ {from} đến {to}' };
+  var DEF = { buy: 'Mua {n} {target}', plant: 'Trồng {n} cây {target}', harvest: 'Thu hoạch {n} cây {target}', give: 'Giao {n} {target} cho {to}{atTxt}', kill: 'Tiêu diệt {n} {target}', collect: 'Thu thập {n} {target}', talk: 'Trò chuyện với {target}', use: 'Dùng chức năng {fn} của {target}', explore: 'Đến ô ({x}, {y})', visit: 'Ghé thăm {n} thành trì', deliver: 'Giao {item} từ {from} đến {to}' };
   Q.objText = function (q, i) {
-    var o = q.objectives[i], V = Q.vars(q), m = {};
-    ['n', 'target', 'from', 'to', 'item', 'x', 'y', 'fn'].forEach(function (k) { m[k] = V['o' + (i + 1) + '.' + k]; });
+    var o = Q.objs(q)[i], V = Q.vars(q), m = {};
+    ['n', 'target', 'from', 'to', 'item', 'x', 'y', 'fn', 'at'].forEach(function (k) { m[k] = V['o' + (i + 1) + '.' + k]; }); m.atTxt = m.at ? ' ở ' + m.at : '';
     return Q.fmt(o.text || DEF[o.t] || o.t, Object.assign({}, V, m));
   };
   Q.progText = function (q, i) {
-    var o = q.objectives[i], v = Q.prog(q, i);
+    var o = Q.objs(q)[i], v = Q.prog(q, i);
     if (o.t === 'deliver') return v >= 2 ? 'Đã giao' : v === 1 ? 'Đã nhận vật phẩm — đang đi giao' : 'Chưa nhận vật phẩm';
     return v + '/' + Q.objN(o);
   };
@@ -145,12 +178,13 @@
   Q.notify = function (m) { nq.push(m); clearTimeout(nt); nt = setTimeout(function () { var t = nq.join(' · '); nq = []; Q.C.toast(t); }, 80); };
 
   /* ===== Sự kiện tiến độ ===== */
-  function bump(test) {
+  function bump(test, amt) {
+    amt = amt || 1;
     var S = ST(), q = Q.ensure(S), changed = false;
     Q.D.quests.forEach(function (d) {
       var st = q.st[d.id]; if (!st || st.s !== 'active') return;
       var was = Q.complete(d), hit = -1;
-      (d.objectives || []).forEach(function (o, i) { if (o.t === 'collect' || o.t === 'deliver') return; if (test(o, i, st) && (st.p[i] | 0) < Q.objN(o)) { st.p[i] = (st.p[i] | 0) + 1; changed = true; hit = i; } });
+      (Q.objs(d) || []).forEach(function (o, i) { if (o.t === 'collect' || o.t === 'deliver' || o.t === 'give') return; if (test(o, i, st) && (st.p[i] | 0) < Q.objN(o)) { st.p[i] = Math.min(Q.objN(o), (st.p[i] | 0) + amt); changed = true; hit = i; } });
       if (hit >= 0) {
         if (Q.complete(d)) Q.notify('✔ ' + d.name + ': ' + Q.objText(d, hit) + ' ' + Q.progText(d, hit) + ' — đủ mục tiêu, hãy nhận thưởng');
         else Q.notify('📜 ' + d.name + ': ' + Q.objText(d, hit) + ' ' + Q.progText(d, hit));
@@ -164,7 +198,7 @@
     if (!id) return; var S = ST(), q = Q.ensure(S), ch = false;
     Q.D.quests.forEach(function (d) {
       var st = q.st[d.id]; if (!st || st.s !== 'active') return;
-      (d.objectives || []).forEach(function (o, i) {
+      (Q.objs(d) || []).forEach(function (o, i) {
         if (o.t !== 'deliver') return; var p = st.p[i] | 0;
         if (p === 0 && o.from === id) { st.p[i] = 1; ch = true; Q.notify('📦 ' + d.name + ': đã nhận ' + (o.itemName || 'vật phẩm') + ' tại ' + Q.nameOf(id)); }
         else if (p === 1 && o.to === id) { st.p[i] = 2; ch = true; Q.notify(Q.complete(d) ? '✔ ' + d.name + ': đã giao ' + (o.itemName || 'vật phẩm') + ' tại ' + Q.nameOf(id) + ' — hãy nhận thưởng' : '📦 ' + d.name + ': đã giao tại ' + Q.nameOf(id)); }
@@ -179,16 +213,32 @@
   };
   Q.talk = function (npcId) { var t = Q.ensure(ST()).track; t.talk[npcId] = (t.talk[npcId] || 0) + 1; bump(function (o) { return o.t === 'talk' && o.target === npcId; }); };
   Q.use = function (npcId, fn) { bump(function (o) { return o.t === 'use' && o.target === npcId && (!o.fn || o.fn === fn); }); };
+  var anyHerb = function (o, id) { return !o.target || o.target === '*' || o.target === id; };
+  Q.buy = function (id, n) { bump(function (o) { return o.t === 'buy' && anyHerb(o, id); }, n || 1); };
+  Q.plant = function (id) { bump(function (o) { return o.t === 'plant' && anyHerb(o, id); }); };
+  Q.harvest = function (id, n) { bump(function (o) { return o.t === 'harvest' && anyHerb(o, id); }, n || 1); };
+  /* Giao vật phẩm cho NPC (trừ khỏi túi) */
+  Q.give = function (qid, i) {
+    var q = Q.def(qid), S = ST(), st = Q.ensure(S).st[qid]; if (!q || !st || st.s !== 'active') return { ok: false, msg: 'Nhiệm vụ không còn hiệu lực.' };
+    var o = Q.objs(q)[i]; if (!o || o.t !== 'give') return { ok: false, msg: 'Mục tiêu không hợp lệ.' };
+    var n = Q.objN(o); if ((st.p[i] | 0) >= n) return { ok: false, msg: 'Đã giao đủ.' };
+    if (Q.have(o.target) < n) return { ok: false, msg: 'Chưa đủ ' + Q.nameOf(o.target) + ' (' + Q.have(o.target) + '/' + n + ').' };
+    var t = n; ['inv', 'petBag', 'items'].forEach(function (k) { if (t > 0 && S[k] && S[k][o.target]) { var d = Math.min(t, S[k][o.target]); S[k][o.target] -= d; t -= d; if (S[k][o.target] <= 0 && k !== 'items') delete S[k][o.target]; } });
+    st.p[i] = n; Q.C.persist(); Q.C.renderHUD(); Q.refresh();
+    Q.notify(Q.complete(q) ? '✔ ' + q.name + ': đã giao ' + n + ' ' + Q.nameOf(o.target) + ' — hãy nhận thưởng' : '📜 ' + q.name + ': đã giao ' + Q.nameOf(o.target));
+    return { ok: true, msg: 'Đã giao ' + n + ' ' + Q.nameOf(o.target) + ' cho ' + Q.nameOf(o.to) + '.' };
+  };
   Q.visit = function (placeId) {
     var t = Q.ensure(ST()).track; if (!placeId) return;
     var first = !t.visited[placeId]; t.visited[placeId] = 1;
     bump(function (o) { return o.t === 'visit' && (first || o.repeat) && (!o.target || o.target === placeId); }); Q.achCheck();
   };
   Q.move = function () {
+    if (Q.off) return;
     var S = ST(), q = Q.ensure(S), p = S.pos, changed = false;
     Q.D.quests.forEach(function (d) {
       var st = q.st[d.id]; if (!st || st.s !== 'active') return;
-      (d.objectives || []).forEach(function (o, i) {
+      (Q.objs(d) || []).forEach(function (o, i) {
         if (o.t === 'explore' && !(st.p[i] | 0) && Math.max(Math.abs(p.x - +o.x), Math.abs(p.y - +o.y)) <= (+o.r || 0)) { st.p[i] = 1; changed = true; Q.notify('✔ ' + d.name + ': đã tới ' + (o.text || 'điểm đến')); }
       });
     });
@@ -204,6 +254,7 @@
     }
     if (p.lv >= G.MAXR) p.xp = 0;
   }
+  Q.levelUp = levelUp; /* dùng chung cho vg-pill.js (đan tăng EXP) */
   function merge(a, b) {
     var r = JSON.parse(JSON.stringify(a || {})); b = b || {};
     if (b.xp) r.xp = (r.xp | 0) + (+b.xp | 0);
@@ -239,7 +290,7 @@
     var rw = merge(q.rewards, ch && ch.rewards);
     /* vật phẩm "collect + consume": trừ sau khi chắc chắn trao được thưởng */
     var res = Q.grant(rw); if (!res.ok) return res;
-    (q.objectives || []).forEach(function (o) { if (o.t === 'collect' && o.consume) { var n = Q.objN(o), t = n; ['inv', 'petBag', 'items'].forEach(function (k) { if (t > 0 && S[k] && S[k][o.target]) { var d = Math.min(t, S[k][o.target]); S[k][o.target] -= d; t -= d; if (S[k][o.target] <= 0 && k !== 'items') delete S[k][o.target]; } }); } });
+    (Q.objs(q) || []).forEach(function (o) { if (o.t === 'collect' && o.consume) { var n = Q.objN(o), t = n; ['inv', 'petBag', 'items'].forEach(function (k) { if (t > 0 && S[k] && S[k][o.target]) { var d = Math.min(t, S[k][o.target]); S[k][o.target] -= d; t -= d; if (S[k][o.target] <= 0 && k !== 'items') delete S[k][o.target]; } }); } });
     var rp = {}; [q.rewards && q.rewards.rep, ch && ch.rep].forEach(function (m) { if (m) for (var f in m) rp[f] = (rp[f] || 0) + (+m[f] || 0); });
     for (var f in rp) if (rp[f]) S.q.rep[f] = (S.q.rep[f] || 0) + rp[f];
     ((q.rewards && q.rewards.flags) || []).concat((ch && ch.flags) || []).forEach(function (k) { S.q.flags[k] = 1; });
@@ -278,7 +329,7 @@
     var el = document.getElementById('qtrack'), S = ST(); if (!el || !S) return;
     var q = S.q && S.q.pin ? Q.def(S.q.pin) : null, s = q ? Q.state(q) : '';
     if (!q || (s !== 'active' && s !== 'done')) { el.style.display = 'none'; return; }
-    var t = s === 'done' ? '✔ Đủ mục tiêu — nhận thưởng' : (q.objectives || []).map(function (o, i) { return Q.objText(q, i) + ' ' + Q.progText(q, i); }).join(' · ');
+    var t = s === 'done' ? '✔ Đủ mục tiêu — nhận thưởng' : (Q.objs(q) || []).map(function (o, i) { return Q.objText(q, i) + ' ' + Q.progText(q, i); }).join(' · ');
     el.innerHTML = '<b>' + esc(q.name) + '</b><span>' + esc(t) + '</span>'; el.style.display = 'block';
   };
   function where(id, at) { var n = id && Q.npc(id); if (n) return 'NPC ' + esc(n.name); if (at) return 'ô (' + at.x + ', ' + at.y + ')'; return null; }
@@ -290,7 +341,7 @@
     Q.D.quests.forEach(function (q) { if ((q.scope || 'system') !== scope) return; if (Q.fg && Q.grade(q) !== Q.fg) return; var s = Q.state(q); if (by[s]) by[s].push(q); });
     Object.keys(by).forEach(function (k) { by[k].sort(function (a, b) { return Q.grade(a) - Q.grade(b); }); });
     var one = function (q, s) {
-      var o = q.objectives || [], pr = o.length ? o.map(function (x, i) { return x.t === 'deliver' ? (Q.prog(q, i) >= 2 ? '2/2' : Q.prog(q, i) + '/2') : Q.prog(q, i) + '/' + Q.objN(x); }).join(' · ') : '';
+      var o = Q.objs(q) || [], pr = o.length ? o.map(function (x, i) { return x.t === 'deliver' ? (Q.prog(q, i) >= 2 ? '2/2' : Q.prog(q, i) + '/2') : Q.prog(q, i) + '/' + Q.objN(x); }).join(' · ') : '';
       return '<button class="btn" style="border-left:4px solid ' + Q.GC[Q.grade(q)] + '" data-a="q:d:' + esc(q.id) + '">' + (s === 'done' ? '✔ ' : s === 'avail' ? '❗ ' : s === 'claimed' ? '✓ ' : '📜 ') + esc(q.name) + '<small>◆ ' + Q.GN[Q.grade(q)] + ' · ' + Q.stateName(s) + (pr && (s === 'active' || s === 'done') ? ' · ' + pr : '') + '</small></button>';
     };
     var h = '', add = function (t, k) { if (by[k].length) h += '<h2 style="font-size:13px;margin:10px 0 2px;color:var(--gold)">' + t + ' (' + by[k].length + ')</h2>' + by[k].map(function (q) { return one(q, k); }).join(''); };
@@ -311,7 +362,7 @@
     var q = Q.def(id); if (!q) return Q.panel(); var s = Q.state(q), S = ST(), h = '';
     h += '<p><span class="tag" style="background:#e4c27b">' + esc({ main: 'Chính tuyến', side: 'Phụ tuyến', chain: 'Chuỗi', system: 'Hệ thống', daily: 'Lặp lại', repeat: 'Lặp lại' }[q.type] || q.type || 'Nhiệm vụ') + '</span><span class="tag" style="background:' + Q.GC[Q.grade(q)] + ';color:#fff">' + Q.GN[Q.grade(q)] + '</span><b style="color:var(--gold)">' + esc(q.name) + '</b></p>';
     h += '<p>' + esc(Q.fmt(q.desc || '', Q.vars(q))) + '</p>' + row('Trạng thái', Q.stateName(s));
-    (q.objectives || []).forEach(function (o, i) { var v = Q.prog(q, i), n = Q.objN(o); h += '<div class="jr" style="padding:6px 0;border-bottom:1px dotted #776644">' + (v >= n ? '✔ ' : '◻ ') + esc(Q.objText(q, i)) + '<small style="display:block;color:var(--mut)">' + esc(Q.progText(q, i)) + '</small>' + bar(v, n) + '</div>'; });
+    (Q.objs(q) || []).forEach(function (o, i) { var v = Q.prog(q, i), n = Q.objN(o); h += '<div class="jr" style="padding:6px 0;border-bottom:1px dotted #776644">' + (v >= n ? '✔ ' : '◻ ') + esc(Q.objText(q, i)) + '<small style="display:block;color:var(--mut)">' + esc(Q.progText(q, i)) + '</small>' + bar(v, n) + '</div>'; });
     h += row('Thưởng', esc(Q.rewardText(q.rewards)));
     if (q.choices && q.choices.length) h += '<div class="note">Khi trả nhiệm vụ bạn sẽ chọn hướng giải quyết — lựa chọn ảnh hưởng danh tiếng và các nhiệm vụ/hội thoại sau này.</div>';
     var gv = where(q.giver, q.giveAt), tn = where(q.turnIn || (q.giver || ''), q.turnAt);
@@ -364,6 +415,7 @@
   var V = null; /* phiên hội thoại hiện tại {npc,node,msg,view} */
   function pick(t) { if (Array.isArray(t)) { var r = t.filter(function (x) { return Q.cond(x['if']); })[0]; return r ? r.text : ''; } return t || ''; }
   Q.openNpc = function (n, first) {
+    if (Q.C.ensureLib) Q.C.ensureLib();
     if (first !== false) { V = { npc: n.id, node: null, msg: '', view: 'main' }; Q.talk(n.id); Q.reach(n.id); }
     Q.render();
   };
@@ -395,6 +447,14 @@
       else if (s === 'done' && (q.turnIn || q.giver) === n.id && (!q.turnAt || near(q.turnAt))) h += '<button class="btn pri" data-a="n:turn:' + esc(q.id) + '">✔ ' + esc(q.name) + '<small>Trả nhiệm vụ</small></button>';
       else if (s === 'active' && (q.turnIn || q.giver) === n.id) h += '<button class="btn" data-a="q:d:' + esc(q.id) + '">📜 ' + esc(q.name) + '<small>Đang làm · xem tiến độ</small></button>';
     });
+    Q.D.quests.forEach(function (q) {
+      var st = Q.ensure(S).st[q.id]; if (!st || st.s !== 'active') return;
+      Q.objs(q).forEach(function (o, i) {
+        if (o.t !== 'give' || o.to !== n.id || (st.p[i] | 0) >= Q.objN(o)) return;
+        var hv = Q.have(o.target), nd = Q.objN(o);
+        h += '<button class="btn pri" data-a="n:give:' + esc(q.id) + ':' + i + '"' + (hv >= nd ? '' : ' disabled') + '>🎁 Giao ' + esc(Q.nameOf(o.target)) + ' ×' + nd + '<small>' + esc(q.name) + ' · đang có ' + hv + '/' + nd + '</small></button>';
+      });
+    });
     fns.forEach(function (f) {
       if (f === 'shop' && (n.shop || []).length) h += '<button class="btn" data-a="n:fn:shop">🏪 Cửa hàng<small>Giá phụ thuộc danh tiếng</small></button>';
       else if (f === 'rest') { var c = n.restCost || {}, ct = Q.rewardText({ stones: c }); h += '<button class="btn" data-a="n:fn:rest">🛏 Nghỉ ngơi<small>Hồi đầy HP, linh lực, hồn lực · ' + (ct === '—' ? 'Miễn phí' : 'Phí ' + esc(ct.replace(/\+/g, ''))) + '</small></button>'; }
@@ -406,7 +466,7 @@
   function shopHtml(n) {
     var S = ST(), d = Q.repLevel(n.faction || '').discount | 0, h = '<p>Linh thạch hiện có: ' + SN.map(function (k) { return (S.stones[k] | 0) + ' ' + SL[k]; }).join(' · ') + (d ? ' · Chiết khấu danh tiếng ' + d + '%' : '') + '</p>';
     (n.shop || []).forEach(function (it, i) {
-      var nm = Q.C.IT && Q.C.IT[it.id] ? Q.C.IT[it.id][0] : it.id, pr = price(it, d);
+      var nm = Q.C.IT && Q.C.IT[it.id] ? Q.C.IT[it.id][0] : (Q.nameOf(it.id) || it.id), pr = price(it, d);
       h += '<button class="btn" data-a="n:buy:' + i + '">' + esc(nm) + '<small>' + esc(SN.filter(function (k) { return pr[k]; }).map(function (k) { return pr[k] + ' LT ' + SL[k]; }).join(' + ') || 'Miễn phí') + '</small></button>';
     });
     return h + '<button class="btn" data-a="n:main">← Quay lại</button>';
@@ -466,6 +526,7 @@
     else if (p[1] === 'ch') {
       var node = n.dialog.nodes[V.node], c = node && (node.choices || [])[+p[2]]; if (c) { var end = doActs(n, c.do); if (end) { C.closeModal(); return true; } if (c.go) V.node = c.go; else if (!(c.do || []).some(function (z) { return z.a === 'openquests' || z.a === 'shop'; })) V.node = null; }
     }
+    else if (p[1] === 'give') { r = Q.give(p[2], +p[3] || 0); V.msg = r.msg; }
     else if (p[1] === 'acc') { r = Q.accept(p[2]); V.msg = r.msg; Q.reach(n.id); }
     else if (p[1] === 'turn') { var q = Q.def(p[2]); if (q && q.choices && q.choices.length) { V.view = 'turn'; V.q = p[2]; } else { r = Q.claim(p[2], 0); V.msg = r.msg; } }
     else if (p[1] === 'claim') { r = Q.claim(p[2], +p[3] || 0); V.msg = r.msg; V.view = 'main'; if (r.ok && r.done && r.done.onDone) V.msg = r.done.onDone + ' — ' + r.msg; }
@@ -474,7 +535,7 @@
       var it = (n.shop || [])[+p[2]]; if (it) {
         var pr = price(it, Q.repLevel(n.faction || '').discount | 0);
         if (!SN.every(function (k) { return (S.stones[k] | 0) >= (pr[k] || 0); })) V.msg = 'Không đủ linh thạch.';
-        else { var g2 = Q.grant({ items: [{ id: it.id, q: it.q || 1 }] }); if (g2.ok) { SN.forEach(function (k) { if (pr[k]) S.stones[k] -= pr[k]; }); V.msg = 'Đã mua: ' + g2.msg; Q.use(n.id, 'buy'); C.persist(); C.renderHUD(); } else V.msg = g2.msg; }
+        else { var g2 = Q.grant({ items: [{ id: it.id, q: it.q || 1 }] }); if (g2.ok) { SN.forEach(function (k) { if (pr[k]) S.stones[k] -= pr[k]; }); V.msg = 'Đã mua: ' + g2.msg; Q.use(n.id, 'buy'); Q.buy(it.id, it.q || 1); C.persist(); C.renderHUD(); } else V.msg = g2.msg; }
       }
     }
     Q.render(); return true;
