@@ -14,7 +14,7 @@
 :root{--bg:#0a1117;--p1:#263e47;--p2:#14242d;--gold:#e4c27b;--bronze:#98794b;--txt:#f3e7c9;--mut:#aab8b7;--jade:#77c5a6;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--txt);font:13px/1.35 Georgia,"Noto Serif","Times New Roman",serif;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--txt);font:13px/1.35 "VGVi",Georgia,"Noto Serif","Times New Roman",serif;user-select:none;-webkit-user-select:none}
 #map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(ellipse at 50% 20%,#304b53,#0a1117 75%)}
 .card{position:relative;background:linear-gradient(145deg,var(--p1),var(--p2));border:1px solid var(--bronze);border-radius:9px;box-shadow:0 2px 10px #000a,inset 0 0 0 1px #e4c27b22}
 .card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--gold);opacity:.7;pointer-events:none}
@@ -96,7 +96,11 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 </head>
 <body>
 <canvas id="map"></canvas>
-<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span></div>
+<header id="hdr" class="hud">
+  <div class="hl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span></div>
+  <div class="cur" id="cur"></div>
+  <div class="hr" id="hbtns"></div>
+</header>
 <div class="hud card" id="qtrack"></div>
 <div class="hud zm" id="zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div>
 <footer id="bar" class="hud">
@@ -111,14 +115,13 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
         <div class="brow"><span>LL</span><div class="bar ll"><i id="bLl"></i></div><span id="tLl"></span></div>
       </div>
     </div>
-    <div class="cur" id="cur"></div>
   </section>
-  <section class="card tbwrap" id="tbwrap">
-    <div class="tbhead" id="tbhead"><span>Thanh chức năng</span><span id="tbarrow">▾</span></div>
-    <div class="tb" id="tb"></div>
-  </section>
-</div>
-<div class="hud card bl" id="bl"><h4 id="tName">—</h4><p id="tDesc"></p><div class="co" id="tCo"></div><div class="lg" id="tLog"></div></div>
+  <nav class="tbg" id="tbL"></nav>
+  <div id="orb" aria-hidden="true"><img src="assets/ui/hud/orb.webp" alt=""><canvas id="orbCv" width="404" height="349"></canvas><b id="orbN">1</b></div>
+  <nav class="tbg" id="tbR"></nav>
+  <button id="mm" title="Bản đồ (khu vực hiện tại)" aria-label="Bản đồ"><i class="pic"></i><img src="assets/ui/hud/minimap.webp" alt=""><span class="mmd" id="mmDay"></span><b class="mma" id="mmArea"></b></button>
+</footer>
+<section id="bl"><h4 id="tName">—</h4><p id="tDesc"></p><div class="co" id="tCo"></div><div class="lg" id="tLog"></div></section>
 <div class="hud" id="toast"></div>
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
@@ -128,9 +131,12 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-skill.js?v=202611282"></script>
 <script src="vg-char-presets.js?v=202611301"></script>
 <script src="vg-char.js?v=202611301"></script>
-<script src="vg-bag.js?v=202611302"></script>
+<script src="vg-bag.js?v=202612011"></script>
+<script src="vg-pill.js?v=202612011"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611301"></script>
+<script src="vg-market.js?v=202611302"></script>
+<script src="vg-market-ui.js?v=202611302"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=3"></script>
 <script>
@@ -155,7 +161,7 @@ let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null;
 const isTown=p=>p&&(p.kind==='city'||p.kind==='capital'||p.kind==='fortress'||p.kind==='village');
 const cv=$('#map'),g=cv.getContext('2d');
 const CFGK='vg_cfg_v1',MSK='vg_manual_save';
-const CFG=(()=>{const d={gfx:'high',orient:'auto',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
+const CFG=(()=>{const d={gfx:'high',orient:'landscape',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);if(d.orient==='portrait')d.orient='landscape';d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
 const GFX={low:{cap:1,fr:50,n:'Thấp'},mid:{cap:1.5,fr:33,n:'Vừa'},high:{cap:2.5,fr:30,n:'Cao'}};
 const gfx=()=>GFX[CFG.gfx]||GFX.high;
 function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
@@ -169,7 +175,7 @@ let tt=0;
 function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 function say(s){ST.log.unshift(s);if(ST.log.length>40)ST.log.length=40;$('#tLog').textContent='✦ '+s}
 let saveWarn=false;
-function persist(){if(!GM.save(ST)&&!saveWarn){saveWarn=true;toast("Trình duyệt đang chặn lưu dữ liệu: hãy bấm Nhân vật → Xuất file save để giữ tiến trình.")}}
+function persist(){const saved=GM.save(ST);if(!saved&&!saveWarn){saveWarn=true;toast("Trình duyệt đang chặn lưu dữ liệu: hãy bấm Nhân vật → Xuất file save để giữ tiến trình.")}return saved}
 
 function typ(x,y){
  if(x<0||y<0||x>=zone.w||y>=zone.h)return null;
@@ -412,13 +418,91 @@ function drawNpc(o,now){
  else{g.font=Math.max(10,r*1.2)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(NPC_ICON[n.role]||'🧑',cx,by+.5*z)}
  if(mk){g.font='bold '+Math.max(13,15*Math.min(z,1.3))+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#0a1117';const my2=by-r-4*z-2*pulse*z;g.strokeText(mk,cx,my2);g.fillStyle=mk==='!'?'#ffd34d':'#7fe0ff';g.fillText(mk,cx,my2)}
  if(z>=.55){const fs=Math.max(10,11*Math.min(z,1.2));g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(n.name,cx,cy+11*z+fs*.6);g.fillStyle='#9fe6c8';g.fillText(n.name,cx,cy+11*z+fs*.6)}}
-function drawMe(now){
- const z=zoom,px=toSX(wx(pv.x,pv.y)),wl=(x,y)=>{const c=tiles[Math.round(x)];return c&&c[Math.round(y)]==='wall'?10:0},L=(mv?wl(mv.fx,mv.fy)+(wl(mv.tx,mv.ty)-wl(mv.fx,mv.fy))*Math.min(1,(now-mv.t0)/150):wl(pv.x,pv.y))*z,py=toSY(wy(pv.x,pv.y))+TH/2*z-L,b=mv?Math.abs(Math.sin(now/90))*2*z:0;
+/* ===== Mecha di chuyển trên worldmap (A → B): 1 sprite pixel 64×64, lơ lửng + lướt. Dáng skill chỉ dùng trong Battle =====
+   Hình theo bộ Solomon: mặc món Body của bộ nào (vd solomon-bael-body) thì dùng assets/map/solomon/<id>/front.png + back.png.
+   front = mặt trước, quay xuống-trái (Tây Nam trên màn hình); back = sau lưng, quay lên-phải (Đông Bắc). 2 hướng còn lại lật ngang.
+   Chưa mặc Body Solomon, hoặc thiếu file hình -> dùng hình mặc định assets/map/mecha-idle.png (1 hình cho mọi hướng).
+   Ảnh nền xanh lá (chroma key) được tự xóa nền lúc tải, không cần xử lý trước. */
+const ME_DEF='assets/map/mecha-idle.png',ME_SOL_DIR='assets/map/solomon/',ME_PX=64,meImgs={};
+function meKey(im){
+ const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);
+ try{const d=x.getImageData(0,0,w,h),p=d.data,bg=new Uint8Array(w*h),q=[];
+  /* ảnh đã có nền trong suốt (góc trong suốt) -> giữ nguyên, tránh xóa nhầm màu xanh lá trên giáp (Valac, Astaroth) */
+  if(p[3]<255||p[(w-1)*4+3]<255||p[(w*(h-1))*4+3]<255||p[(w*h-1)*4+3]<255)return c;
+  const green=i=>{const r=p[i*4],g=p[i*4+1],b=p[i*4+2];return g>110&&g-r>70&&g-b>45};
+  const pure=i=>Math.abs(p[i*4])+Math.abs(p[i*4+1]-172)+Math.abs(p[i*4+2]-62)<70;
+  for(let i=0;i<w;i++){q.push(i,(h-1)*w+i)}for(let j=0;j<h;j++){q.push(j*w,j*w+w-1)}
+  while(q.length){const i=q.pop();if(bg[i]||!green(i))continue;bg[i]=1;const X=i%w,Y=(i/w)|0;if(X>0)q.push(i-1);if(X<w-1)q.push(i+1);if(Y>0)q.push(i-w);if(Y<h-1)q.push(i+w)}
+  for(let i=0;i<w*h;i++)if(bg[i]||pure(i)){bg[i]=1;p[i*4+3]=0}
+  for(let i=0;i<w*h;i++){if(bg[i])continue;const X=i%w,Y=(i/w)|0;
+   const near=(X>0&&bg[i-1])||(X<w-1&&bg[i+1])||(Y>0&&bg[i-w])||(Y<h-1&&bg[i+w]);
+   if(near){const r=p[i*4],b=p[i*4+2];if(p[i*4+1]>Math.max(r,b)+30)p[i*4+1]=Math.max(r,b)}}
+  x.putImageData(d,0,0)}catch(e){/* mở file:// -> canvas bị khóa, dùng ảnh gốc */}
+ return c}
+function meLoad(srcs){const k=srcs[0];let o=meImgs[k];
+ if(!o){o=meImgs[k]={el:null,fail:false};let n=0;const im=new Image();
+  im.onload=()=>{o.el=meKey(im)};im.onerror=()=>{n++;if(n<srcs.length)im.src=srcs[n];else o.fail=true};im.src=srcs[0]}
+ return o.el}
+function meSolomonId(){const id=ST&&ST.eq&&ST.eq.body;if(!id)return null;
+ const it=VG.bag&&VG.bag.findItem?VG.bag.findItem(id):null,sid=it&&it.d&&it.d.solomonId;if(sid)return String(sid).toLowerCase();
+ const m=/^(?:cty_)?solomon-([a-z0-9]+)-body$/i.exec(String(id));return m?m[1].toLowerCase():null}
+function meSprite(){const sid=meSolomonId();
+ if(sid){const f=meLoad([ME_SOL_DIR+sid+'/front.png']),b=meLoad([ME_SOL_DIR+sid+'/back.png']);if(f)return{front:f,back:b||f,k:.8,dir:true}}
+ const d=meLoad([ME_DEF]);return d?{front:d,back:d,k:ME_PX*.78/d.height,dir:false}:null}
+const meFx={form:0,tilt:0,face:-1,dir:'sw',trail:[],lastPush:0,lastNow:0,wasMv:false,arriveT:-1e9};
+/* độ nâng khi đứng/đi qua ô tường (giữ từ bản main) */
+function wallLift(now,z){const wl=(x,y)=>{const c=tiles[Math.round(x)];return c&&c[Math.round(y)]==='wall'?10:0};return(mv?wl(mv.fx,mv.fy)+(wl(mv.tx,mv.ty)-wl(mv.fx,mv.fy))*Math.min(1,(now-mv.t0)/150):wl(pv.x,pv.y))*z}
+function drawMeFallback(now){
+ const z=zoom,px=toSX(wx(pv.x,pv.y)),py=toSY(wy(pv.x,pv.y))+TH/2*z-wallLift(now,z),b=mv?Math.abs(Math.sin(now/90))*2*z:0;
  g.fillStyle='#0006';g.beginPath();g.ellipse(px,py,10*z,4.5*z,0,0,7);g.fill();
  g.fillStyle='#20313a';g.fillRect(px-5*z,py-12*z-b,10*z,13*z);
  g.fillStyle='#e4c27b';g.fillRect(px-5*z,py-12*z-b,10*z,2.5*z);
  g.fillStyle='#f2d28b';g.beginPath();g.arc(px,py-17*z-b,6.5*z,0,7);g.fill();
  g.fillStyle='#77c5a6';g.beginPath();g.arc(px,py-6*z-b,2.2*z,0,7);g.fill()}
+function drawMe(now){
+ const SP=meSprite();
+ if(!SP){drawMeFallback(now);return}
+ const z=zoom,F=meFx,dt=Math.min(.1,(now-(F.lastNow||now))/1000);F.lastNow=now;
+ const moving=!!(mv||route.length);
+ if(F.wasMv&&!moving)F.arriveT=now;F.wasMv=moving;
+ /* mức lướt: 0 = đứng, 1 = đang đi (chỉ đổi hiệu ứng, không đổi dáng) */
+ F.form+=((moving?1:0)-F.form)*Math.min(1,dt*10);
+ /* hướng lướt trên màn hình: nghiêng người theo hướng đi */
+ let sdx=0;if(mv){const gx=mv.tx-mv.fx,gy=mv.ty-mv.fy;sdx=gx-gy;
+  /* lưới iso: x+1 = xuống-phải (ĐN), y+1 = xuống-trái (TN), x-1 = lên-trái (TB), y-1 = lên-phải (ĐB) */
+  if(gx>0)F.dir='se';else if(gy>0)F.dir='sw';else if(gx<0)F.dir='nw';else if(gy<0)F.dir='ne';
+  F.face=(F.dir==='se'||F.dir==='ne')?1:-1}
+ F.tilt+=((mv?sdx*.12:0)-F.tilt)*Math.min(1,dt*12);
+ const wxp=wx(pv.x,pv.y),wyp=wy(pv.x,pv.y);
+ /* vệt bóng mờ khi lướt */
+ if(moving&&now-F.lastPush>45){F.trail.push({x:wxp,y:wyp,t:now});F.lastPush=now}
+ F.trail=F.trail.filter(t=>now-t.t<200);
+ const px=toSX(wxp),py=toSY(wyp)+TH/2*z;
+ const hover=(5+4*F.form)*z,bob=Math.sin(now/(moving?140:420))*(moving?1.2:2)*z;
+ const land=Math.max(0,1-(now-F.arriveT)/260),dip=Math.sin(land*Math.PI)*3*z;
+ const lift=hover+bob-dip,back=F.dir==='ne'||F.dir==='nw',imI=back?SP.back:SP.front;
+ /* front gốc quay trái, back gốc quay phải -> lật khi hướng ngược lại; hình mặc định chỉ lật theo trái/phải */
+ const flip=SP.dir?(F.dir==='se'||F.dir==='nw'?-1:1):(F.face>0?1:-1);
+ /* bóng đổ: càng bay cao càng nhỏ, nhạt */
+ const sh=1-Math.min(.45,lift/(40*z));
+ g.fillStyle='rgba(0,0,0,'+(.42*sh).toFixed(3)+')';g.beginPath();g.ellipse(px,py,13*z*sh,5*z*sh,0,0,7);g.fill();
+ /* lửa đẩy dưới chân */
+ const fl=(.35+.65*F.form)*(.8+.2*Math.sin(now/45)),fy=py-lift+2*z;
+ g.save();g.globalCompositeOperation='lighter';
+ let gr=g.createRadialGradient(px,fy,0,px,fy,12*z*fl+2*z);gr.addColorStop(0,'rgba(170,250,255,.85)');gr.addColorStop(.4,'rgba(60,200,255,.45)');gr.addColorStop(1,'rgba(30,120,255,0)');
+ g.fillStyle=gr;g.beginPath();g.ellipse(px,fy+3*z,12*z*fl+2*z,(6+8*F.form)*z*fl,0,0,7);g.fill();g.restore();
+ const prevSm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+ const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const w=im.width*SP.k*z,h=im.height*SP.k*z;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
+ /* afterimage: tông lam, cộng sáng */
+ if(F.trail.length>1){g.save();g.globalCompositeOperation='lighter';
+  F.trail.forEach(t=>{const a=(1-(now-t.t)/200)*.16*F.form;blit(imI,toSX(t.x),toSY(t.y)+TH/2*z-lift,a,F.tilt)});g.restore()}
+ /* thân chính */
+ const x=px,y=py-lift;
+ blit(imI,x,y,1,F.tilt);
+ /* gió lướt 2 bên */
+ if(F.form>.3){g.save();g.globalAlpha=F.form*.5;g.strokeStyle='#bff6ff';g.lineWidth=Math.max(1,z);
+  for(let i=0;i<3;i++){const ph=((now/90+i*.33)%1),lx=x-F.face*(10+ph*22)*z,ly=y-(10+i*12)*z;g.beginPath();g.moveTo(lx,ly);g.lineTo(lx-F.face*8*z,ly);g.stroke()}g.restore()}
+ g.imageSmoothingEnabled=prevSm}
 
 function bfs(a,b){
  if(blocked(tiles[b.x][b.y]))return null;
@@ -649,7 +733,7 @@ function jobPanel(){
    `<h5>Trang bị của nghề (${eq.length})</h5>`+(eq.map(e=>`<div class="jr ${(+e.reqLv||1)>lv?'lk':''}">${(+e.reqLv||1)>lv?'🔒 ':''}${esc(e.name)}<small>${esc(e.slot||'')}${(+e.reqLv||1)>1?' · yêu cầu cấp '+(+e.reqLv):''}</small></div>`).join('')||'<div class="jr"><small>Chưa có.</small></div>')+
    `<h5>Bản vẽ chế tạo (${bps.length})</h5>`+(bps.map(x=>bpRow(x,b,lv,learned)).join('')||`<div class="jr"><small>${BPS?'Nghề này chưa có bản vẽ.':'Không đọc được database/blueprints.json.'}</small></div>`)+
     `</div></details>`}).join('')+`<div class="note">Cấp bậc và kinh nghiệm nghề lưu trong bản save của bạn. Chế tạo cần đã học nghề (tìm NPC dạy nghề), đủ cấp nghề, linh thạch và nguyên liệu trong túi; thành công nhận EXP nghề.</div>`}
-const STN={thuong:'Thường',trung:'Trung',cao:'Cao',sieu:'Siêu'};
+const STN={thuong:'Hạ',trung:'Trung',cao:'Cao',sieu:'Siêu'};
 const bpName=id=>VG.bag.nameOf(id)||(VG.pill.by[id]&&VG.pill.by[id].name)||id;
 const bpHave=id=>(ST.inv&&ST.inv[id]|0)+(ST.petBag&&ST.petBag[id]|0);
 function bpMats(bp){const m={};['cores','monmats','extra'].forEach(k=>(bp[k]||[]).forEach(x=>{if(x&&x.id&&+x.q>0)m[x.id]=(m[x.id]||0)+Math.floor(+x.q)}));return m}
@@ -747,16 +831,54 @@ function mechaRow(){const E=VG.bag.eff(ST),p=ST.p;if(E.max===p.max&&E.atk===p.at
 VG.bag.setLegacy(IT);
 /* ===== Nối City UI (city-ui.js) với dữ liệu game ===== */
 const CTY=()=>{const c=ST.city=ST.city||{};return c};
-const STV=[['thuong',1],['trung',100],['cao',1e4],['sieu',1e6]];
+const STV=[['thuong',1],['trung',100],['cao',1e4]]; /* Siêu = tiền nạp: không tự trừ/đổi lẻ */
 const CTY_WEALTH=()=>STV.reduce((t,x)=>t+(ST.stones[x[0]]||0)*x[1],0);
 const jget=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-const CITYDB=Promise.all([jget('database/city-items.json'),jget('database/linh-duoc.json')]).then(([a,b])=>{let j=a;if(b&&Array.isArray(b.materials)){j=Object.assign({},a||{});const ld={};b.materials.forEach(e=>{if(e&&e.id)ld[e.id]=1});j.materials=(j.materials||[]).filter(e=>!ld[e.id]).concat(b.materials.filter(e=>e&&e.id))}if(j)CityUI.setItems(j);return j});
 const PILLP=VG.pill.load().catch(()=>null);
-const libMerged0=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>CITYDB.then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
+let CITY_DATA=null,CITY_LOAD=null;
+function loadCityItems(){
+ if(CITY_DATA)return Promise.resolve(CITY_DATA);if(CITY_LOAD)return CITY_LOAD;
+ CITY_LOAD=fetch('database/city-items.json?t='+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+  .catch(e=>window.VG&&VG.fetchJSON?VG.fetchJSON('database/city-items.json').then(j=>{if(!j)throw e;return j}):Promise.reject(e))
+  .catch(()=>{throw Error(location.protocol==='file:'?'Không tải được danh mục Phường thị. Đang mở bằng file:// nên cần có mạng (đọc từ GitHub) hoặc chạy qua server: python -m http.server 8080 rồi mở http://127.0.0.1:8080/.':'Không tải được danh mục Phường thị (database/city-items.json). Kiểm tra server và thư mục database.')})
+  .then(j=>jget('database/linh-duoc.json').then(b=>{if(j&&b&&Array.isArray(b.materials)){j=Object.assign({},j);const ld={};b.materials.forEach(e=>{if(e&&e.id)ld[e.id]=1});j.materials=(j.materials||[]).filter(e=>!ld[e.id]).concat(b.materials.filter(e=>e&&e.id))}return j}))
+  .then(j=>{if(!j||!Array.isArray(j.materials)||!Array.isArray(j.items))throw Error('Danh mục Phường thị không hợp lệ.');CityUI.setItems(j);CITY_DATA=j;return j}).finally(()=>{CITY_LOAD=null});return CITY_LOAD;
+}
+loadCityItems().catch(()=>null);
+const libMerged0=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>loadCityItems().catch(()=>null).then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
 const libMerged=()=>libMerged0().then(l=>PILLP.then(()=>{if(!VG.pill.items.length)return l;l=l||{};const have={};(l.items||[]).forEach(e=>{have[e.id]=1});return Object.assign({},l,{items:(l.items||[]).concat(VG.pill.items.filter(e=>!have[e.id]))})}));
 let libSet=false,LIB_CACHE=null;
 const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.line+' (Giao: '+q.giver[0]+', '+q.giver[1]+')',scope:'country',objectives:q.objectives,rewards:q.rewards,repeat:q.repeat};VG.quest.D.quests.push(d)}return d};
+let MARKET_LOAD=null,MARKET_CATALOG=null;
+function loadMarket(){
+ if(MARKET_CATALOG)return Promise.resolve({ok:true,items:MARKET_CATALOG});if(MARKET_LOAD)return MARKET_LOAD;
+ MARKET_LOAD=Promise.all([loadCityItems(),libMerged()]).then(([,lib])=>{
+  if(!lib||!VG.market||!VG.marketUI)throw Error('Chưa tải được thư viện Marketplace. Vui lòng thử lại.');
+  VG.bag.setLib(lib);LIB_CACHE=lib;libSet=true;
+  const items=VG.market.setCatalog(CityUI.items);if(!items.length)throw Error('Chưa có vật phẩm hợp lệ trong Phường thị.');
+  MARKET_CATALOG=items;return {ok:true,items};
+ }).catch(e=>({ok:false,msg:e.message||'Không tải được Marketplace.'})).finally(()=>{MARKET_LOAD=null});return MARKET_LOAD;
+}
+function marketSnapshot(){
+ VG.bag.init(ST);return {stones:Object.assign({},ST.stones),inv:Object.assign({},ST.inv),petBag:Object.assign({},ST.petBag),items:Object.assign({},ST.items),eq:Object.assign({},ST.eq),used:VG.bag.used(ST),cap:VG.bag.CAP,petUsed:Object.keys(ST.petBag).filter(k=>Number(ST.petBag[k])>0).length,petCap:VG.bag.PETCAP};
+}
+function marketQuestWarning(req){
+ if(req.side!=='sell'||!ST.q||!ST.q.st)return '';const names=[];
+ (VG.quest.D.quests||[]).forEach(d=>{const s=ST.q.st[d.id];if(!s||s.s!=='active')return;
+  if((d.objectives||[]).some(o=>o.t==='collect'&&o.target===req.id))names.push(d.name);
+ });return names.length?'Vật phẩm này đang được thu thập cho nhiệm vụ '+names.slice(0,2).join(', ')+'. Bán sẽ làm giảm số lượng dùng để hoàn thành nhiệm vụ.':'';
+}
+function tradeMarket(req){
+ if(!MARKET_CATALOG)return {ok:false,code:'NOT_READY',msg:'Danh mục đang tải. Vui lòng thử lại.'};
+ const r=VG.market.transact(ST,req);if(!r.ok)return r;
+ const saved=persist();renderHUD();VG.quest.refresh();return Object.assign({},r,{persisted:saved});
+}
 CityUI.configure({
+ loadMarket,
+ quoteMarket:req=>MARKET_CATALOG?VG.market.quote(ST,req):{ok:false,code:'NOT_READY',msg:'Danh mục đang tải.'},
+ tradeMarket,
+ marketSnapshot,
+ marketQuestWarning,
  getStones:()=>ST.stones,
  addStones:(k,n)=>{ST.stones[k]=Math.max(0,(ST.stones[k]||0)+n);persist();renderHUD()},
  wealth:CTY_WEALTH,
@@ -815,7 +937,7 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
   <button class="btn" data-a="savefile">⬇ Xuất file save<small>Tải về máy</small></button><button class="btn" data-a="loadfile">⬆ Nạp file save<small>Từ file đã xuất</small></button></div>
   <p style="margin-top:6px;font-size:11px">Game vẫn tự lưu liên tục. Bản "Lưu game" là điểm lưu riêng để bạn quay lại khi cần.</p>
   <div class="cs">MÀN HÌNH</div>
-  <div class="cr"><span>Hướng màn hình</span>${seg('orient',[['auto','Tự do'],['portrait','Dọc'],['landscape','Ngang']],CFG.orient)}</div>
+  <div class="cr"><span>Hướng màn hình</span>${seg('orient',[['auto','Tự động'],['landscape','Khóa ngang']],CFG.orient)}</div>
   <div class="cr"><span>Toàn màn hình</span><div class="seg"><button data-a="cfg:fs" class="${fsEl()?'on':''}">${fsEl()?'Đang bật':'Bật / Tắt'}</button></div></div>
   <div class="cs">ỨNG DỤNG</div>
   <div class="g2"><button class="btn" data-a="cfg:refresh">🔄 Làm mới game<small>Tải lại, giữ tiến trình</small></button><button class="btn" data-a="cfg:howto">❓ Cách chơi</button>
@@ -879,7 +1001,7 @@ $('#ov').addEventListener('click',e=>{
   i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;VG.char.importSave(f).then(sv=>{GM.setSave(sv);location.reload()}).catch(e=>toast(e.message))};i.click()}
  else if(a==='reset'){if(confirm('Xóa toàn bộ tiến trình VÀ nhân vật để tạo lại từ đầu? (Nên bấm Nhân vật → Xuất file save trước.)')){GM.reset().then(()=>location.reload())}}
  else openPanel(a)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!e.defaultPrevented){if(document.querySelector('.cu-ov'))CityUI.close();else closeModal()}});
 
 const nf=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':GM.fmt(n);
 function renderHUD(){
@@ -893,24 +1015,29 @@ function renderHUD(){
  $('#bXp').style.width=Math.min(100,xpv*100)+'%';$('#tXp').textContent=p.lv>=GM.MAXR?'MAX':p.xp+'/'+need;
  $('#bHp').style.width=Math.min(100,p.hp/EM()*100)+'%';$('#tHp').textContent=Math.round(p.hp)+'/'+EM();
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
- const S=ST.stones;$('#cur').innerHTML=[['thuong','Thường','#cfd8d6'],['trung','Trung','#8fd0ff'],['cao','Cao','#d9a6ff'],['sieu','Siêu','#ffb16b']].map(c=>`<div title="Linh Thạch ${c[1]}"><b style="color:${c[2]}">${nf(S[c[0]])}</b><small>${c[1]}</small></div>`).join('');
+ const S=ST.stones;$('#cur').innerHTML=[['thuong','Hạ'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']].map(c=>`<div data-k="${c[0]}" class="${c[0]==='sieu'&&!S.sieu?'off':''}" title="Linh Thạch ${c[1]}"><i class="lt"></i><span class="fr"><small>${c[1]}</small><b>${nf(S[c[0]])}</b></span></div>`).join('');
  const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
  $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}
  const rl=realmLabel();if(rl)$('#pZone').textContent=rl}
 function buildTaskbar(){
- const tb=$('#tb');
- tb.innerHTML=FUNCS.map(f=>`<button data-f="${f[0]}" title="${f[2]}"><em>${f[1]}</em><small>${f[2]}</small></button>`).join('')+
-  `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><em>○</em><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><em>🏕</em><small>Nghỉ ngơi</small></button><button class="fsb" id="bFs" title="Toàn màn hình"><em>⛶</em><small>Toàn màn hình</small></button>`;
- tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
+ const L=$('#tbL'),R=$('#tbR'),hb=$('#hbtns'),
+  IC={tinhchu:'tieuvutru',char:'tuluyen',bag:'trangbi',sect:'psect',craft:'pcraft',quest:'pquest',ach:'danam'},
+  fn=k=>FUNCS.find(f=>f[0]===k),
+  B=k=>{const f=fn(k);return `<button data-f="${f[0]}" title="${f[2]}"><i class="ic ic-${IC[k]||'blank'}"></i><small>${f[2]}</small></button>`};
+ L.innerHTML=['tinhchu','char','bag'].map(B).join('');
+ R.innerHTML=['sect','craft','quest','ach'].map(B).join('')+
+  `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><i class="ic ic-ring"><em>○</em></i><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><i class="ic ic-ythuat"></i><small>Nghỉ ngơi</small></button>`;
+ hb.innerHTML=`<button data-f="setting" title="Cấu hình"><em>⚙</em></button><button id="bFs" title="Toàn màn hình"><em>⛶</em></button>`;
+ const onTb=e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
   if(b.dataset.f)openPanel(b.dataset.f);
   else if(b.dataset.sk)skillTap(SKILLS.find(s=>s.id===b.dataset.sk));
   else if(b.id==='bAuto'){ST.auto=!ST.auto;ST.autoSet=1;persist();renderHUD();toast('Auto chiến đấu: '+(ST.auto?'BẬT':'TẮT')+' (ưu tiên, áp dụng mọi trận)')}
   else if(b.id==='bRest')rest(false);
-   else if(b.id==='bFs')toggleFS()})}
-$('#tbhead').onclick=()=>{const w=$('#tbwrap');w.classList.toggle('off');$('#tbarrow').textContent=w.classList.contains('off')?'▸':'▾'};
-$('#idrow').onclick=()=>$('#stat').classList.toggle('mini');
+  else if(b.id==='bFs')toggleFS()};
+ L.addEventListener('click',onTb);R.addEventListener('click',onTb);hb.addEventListener('click',onTb);
+ $('#mm').addEventListener('click',()=>{if(!modal&&ST)openPanel('map')})}
 $('#zIn').onclick=()=>zoomAt(cw/2,ch/2,1.2);$('#zOut').onclick=()=>zoomAt(cw/2,ch/2,1/1.2);
 $('#zMe').onclick=()=>{follow=true;focusPlayer()};
 
@@ -982,8 +1109,9 @@ function boot(){
  const r=ST.result;
  if(r){
   if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
-   const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Thường','Trung','Cao','Siêu'][i])});
+   const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
+   if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
    {const ed=world.events.find(v=>v.id===(ST.pending&&ST.pending.id)),dr=[];((ed&&ed.drops)||[]).forEach(it=>{if(it&&it.id&&Math.random()*100<(it.chance==null||it.chance===''?100:+it.chance))dr.push({id:String(it.id),q:Math.max(1,Math.round(+it.q)||1)})});dr.forEach(it=>{const g=VG.quest.grant({items:[it]});say(g.ok?'Nhặt được '+g.msg+'.':'Không nhặt được '+it.id+' ('+g.msg+')')})}}
   else if(r.type==='flee')say('Thoát khỏi giao tranh với '+r.name+'.');
   else if(r.type==='lose')say('Mecha bị hạ gục, hồi sinh tại điểm xuất phát.');
@@ -1007,8 +1135,11 @@ $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.ques
 VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
-window.__vg={get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
+const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
+window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
 })();
 </script>
+<script src="js/hud.js?v=5"></script>
+<script src="js/rotate-lock.js?v=2"></script>
 </body>
 </html>
