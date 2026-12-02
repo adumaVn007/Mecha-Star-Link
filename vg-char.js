@@ -20,7 +20,6 @@
     var model = catalog.find(c.modelId);
     return model && model.gender === c.gender ? model : catalog.forGender(c.gender)[0] || null;
   };
-  CH.art = function (c) { var m = CH.resolveModel(c); return m && m.img ? { img: m.img, av: m.av || m.img, name: m.name } : null; };
   CH.modelName = function (c) { var m = CH.resolveModel(c); return m ? m.name + ' · ' + String(m.number).padStart(2, '0') : '—'; };
 
   CH.loadOrigins = function () {
@@ -95,18 +94,18 @@
         '<div class="cc-label" id="ccGenderLabel">GIỚI TÍNH</div><div class="cc-genders" role="group" aria-labelledby="ccGenderLabel"><button type="button" data-g="nam" aria-pressed="true"><b>♂</b>Nam</button><button type="button" data-g="nu" aria-pressed="false"><b>♀</b>Nữ</button></div>' +
         '<label class="cc-label" for="ccOrigin">XUẤT THÂN</label><select class="cc-select" id="ccOrigin"><option value="">Chọn xuất thân</option>' + origins.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.name) + '</option>'; }).join('') + '</select><div class="cc-origin-note" id="ccOriginNote">Xuất thân quyết định phần thưởng khởi đầu.</div>' +
         '<label class="cc-label" for="ccCountry">QUỐC GIA KHỞI ĐẦU</label><select class="cc-select" id="ccCountry"><option value="">Chọn quốc gia</option>' + countries.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select><p class="cc-help" id="ccCountryNote">Bắt đầu hành trình tại quốc gia đã chọn.</p>' +
-        '<section class="cc-appearance"><small>DIỆN MẠO ĐANG CHỌN</small><strong id="ccAppearance"></strong><p id="ccAppearanceDesc"></p><p class="cc-neutral">Ngoại hình không cộng chỉ số riêng. Chọn một trong các ngoại hình có sẵn.</p></section></aside>' +
-        '<main class="cc-stage-wrap" id="ccPreviewPanel" aria-label="Sân khấu chọn nhân vật"><div class="cc-stage" id="ccStage"></div><div class="cc-fallback" id="ccFallback"></div><div class="cc-roster" id="ccRoster" role="group" aria-label="Chọn ngoại hình nhân vật"></div><button class="cc-nav cc-nav-prev" type="button" id="ccPrev" aria-label="Nhân vật trước" title="Nhân vật trước (←)">‹</button><button class="cc-nav cc-nav-next" type="button" id="ccNext" aria-label="Nhân vật tiếp theo" title="Nhân vật tiếp theo (→)">›</button><div class="cc-stage-caption">TINH CHỦ · KHỞI NGUYÊN HÀNH TRÌNH</div><div class="cc-stage-tools"><button class="cc-reset" type="button" id="ccReset">↶ Xem cả đội hình</button></div><div class="cc-stage-footer"><div class="cc-kicker" id="ccSelectedNumber">NGOẠI HÌNH 01 / 05</div><div class="cc-stage-name" id="ccModelName"></div><p class="cc-status" id="ccStatus" role="status">Chọn nhân vật bên dưới · dùng ‹ › để đổi mẫu</p></div></main>' +
-        '<aside class="cc-panel" id="ccSkills" aria-label="Chỉ số khởi đầu"><div class="cc-panelhead"><span>02</span><h2>Năng lực khởi đầu</h2></div><p class="cc-mini-note">Chỉ số theo trạng thái nhân vật và xuất thân. Mọi diện mạo có cùng năng lực.</p><div class="cc-stats" id="ccStats"></div></aside></div>' +
+        '<section class="cc-appearance"><small>DIỆN MẠO ĐANG CHỌN</small><strong id="ccAppearance"></strong><p id="ccAppearanceDesc"></p><p class="cc-neutral">Ngoại hình không cộng chỉ số riêng. Đây là bộ tạo hình 3D tạm.</p></section></aside>' +
+        '<main class="cc-stage-wrap" id="ccPreviewPanel" aria-label="Sân khấu chọn nhân vật"><div class="cc-stage" id="ccStage"></div><div class="cc-fallback" id="ccFallback" role="group" aria-label="Năm ngoại hình nhân vật"></div><button class="cc-nav cc-nav-prev" type="button" id="ccPrev" aria-label="Nhân vật trước" title="Nhân vật trước (←)">‹</button><button class="cc-nav cc-nav-next" type="button" id="ccNext" aria-label="Nhân vật tiếp theo" title="Nhân vật tiếp theo (→)">›</button><div class="cc-stage-caption">TINH CHỦ · KHỞI NGUYÊN HÀNH TRÌNH</div><div class="cc-stage-tools"><button class="cc-reset" type="button" id="ccReset">↶ Xem cả đội hình</button></div><div class="cc-stage-footer"><div class="cc-kicker" id="ccSelectedNumber">NGOẠI HÌNH 01 / 05</div><div class="cc-stage-name" id="ccModelName"></div><p class="cc-status" id="ccStatus" role="status">Đang dựng sân khấu 3D…</p></div></main>' +
+        '<aside class="cc-panel" id="ccSkills" aria-label="Chỉ số khởi đầu"><div class="cc-panelhead"><span>02</span><h2>Năng lực khởi đầu</h2></div><p class="cc-mini-note">Chỉ số theo trạng thái nhân vật và xuất thân. Cả năm diện mạo có cùng năng lực.</p><div class="cc-stats" id="ccStats"></div></aside></div>' +
         '<div class="cc-submit-wrap"><p class="cc-error" id="ccE" role="alert"></p><button class="cc-go" type="button" id="ccGo" disabled>Bắt đầu hành trình <span aria-hidden="true">→</span></button></div><div class="cc-sr" id="ccAnnounce" aria-live="polite"></div></div>';
       document.body.appendChild(root);
       var $ = function (s) { return root.querySelector(s); };
       function model() { return catalog && catalog.find(sel.modelId); }
       function org() { return origins.find(function (o) { return o.id === sel.origin; }); }
       function validCatalog() {
-        return Array.isArray(presets) && ['nam', 'nu'].every(function (gender) {
+        return Array.isArray(presets) && presets.length === 10 && ['nam', 'nu'].every(function (gender) {
           var group = catalog.forGender(gender);
-          return group.length >= 1 && new Set(group.map(function (p) { return p.id; })).size === group.length && group.every(function (p) { return p.gender === gender && p.name && p.img; });
+          return group.length === 5 && new Set(group.map(function (p) { return p.id; })).size === 5 && group.every(function (p) { return p.gender === gender && p.colors && p.name; });
         });
       }
       function setTab(tab) {
@@ -123,10 +122,9 @@
       function renderRoster() {
         if (!validCatalog()) { $('#ccE').innerHTML = 'Không tải được danh mục ngoại hình. <button type="button" id="ccRetry">Tải lại</button>'; failed = true; refresh(); return; }
         var list = catalog.forGender(sel.gender);
-        $('#ccFallback').innerHTML = '<img class="cc-hero" id="ccHero" alt="" draggable="false">';
-        $('#ccRoster').innerHTML = list.map(function (p) {
+        $('#ccFallback').innerHTML = list.map(function (p) {
           var on = p.id === sel.modelId;
-          return '<button class="cc-thumb" type="button" data-model="' + esc(p.id) + '" data-active="' + on + '" aria-pressed="' + on + '" aria-label="' + esc(CH.GENDERS[p.gender].n + ', ngoại hình ' + p.number + ': ' + p.name) + '"><img src="' + esc(p.av || p.img) + '" alt="" draggable="false"><span>' + esc(p.name) + '</span></button>';
+          return '<button class="cc-fallback-char" type="button" data-model="' + esc(p.id) + '" data-active="' + on + '" aria-pressed="' + on + '" aria-label="' + esc(CH.GENDERS[p.gender].n + ', ngoại hình ' + p.number + ': ' + p.name) + '">' + portrait(p) + '<span>0' + p.number + ' · ' + esc(p.name) + '</span></button>';
         }).join('');
       }
       function renderModel() {
@@ -134,11 +132,9 @@
         $('#ccAppearance').textContent = m.name;
         $('#ccAppearanceDesc').textContent = m.desc;
         $('#ccModelName').textContent = m.name;
-        $('#ccSelectedNumber').textContent = CH.GENDERS[sel.gender].n.toUpperCase() + ' · NGOẠI HÌNH ' + String(m.number).padStart(2, '0') + ' / ' + String(catalog.forGender(sel.gender).length).padStart(2, '0');
-        var hero = $('#ccHero');
-        if (hero && hero.getAttribute('src') !== m.img) { hero.classList.add('fade'); var im = new Image(); im.onload = im.onerror = function () { if (!destroyed) { hero.src = m.img; hero.classList.remove('fade'); } }; im.src = m.img; }
-        root.querySelectorAll('#ccRoster [data-model]').forEach(function (btn) {
-          var on = btn.dataset.model === m.id;
+        $('#ccSelectedNumber').textContent = CH.GENDERS[sel.gender].n.toUpperCase() + ' · NGOẠI HÌNH 0' + m.number + ' / 05';
+        Array.from($('#ccFallback').children).forEach(function (btn, i) {
+          var on = i === m.number - 1;
           btn.setAttribute('data-active', String(on));
           btn.setAttribute('aria-pressed', String(on));
         });
@@ -199,9 +195,9 @@
           var next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
           setTab(tabs[next].dataset.tab); tabs[next].focus(); return;
         }
-        var btn = e.target.closest('#ccRoster [data-model]');
+        var btn = e.target.closest('#ccFallback [data-model]');
         if (btn && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-          e.preventDefault(); var buttons = Array.from($('#ccRoster').querySelectorAll('[data-model]')), ix = buttons.indexOf(btn), at = (ix + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+          e.preventDefault(); var buttons = Array.from($('#ccFallback').querySelectorAll('[data-model]')), ix = buttons.indexOf(btn), at = (ix + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
           choose(buttons[at].dataset.model, true); buttons[at].focus();
         } else if (e.target.closest('#ccPrev, #ccNext') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
           e.preventDefault(); stepModel(e.key === 'ArrowRight' ? 1 : -1);
@@ -217,8 +213,8 @@
         var b = e.target.closest('button'); if (!b || submitting) return;
         if (b.dataset.tab) { setTab(b.dataset.tab); return; }
         if (b.dataset.g) {
-          var current = model(), n = current ? current.number : 1, grp = catalog.forGender(b.dataset.g);
-          sel.gender = b.dataset.g; sel.modelId = (grp[Math.min(n, grp.length) - 1] || grp[0]).id; failed = false;
+          var current = model(), n = current ? current.number : 1;
+          sel.gender = b.dataset.g; sel.modelId = sel.gender + '_0' + n; failed = false;
           renderRoster(); renderModel(); refresh();
           if (preview) preview.setGender(sel.gender, sel.modelId);
         } else if (b.dataset.model) choose(b.dataset.model, true);
@@ -235,14 +231,14 @@
       if (world) world.inert = true;
       renderRoster(); renderModel(); renderDetails(); refresh();
       setTimeout(function () { if (!destroyed) $('#ccTabPreview').getClientRects().length ? $('#ccTabPreview').focus() : $('#ccN').focus(); }, 0);
-      /* Ảnh 2D: không cần dựng 3D. vg-char-preview.js (three.js) không còn được nạp. */
       if (validCatalog()) {
-        root.dataset.preview = 'ready'; $('#ccFallback').hidden = false;
-        $('#ccStatus').textContent = 'Chọn nhân vật bên dưới · dùng ‹ › để đổi mẫu';
-        (function () { var sx = null, wrap = $('#ccPreviewPanel');
-          wrap.addEventListener('pointerdown', function (e) { sx = e.target.closest('button') ? null : e.clientX; });
-          wrap.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 40) stepModel(e.clientX < sx ? 1 : -1); sx = null; }); })();
-        catalog.list.forEach(function (p) { var i = new Image(); i.src = p.img; });
+        var timeout = new Promise(function (_, reject) { previewTimer = setTimeout(function () { reject(new Error('Hết thời gian tải 3D.')); }, 12000); });
+        Promise.race([import('./vg-char-preview.js?v=202611283'), timeout]).then(function (mod) {
+          clearTimeout(previewTimer); if (destroyed) return;
+          preview = mod.createCharacterPreview({ container: $('#ccStage'), presets: presets, gender: sel.gender, selectedId: sel.modelId, reducedMotion: !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches), onSelect: function (id) { choose(id, true); }, onError: showPreviewError });
+          root.dataset.preview = 'ready'; $('#ccFallback').hidden = true;
+          $('#ccStatus').textContent = 'Bấm trực tiếp vào nhân vật ở giữa để chọn và phóng to · Dùng ‹ › để đổi mẫu';
+        }).catch(function () { clearTimeout(previewTimer); showPreviewError('Chế độ 2D: bấm trực tiếp vào một trong năm nhân vật ở giữa để chọn.'); });
       } else { showPreviewError('Danh mục ngoại hình chưa sẵn sàng. Hãy tải lại trang.'); }
       return active;
     }).finally(function () { opening = null; });
