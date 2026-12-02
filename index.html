@@ -132,7 +132,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 const $=s=>document.querySelector(s),GM=VG.game;
 const TW=64,TH=32;
 const COL={grass:'#527e68',forest:'#315c4c',rock:'#777c78',ruin:'#9a825e',herb:'#6b9777',water:'#315f76',city:'#a08a62',portal:'#3d8f86',sand:'#a99a6a',snow:'#c9d8dc',swamp:'#46604a',road:'#9a8660',wall:'#8a7f62'};
-const TN={grass:['Bãi cỏ linh khí','Linh khí lưu chuyển nhẹ.'],forest:['Rừng tùng cổ','Có dấu vết yêu thú và dược liệu.'],rock:['Vách đá linh thạch','Vách đá dựng đứng, không thể đi qua.'],ruin:['Di tích cổ','Tàn tích cổ đang tỏa ánh sáng.'],herb:['Ô linh thảo','Có linh thảo mọc quanh đây.'],water:['Vực nước sâu','Địa hình hiểm trở, không thể đi qua.'],city:['Thành trì','Có thể vào thành.'],portal:['Cổng bí cảnh','Ánh sáng xanh ngọc lưu chuyển.'],sand:['Bãi cát','Cát vàng, đi lại bình thường.'],snow:['Tuyết sơn','Tuyết phủ lạnh giá, vẫn đi được.'],swamp:['Đầm lầy','Bùn lầy ẩm ướt, vẫn đi được.'],road:['Đường mòn','Đường của lữ khách và thương nhân.'],wall:['Tường thành','Vòng tường biên giới quốc gia, chỉ đi qua được ở cổng thành trì.']};
+const TN={grass:['Bãi cỏ linh khí','Linh khí lưu chuyển nhẹ.'],forest:['Rừng tùng cổ','Có dấu vết yêu thú và dược liệu.'],rock:['Vách đá linh thạch','Vách đá dựng đứng, không thể đi qua.'],ruin:['Di tích cổ','Tàn tích cổ đang tỏa ánh sáng.'],herb:['Ô linh điền','Ruộng linh khí riêng của ô này: đứng vào để thuê, trồng và thu hoạch linh dược.'],water:['Vực nước sâu','Địa hình hiểm trở, không thể đi qua.'],city:['Thành trì','Có thể vào thành.'],portal:['Cổng bí cảnh','Ánh sáng xanh ngọc lưu chuyển.'],sand:['Bãi cát','Cát vàng, đi lại bình thường.'],snow:['Tuyết sơn','Tuyết phủ lạnh giá, vẫn đi được.'],swamp:['Đầm lầy','Bùn lầy ẩm ướt, vẫn đi được.'],road:['Đường mòn','Đường của lữ khách và thương nhân.'],wall:['Tường thành','Vòng tường biên giới quốc gia, chỉ đi qua được ở cổng thành trì.']};
 const TIERS_ORDER=['small','medium','large','super'];
 const IT={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','+40 hồn lực'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn (chỉ dùng khi chiến đấu)']};
 const SKILLS=[
@@ -348,7 +348,7 @@ function draw(now){
  for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
- objs.push({k:pv.x+pv.y+.0005,me:true});
+ objs.push({k:pv.x+pv.y+.5,me:true});
  objs.sort((a,b)=>a.k-b.k);
  for(const o of objs){
   if(o.me){drawMe(now);continue}
@@ -406,7 +406,7 @@ function drawNpc(o,now){
  if(mk){g.font='bold '+Math.max(13,15*Math.min(z,1.3))+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#0a1117';const my2=by-r-4*z-2*pulse*z;g.strokeText(mk,cx,my2);g.fillStyle=mk==='!'?'#ffd34d':'#7fe0ff';g.fillText(mk,cx,my2)}
  if(z>=.55){const fs=Math.max(10,11*Math.min(z,1.2));g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(n.name,cx,cy+11*z+fs*.6);g.fillStyle='#9fe6c8';g.fillText(n.name,cx,cy+11*z+fs*.6)}}
 function drawMe(now){
- const z=zoom,px=toSX(wx(pv.x,pv.y)),py=toSY(wy(pv.x,pv.y))+TH/2*z,b=mv?Math.abs(Math.sin(now/90))*2*z:0;
+ const z=zoom,px=toSX(wx(pv.x,pv.y)),wl=(x,y)=>{const c=tiles[Math.round(x)];return c&&c[Math.round(y)]==='wall'?10:0},L=(mv?wl(mv.fx,mv.fy)+(wl(mv.tx,mv.ty)-wl(mv.fx,mv.fy))*Math.min(1,(now-mv.t0)/150):wl(pv.x,pv.y))*z,py=toSY(wy(pv.x,pv.y))+TH/2*z-L,b=mv?Math.abs(Math.sin(now/90))*2*z:0;
  g.fillStyle='#0006';g.beginPath();g.ellipse(px,py,10*z,4.5*z,0,0,7);g.fill();
  g.fillStyle='#20313a';g.fillRect(px-5*z,py-12*z-b,10*z,13*z);
  g.fillStyle='#e4c27b';g.fillRect(px-5*z,py-12*z-b,10*z,2.5*z);
@@ -458,7 +458,10 @@ function arrive(){
  if(pl)VG.quest.reach(pl.id);
  if(isTown(pl)){VG.quest.visit(pl.id);return openCity(pl)}
  if(pl&&pl.kind==='farm')return openFarm(pl);
- if(pl)return openRealm(pl)}
+ if(pl)return openRealm(pl);
+ if(tiles[x]&&tiles[x][y]==='herb'){const f=farmFor(x,y);if(f)return openFarm(f)}}
+/* Mỗi ô linh điền (địa hình 'herb') trên worldmap là 1 ruộng riêng (ST.farm['ld_x_y']): thuê / ô trồng / thu hoạch độc lập, cấu hình từ database/linh-dien.json + linh-duoc.json */
+function farmFor(x,y){if(!wmap||ST.realm)return null;const o=wmap.owner[y*zone.w+x];return{id:'ld_'+x+'_'+y,name:'Linh điền '+(o?wmap.names[o]:'vô chủ')+' ('+x+', '+y+')'}}
 function openFarm(pl){if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}VG.farm.open(pl)}
 function openEvent(ev){
  /* mỗi lần giao chiến có xác suất gặp loại quái khác (cùng cỡ ô); boss thì cố định */
