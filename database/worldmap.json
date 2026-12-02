@@ -5,8 +5,8 @@
  "h": 600,
  "seed": 20261124,
  "spawn": {
-  "x": 34,
-  "y": 164
+  "x": 19,
+  "y": 154
  },
  "terrainLegend": {
   ".": "grass",
@@ -563,14 +563,24 @@
    "y": 466
   },
   {
-   "parent": "",
-   "country": 1,
-   "desc": "",
-   "id": "pl_mx5hyon8327",
-   "name": "Hàn phong",
+   "id": "pl_mx5ybu9y245",
+   "name": "Bên Minh",
    "kind": "realm",
-   "x": 25,
-   "y": 156
+   "x": 19,
+   "y": 150,
+   "country": 1,
+   "parent": "",
+   "desc": ""
+  },
+  {
+   "id": "pl_mx5yc9xw276",
+   "name": "U Minh",
+   "kind": "realm",
+   "x": 16,
+   "y": 154,
+   "country": 1,
+   "parent": "",
+   "desc": ""
   }
  ],
  "decos": [
