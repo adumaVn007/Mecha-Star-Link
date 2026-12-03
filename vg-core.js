@@ -16,6 +16,9 @@
   GM.ri = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   GM.fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
   GM.defaults = function (zone) {
+    var D = GM.defaults0(zone); if (VG.stats) { VG.stats.initAttr(D.p); VG.stats.sync(D); } return D;
+  };
+  GM.defaults0 = function (zone) {
     var sp = (zone && zone.spawn) || { x: 8, y: 8 };
     return { v: 1,
       p: { lv: 12, xp: 0, hp: 400, max: 400, atk: 40, en: 100, enMax: 100, reg: 8, soul: 100, soulMax: 100, sh: 120, shMax: 120, gear: true, spd: 600 },
@@ -32,7 +35,9 @@
     if (!o && mem) o = mem;
     if (!o || typeof o !== 'object') return d;
     ['p', 'items', 'stones', 'pos'].forEach(function (k) { o[k] = Object.assign({}, d[k], o[k] || {}); });
-    return Object.assign(d, o);
+    var r = Object.assign(d, o);
+    if (VG.stats) VG.stats.migrate(r);   /* save cũ chưa có Str/Agi/Int → quy đổi, giữ nguyên tiến trình */
+    return r;
   };
   /* ===== Lưu bền: localStorage chính + bản dự phòng (trạng thái liền trước) + IndexedDB. Không mất khi cập nhật code/game. ===== */
   var BAK = 'vg_save_bak', IDB = 'vg_db', idbT = 0;
@@ -156,7 +161,7 @@
         if (!(+m.hp > 0) || !(+m.atk > 0) || !(+m.spd > 0)) return;           /* chưa nhập chỉ số cơ bản -> chưa vào game */
         var o = { id: String(m.id), name: String(m.name), shape: m.shape || 'wolf', rank: GM.monRank(m), hp: +m.hp, atk: +m.atk, spd: +m.spd, sh: +m.sh || 0,
           boss: m.kind === 'boss', weight: +m.weight > 0 ? +m.weight : 1, terrain: Array.isArray(m.terrain) ? m.terrain : [], roam: m.roam !== false,
-          img: typeof m.img === 'string' && m.img.indexOf('data:image') === 0 ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null };
+          img: typeof m.img === 'string' && m.img.indexOf('data:image') === 0 ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null, st: m.st && typeof m.st === 'object' ? m.st : null };
         var i = -1; w.monsters.forEach(function (v, k) { if (v.id === o.id) i = k; });
         if (i >= 0) w.monsters[i] = o; else w.monsters.push(o);
       });

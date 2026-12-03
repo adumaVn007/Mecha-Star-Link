@@ -115,6 +115,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
 <script src="vg-github.js?v=202611302"></script>
+<script src="vg-stats.js?v=20261203"></script>
 <script src="vg-core.js?v=202611300"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=202611282"></script>
@@ -135,7 +136,7 @@ const TW=64,TH=32;
 const COL={grass:'#527e68',forest:'#315c4c',rock:'#777c78',ruin:'#9a825e',herb:'#6b9777',water:'#315f76',city:'#a08a62',portal:'#3d8f86',sand:'#a99a6a',snow:'#c9d8dc',swamp:'#46604a',road:'#9a8660',wall:'#8a7f62'};
 const TN={grass:['Bãi cỏ linh khí','Linh khí lưu chuyển nhẹ.'],forest:['Rừng tùng cổ','Có dấu vết yêu thú và dược liệu.'],rock:['Vách đá linh thạch','Vách đá dựng đứng, không thể đi qua.'],ruin:['Di tích cổ','Tàn tích cổ đang tỏa ánh sáng.'],herb:['Ô linh điền','Ruộng linh khí riêng của ô này: đứng vào để thuê, trồng và thu hoạch linh dược.'],water:['Vực nước sâu','Địa hình hiểm trở, không thể đi qua.'],city:['Thành trì','Có thể vào thành.'],portal:['Cổng bí cảnh','Ánh sáng xanh ngọc lưu chuyển.'],sand:['Bãi cát','Cát vàng, đi lại bình thường.'],snow:['Tuyết sơn','Tuyết phủ lạnh giá, vẫn đi được.'],swamp:['Đầm lầy','Bùn lầy ẩm ướt, vẫn đi được.'],road:['Đường mòn','Đường của lữ khách và thương nhân.'],wall:['Tường thành','Vòng tường biên giới quốc gia, chỉ đi qua được ở cổng thành trì.']};
 const TIERS_ORDER=['small','medium','large','super'];
-const IT={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','+40 hồn lực'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn (chỉ dùng khi chiến đấu)']};
+const IT={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','Làm mát: -40 nhiệt (chỉ dùng khi chiến đấu)'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn (chỉ dùng khi chiến đấu)']};
 const SKILLS=[
  {id:'melee',ic:'🗡',n:'Cận chiến',d:'Chém Saber',lv:12},
  {id:'range',ic:'🏹',n:'Tầm xa',d:'Súng Beam',lv:12},
@@ -705,17 +706,14 @@ function charStatsHtml(){
   const addTxt=add?`<span style="color:#77c5a6;font-weight:bold"> (+${GM.fmt(add)})</span>`:'';
   return`<div class="row"><span>${lbl}</span><span>${na?'Không mang':`<b>${GM.fmt(tot)}</b> <small style="color:var(--mut)">(${GM.fmt(base)}${addTxt})</small>`}</span></div>`;
  };
- return`<h2 style="font-size:13px;margin:8px 0 4px">Chỉ số thực tế (Tổng = Gốc + Trang bị)</h2>`+
-  sRow('HP tối đa',E.max,p.max,+b.max||0)+
-  sRow('Công kích',E.atk,p.atk,+b.atk||0)+
-  sRow('Tốc độ',E.spd,p.spd,+b.spd||0)+
-  sRow('Lá chắn tối đa',E.sh,p.shMax,+b.sh||0,!p.gear)+
-  row('HP hiện tại',Math.round(p.hp)+' / '+GM.fmt(E.max))+
-  row('Năng lượng (Linh lực)',Math.round(p.en)+' / '+p.enMax+' · +'+p.reg+'/lượt')+
-  row('Hồn lực',Math.round(p.soul)+' / '+p.soulMax)+
-  row('Dị thú đã hạ',ST.kills)+
-  row('Sự kiện hoàn thành',ST.cleared);
+ return statSheet()+row('Dị thú đã hạ',ST.kills)+row('Sự kiện hoàn thành',ST.cleared);
 }
+/* Bảng chỉ số đầy đủ theo đặc tả (VG.stats): Mecha = nhân vật + 12 bộ phận đang mặc */
+function statSheet(){
+ const p=ST.p,S=VG.stats.fromState(ST),b=VG.stats.attrOf({p}),sg=k=>{const x=S.attr[k]-b[k];return Math.round(S.attr[k])+(x?' (+'+Math.round(x)+' trang bị)':'')};
+ let h=row('HP hiện tại',Math.round(p.hp)+' / '+GM.fmt(S.core.hp))+row('MP hiện tại',Math.round(p.en)+' / '+GM.fmt(S.core.mp))+row('Lá chắn tối đa',p.gear?GM.fmt(S.comb.shieldCap):'Không mang');
+ VG.stats.sheet(S).forEach(g=>{h+='<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">'+g.title+'</h2>'+g.rows.map(r=>row(esc(r.label),g.title==='Chỉ số gốc'?sg(r.k):r.text)).join('')});
+ return h+'<div class="note">Mecha = nhân vật + trang bị. Overheat Capital: nhiệt vượt mức này trong chiến đấu thì Mecha phát nổ; chạm Threshold thì quá tải (giảm chỉ số). Drone Control/Hangar, Backpack Capacity, Sensor Radar đã tính nhưng chưa nối vào gameplay.</div>'}
 function charPassivesHtml(){
  if(!LIB_CACHE)return`<div class="note">Đang tải danh sách nội tại &amp; bị động từ database…</div>`;
  const pas=VG.skill?VG.skill.collect(ST,LIB_CACHE).filter(s=>!VG.skill.act(s)):[];
@@ -852,7 +850,7 @@ $('#ov').addEventListener('input',e=>{const r=e.target.closest&&e.target.closest
 $('#ov').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-vol]'))beep()});
 function openPanel(k){if(k==='setting'){openCfg('gen');return}if(k==='bag'||k==='equip'){$('#ov').classList.remove('show');openBag(k);return}const[t,h]=panel(k);openModal(t,h)}
 function useItem(i){
- const p=ST.p;if(ST.items[i]<1||i==='shcell')return;ST.items[i]--;
+ const p=ST.p;if(ST.items[i]<1||i==='shcell')return;if(i==='tonic')return toast('Tinh dịch hồn lực dùng để làm mát Mecha — chỉ dùng trong chiến đấu.');ST.items[i]--;
  if(i==='cell')p.en=Math.min(p.enMax,p.en+60);if(i==='tonic')p.soul=Math.min(p.soulMax,p.soul+40);if(i==='nano')p.hp=Math.min(EM(),p.hp+Math.round(EM()*.3));
  say('Dùng '+IT[i][0]+'.');persist();renderHUD();openPanel('bag')}
 function skillTap(s){

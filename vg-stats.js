@@ -1,0 +1,247 @@
+/* vg-stats.js — HỆ THỐNG CHỈ SỐ CƠ BẢN của Vân Giáp (nguồn công thức DUY NHẤT).
+   Đặc tả: "Đặc tả hệ thống chỉ số game MSL" (3 chỉ số gốc → 9 chỉ số cơ bản → 21 chỉ số kết hợp → 6 chỉ số Mecha).
+   Module thuần tính toán (không đụng DOM/save) → chạy được trong trình duyệt lẫn Node (tools/test-stats.mjs).
+   Đơn vị: mọi chỉ số "%" lưu bằng SỐ PHẦN TRĂM (25.5 = 25,5%).
+   Các điểm nối để thêm sau (không cần sửa công thức lõi):
+     • Buff/Debuff  → VG.stats.hooks.mods(unit)   (đổi chỉ số trước khi tính)  +  tham số o.outMul / o.inMul của attack()
+     • 12 hệ nguyên tố → VG.stats.hooks.element(attEl, defEl) (mặc định 1; tự dùng VG.element.mult nếu đã nạp)  hoặc o.elem
+   Thứ tự tính sát thương: xem S.attack(). */
+(function (g) {
+  var VG = g.VG = g.VG || {}, S = VG.stats = {};
+  var num = function (v) { v = +v; return isFinite(v) ? v : 0; };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var round2 = function (v) { return Math.round(v * 100) / 100; };
+
+  /* ===== Hằng số cân bằng (chủ dự án chỉnh ở đây, KHÔNG nằm trong công thức đặc tả) ===== */
+  S.CFG = {
+    baseAttr: { str: 40, agi: 40, int: 20 },     /* Str/Agi/Int khởi đầu ở cảnh giới rankBase: cho HP 400, ATK 40, MP 100, SPEED 600 = đúng số cũ của game */
+    rankBase: 12,
+    rankGrowth: { str: 4, agi: 2, int: 2 },      /* cộng vào Str/Agi/Int mỗi lần đột phá 1 cảnh giới */
+    speedBase: 580,                               /* SPEED nền của Mecha (thang ATB của quái là 300–600; SPEED = nền + 0,5×Agi + trang bị) */
+    hitMin: 5, hitMax: 100,                       /* tỷ lệ trúng cuối cùng bị kẹp trong khoảng này (%) */
+    critMode: 'bonus',                            /* 'bonus': sát thương chí mạng = 1 + stat% (nền 100% → ×2). 'total': ×stat% (nền 100% → ×1) */
+    variance: [0.95, 1.05],                       /* dao động sát thương ngẫu nhiên mỗi đòn */
+    enemyAcc: 100,                                /* độ chính xác mặc định của quái chưa khai báo (%) */
+    ohThresholdRatio: 0.7,                        /* Overheat Threshold = 70% Overheat Capital (+ trang bị) */
+    overloadPenalty: 20,                          /* % giảm P.ATK, M.ATK, SPEED, ACC, EVA khi quá tải */
+    heatPerSo: 4,                                 /* skill chưa khai báo heat: nhiệt sinh ra = chi phí 'so' cũ × hệ số này */
+    coolPct: 8, restCoolPct: 20,                  /* tản nhiệt mỗi lượt / thêm khi Kết lượt (% Overheat Capital) */
+    mechaBase: { droneCtl: 1, droneHangar: 1, bagCap: 0, radar: 0 }
+  };
+
+  /* Khóa của 3 nhóm dữ liệu (đúng yêu cầu triển khai mục 4 của đặc tả) */
+  S.BASE_KEYS = ['str', 'agi', 'int'];
+  S.CORE_KEYS = ['hp', 'pAtk', 'pDef', 'speed', 'acc', 'eva', 'mp', 'mAtk', 'mDef'];
+  S.COMB_KEYS = ['physPen', 'armorPenRate', 'meleeAcc', 'statusRes', 'physCritRate', 'physCritDmg', 'comboDmg', 'overheatLoad',
+    'hpRegen', 'mpRegen', 'physDmgRed', 'magDmgRed', 'shieldCap', 'debuffRes',
+    'magAcc', 'magCritRate', 'magCritDmg', 'projAcc', 'energyCtl', 'critRes', 'statusChance'];
+  S.MECHA_KEYS = ['droneCtl', 'droneHangar', 'ohCap', 'ohThr', 'bagCap', 'radar'];
+  /* Chỉ số cộng phẳng từ trang bị / đan dược / xuất thân (ST.p.bonus, ST.eqB.f). Khóa lạ bị bỏ qua. */
+  S.FLAT_KEYS = S.CORE_KEYS.concat(['shield', 'ohCap', 'ohThr', 'droneCtl', 'droneHangar', 'bagCap', 'radar'], S.COMB_KEYS);
+
+  S.LABEL = {
+    str: 'Sức mạnh (Str)', agi: 'Nhanh nhẹn (Agi)', int: 'Trí tuệ (Int)',
+    hp: 'HP', pAtk: 'P.ATK (Công vật lý)', pDef: 'P.DEF (Thủ vật lý)', speed: 'SPEED (Tốc độ lượt)', acc: 'ACC (Chính xác)', eva: 'EVA (Né tránh)', mp: 'MP (Năng lượng)', mAtk: 'M.ATK (Công phép)', mDef: 'M.DEF (Thủ phép)',
+    physPen: 'Xuyên giáp vật lý', armorPenRate: 'Tỷ lệ xuyên giáp', meleeAcc: 'Trúng đòn cận chiến', statusRes: 'Kháng trạng thái', physCritRate: 'Tỷ lệ chí mạng vật lý', physCritDmg: 'ST chí mạng vật lý', comboDmg: 'ST combo (mỗi đòn)', overheatLoad: 'Overheat Load',
+    hpRegen: 'Hồi HP / lượt', mpRegen: 'Hồi MP / lượt', physDmgRed: 'Giảm ST vật lý', magDmgRed: 'Giảm ST phép', shieldCap: 'Dung lượng lá chắn', debuffRes: 'Kháng suy yếu',
+    magAcc: 'Trúng đòn phép', magCritRate: 'Tỷ lệ chí mạng phép', magCritDmg: 'ST chí mạng phép', projAcc: 'Trúng đường đạn', energyCtl: 'Kiểm soát năng lượng', critRes: 'Kháng chí mạng', statusChance: 'Tỷ lệ gây trạng thái',
+    droneCtl: 'Drone Control', droneHangar: 'Drone Hangar', ohCap: 'Overheat Capital', ohThr: 'Overheat Threshold', bagCap: 'Backpack Capacity', radar: 'Sensor Radar'
+  };
+  S.PCT = { acc: 1, eva: 1, armorPenRate: 1, meleeAcc: 1, statusRes: 1, physCritRate: 1, physCritDmg: 1, comboDmg: 1, physDmgRed: 1, magDmgRed: 1, debuffRes: 1, magAcc: 1, magCritRate: 1, magCritDmg: 1, projAcc: 1, energyCtl: 1, critRes: 1, statusChance: 1 };
+
+  /* ===== Điểm nối Buff/Debuff + Nguyên tố (để trống = không ảnh hưởng) ===== */
+  S.hooks = {
+    /* unit = {attr, flat, ctx}. Trả về {pAtkPct,mAtkPct,pDefPct,mDefPct,speedPct,accAdd,evaAdd,hpPct,mpPct} (đều tùy chọn). */
+    mods: function (/* unit */) { return null; },
+    /* Hệ số khắc chế hệ: mặc định 1; nếu VG.element có mult() thì dùng. */
+    element: function (a, d) {
+      if (!a || !d) return 1;
+      try { if (VG.element && VG.element.mult) { var m = +VG.element.mult(a, d); return isFinite(m) && m > 0 ? m : 1; } } catch (e) {}
+      return 1;
+    }
+  };
+
+  /* ===== Nhóm 1+2+3+4: từ 3 chỉ số gốc + cộng phẳng → toàn bộ chỉ số =====
+     attr = {str,agi,int} (đã gồm trang bị) · flat = cộng phẳng (khóa trong FLAT_KEYS) · opts = {overload:bool, mods:{…}} */
+  S.compute = function (attr, flat, opts) {
+    opts = opts || {}; flat = flat || {};
+    var C = S.CFG, str = Math.max(0, num(attr && attr.str)), agi = Math.max(0, num(attr && attr.agi)), int = Math.max(0, num(attr && attr.int));
+    var F = function (k) { return num(flat[k]); };
+    var md = Object.assign({}, S.hooks.mods({ attr: { str: str, agi: agi, int: int }, flat: flat, ctx: opts.ctx }) || {}, opts.mods || {});
+    var pct = function (k) { return 1 + num(md[k]) / 100; };
+    var ov = opts.overload ? 1 - C.overloadPenalty / 100 : 1;
+
+    /* --- CoreDerivedStats (9) --- */
+    var core = {
+      hp: Math.round((10 * str + F('hp')) * pct('hpPct')),
+      pAtk: round2((1 * str + F('pAtk')) * pct('pAtkPct') * ov),
+      pDef: round2((0.5 * str + F('pDef')) * pct('pDefPct')),
+      speed: round2((C.speedBase + 0.5 * agi + F('speed')) * pct('speedPct') * ov),
+      acc: round2((Math.min(60, 0.5 * agi) + F('acc') + num(md.accAdd)) * ov),   /* tối đa 60% từ Agi; phần còn lại từ vũ khí/vật phẩm khảm */
+      eva: round2((Math.min(40, 0.25 * agi) + F('eva') + num(md.evaAdd)) * ov),  /* tối đa 40% từ Agi */
+      mp: Math.round((5 * int + F('mp')) * pct('mpPct')),
+      mAtk: round2((1 * int + F('mAtk')) * pct('mAtkPct') * ov),
+      mDef: round2((0.5 * int + F('mDef')) * pct('mDefPct'))
+    };
+
+    /* --- CombinedStats (21) --- */
+    var cap = function (v, max) { return Math.min(max, Math.max(0, v)); };
+    var comb = {
+      physPen: round2(0.25 * str + 0.15 * agi + F('physPen')),
+      armorPenRate: round2(cap(0.12 * str + 0.15 * agi + F('armorPenRate'), 60)),
+      meleeAcc: round2(85 + cap(0.15 * str + 0.25 * agi + F('meleeAcc'), 25)),
+      statusRes: round2(cap(0.18 * str + 0.12 * agi + F('statusRes'), 75)),
+      physCritRate: round2(5 + cap(0.10 * str + 0.25 * agi + F('physCritRate'), 70)),
+      physCritDmg: round2(Math.min(150, 100 + 0.15 * str + 0.10 * agi + F('physCritDmg'))),
+      comboDmg: round2(clamp(5 + 0.03 * str + 0.045 * agi + F('comboDmg'), 5, 20)),
+      overheatLoad: round2(5 * str + 3 * agi + F('overheatLoad')),
+      hpRegen: Math.round(0.8 * str + 0.4 * int + F('hpRegen')),
+      mpRegen: Math.round(0.2 * str + 0.7 * int + F('mpRegen')),
+      physDmgRed: round2(cap(0.20 * str + 0.08 * int + F('physDmgRed'), 70)),
+      magDmgRed: round2(cap(0.08 * str + 0.20 * int + F('magDmgRed'), 70)),
+      shieldCap: Math.round(1.5 * str + 2.0 * int + F('shield') + F('shieldCap')),
+      debuffRes: round2(cap(0.12 * str + 0.20 * int + F('debuffRes'), 75)),
+      magAcc: round2(90 + cap(0.10 * agi + 0.15 * int + F('magAcc'), 10)),
+      magCritRate: round2(5 + cap(0.12 * agi + 0.22 * int + F('magCritRate'), 70)),
+      magCritDmg: round2(Math.min(150, 100 + 0.10 * agi + 0.15 * int + F('magCritDmg'))),
+      projAcc: round2(88 + cap(0.22 * agi + 0.10 * int + F('projAcc'), 12)),
+      energyCtl: round2(cap(0.12 * agi + 0.28 * int + F('energyCtl'), 60)),
+      critRes: round2(cap(0.18 * agi + 0.12 * int + F('critRes'), 65)),
+      statusChance: round2(cap(0.12 * agi + 0.25 * int + F('statusChance'), 80))
+    };
+
+    /* --- MechaStats (6): chỉ số nhân vật + 12 bộ phận --- */
+    var mb = C.mechaBase, ohCap = Math.round(comb.overheatLoad + F('ohCap'));
+    var mecha = {
+      droneCtl: Math.max(0, Math.round(mb.droneCtl + F('droneCtl'))),
+      droneHangar: Math.max(0, Math.round(mb.droneHangar + F('droneHangar'))),
+      ohCap: ohCap,
+      ohThr: Math.min(ohCap, Math.round(ohCap * C.ohThresholdRatio + F('ohThr'))),
+      bagCap: Math.max(0, Math.round(mb.bagCap + F('bagCap'))),
+      radar: Math.max(0, round2(mb.radar + F('radar')))
+    };
+    return { attr: { str: str, agi: agi, int: int }, core: core, comb: comb, mecha: mecha, all: Object.assign({}, core, comb, mecha), overload: !!opts.overload };
+  };
+
+  /* ===== Nối với save (ST.p, ST.eqB) ===== */
+  /* Cộng phẳng người chơi: ST.p.bonus (xuất thân, đan dược vĩnh viễn, di chuyển dữ liệu cũ) + ST.eqB (trang bị). */
+  S.attrOf = function (ST) {
+    var p = (ST && ST.p) || {}, b = (ST && ST.eqB) || {}, C = S.CFG;
+    var base = function (k) { return p[k] != null ? num(p[k]) : C.baseAttr[k]; };
+    return { str: base('str') + num(b.str), agi: base('agi') + num(b.agi), int: base('int') + num(b.int) };
+  };
+  S.flatOf = function (ST, withEquip) {
+    var p = (ST && ST.p) || {}, f = {}, add = function (o) { if (o) S.FLAT_KEYS.forEach(function (k) { if (o[k]) f[k] = (f[k] || 0) + num(o[k]); }); };
+    add(p.bonus);
+    if (withEquip !== false) {
+      var b = (ST && ST.eqB) || {};
+      f.hp = (f.hp || 0) + num(b.max); f.pAtk = (f.pAtk || 0) + num(b.atk); f.speed = (f.speed || 0) + num(b.spd); f.shield = (f.shield || 0) + num(b.sh);
+      add(b.f);
+    }
+    return f;
+  };
+  /* Bản chụp chỉ số đầy đủ của người chơi. opts.equip=false → chỉ nhân vật (không trang bị). */
+  S.fromState = function (ST, opts) {
+    opts = opts || {}; var withEq = opts.equip !== false, a = S.attrOf(withEq ? ST : { p: ST && ST.p });
+    var snap = S.compute(a, S.flatOf(ST, withEq), opts);
+    if (!(ST && ST.p && ST.p.gear === false)) return snap;
+    snap.comb.shieldCap = 0; snap.all.shieldCap = 0; return snap;               /* không mang lá chắn */
+  };
+  /* Ghi bản sao chỉ số CŨ (p.max/atk/spd/enMax/reg/shMax) để các module chưa chuyển (túi đồ, thành, đan dược…) vẫn đọc đúng. Nguồn thật là p.str/agi/int + p.bonus. */
+  S.sync = function (ST) {
+    var p = ST.p, s = S.fromState(ST, { equip: false }), gear = p.gear !== false;
+    p.str = S.attrOf({ p: p }).str; p.agi = S.attrOf({ p: p }).agi; p.int = S.attrOf({ p: p }).int;
+    p.max = s.core.hp; p.atk = Math.round(s.core.pAtk); p.spd = Math.round(s.core.speed); p.enMax = s.core.mp; p.reg = s.comb.mpRegen;
+    p.shMax = Math.round(1.5 * p.str + 2 * p.int + num(p.bonus && p.bonus.shield)); if (!gear) p.shMax = p.shMax || 0;
+    return ST;
+  };
+  S.rankUp = function (p) {
+    var G = S.CFG.rankGrowth;
+    S.BASE_KEYS.forEach(function (k) { p[k] = (p[k] != null ? num(p[k]) : S.CFG.baseAttr[k]) + G[k]; });
+    return p;
+  };
+  /* Khởi tạo cho nhân vật mới (rank = cảnh giới hiện tại) */
+  S.initAttr = function (p) {
+    var C = S.CFG, n = Math.max(0, num(p.lv) - C.rankBase);
+    S.BASE_KEYS.forEach(function (k) { p[k] = C.baseAttr[k] + C.rankGrowth[k] * n; });
+    p.bonus = p.bonus || {}; return p;
+  };
+  /* Save cũ (chưa có str/agi/int): tính Str/Agi/Int theo cảnh giới và GIỮ phần chênh so với số cũ dưới dạng cộng phẳng (không mất tiến trình; không âm). */
+  S.migrate = function (ST) {
+    var p = ST.p; if (!p || (p.str != null && p.agi != null && p.int != null)) { if (p) { p.bonus = p.bonus || {}; } return ST; }
+    var old = { hp: num(p.max), pAtk: num(p.atk), speed: num(p.spd), mp: num(p.enMax), shield: num(p.shMax) };
+    S.initAttr(p); p.bonus = {};
+    var s = S.compute({ str: p.str, agi: p.agi, int: p.int }, {}), nw = { hp: s.core.hp, pAtk: s.core.pAtk, speed: s.core.speed, mp: s.core.mp, shield: s.comb.shieldCap };
+    Object.keys(old).forEach(function (k) { var d = Math.round(old[k] - nw[k]); if (old[k] && d > 0) p.bonus[k] = d; });
+    return S.sync(ST);
+  };
+
+  /* ===== Quái: dựng "đơn vị" cùng cấu trúc phẳng để dùng chung attack() =====
+     m = {atk, …, st:{pDef,mDef,eva,acc,physCritRate,physCritDmg,critRes,physPen,armorPenRate,physDmgRed,magDmgRed,mAtk,statusRes,debuffRes,…}} — thiếu khóa = trung tính (0) */
+  S.unitFromMonster = function (m, atk) {
+    var st = (m && m.st) || {}, u = {}, ph = num(atk != null ? atk : m && m.atk);
+    S.CORE_KEYS.concat(S.COMB_KEYS).forEach(function (k) { u[k] = num(st[k]); });
+    u.pAtk = st.pAtk != null ? num(st.pAtk) : ph; u.mAtk = st.mAtk != null ? num(st.mAtk) : ph;
+    u.acc = num(st.acc); u.meleeAcc = st.meleeAcc != null ? num(st.meleeAcc) : S.CFG.enemyAcc; u.projAcc = st.projAcc != null ? num(st.projAcc) : S.CFG.enemyAcc; u.magAcc = st.magAcc != null ? num(st.magAcc) : S.CFG.enemyAcc;
+    u.physCritDmg = st.physCritDmg != null ? num(st.physCritDmg) : 100; u.magCritDmg = st.magCritDmg != null ? num(st.magCritDmg) : 100;
+    u.comboDmg = st.comboDmg != null ? num(st.comboDmg) : 5;
+    return u;
+  };
+
+  /* ===== Sát thương =====
+     a = attacker.all, d = defender.all (hoặc unitFromMonster). o = {
+       kind:'melee'|'projectile'|'magic'  mul:hệ số skill  comboIdx:số đòn đã trúng trong lượt này  rng:()=>[0,1)
+       outMul:hệ số buff/debuff của người đánh (BUFF/DEBUFF)  inMul:hệ số buff/debuff của người nhận (BUFF/DEBUFF)
+       elem:hệ số nguyên tố (NGUYÊN TỐ) hoặc attEl/defEl để tra VG.stats.hooks.element
+       force:'hit'|'miss' , crit:true|false (ép kết quả — dùng cho kiểm thử) }
+     Thứ tự: ① trúng/trượt (ACC+tỷ lệ loại đòn−EVA) → ② ATK×mul×dao động → ③ ×combo → ④ ×buff người đánh → ⑤ ×nguyên tố
+             → ⑥ ×chí mạng (có kháng chí mạng) → ⑦ ×giáp: ATK/(ATK+DEF hiệu dụng), DEF hiệu dụng=(DEF−xuyên giáp phẳng)×(1−tỷ lệ xuyên) → ⑧ ×(1−giảm ST%) → ⑨ ×buff người nhận → làm tròn, tối thiểu 1. */
+  S.hitChance = function (a, d, kind) {
+    var t = kind === 'magic' ? num(a.magAcc) : kind === 'projectile' ? num(a.projAcc) : num(a.meleeAcc);
+    return clamp(t + num(a.acc) - num(d.eva), S.CFG.hitMin, S.CFG.hitMax);
+  };
+  S.attack = function (a, d, o) {
+    o = o || {}; var C = S.CFG, rng = o.rng || Math.random, kind = o.kind || 'melee', magic = kind === 'magic';
+    var res = { hit: false, crit: false, dmg: 0, chance: S.hitChance(a, d, kind), kind: kind, parts: {} };
+    var hit = o.force === 'hit' ? true : o.force === 'miss' ? false : rng() * 100 < res.chance;
+    if (!hit) return res; res.hit = true;
+    var atk = magic ? num(a.mAtk) : num(a.pAtk), df = magic ? num(d.mDef) : num(d.pDef);
+    var penF = magic ? num(a.magPen) : num(a.physPen), penR = clamp(magic ? num(a.magPenRate) : num(a.armorPenRate), 0, 60);
+    var eff = Math.max(0, df - penF) * (1 - penR / 100), defMult = atk > 0 ? atk / (atk + eff) : 1;
+    var v = C.variance, vr = v[0] + rng() * (v[1] - v[0]);
+    var comboMul = 1 + Math.max(0, num(o.comboIdx)) * num(a.comboDmg) / 100;
+    var rate = clamp(magic ? num(a.magCritRate) : num(a.physCritRate), 0, 100);
+    var crit = o.crit != null ? !!o.crit : rng() * 100 < rate; res.crit = crit;
+    var cd = magic ? num(a.magCritDmg) : num(a.physCritDmg), cr = clamp(num(d.critRes), 0, 100) / 100, critMul = 1;
+    if (crit) critMul = C.critMode === 'total' ? 1 + (cd / 100 - 1) * (1 - cr) : 1 + (cd / 100) * (1 - cr);
+    var red = clamp(magic ? num(d.magDmgRed) : num(d.physDmgRed), 0, 100) / 100;
+    var elem = o.elem != null ? num(o.elem) : S.hooks.element(o.attEl, o.defEl);
+    var out = o.outMul != null ? num(o.outMul) : 1, inn = o.inMul != null ? num(o.inMul) : 1;
+    var raw = atk * (o.mul != null ? num(o.mul) : 1) * vr;
+    var dmg = raw * comboMul * out * elem * critMul * defMult * (1 - red) * inn;
+    res.parts = { atk: atk, vr: vr, comboMul: comboMul, out: out, elem: elem, critMul: critMul, effDef: eff, defMult: defMult, red: red, inn: inn };
+    res.dmg = Math.max(1, Math.round(dmg)); return res;
+  };
+  /* Tỷ lệ gây trạng thái (điểm nối cho hệ trạng thái sau này): base% × (1+Status Effect Chance) × (1−kháng). type: 'status' | 'debuff' */
+  S.statusChance = function (a, d, base, type) {
+    var r = clamp(type === 'debuff' ? num(d.debuffRes) : num(d.statusRes), 0, 100) / 100;
+    return clamp(num(base == null ? 100 : base) * (1 + num(a.statusChance) / 100) * (1 - r), 0, 100);
+  };
+
+  /* ===== Năng lượng & nhiệt ===== */
+  S.mpCost = function (cost, s) { cost = Math.max(0, num(cost)); if (!cost) return 0; return Math.max(1, Math.round(cost * (1 - clamp(num(s && s.energyCtl), 0, 60) / 100))); };
+  S.heatOf = function (sk) { var h = num(sk && sk.heat); return h > 0 ? h : Math.max(0, num(sk && sk.so)) * S.CFG.heatPerSo; };
+  /* 'ok' | 'overload' (≥ Threshold: giảm chỉ số) | 'explode' (> Capital: nổ, thua ngay) */
+  S.heatState = function (heat, m) { heat = num(heat); if (heat > num(m.ohCap)) return 'explode'; if (heat >= num(m.ohThr) && num(m.ohThr) > 0) return 'overload'; return 'ok'; };
+  S.coolAmount = function (m, rest) { return Math.round(num(m.ohCap) * (S.CFG.coolPct + (rest ? S.CFG.restCoolPct : 0)) / 100); };
+
+  /* ===== Hiển thị: bảng chỉ số theo 4 nhóm cho giao diện nhân vật ===== */
+  S.fmt = function (k, v) {
+    v = num(v); if (S.PCT[k]) return (Math.round(v * 10) / 10) + '%';
+    return Math.round(v * 10) / 10 === Math.round(v) ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
+  };
+  S.sheet = function (snap) {
+    var g = function (title, keys, src) { return { title: title, rows: keys.map(function (k) { return { k: k, label: S.LABEL[k] || k, v: src[k], text: S.fmt(k, src[k]) }; }) }; };
+    return [g('Chỉ số gốc', S.BASE_KEYS, snap.attr), g('Chỉ số cơ bản', S.CORE_KEYS, snap.core), g('Chỉ số kết hợp', S.COMB_KEYS, snap.comb), g('Chỉ số Mecha', S.MECHA_KEYS, snap.mecha)];
+  };
+})(typeof window != 'undefined' ? window : globalThis);

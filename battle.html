@@ -76,7 +76,7 @@
   <!-- Tài nguyên (NL/HL) tách khỏi bảng HP để 2 bảng HP hai phe cùng cấu trúc, ngang hàng nhau -->
   <section id="res-panel" class="px">
     <div class="row res"><span class="lb" style="color:#7fe6ff">NL</span><span class="slot" id="ppNl"></span><span class="num" id="ppNlN"></span></div>
-    <div class="row res"><span class="lb" style="color:#dcb6ff">HL</span><span class="slot" id="ppHl"></span><span class="num" id="ppHlN"></span></div>
+    <div class="row res"><span class="lb" style="color:#ff8a5c">OH</span><span class="slot" id="ppHl"></span><span class="num" id="ppHlN"></span></div>
   </section>
 
   <!-- Lớp 4: bài quạt cong — CHỈ HIỆN SKILL (đánh thường bị ẩn) -->
@@ -100,6 +100,7 @@
 <div id="rotate"><div><b>↻</b><br>Xoay ngang màn hình để chơi</div></div>
 
 <script src="vg-github.js?v=202611254"></script>
+<script src="vg-stats.js?v=20261203"></script>
 <script src="vg-core.js?v=202611300"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=202611282"></script>
@@ -173,8 +174,8 @@ function buffStatus(b){
 }
 function pState(){
  const bf=G.buffs.map(buffStatus);
- if(G.soul<G.soulMax*.25)bf.unshift({id:"exhaust",label:"Kiệt sức",kind:"bad",el:"Vô",stacks:1,turns:null,desc:"Hồn lực dưới 25%: sát thương gây ra giảm 30%."});
- return{name:pName(),tag:rankShort(G.lv),spd:G.spd*(1+bp("spd")/100),hp:Math.max(0,G.hp),hpMax:G.max,shield:G.sh,shieldMax:Math.max(G.shMax,G.sh),nl:G.en,nlMax:G.enMax,hl:G.soul,hlMax:G.soulMax,atb:c01(G.atb),buffs:bf}}
+ if(G.overload)bf.unshift({id:"overload",label:"Quá tải",kind:"bad",el:"Hỏa",stacks:1,turns:null,desc:`Nhiệt đạt ngưỡng quá tải: giảm ${VG.stats.CFG.overloadPenalty}% ATK, SPEED, ACC, EVA. Vượt Overheat Capital sẽ phát nổ.`});
+ return{name:pName(),tag:rankShort(G.lv),spd:G.spd,hp:Math.max(0,G.hp),hpMax:G.max,shield:G.sh,shieldMax:Math.max(G.shMax,G.sh),nl:G.en,nlMax:G.enMax,hl:G.heat,hlMax:G.S.mecha.ohCap,hlThr:G.S.mecha.ohThr,hlState:G.overload?"overload":"ok",atb:c01(G.atb),buffs:bf}}
 function eState(){const e=G.e;
  return{name:e.name,tag:rankShort(e.lv),hp:Math.max(0,e.hp),hpMax:e.max,shield:e.sh,shieldMax:e.shMax,nl:e.en,atb:c01(e.atb),
   buffs:e.en>=30?[{id:"charge",label:"Tụ lực",kind:"good",el:"Hỏa",stacks:1,turns:null,desc:"Đủ năng lượng: đòn kế tiếp có thể là đòn nặng (×1,9 sát thương)."}]:[]}}
@@ -219,14 +220,28 @@ function syncCompActors(){
 }
 
 function newGame(){
- const p=SV.p,B=SV.eqB||{};
- G={b:{max:+B.max||0,atk:+B.atk||0,spd:+B.spd||0,sh:+B.sh||0},lv0:p.lv,lv:p.lv,xp:p.xp,hp:p.hp,max:p.max+(+B.max||0),atk:p.atk+(+B.atk||0),en:p.en,enMax:p.enMax,reg:p.reg,soul:p.soul,soulMax:p.soulMax,sh:p.gear?p.shMax+(+B.sh||0):0,shMax:p.gear?p.shMax+(+B.sh||0):0,gear:p.gear,spd:p.spd+(+B.spd||0),atb:650,
+ const p=SV.p;VG.stats.migrate(SV);
+ /* Hệ chỉ số MỚI (vg-stats.js): G.ST = bản sao Str/Agi/Int + cộng phẳng + trang bị; mọi chỉ số trận đều tính lại từ đây (refreshStats). */
+ G={ST:{p:Object.assign({},p,{bonus:Object.assign({},p.bonus||{})}),eqB:SV.eqB||{}},S:null,lv0:p.lv,lv:p.lv,xp:p.xp,hp:p.hp,en:p.en,gear:p.gear!==false,atb:650,heat:0,overload:false,combo:0,
  items:Object.assign({},SV.items),cons:consOwned(),used:{},drone:null,pet:null,buffs:VG.pill.battleBuffs(SV).map(b=>({id:b.id,name:b.name,stat:b.stat,pct:b.pct,t:99})),passRed:0,spdX:5,auto:SV.autoSet?!!SV.auto:true,turn:false,over:false,lock:false,modal:false,od:false,round:0,log:[]};
+ refreshStats();G.hp=Math.min(G.hp,G.max);G.en=Math.min(G.en,G.enMax);G.sh=G.shMax;
  spawn();say(PRACTICE?"Chế độ luyện tập: kết quả không được lưu.":"Chiến đấu bắt đầu. Vân Giáp sẵn sàng.");}
+/* Tính lại toàn bộ chỉ số trận từ Str/Agi/Int. Buff (atk/spd) và trạng thái Quá tải đi qua tham số mods/overload = ĐIỂM NỐI Buff/Debuff (VG.stats.hooks.mods). */
+function refreshStats(){
+ G.ST.p.gear=G.gear;
+ const m={pAtkPct:bp("atk"),mAtkPct:bp("atk"),speedPct:bp("spd")};
+ G.S=VG.stats.fromState(G.ST,{overload:G.overload,mods:m});
+ const c=G.S.core;G.max=c.hp;G.enMax=c.mp;G.atk=c.pAtk;G.spd=c.speed;G.shMax=G.S.comb.shieldCap;
+ if(G.hp>G.max)G.hp=G.max;if(G.en>G.enMax)G.en=G.enMax;if(G.sh>G.shMax)G.sh=G.shMax}
+/* Overheat: heat > Capital = nổ (thua ngay); heat >= Threshold = Quá tải (giảm chỉ số) */
+function setHeat(v){G.heat=Math.max(0,Math.round(v));const st=VG.stats.heatState(G.heat,G.S.mecha),ov=st!=="ok";
+ if(ov!==G.overload){G.overload=ov;refreshStats();say(ov?`⚠ QUÁ TẢI NHIỆT: giảm ${VG.stats.CFG.overloadPenalty}% ATK, SPEED, ACC, EVA.`:"Mecha hạ nhiệt, hết quá tải.")}return st}
+function explode(){say("💥 Mecha quá nhiệt — lõi phát nổ!");G.hp=0;pop("💥","p","dmg");flash("pm");pace();renderAll();lose()}
 function spawn(){
  const d=EV.def,m=EV.mon,own=m.rank!=null,lv=own?Math.min(MAXR,Math.max(0,m.rank)):Math.min(MAXR,Math.max(0,G.lv+(d.lvDelta||0))),i=own?0:lv-12,f=k=>Math.max(.5,1+k*i),hm=own?1:(d.hpMul||1),am=own?1:(d.atkMul||1);
  const hp=Math.round(m.hp*f(.15)*hm*(.95+Math.random()*.15)),sh=Math.round((m.sh||0)*f(.1));
  G.e={name:m.name,shape:SHP(m),tierName:"Sự kiện "+EV.tier.name,lv,hp,max:hp,sh,shMax:sh,atk:Math.round(m.atk*f(.13)*am),en:40,enMax:60,spd:Math.round(m.spd+ri(-30,30)),atb:0,dead:false};
+ G.e.u=VG.stats.unitFromMonster(m,G.e.atk);   /* đơn vị quái cho công thức: thiếu m.st.* = trung tính */
  G.round=0;say(`${G.e.name} (${rankName(lv)}) xuất hiện.`);}
 function say(t){G.log.push(t);if(G.log.length>60)G.log.shift();UI.log(t)}
 
@@ -250,10 +265,11 @@ function vfxBurst(fromSel,toSel,color,kind){
 }
 
 const bp=k=>G.buffs.reduce((a,b)=>a+(b.stat===k?b.pct:0),0);
-const redc=d=>Math.max(1,Math.round(d*(1-Math.min(60,bp("dmgRed")+G.passRed)/100)));
-const dmg=m=>{let d=G.atk*(1+bp("atk")/100)*m*(.9+Math.random()*.2);if(G.soul<G.soulMax*.25)d*=.7;return Math.round(d)};
+/* Điểm nối Buff/Debuff người NHẬN: hệ số giảm sát thương từ buff dmgRed + nội tại (trần 60%) → tham số inMul của VG.stats.attack */
+const inMulP=()=>1-Math.min(60,bp("dmgRed")+G.passRed)/100;
+function skKind(s){if(s.dt==="melee"||s.dt==="projectile"||s.dt==="magic")return s.dt;if(s.id==="void"||/phép|hư không|magic/i.test(s.name||""))return"magic";if(s.id==="saber"||/saber|chém|kiếm|đao/i.test(s.name||""))return"melee";return"projectile"}
 function heal(p){const h=Math.round(G.max*p);G.hp=Math.min(G.max,G.hp+h);say(`Hồi ${h} HP.`);pop("+"+h,"p","heal");vfxBurst("#pm","#pm","#4ade80","support")}
-function hitE(d,n){const e=G.e;if(e.dead)return;const ab=Math.min(e.sh,d),hpD=d-ab;e.sh-=ab;e.hp-=hpD;say(`${n}: ${d} sát thương.`);if(ab>0)pop("🛡-"+ab,"e","sh");if(hpD>0)pop("-"+hpD,"e","dmg");flash("em");if(e.hp<=0){e.hp=0;e.dead=true;win()}}
+function hitE(d,n,crit){const e=G.e;if(e.dead)return;const ab=Math.min(e.sh,d),hpD=d-ab;e.sh-=ab;e.hp-=hpD;say(`${n}: ${d} sát thương${crit?" (CHÍ MẠNG)":""}.`);if(ab>0)pop("🛡-"+ab,"e","sh");if(hpD>0)pop("-"+hpD+(crit?"!":""),"e","dmg");flash("em");if(e.hp<=0){e.hp=0;e.dead=true;win()}}
 function hitP(d){const ab=Math.min(G.sh,d),hpD=d-ab;G.sh-=ab;G.hp-=hpD;if(ab>0)pop("🛡-"+ab,"p","sh");if(hpD>0)pop("-"+hpD,"p","dmg");flash("pm");return ab}
 
 /* Skill: cơ bản (VG.skill.BASIC, luôn có) + skill của trang bị đang mặc (database equips[].skills). Pet/Drone chạy theo nhịp riêng. */
@@ -271,12 +287,12 @@ function comp(slot){if(!SV.eq||!SV.eq.backpack)return null;const id=SV.eq[slot],
  return{t:String(q.dtype||"").toLowerCase()||(slot==="pet"?"pet":"sentry"),slot,eq:q.id,name:q.name,hp,max:hp,atb:slot==="pet"?300:0,spd:slot==="pet"?520:0,dmg:+q.dmg||0,acc:+q.acc||100,sk:VG.skill.collect(SV,LIB).filter(s=>s.slot===slot)}}
 const comps=()=>[G.drone,G.pet].filter(Boolean);
 const cName=d=>d.name||(DR[d.t]||DR.sentry).n,cIc=d=>(DR[d.t]||DR.pet).ic;
-function addBuff(s){G.buffs=G.buffs.filter(b=>b.id!==s.id);G.buffs.push({id:s.id,name:s.name,stat:s.stat,pct:s.pct,t:s.turns+1});say(`${s.name}: ${VG.skill.effText(s)}.`);pop("↑ "+s.name,"p","heal");vfxBurst("#pm","#pm","#e5a93c","support")}
+function addBuff(s){G.buffs=G.buffs.filter(b=>b.id!==s.id);G.buffs.push({id:s.id,name:s.name,stat:s.stat,pct:s.pct,t:s.turns+1});refreshStats();say(`${s.name}: ${VG.skill.effText(s)}.`);pop("↑ "+s.name,"p","heal");vfxBurst("#pm","#pm","#e5a93c","support")}
 function supEff(s,who){const n=who||s.name;
  if(s.eff==="heal")heal(s.pct/100);
  else if(s.eff==="shield"){if(!G.gear)return;G.sh=Math.min(Math.max(250,G.shMax),G.sh+s.val);say(`${n}: +${s.val} lá chắn.`);pop("+"+s.val,"p","sh");vfxBurst("#pm","#pm","#3dd9eb","support")}
  else if(s.eff==="en"){G.en=Math.min(G.enMax,G.en+s.val);say(`${n}: +${s.val} năng lượng.`);vfxBurst("#pm","#pm","#3b82f6","support")}
- else if(s.eff==="soul"){G.soul=Math.min(G.soulMax,G.soul+s.val);say(`${n}: +${s.val} hồn lực.`);vfxBurst("#pm","#pm","#9d5ce6","support")}
+ else if(s.eff==="soul"){setHeat(G.heat-s.val);say(`${n}: tản ${s.val} nhiệt.`);vfxBurst("#pm","#pm","#9d5ce6","support")}
  else if(s.eff==="buff")addBuff(s)}
 function runSk(s){
  lunge("pm","r");
@@ -284,17 +300,24 @@ function runSk(s){
   const isSlash=/saber|chém|kiếm|đao/i.test(s.name)||s.id==="saber";
   const col=s.id==="void"?"#b96eff":(s.r>=4?"#ffd15c":"#4de3ff");
   vfxBurst("#pm","#em",col,isSlash?"slash":(s.hits>1?"orb":"beam"));
-  for(let i=0;i<s.hits;i++)hitE(dmg(s.mul),s.name);
+  const kind=skKind(s);let landed=0;
+  for(let i=0;i<s.hits&&!G.e.dead;i++){
+   const r=VG.stats.attack(G.S.all,G.e.u,{kind,mul:s.mul,comboIdx:landed});
+   if(!r.hit){say(`${s.name}: trượt (tỷ lệ trúng ${Math.round(r.chance)}%).`);pop("TRƯỢT","e","dmg");continue}
+   landed++;hitE(r.dmg,s.name,r.crit)}
  }else supEff(s,s.name)}
-const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=s.en&&G.soul>=s.so;
-function use(i){const s=SK[i];if(!s||!can(s))return;hideTip();clearArmed();G.en-=s.en;G.soul-=s.so;runSk(s);endAct()}
-function endAct(){G.buffs.forEach(b=>b.t--);G.buffs=G.buffs.filter(b=>b.t>0);G.turn=false;G.atb-=1000;
+const mpc=s=>VG.stats.mpCost(s.en,G.S.comb),heatc=s=>VG.stats.heatOf(s);
+const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=mpc(s);
+function use(i){const s=SK[i];if(!s||!can(s))return;hideTip();clearArmed();
+ const h=heatc(s);if(!G.auto&&G.heat+h>G.S.mecha.ohCap&&!confirm(`Dùng "${s.name}" (+${h} nhiệt) sẽ vượt Overheat Capital (${G.heat+h}/${G.S.mecha.ohCap}): Mecha PHÁT NỔ và thua ngay. Vẫn dùng?`))return;
+ G.en-=mpc(s);if(setHeat(G.heat+h)==="explode")return explode();runSk(s);endAct()}
+function endAct(){G.buffs.forEach(b=>b.t--);G.buffs=G.buffs.filter(b=>b.t>0);refreshStats();G.combo=0;G.turn=false;G.atb-=1000;
  /* Drone/Sentry ĐI CÙNG LƯỢT Mecha: ra đòn ngay sau khi Mecha xong (không có ATB riêng). Drone vừa triệu hồi thì nghỉ lượt này. */
  const d=G.drone;
  if(d&&d.fresh){d.fresh=false;renderAll()}
  else if(d&&!G.over){G.lock=true;renderAll();setTimeout(()=>{G.lock=false;if(!G.over&&G.drone===d)compAct(d)},350/G.spdX)}
  else renderAll()}
-function endTurn(){if(!G.turn||G.modal)return;G.soul=Math.min(G.soulMax,G.soul+12);G.en=Math.min(G.enMax,G.en+10);say("Kết lượt: nghỉ ngơi, hồi 10 năng lượng và 12 hồn lực.");endAct()}
+function endTurn(){if(!G.turn||G.modal)return;const c=VG.stats.coolAmount(G.S.mecha,true);setHeat(G.heat-c);say(`Kết lượt: nghỉ ngơi, tản thêm ${c} nhiệt.`);endAct()}
 function win(){const e=G.e,d=EV.def,g=EV.mon.xp||d.xp||40;G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
  while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
@@ -303,30 +326,32 @@ function win(){const e=G.e,d=EV.def,g=EV.mon.xp||d.xp||40;G.xp+=g;say(`${e.name}
  box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
- const n=G.lv-G.lv0,B=G.b;Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),max:G.max-Math.round(B.max*Math.pow(1.1,n)),atk:G.atk-Math.round(B.atk*Math.pow(1.08,n)),en:Math.round(G.en),enMax:G.enMax,reg:G.reg,soul:Math.round(G.soul),soulMax:G.soulMax,spd:G.spd-B.spd,gear:G.gear});
- if(G.gear)p.shMax=G.shMax-B.sh;SV.items=Object.assign({},G.items);commitCons();VG.pill.afterBattle(SV);
+ Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),en:Math.round(G.en),gear:G.gear});
+ VG.stats.BASE_KEYS.forEach(k=>{p[k]=G.ST.p[k]});VG.stats.sync(SV);   /* ghi Str/Agi/Int mới + làm mới bản sao chỉ số cũ */
+ SV.items=Object.assign({},G.items);commitCons();VG.pill.afterBattle(SV);
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
- if(type==="lose"){p.hp=p.max;p.en=p.enMax;p.soul=p.soulMax;SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
+ if(type==="lose"){p.hp=Math.round(G.max);p.en=Math.round(G.enMax);SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
  SV.result={type,uid:EV.uid,mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};SV.pending=null;GM.save(SV)}
 function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
-function lvUp(){G.lv++;G.max=Math.round(G.max*1.1);G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));G.atk=Math.round(G.atk*1.08);G.enMax+=8;G.reg+=1;G.soulMax+=4;G.spd+=8;
- if(G.gear)G.shMax+=15;say(`ĐỘT PHÁ: ${rankName(G.lv)}!`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
+function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! Str/Agi/Int tăng.`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
 function lose(){G.over=true;finish("lose");box("Mecha bị hạ gục","Bạn giữ nguyên cấp và kinh nghiệm. Hồi sinh tại điểm xuất phát.","Hồi sinh &amp; về bản đồ")}
 function pace(){G.lock=true;setTimeout(()=>{G.lock=false},420/G.spdX)}
-function startTurn(){G.turn=true;G.round++;G.en=Math.min(G.enMax,G.en+G.reg);G.soul=Math.min(G.soulMax,G.soul+3);if(G.gear)G.sh=Math.min(G.shMax,G.sh+8);PAS.filter(s=>s.type===6).forEach(s=>supEff(s,s.name));renderAll();if(G.auto)setTimeout(autoAct,600/G.spdX)}
+function startTurn(){G.turn=true;G.round++;G.combo=0;const cb=G.S.comb;G.en=Math.min(G.enMax,G.en+cb.mpRegen);G.hp=Math.min(G.max,G.hp+cb.hpRegen);setHeat(G.heat-VG.stats.coolAmount(G.S.mecha,false));PAS.filter(s=>s.type===6).forEach(s=>supEff(s,s.name));renderAll();if(G.auto)setTimeout(autoAct,600/G.spdX)}
 function enemyAct(){const e=G.e;e.atb-=1000;e.en=Math.min(e.enMax,e.en+6);
  const hv=e.en>=30&&Math.random()<.4;if(hv)e.en-=30;
- const d=redc(Math.round(e.atk*(hv?1.9:1)*(.9+Math.random()*.2)));
+ const dd=Math.max(1,Math.round(e.atk*(hv?1.9:1)*(.9+Math.random()*.2)));   /* sát thương lên drone (không qua công thức giáp) */
  lunge("em","l");
  if(G.drone&&Math.random()<.25){
   vfxBurst("#em","#dm",hv?"#ff5e5e":"#ff9b54",hv?"beam":"slash");
-  G.drone.hp-=d;say(`${e.name} bắn trúng drone: ${d}.`);flash("dm");
+  G.drone.hp-=dd;say(`${e.name} bắn trúng drone: ${dd}.`);flash("dm");
   if(G.drone.hp<=0){say("Drone bị phá hủy.");G.drone=null}
  }else{
   vfxBurst("#em","#pm",hv?"#ff3b3b":"#ff8547",hv?"beam":"slash");
-  const ab=hitP(d);say(`${e.name} ${hv?"tung đòn nặng":"tấn công"}: ${d} sát thương${ab?` (khiên chặn ${ab})`:""}.`);
+  const r=VG.stats.attack(e.u,G.S.all,{kind:"melee",mul:hv?1.9:1,inMul:inMulP()});
+  if(!r.hit){say(`${e.name} ${hv?"tung đòn nặng":"tấn công"} nhưng bị né tránh!`);pop("NÉ","p","heal");pace();renderAll();return}
+  const d=r.dmg,ab=hitP(d);say(`${e.name} ${hv?"tung đòn nặng":"tấn công"}${r.crit?" CHÍ MẠNG":""}: ${d} sát thương${ab?` (khiên chặn ${ab})`:""}.`);
   if(G.hp<=0){G.hp=0;pace();renderAll();return lose()}
  }
  pace();renderAll()}
@@ -343,21 +368,21 @@ function compAct(d){if(d.slot==="pet")d.atb-=1000;   /* chỉ Pet tốn ATB riê
  pace();renderAll()}
 function tick(){
  if(G.over||G.turn||G.lock||G.modal)return;const k=.04*G.spdX;
- G.atb+=G.spd*(1+bp("spd")/100)*k;G.e.atb+=G.e.spd*k;if(G.pet)G.pet.atb+=G.pet.spd*k;
+ G.atb+=G.spd*k;G.e.atb+=G.e.spd*k;if(G.pet)G.pet.atb+=G.pet.spd*k;
  const a=[["p",G.atb],["e",G.e.atb]].concat(G.pet?[[G.pet,G.pet.atb]]:[]).filter(x=>x[1]>=1000).sort((x,y)=>y[1]-x[1])[0];
  if(a){if(a[0]==="p")startTurn();else if(a[0]==="e")enemyAct();else compAct(a[0])}
  tickUI()}
 function autoAct(){
  if(!G.auto||!G.turn||G.modal||G.over||G.lock)return;
- if(!G.drone&&G.en>=45&&G.soul>=15)return summon("sentry");
- const ok=SK.map((s,i)=>[s,i]).filter(([s])=>can(s));
+ if(!G.drone&&G.en>=45&&G.heat+40<G.S.mecha.ohThr)return summon("sentry");
+ const ok=SK.map((s,i)=>[s,i]).filter(([s])=>can(s)&&G.heat+heatc(s)<G.S.mecha.ohThr);   /* auto KHÔNG BAO GIỜ đẩy Mecha vào quá tải/nổ */
  const h=ok.find(([s])=>s.eff==="heal");if(G.hp<G.max*.4&&h)return use(h[1]);
  const bf=ok.filter(([s])=>s.eff==="buff"&&s.id!=="overdrive"&&!G.buffs.some(b=>b.id===s.id));
  if(bf.length&&Math.random()<.5)return use(bf[0][1]);
  const at=ok.filter(([s])=>s.eff==="dmg").sort((a,b)=>b[0].en-a[0].en);
- if(!at.length)return endTurn();
+ if(!at.length)return endTurn();   /* hết skill an toàn → nghỉ để tản nhiệt */
  use((Math.random()<.7?at[0]:rnd(at))[1])}
-const IT={cell:["Pin năng lượng","+60 năng lượng"],tonic:["Tinh dịch hồn lực","+40 hồn lực"],nano:["Gói nano","+30% HP"],shcell:["Pin lá chắn","+80 lá chắn (cần trang bị)"]};
+const IT={cell:["Pin năng lượng","+60 năng lượng"],tonic:["Tinh dịch hồn lực","Làm mát: -40 nhiệt (Overheat)"],nano:["Gói nano","+30% HP"],shcell:["Pin lá chắn","+80 lá chắn (cần trang bị)"]};
 function modal(h){G.modal=true;$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box">${h}<button onclick="closeM()">Đóng</button></div></div>`;renderAll()}
 function closeM(){G.modal=false;$("#modal").innerHTML="";renderAll();if(G.turn&&G.auto)setTimeout(autoAct,300)}
 const IT_IC={cell:'<img class="px" alt="" src="assets/items/cell.png">',tonic:'<img class="px" alt="" src="assets/items/tonic.png">',nano:'<img class="px" alt="" src="assets/items/nano.png">',shcell:'<img class="px" alt="" src="assets/items/shcell.png">'};
@@ -377,9 +402,9 @@ let BAGSEL=null;
 function bagList(){
  const L=Object.keys(IT).map(k=>({k,t:k,n:IT[k][0],d:IT[k][1],c:G.items[k]|0}));
  Object.keys(G.cons).sort((a,b)=>CT_ORD[CONS[a].type]-CT_ORD[CONS[b].type]||CONS[a].r-CONS[b].r||CONS[a].val-CONS[b].val).forEach(id=>{const d=CONS[id];
-  L.push({k:id,t:d.type,r:d.r,n:d.name,d:d.desc||(d.type==="nano"?`+${d.val}% HP`:d.type==="cell"?`+${d.val} năng lượng`:`+${d.val} hồn lực`),c:G.cons[id]|0})});
+  L.push({k:id,t:d.type,r:d.r,n:d.name,d:d.desc||(d.type==="nano"?`+${d.val}% HP`:d.type==="cell"?`+${d.val} năng lượng`:`Làm mát: -${d.val} nhiệt`),c:G.cons[id]|0})});
  return L}
-function bagFull(t){return t==="cell"?G.en>=G.enMax:t==="tonic"?G.soul>=G.soulMax:t==="nano"?G.hp>=G.max:t==="shcell"?G.sh>=250:false}
+function bagFull(t){return t==="cell"?G.en>=G.enMax:t==="tonic"?G.heat<=0:t==="nano"?G.hp>=G.max:t==="shcell"?G.sh>=250:false}
 function bagRender(){
  const L=bagList();if(!BAGSEL||!L.some(x=>x.k===BAGSEL))BAGSEL=(L.find(x=>x.c>0)||L[0]).k;
  const total=Math.max(12,Math.ceil(L.length/4)*4);
@@ -394,18 +419,18 @@ function bagSel(k){BAGSEL=k;bagRender()}
 function bag(){G.modal=true;bagRender();renderAll()}
 function useAny(k){IT[k]?item(k):useCons(k)}
 function item(k){if(!G.turn||G.items[k]<1)return;G.items[k]--;
- if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")G.soul=Math.min(G.soulMax,G.soul+40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
+ if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")setHeat(G.heat-40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
  say(`Dùng ${IT[k][0]}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function useCons(id){const d=CONS[id];if(!G.turn||!d||(G.cons[id]|0)<1||bagFull(d.type))return;
  G.cons[id]--;G.used[id]=(G.used[id]|0)+1;
- if(d.type==="cell")G.en=Math.min(G.enMax,G.en+d.val);else if(d.type==="tonic")G.soul=Math.min(G.soulMax,G.soul+d.val);else heal(d.val/100);
+ if(d.type==="cell")G.en=Math.min(G.enMax,G.en+d.val);else if(d.type==="tonic")setHeat(G.heat-d.val);else heal(d.val/100);
  say(`Dùng ${d.name}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
-function sumM(){modal(`<h3>Triệu hồi</h3><div class="mut">Chi phí: 30 năng lượng, 10 hồn lực. Chỉ một drone cùng lúc, triệu hồi mới sẽ thay thế.</div>${Object.entries(DR).map(([k,v])=>`<button ${G.turn&&G.en>=30&&G.soul>=10?"":"disabled"} onclick="summon('${k}')">${v.ic} <b>${v.n}</b><div class="mut">${v.d}</div></button>`).join("")}`)}
-function summon(t){if(!G.turn||G.en<30||G.soul<10)return;G.en-=30;G.soul-=10;G.drone={t,hp:90,max:90,atb:0,spd:0,sk:[],fresh:true};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
+function sumM(){modal(`<h3>Triệu hồi</h3><div class="mut">Chi phí: 30 MP, +40 nhiệt. Chỉ một drone cùng lúc, triệu hồi mới sẽ thay thế.</div>${Object.entries(DR).map(([k,v])=>`<button ${G.turn&&G.en>=30&&G.heat+40<=G.S.mecha.ohCap?"":"disabled"} onclick="summon('${k}')">${v.ic} <b>${v.n}</b><div class="mut">${v.d}</div></button>`).join("")}`)}
+function summon(t){if(!G.turn||G.en<30||G.heat+40>G.S.mecha.ohCap)return;G.en-=30;setHeat(G.heat+40);G.drone={t,hp:90,max:90,atb:0,spd:0,sk:[],fresh:true};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function run(){if(!G.turn||G.modal)return;const c=Math.max(.2,Math.min(.85,.45+(G.spd-G.e.spd)/1000));
  if(Math.random()<c){say("Thoát khỏi giao tranh thành công.");G.turn=false;G.over=true;finish("flee");renderAll();setTimeout(toMap,700)}
  else{say("Chạy thất bại, mất lượt.");endAct()}}
-function setM(){modal(`<h3>Cài đặt</h3><button onclick="G.gear=!G.gear;G.shMax=G.gear?120+15*(G.lv-12)+G.b.sh:0;G.sh=G.shMax;closeM()">Trang bị lá chắn: ${G.gear?"Đang mang":"Không mang"} (bấm để đổi)</button><button onclick="if(confirm('Xóa bản lưu và làm lại từ đầu?')){GM.reset();toMap()}">Làm lại từ đầu</button>`)}
+function setM(){modal(`<h3>Cài đặt</h3><button onclick="G.gear=!G.gear;refreshStats();G.sh=G.shMax;closeM()">Trang bị lá chắn: ${G.gear?"Đang mang":"Không mang"} (bấm để đổi)</button><button onclick="if(confirm('Xóa bản lưu và làm lại từ đầu?')){GM.reset();toMap()}">Làm lại từ đầu</button>`)}
 
 /* ===== RENDER: đẩy trạng thái G sang BattleUI ===== */
 let lastHandKey="",lastRound=0,lastOver=false;
@@ -413,7 +438,7 @@ function handSkills(){
  /* Bài quạt chỉ hiện skill sao. Skill cơ bản (r=0) chỉ bị ẩn khi người chơi đã có ít nhất 1 skill sao SÁT THƯƠNG;
     nếu chưa có thì vẫn hiện để còn đường đánh (đổi cờ này ở HIDE_BASIC_ALWAYS). */
  const HIDE_BASIC_ALWAYS=false,hideB=HIDE_BASIC_ALWAYS||SK.some(s=>s.r>0&&s.eff==="dmg");
- return SK.map((s,i)=>({n:s.name,ic:s.ic,eff:s.eff,r:s.r,nl:s.en,hl:s.so,i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
+ return SK.map((s,i)=>({n:s.name,ic:s.ic,eff:s.eff,r:s.r,nl:mpc(s),hl:heatc(s),i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
   d:(G.lv<(s.lv||0)?"Mở khóa ở "+rankName(s.lv)+". ":"")+s.d})).map(s=>(s._i=s.i,s));
 }
 function deadOnce(id){const u=UI.units.get(id);if(u&&!u.dead)UI.markDead(id)}
@@ -430,8 +455,8 @@ function renderAll(){
  $("#dp").style.display=cs.length?"":"none";
 
  const act=!!(G.turn&&!G.modal&&!G.over),hk=SK.length+":"+G.lv;
- if(hk!==lastHandKey){lastHandKey=hk;UI.setHand(handSkills(),{nl:G.en,hl:G.soul,canAct:act})}
- UI.setResources(G.en,G.soul);UI.setCanAct(act);
+ if(hk!==lastHandKey){lastHandKey=hk;UI.setHand(handSkills(),{nl:G.en,hl:0,canAct:act})}
+ UI.setResources(G.en,0);UI.setCanAct(act);
  ["bBag","bSum","bRun"].forEach(id=>$("#"+id).disabled=!act);
 
  if((G.over||G.hp<=0)&&!lastOver){lastOver=true;UI.banner(e.dead?"CHIẾN THẮNG":(G.hp<=0?"THẤT BẠI":"RÚT LUI"))}

@@ -50,6 +50,10 @@
       var k = Math.min(n, lim - have), st = d.stats || {};
       for (var key in st) {
         var v = num(st[key]) * k; if (!v) continue;
+        if (VG.stats) { /* chỉ số mới: đan vĩnh viễn cộng phẳng vào p.bonus; soulMax (Hồn lực) đã bị thay bằng hệ Overheat nên không còn tác dụng */
+          var FK = { max: 'hp', atk: 'pAtk', spd: 'speed', enMax: 'mp', shMax: 'shield' }[key]; if (!FK) continue;
+          p.bonus = p.bonus || {}; p.bonus[FK] = (p.bonus[FK] || 0) + v; VG.stats.sync(ST); if (key === 'max') p.hp = Math.min(p.max, p.hp + v); else if (key === 'enMax') p.en = Math.min(p.enMax, p.en + v); continue;
+        }
         p[key] = (p[key] || 0) + v;
         if (key === 'max') p.hp = Math.min(p.max, p.hp + v); else if (key === 'enMax') p.en = Math.min(p.enMax, p.en + v); else if (key === 'soulMax') p.soul = Math.min(p.soulMax, p.soul + v);
       }
