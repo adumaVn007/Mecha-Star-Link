@@ -92,7 +92,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 </head>
 <body>
 <canvas id="map"></canvas>
-<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span></div>
+<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span><button class="pill" id="rQuit" data-a="realmquit" style="display:none;pointer-events:auto;color:#ff9a8f;font:inherit;font-size:12px;cursor:pointer">🚪 Bỏ cuộc</button></div>
 <div class="hud card" id="qtrack"></div>
 <div class="hud zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div></div>
 <div class="hud rt">
@@ -122,6 +122,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-char.js?v=202611284"></script>
 <script src="vg-bag.js?v=202612011"></script>
 <script src="vg-pill.js?v=202612011"></script>
+<script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611301"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -541,26 +542,30 @@ function rtInfo(){
  if(c.enabled===false)return'';const sl=rtSlot(c);
  return`<h2 style="font-size:13px;margin:8px 0 4px">Bí cảnh tạm thời</h2><div class="row"><span>Đợt kế tiếp</span><span>${rtTime(sl.st+sl.iv)}</span></div>`}
 const STK=[['thuong','Thường'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']];
-function realmReward(d){const rw=(RL(d)||{}).rewards||{},o={xp:Math.max(0,Math.round(+rw.xp)||0),stones:{},items:[]};
- STK.forEach(k=>{const r=rw.stones&&rw.stones[k[0]];if(Array.isArray(r)){const a=Math.max(0,Math.round(+r[0])||0),b=Math.max(a,Math.round(+r[1])||0);if(b>0){const v=GM.ri(a,b);if(v>0)o.stones[k[0]]=v}}});
+const stoneRng=(d,ov,k)=>{const a=ov&&ov.stones&&ov.stones[k];if(Array.isArray(a)&&(+a[1]>0||+a[0]>0))return a;const rw=(RL(d)||{}).rewards||{};return rw.stones&&rw.stones[k]};
+const BIOMEN={auto:'Hỗn hợp',forest:'Rừng rậm',snow:'Tuyết sơn',swamp:'Đầm lầy',desert:'Sa mạc',mountain:'Núi đá',ruin:'Phế tích cổ'};
+const realmBiome=(d,pl)=>{const b=pl&&pl.biome||(RL(d)||{}).biome||'auto';return BIOMEN[b]?b:'auto'};
+function realmReward(d,ov){const rw=(RL(d)||{}).rewards||{},o={xp:Math.max(0,Math.round(+(ov&&ov.xp>0?ov.xp:rw.xp))||0),stones:{},items:[]};
+ STK.forEach(k=>{const r=stoneRng(d,ov,k[0]);if(Array.isArray(r)){const a=Math.max(0,Math.round(+r[0])||0),b=Math.max(a,Math.round(+r[1])||0);if(b>0){const v=GM.ri(a,b);if(v>0)o.stones[k[0]]=v}}});
  (rw.items||[]).forEach(it=>{if(it&&it.id&&Math.random()*100<(it.chance==null||it.chance===''?100:+it.chance))o.items.push({id:String(it.id),q:Math.max(1,Math.round(+it.q)||1)})});return o}
-function realmRewardTxt(d){const rw=(RL(d)||{}).rewards||{},a=[];if(+rw.xp>0)a.push('+'+(+rw.xp)+' KN');
- STK.forEach(k=>{const r=rw.stones&&rw.stones[k[0]];if(Array.isArray(r)&&(+r[1]>0))a.push((+r[0]||0)===(+r[1])?(+r[1]):(+r[0]||0)+'–'+(+r[1])+' LT '+k[1])});
+function realmRewardTxt(d,ov){const rw=(RL(d)||{}).rewards||{},a=[];const xp=ov&&ov.xp>0?+ov.xp:+rw.xp;if(xp>0)a.push('+'+xp+' KN');
+ STK.forEach(k=>{const r=stoneRng(d,ov,k[0]);if(Array.isArray(r)&&(+r[1]>0))a.push((+r[0]||0)===(+r[1])?(+r[1]):(+r[0]||0)+'–'+(+r[1])+' LT '+k[1])});
  (rw.items||[]).forEach(it=>{if(it&&it.id)a.push((it.q||1)+'× '+(VG.bag.nameOf(it.id)||it.id)+(it.chance!=null&&it.chance!==''&&+it.chance<100?' ('+(+it.chance)+'%)':''))});return a.join(', ')||'—'}
 function rlmRng(s){let a=s>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let MAINCTX=null,realmNote='';
 const realmOK=R=>R&&R.w>=10&&R.w===R.h&&R.seed!=null&&R.stash;
 function useRealm(R){
  if(!MAINCTX)MAINCTX={zone,wmap,tiles,pmap,res:VG.quest.res};
- const W=R.w,H=R.h,rnd=rlmRng(R.seed),k=5,N=Math.ceil(W/k)+2,mk=()=>{const G=[];for(let i=0;i<N*N;i++)G.push(rnd());return(x,y)=>{const fx=x/k,fy=y/k,i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j,a=G[j*N+i],b=G[j*N+i+1],c=G[(j+1)*N+i],d=G[(j+1)*N+i+1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}},n1=mk(),n2=mk();
- const ter=new Array(W*H),dec={};
+ const W=R.w,H=R.h;let ter,dec;
+ if(window.WM&&WM.realmTerrain){const T=WM.realmTerrain(W,H,R.seed,R.biome);ter=T.ter;dec=T.dec}else{const rnd=rlmRng(R.seed),k=5,N=Math.ceil(W/k)+2,mk=()=>{const G=[];for(let i=0;i<N*N;i++)G.push(rnd());return(x,y)=>{const fx=x/k,fy=y/k,i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j,a=G[j*N+i],b=G[j*N+i+1],c=G[(j+1)*N+i],d=G[(j+1)*N+i+1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}},n1=mk(),n2=mk();
+ ter=new Array(W*H);dec={};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   let t='grass',d=null;const a=n1(x,y),b=n2(x,y),r=rnd();
   if(x<2||y<2||x>W-3||y>H-3)t='water';
   else if(a>.72)t='rock';else if(b>.62)t='forest';else if(a<.22)t='sand';
   else if(r<.03)t='herb';else if(r<.05)t='ruin';
   if(t==='forest'&&r<.6)d=r<.3?'tree':'pine';else if(t==='rock')d=r<.5?'peak':'boulder';else if(t==='ruin')d='ruinpil';else if(t==='herb')d='spring';else if(t==='grass'&&r>.97)d='crystal';
-  ter[y*W+x]=t;if(d)dec[x*1000+y]=d}
+  ter[y*W+x]=t;if(d)dec[x*1000+y]=d}}
  wmap={ter,owner:new Uint8Array(W*H),cols:['#000'],names:['Bí cảnh'],dec,assets:(MAINCTX.wmap&&MAINCTX.wmap.assets)||{},zone:null};
  zone={id:MAINCTX.zone.id+'#realm',name:R.name,w:W,h:H,spawn:{x:W>>1,y:H>>1},places:[],eventCount:0};
  pmap={};VG.quest.res={};VG.quest.off=true;
@@ -586,36 +591,37 @@ function newRealmSeed(){let v,g=9;do{v=(Math.random()*2147483647)|0}while(v===ST
 function enterRealm(id){ensureLib();
  const pl=zone.places.find(p=>p.id===id);if(!pl||pl.kind!=='realm'||ST.realm)return;
  if(pl.rt){if(Date.now()>=pl.until){rtSync();return toast('Bí cảnh này đã đóng.')}const u=ST.rt&&ST.rt.id===pl.id?ST.rt.n|0:0;if(u>=Math.max(1,Math.round(+RT().enterMax)||3))return toast('Bạn đã hết lượt vào bí cảnh này.')}
- const d=realmDanger(pl),W=realmSize(d),R={id:pl.id,name:pl.name,danger:d,w:W,h:W,seed:newRealmSeed(),total:0,stash:{events:ST.events,pos:{x:ST.pos.x,y:ST.pos.y}}};
- const keep=ST.events;useRealm(R);ST.pos={x:W>>1,y:W>>1};
- const ev=genRealmEvents(R),sp=ev.length?randSpot(7,4000):null;
- if(!ev.length||!sp){leaveRealmCtx();ST.events=keep;rebuildEv();return toast('Bí cảnh chưa có dị thú phù hợp trong database, chưa thể vào.')}
+ const d=realmDanger(pl),W=realmSize(d),R={id:pl.id,name:pl.name,danger:d,biome:realmBiome(d,pl),rw:pl.rewards||null,w:W,h:W,seed:newRealmSeed(),total:0,stash:{events:ST.events,pos:{x:ST.pos.x,y:ST.pos.y}}};
+ const keep=ST.events,keepPos={x:ST.pos.x,y:ST.pos.y};useRealm(R);ST.pos={x:W>>1,y:W>>1};
+ const ev=genRealmEvents(R),sp=ev.length?(randSpot(7,3000)||randSpot(4,3000)||randSpot(2,3000)||randSpot(0,6000)):null;
+ if(!ev.length||!sp){leaveRealmCtx();ST.events=keep;ST.pos=keepPos;rebuildEv();return toast('Bí cảnh chưa có dị thú phù hợp trong database, chưa thể vào.')}
  R.total=ev.length;R.start={x:sp.x,y:sp.y};ST.realm=R;if(pl.rt){ST.rt=ST.rt&&ST.rt.id===pl.id?ST.rt:{id:pl.id,n:0};ST.rt.n++}ST.pos=sp;ST.prev=null;ST.pending=null;ST.result=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
  route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;focusPlayer();select({x:sp.x,y:sp.y});persist();renderHUD();
  say('Tiến vào '+R.name+' (nguy hiểm: '+realmName(d)+', '+W+'×'+W+' ô, '+ev.length+' dị thú).');toast('Đã vào '+R.name+': hạ hết dị thú mới được truyền tống ra. Bị hạ gục sẽ hồi sinh tại điểm vào.')}
 /* Rời bí cảnh: CHỈ gọi sau khi đã thanh trừ hết dị thú và người chơi bấm "Truyền tống" ở bảng thông báo (realmClear). */
+function quitRealmUI(){if(!ST.realm)return closeModal();if(!confirm('Bỏ cuộc và rời bí cảnh? Bạn sẽ không nhận phần thưởng, bí cảnh sẽ được tạo lại khi vào lần sau.'))return;exitRealm('quit');closeModal();toast('Đã bỏ cuộc, quay về worldmap ban đầu.')}
 function exitRealm(type){
  const R=ST.realm;if(!R)return;
  ST.events=(R.stash&&R.stash.events)||[];ST.realm=null;leaveRealmCtx();rebuildEv();
- const sp=randSpot(3,6000)||(R.stash&&R.stash.pos)||{x:zone.spawn.x,y:zone.spawn.y};
+ const sp=(R.stash&&R.stash.pos&&tiles[R.stash.pos.x]&&tiles[R.stash.pos.x][R.stash.pos.y]!==undefined?R.stash.pos:null)||randSpot(3,6000)||{x:zone.spawn.x,y:zone.spawn.y};
  ST.pos={x:sp.x,y:sp.y};ST.prev=null;ST.pending=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
  route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;focusPlayer();select({x:sp.x,y:sp.y});
- say('Rời '+R.name+', xuất hiện tại ô ('+sp.x+', '+sp.y+').');persist();renderHUD();return sp}
+ say('Rời '+R.name+', quay về cổng bí cảnh tại ô ('+sp.x+', '+sp.y+').');persist();renderHUD();return sp}
 /* Thanh trừ xong: trao thưởng đúng 1 lần (R.paid), thông báo, chờ người chơi bấm truyền tống */
 function realmClear(){
  const R=ST.realm;if(!R)return;
- if(!R.paid){const rw=realmReward(R.danger),g1=VG.quest.grant({xp:rw.xp,stones:rw.stones}),pt=[];if(g1.ok&&g1.msg)pt.push(g1.msg);
+ if(!R.paid){const rw=realmReward(R.danger,R.rw),g1=VG.quest.grant({xp:rw.xp,stones:rw.stones}),pt=[];if(g1.ok&&g1.msg)pt.push(g1.msg);
   rw.items.forEach(it=>{const g=VG.quest.grant({items:[it]});pt.push(g.ok?g.msg:'không nhận được '+(VG.bag.nameOf(it.id)||it.id)+' ('+g.msg+')')});
   R.paid=1;R.rewardTxt=pt.join('; ');say('Hoàn thành '+R.name+(R.rewardTxt?': '+R.rewardTxt:'')+'.');persist();renderHUD()}
- openModal('🏆 Hoàn thành bí cảnh',`<p style="text-align:center;font-size:1.1em"><b style="color:var(--gold)">${esc(R.name)}</b> đã được thanh trừ!</p><div class="row"><span>Dị thú đã hạ</span><span>${R.total||0}</span></div><div class="row"><span>Phần thưởng</span><span>${esc(R.rewardTxt||'—')}</span></div><div class="note">Bấm nút dưới đây để truyền tống ra thế giới bên ngoài (xuất hiện ở ô ngẫu nhiên).</div><button class="btn pri" data-a="realmout">🌀 Truyền tống ra ngoài</button>`)}
+ openModal('🏆 Hoàn thành bí cảnh',`<p style="text-align:center;font-size:1.1em"><b style="color:var(--gold)">${esc(R.name)}</b> đã được thanh trừ!</p><div class="row"><span>Dị thú đã hạ</span><span>${R.total||0}</span></div><div class="row"><span>Phần thưởng</span><span>${esc(R.rewardTxt||'—')}</span></div><div class="note">Bấm nút dưới đây để truyền tống về worldmap ban đầu (đúng ô cổng bí cảnh).</div><button class="btn pri" data-a="realmout">🌀 Truyền tống ra ngoài</button>`)}
 function realmLose(){
  const R=ST.realm;if(!R)return;
  openModal('✖ Thất bại',`<p style="text-align:center"><b style="color:#ff9a8f">Mecha bị hạ gục trong ${esc(R.name)}.</b></p><div class="row"><span>Dị thú còn lại</span><span>${ST.events.length}/${R.total||'?'}</span></div><div class="note">Bạn được hồi phục và hồi sinh tại điểm vào bí cảnh. Chỉ khi hạ hết dị thú bạn mới được truyền tống ra ngoài.</div><button class="btn pri" data-a="close">Tiếp tục</button><button class="btn" data-a="realmquit">🚪 Bỏ cuộc, ra ngoài worldmap</button>`)}
 function realmLabel(){return ST&&ST.realm?'🌀 '+ST.realm.name+' · '+realmName(ST.realm.danger)+' · còn '+ST.events.length+'/'+(ST.realm.total||'?'):null}
 function openRealm(pl){
  if(pl.kind==='realm'){const d=realmDanger(pl),W=realmSize(d);
-  return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d))}</span></div>
-  <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Sau khi ra bạn xuất hiện ở ô ngẫu nhiên ngoài thế giới.</div>
+  return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Địa hình</span><span>${BIOMEN[realmBiome(d,pl)]}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d,pl.rewards))}</span></div>
+  <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Hoàn thành hoặc bỏ cuộc đều đưa bạn về đúng ô cổng bí cảnh trên worldmap ban đầu.</div>
   <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
  openModal(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
@@ -864,9 +870,9 @@ $('#ov').addEventListener('click',e=>{
  else if(a.indexOf('use:')===0)useItem(a.slice(4));
   else if(a.indexOf('craft:')===0)craftBp(a.slice(6));
   else if(a.indexOf('realm:')===0){closeModal();enterRealm(a.slice(6))}
- else if(a==='realmquit'){if(!ST.realm)return closeModal();if(!confirm('Bỏ cuộc và rời bí cảnh? Bạn sẽ không nhận phần thưởng, bí cảnh sẽ được tạo lại khi vào lần sau.'))return;exitRealm('quit');closeModal();toast('Đã bỏ cuộc, quay về thế giới bên ngoài.')}
+ else if(a==='realmquit')quitRealmUI()
  else if(a==='rtgo'){if(rtPl){closeModal();follow=false;cam.x=wx(rtPl.x,rtPl.y);cam.y=wy(rtPl.x,rtPl.y)+TH/2;select({x:rtPl.x,y:rtPl.y})}}
- else if(a==='realmout'){exitRealm('win');closeModal();toast('Đã truyền tống ra thế giới bên ngoài.')}
+ else if(a==='realmout'){exitRealm('win');closeModal();toast('Đã quay về worldmap ban đầu.')}
  else if(a==='savefile'){const n=VG.char.exportSave(ST);toast('Đã xuất file: '+n)}
  else if(a==='loadfile'){if(!confirm('Nạp file sẽ ghi đè bản save hiện tại. Tiếp tục?'))return;const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
   i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;VG.char.importSave(f).then(sv=>{GM.setSave(sv);location.reload()}).catch(e=>toast(e.message))};i.click()}
@@ -888,7 +894,7 @@ function renderHUD(){
  $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}
- const rl=realmLabel();if(rl)$('#pZone').textContent=rl}
+ const rl=realmLabel();$('#pZone').textContent=rl||zone.name;const rq=$('#rQuit');if(rq)rq.style.display=ST.realm&&!ST.realm.paid?'inline-block':'none'}
 function buildTaskbar(){
  const tb=$('#tb');
  tb.innerHTML=FUNCS.map(f=>`<button data-f="${f[0]}" title="${f[2]}"><em>${f[1]}</em><small>${f[2]}</small></button>`).join('')+
@@ -993,6 +999,7 @@ buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
+$('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
 VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));

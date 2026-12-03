@@ -201,6 +201,42 @@
     return m;
   };
 
+
+  /* ===== Địa hình ngẫu nhiên cho BÍ CẢNH (dùng bởi index.html). Cùng hàm nhiễu + bảng địa hình/icon với worldmap, theo "chủ đề" địa hình ===== */
+  WM.BIOMES = [
+    { k: 'auto', name: 'Hỗn hợp (như worldmap)' }, { k: 'forest', name: 'Rừng rậm' }, { k: 'snow', name: 'Tuyết sơn' },
+    { k: 'swamp', name: 'Đầm lầy' }, { k: 'desert', name: 'Sa mạc' }, { k: 'mountain', name: 'Núi đá' }, { k: 'ruin', name: 'Phế tích cổ' }
+  ];
+  /* Trả {ter:[W*H khóa địa hình], dec:{x*1000+y: loại icon}}. Cùng seed + chủ đề -> cùng bản đồ. */
+  WM.realmTerrain = function (W, H, seed, biome) {
+    var b = WM.BIOMES.some(function (o) { return o.k === biome; }) ? biome : 'auto', sc = Math.max(.8, Math.min(2, W / 30)), R = WM.rng((seed ^ 0x9e3779b9) >>> 0);
+    function nf(x, y, o) { return vnoise(x / (7 * sc), y / (7 * sc), seed + o) * .6 + vnoise(x / (3.5 * sc), y / (3.5 * sc), seed + o + 1) * .3 + vnoise(x / (1.8 * sc), y / (1.8 * sc), seed + o + 2) * .1; }
+    var ter = new Array(W * H), dec = {}, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var edge = Math.min(x, y, W - 1 - x, H - 1 - y), n = nf(x, y, 0), mo = nf(x, y, 50), mi = nf(x, y, 90), fo = nf(x, y, 130), r = hash(x, y, seed + 5), t = 'grass';
+      if (edge < 2) t = (b === 'snow' || b === 'mountain') ? 'rock' : 'water';
+      else if (b === 'forest') t = n < .12 ? 'water' : fo > .40 ? 'forest' : mo > .78 ? 'rock' : r < .03 ? 'herb' : 'grass';
+      else if (b === 'snow') t = mo > .72 ? 'rock' : n < .1 ? 'water' : (fo > .66 ? 'forest' : (r < .02 ? 'herb' : 'snow'));
+      else if (b === 'swamp') t = n < .2 ? 'water' : mi > .40 ? 'swamp' : fo > .62 ? 'forest' : r < .02 ? 'herb' : 'grass';
+      else if (b === 'desert') t = mo > .74 ? 'rock' : n < .07 ? 'water' : r < .02 ? 'ruin' : r < .03 ? 'herb' : fo > .72 ? 'forest' : 'sand';
+      else if (b === 'mountain') t = mo > .85 ? 'snow' : mo > .5 ? 'rock' : n < .1 ? 'water' : fo > .6 ? 'forest' : r < .02 ? 'herb' : 'grass';
+      else if (b === 'ruin') t = r < .12 ? 'ruin' : mo > .72 ? 'rock' : n < .12 ? 'water' : n < .3 ? 'sand' : fo > .65 ? 'forest' : 'grass';
+      else t = n < .26 ? 'water' : n < .31 ? 'sand' : mo > .70 ? 'rock' : (mi > .64 && n < .5) ? 'swamp' : fo > .58 ? 'forest' : r < .03 ? 'herb' : r < .05 ? 'ruin' : 'grass';
+      ter[y * W + x] = t;
+      var q = R(), d = null;
+      if (t === 'forest' && q < .6) d = (b === 'snow' || q < .3) ? 'pine' : 'tree';
+      else if (t === 'rock') d = q < .5 ? 'peak' : 'boulder';
+      else if (t === 'ruin') d = 'ruinpil';
+      else if (t === 'herb') d = 'spring';
+      else if (t === 'swamp' && q < .25) d = q < .12 ? 'lotus' : 'tree';
+      else if (t === 'snow' && q < .04) d = 'pine';
+      else if (t === 'sand' && q < .02) d = 'boulder';
+      else if (t === 'grass' && q > .97) d = 'crystal';
+      if (d) dec[x * 1000 + y] = d;
+    }
+    return { ter: ter, dec: dec };
+  };
+
   /* ===== Lưu / đọc JSON gọn: mỗi hàng là chuỗi ký tự ===== */
   WM.toJSON = function (m) {
     var W = m.w, H = m.h, rows = [], own = [], x, y, ch = WM.TERRAIN.map(function (t) { return t.c; });
