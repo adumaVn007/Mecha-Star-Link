@@ -115,7 +115,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
 <script src="vg-github.js?v=202611302"></script>
-<script src="vg-stats.js?v=20261203b"></script>
+<script src="vg-stats.js?v=202612031b"></script>
 <script src="vg-core.js?v=20261203b"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261203b"></script>
@@ -710,12 +710,30 @@ function charStatsHtml(){
 }
 /* Bảng chỉ số đầy đủ theo đặc tả (VG.stats): Mecha = nhân vật + 12 bộ phận đang mặc */
 function statSheet(){
- const p=ST.p,S=VG.stats.fromState(ST),b=VG.stats.attrOf({p}),sg=k=>{const x=S.attr[k]-b[k];return Math.round(S.attr[k])+(x?' (+'+Math.round(x)+' trang bị)':'')};
+ const VS=VG.stats,p=ST.p;if(VS.reconcile(ST)>0)persist();
+ const S=VS.fromState(ST),b=VS.attrOf({p}),sp=VS.spentOf(p),pts=Math.floor(+p.pts||0),rc=VS.CFG.resetCost||{},rcTxt=Object.keys(rc).map(k=>GM.fmt(rc[k])+' LT '+(STN[k]||k)).join(' + ');
+ const sg=k=>{const x=S.attr[k]-b[k];return Math.round(S.attr[k])+(x?' (+'+Math.round(x)+' trang bị)':'')};
  let h=row('HP hiện tại',Math.round(p.hp)+' / '+GM.fmt(S.core.hp))+row('MP hiện tại',Math.round(p.en)+' / '+GM.fmt(S.core.mp))+row('Lá chắn tối đa',p.gear?GM.fmt(S.comb.shieldCap):'Không mang');
- const pts=Math.floor(+p.pts||0);
- if(pts>0)h+='<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+pts+'</b> (mỗi lần đột phá +'+VG.stats.CFG.pointsPerRank+'). Chạm để cộng vào chỉ số gốc:</div><div class="g2">'+VG.stats.BASE_KEYS.map(k=>'<button class="btn" data-a="stat:'+k+':1">+1 '+esc(VG.stats.LABEL[k])+'</button><button class="btn" data-a="stat:'+k+':'+Math.min(5,pts)+'"'+(pts<2?' disabled':'')+'>+'+Math.min(5,pts)+' '+k.toUpperCase()+'</button>').join('')+'</div>';
- VG.stats.sheet(S).forEach(g=>{h+='<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">'+g.title+'</h2>'+g.rows.map(r=>row(esc(r.label),g.title==='Chỉ số gốc'?sg(r.k):r.text)).join('')});
+ h+='<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+pts+'</b> · đã cộng: <b>'+sp.total+'</b> (mỗi lần đột phá +'+VS.CFG.pointsPerRank+'). Chạm tên chỉ số để xem chi tiết, bấm + để cộng. Điểm đã cộng không rút lại được, chỉ có thể Reset.</div>';
+ VS.sheet(S).forEach(g=>{
+  h+='<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">'+g.title+'</h2>';
+  if(g.title==='Chỉ số gốc')h+=g.rows.map(r=>'<div style="display:flex;gap:6px;align-items:stretch;margin-top:5px"><button class="btn" style="margin-top:0;display:flex;justify-content:space-between;gap:8px;flex:1" data-a="stat:info:'+r.k+'"><span>'+esc(r.label)+' ⓘ</span><b>'+sg(r.k)+'</b></button><button class="btn pri" style="margin-top:0;width:52px;flex:none;padding:0" data-a="stat:'+r.k+':1"'+(pts<1?' disabled':'')+' aria-label="Cộng 1 điểm '+esc(r.label)+'">＋</button></div>').join('')+
+   '<button class="btn" style="margin-top:8px" data-a="stat:reset"'+(sp.total?'':' disabled')+'>↺ Reset điểm đã cộng<small>Phí '+esc(rcTxt||'miễn phí')+' · hoàn '+sp.total+' điểm về kho điểm tiềm năng.</small></button>';
+  else h+=g.rows.map(r=>row(esc(r.label),r.text)).join('')});
  return h+'<div class="note">Mecha = nhân vật + trang bị. Overheat Capital: nhiệt vượt mức này trong chiến đấu thì Mecha phát nổ; chạm Threshold thì quá tải (giảm chỉ số). Drone Control/Hangar, Backpack Capacity, Sensor Radar đã tính nhưng chưa nối vào gameplay.</div>'}
+/* Chi tiết 1 chỉ số gốc (chạm 1 lần): gốc / điểm cảnh giới / trang bị / tổng + hiệu ứng mỗi +1 điểm */
+function statInfo(key){
+ const VS=VG.stats;VS.reconcile(ST);const d=VS.attrDetail(ST,key),lb=VS.LABEL[key]||key,n=k=>Math.min(k,d.pts);
+ let h=row('Chỉ số gốc ban đầu',d.base)+row('Điểm từ lên cấp bậc (đã cộng)','<b style="color:var(--gold)">+'+d.rank+'</b>')+row('Điểm từ trang bị','<b style="color:#77c5a6">+'+Math.round(d.equip)+'</b>')+row('<b>Tổng hiện tại</b>','<b>'+Math.round(d.total)+'</b>')+
+  '<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+d.pts+'</b></div>'+
+  '<div class="g2" style="margin-top:8px">'+[1,5,10].map(k=>'<button class="btn pri" data-a="stat:'+key+':'+k+':m"'+(d.pts<k?' disabled':'')+'>＋'+k+'</button>').join('')+'<button class="btn" data-a="stat:'+key+':'+Math.max(1,d.pts)+':m"'+(d.pts<1?' disabled':'')+'>＋Tất cả ('+d.pts+')</button></div>'+
+  '<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">Mỗi +1 điểm '+esc(lb)+' tăng</h2>'+(d.eff.map(e=>row(esc(e.label),'<span style="color:#77c5a6">'+esc(e.text)+'</span>')).join('')||'<p>Không có hiệu ứng.</p>')+
+  '<div class="note">Điểm đã cộng không thể rút lại từng điểm; chỉ có thể Reset toàn bộ trong bảng Nhân vật.</div><button class="btn" data-a="char">← Quay lại Nhân vật</button>';
+ openModal(lb,h)}
+function statReset(){
+ const rc=VG.stats.CFG.resetCost||{},t=Object.keys(rc).map(k=>GM.fmt(rc[k])+' LT '+(STN[k]||k)).join(' + ');
+ if(!confirm('Reset toàn bộ điểm đã cộng vào Str/Agi/Int? Tốn '+(t||'0')+'. Điểm sẽ được hoàn lại để cộng lại.'))return;
+ const r=VG.stats.reset(ST);toast(r.msg);if(r.ok){ST.p.hp=Math.min(ST.p.hp,EM());persist();renderHUD()}openPanel('char')}
 function charPassivesHtml(){
  if(!LIB_CACHE)return`<div class="note">Đang tải danh sách nội tại &amp; bị động từ database…</div>`;
  const pas=VG.skill?VG.skill.collect(ST,LIB_CACHE).filter(s=>!VG.skill.act(s)):[];
@@ -864,7 +882,9 @@ $('#ov').addEventListener('click',e=>{
  if(e.target.id==='ov'||e.target.id==='oX'){closeModal();return}
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
  if(a.indexOf('cfg:')===0){if(a==='cfg:fs'){toggleFS();setTimeout(()=>openCfg(),400);return}cfgAct(a);return}
-  if(a.indexOf('stat:')===0){const q=a.split(':');if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
+  if(a.indexOf('stat:')===0){const q=a.split(':');
+   if(q[1]==='info')return statInfo(q[2]);if(q[1]==='reset')return statReset();
+   if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();q[3]==='m'?statInfo(q[1]):openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}

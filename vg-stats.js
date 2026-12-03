@@ -18,6 +18,7 @@
     rankBase: 12,
     pointsPerRank: 10,                            /* mỗi lần đột phá 1 cảnh giới chỉ cho 10 điểm để CỘNG vào Str/Agi/Int (người chơi tự chia; quái/NPC tự chia theo monSplit) */
     monSplit: { str: 0.4, agi: 0.3, int: 0.3 },   /* quái/NPC chưa khai báo attr: chia điểm theo tỷ lệ này */
+    resetCost: { thuong: 5000 },                  /* phí Reset điểm chỉ số gốc (linh thạch trong ST.stones) */
     attrVersion: 2,                               /* save có p.attrV < 2 sẽ được đổi sang hệ 10/10/10 + điểm chưa cộng (p.pts) */
     compensateOldSave: true,                      /* true: save cũ giữ nguyên HP/ATK/SPEED/MP/Giáp bằng cộng phẳng p.bonus (không mất sức mạnh). Nhân vật mới KHÔNG có bù này */
     critDmgAttrCap: 150,                          /* trần phần Crit DMG sinh ra từ Str/Agi/Int (chỉ số kết hợp) */
@@ -164,6 +165,36 @@
     p.shMax = Math.round(1.5 * p.str + 2 * p.int + num(p.bonus && p.bonus.shield)); if (!gear) p.shMax = p.shMax || 0;
     return ST;
   };
+  /* Đồng bộ điểm: tổng điểm đã nhận = (Str−gốc)+(Agi−gốc)+(Int−gốc)+điểm chưa cộng phải ≥ pointsPerRank × (cảnh giới − rankBase).
+     Chỉ BÙ phần thiếu (lên cấp mà chưa gọi rankUp), không bao giờ trừ → chạy nhiều lần vẫn an toàn, không cấp trùng. Trả về số điểm vừa bù. */
+  S.reconcile = function (ST) {
+    var p = ST && ST.p, C = S.CFG; if (!p || p.str == null || p.agi == null || p.int == null) return 0;
+    var spent = S.spentOf(p), want = C.pointsPerRank * Math.max(0, num(p.lv) - C.rankBase), have = spent.total + Math.max(0, num(p.pts)), d = want - have;
+    if (d > 0) { p.pts = Math.max(0, num(p.pts)) + d; return d; }
+    return 0;
+  };
+  /* Điểm đã cộng tay vào từng chỉ số gốc (so với gốc 10) */
+  S.spentOf = function (p) {
+    var o = { total: 0 }; S.BASE_KEYS.forEach(function (k) { var v = Math.max(0, num(p && p[k] != null ? p[k] : S.CFG.baseAttr[k]) - S.CFG.baseAttr[k]); o[k] = v; o.total += v; }); return o;
+  };
+  /* Chi tiết 1 chỉ số gốc: gốc / điểm cảnh giới đã cộng / trang bị / tổng + hiệu ứng của +1 điểm (tính bằng chính S.compute, không hardcode) */
+  S.attrDetail = function (ST, key) {
+    var p = ST.p, eq = num(ST.eqB && ST.eqB[key]), sp = S.spentOf(p)[key], base = S.CFG.baseAttr[key];
+    var a = S.attrOf(ST), b = { str: a.str, agi: a.agi, int: a.int }; b[key] += 1;
+    var f = S.flatOf(ST, true), cur = S.compute(a, f).all, nxt = S.compute(b, f).all, eff = [];
+    Object.keys(nxt).forEach(function (k) { var d = Math.round((nxt[k] - cur[k]) * 100) / 100; if (d) eff.push({ k: k, label: S.LABEL[k] || k, d: d, text: (d > 0 ? '+' : '') + S.fmt(k, d) }); });
+    return { key: key, base: base, rank: sp, equip: eq, total: base + sp + eq, pts: Math.max(0, Math.floor(num(p.pts))), eff: eff };
+  };
+  /* Reset toàn bộ điểm đã cộng tay: hoàn lại thành điểm chưa cộng, thu phí CFG.resetCost từ ST.stones. {ok,msg,refund} */
+  S.reset = function (ST) {
+    var p = ST && ST.p, c = S.CFG.resetCost || {}; if (!p) return { ok: false, msg: 'Không có dữ liệu nhân vật.' };
+    S.reconcile(ST); var sp = S.spentOf(p); if (!sp.total) return { ok: false, msg: 'Chưa cộng điểm nào để reset.' };
+    ST.stones = ST.stones || {}; var lack = Object.keys(c).filter(function (k) { return num(ST.stones[k]) < num(c[k]); });
+    if (lack.length) return { ok: false, msg: 'Không đủ linh thạch để reset (cần ' + Object.keys(c).map(function (k) { return c[k] + ' ' + ({ thuong: 'Thường', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' }[k] || k); }).join(' + ') + ').' };
+    Object.keys(c).forEach(function (k) { ST.stones[k] = num(ST.stones[k]) - num(c[k]); });
+    S.BASE_KEYS.forEach(function (k) { p[k] = S.CFG.baseAttr[k]; });
+    p.pts = Math.max(0, num(p.pts)) + sp.total; S.sync(ST); return { ok: true, msg: 'Đã reset: hoàn ' + sp.total + ' điểm tiềm năng.', refund: sp.total };
+  };
   /* Đột phá 1 cảnh giới: +10 điểm chưa cộng (p.pts). Người chơi tự chia vào Str/Agi/Int bằng S.alloc. */
   S.rankUp = function (p) { p.pts = Math.max(0, num(p.pts)) + S.CFG.pointsPerRank; return p; };
   S.alloc = function (ST, key, n) {
@@ -196,7 +227,7 @@
   S.migrate = function (ST) {
     var p = ST.p, C = S.CFG; if (!p) return ST;
     var hasAttr = p.str != null && p.agi != null && p.int != null;
-    if (hasAttr && num(p.attrV) >= C.attrVersion) { p.bonus = p.bonus || {}; return ST; }
+    if (hasAttr && num(p.attrV) >= C.attrVersion) { p.bonus = p.bonus || {}; S.reconcile(ST); return ST; }
     var oldAttr, old;
     if (hasAttr) { /* save hệ 40/40/20 (+4/+2/+2): đổi sang gốc 10/10/10 + điểm chưa cộng */
       oldAttr = { str: num(p.str), agi: num(p.agi), int: num(p.int) };
@@ -209,7 +240,7 @@
       var s = S.compute({ str: p.str, agi: p.agi, int: p.int }, S.flatOf({ p: p }, false)), nw = { hp: s.core.hp, pAtk: s.core.pAtk, speed: s.core.speed, mp: s.core.mp, shield: s.comb.shieldCap };
       Object.keys(old).forEach(function (k) { var d = Math.round(old[k] - nw[k]); if (old[k] && d > 0) p.bonus[k] = (p.bonus[k] || 0) + d; });
     }
-    return S.sync(ST);
+    S.reconcile(ST); return S.sync(ST);
   };
 
   /* ===== Quái: dựng "đơn vị" cùng cấu trúc phẳng để dùng chung attack() =====
