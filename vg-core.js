@@ -161,7 +161,7 @@
         if (!(+m.hp > 0) || !(+m.atk > 0) || !(+m.spd > 0)) return;           /* chưa nhập chỉ số cơ bản -> chưa vào game */
         var o = { id: String(m.id), name: String(m.name), shape: m.shape || 'wolf', rank: GM.monRank(m), hp: +m.hp, atk: +m.atk, spd: +m.spd, sh: +m.sh || 0,
           boss: m.kind === 'boss', weight: +m.weight > 0 ? +m.weight : 1, terrain: Array.isArray(m.terrain) ? m.terrain : [], roam: m.roam !== false,
-          img: typeof m.img === 'string' && m.img.indexOf('data:image') === 0 ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null, st: m.st && typeof m.st === 'object' ? m.st : null };
+          img: typeof m.img === 'string' && m.img.indexOf('data:image') === 0 ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null, rarity: Math.max(1, Math.min(5, Math.round(+m.rarity) || 1)), pdef: m.pdef === '' || m.pdef == null ? null : Math.max(0, +m.pdef || 0), acc: m.acc === '' || m.acc == null ? null : Math.max(0, +m.acc || 0), attr: m.attr && typeof m.attr === 'object' ? m.attr : null, st: m.st && typeof m.st === 'object' ? m.st : null };
         var i = -1; w.monsters.forEach(function (v, k) { if (v.id === o.id) i = k; });
         if (i >= 0) w.monsters[i] = o; else w.monsters.push(o);
       });

@@ -14,7 +14,7 @@
     6: { n: 'Hỗ trợ bị động', s: 'HT bị động', act: false },
     7: { n: 'Kỹ năng cơ bản', s: 'Cơ bản', act: true }
   };
-  S.STATS = { atk: 'Tấn công', spd: 'Tốc độ', max: 'HP tối đa', sh: 'Lá chắn tối đa', dmgRed: 'Giảm sát thương nhận' };
+  S.STATS = { atk: 'Tấn công', spd: 'Tốc độ', max: 'HP tối đa', sh: 'Lá chắn tối đa', dmgRed: 'Giảm sát thương nhận', ohThr: 'Ngưỡng quá tải (+% Overheat Capital)' };
   S.EFFS = { 1: ['dmg'], 2: ['dmg'], 3: ['stat'], 4: ['buff'], 5: ['heal', 'shield', 'buff'], 6: ['heal', 'shield', 'en', 'soul'], 7: ['dmg', 'heal', 'shield', 'buff'] };
   S.EFFN = { dmg: 'Gây sát thương', heal: 'Hồi HP', shield: 'Nạp lá chắn', buff: 'Cường hóa', en: 'Hồi năng lượng', soul: 'Hồi hồn lực', stat: 'Cộng chỉ số' };
   var num = function (v) { v = +v; return isFinite(v) ? v : 0; };

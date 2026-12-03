@@ -14,9 +14,18 @@
 
   /* ===== Hằng số cân bằng (chủ dự án chỉnh ở đây, KHÔNG nằm trong công thức đặc tả) ===== */
   S.CFG = {
-    baseAttr: { str: 40, agi: 40, int: 20 },     /* Str/Agi/Int khởi đầu ở cảnh giới rankBase: cho HP 400, ATK 40, MP 100, SPEED 600 = đúng số cũ của game */
+    baseAttr: { str: 10, agi: 10, int: 10 },     /* GỐC chung cho người chơi, quái, NPC: 10 Str / 10 Agi / 10 Int ở cảnh giới rankBase */
     rankBase: 12,
-    rankGrowth: { str: 4, agi: 2, int: 2 },      /* cộng vào Str/Agi/Int mỗi lần đột phá 1 cảnh giới */
+    pointsPerRank: 10,                            /* mỗi lần đột phá 1 cảnh giới chỉ cho 10 điểm để CỘNG vào Str/Agi/Int (người chơi tự chia; quái/NPC tự chia theo monSplit) */
+    monSplit: { str: 0.4, agi: 0.3, int: 0.3 },   /* quái/NPC chưa khai báo attr: chia điểm theo tỷ lệ này */
+    attrVersion: 2,                               /* save có p.attrV < 2 sẽ được đổi sang hệ 10/10/10 + điểm chưa cộng (p.pts) */
+    compensateOldSave: true,                      /* true: save cũ giữ nguyên HP/ATK/SPEED/MP/Giáp bằng cộng phẳng p.bonus (không mất sức mạnh). Nhân vật mới KHÔNG có bù này */
+    critDmgAttrCap: 150,                          /* trần phần Crit DMG sinh ra từ Str/Agi/Int (chỉ số kết hợp) */
+    critDmgMax: 400,                              /* trần Crit DMG của cả game (gồm trang bị/đan/skill) */
+    monQuality: {                                 /* phẩm chất quái 1–5 → PDef (= tỷ lệ × ATK quái) và ACC mặc định; editor quái chỉnh riêng từng con */
+      1: { pDefRatio: 0.10, acc: 0 }, 2: { pDefRatio: 0.20, acc: 5 }, 3: { pDefRatio: 0.30, acc: 10 },
+      4: { pDefRatio: 0.45, acc: 15 }, 5: { pDefRatio: 0.60, acc: 20 }
+    },
     speedBase: 580,                               /* SPEED nền của Mecha (thang ATB của quái là 300–600; SPEED = nền + 0,5×Agi + trang bị) */
     hitMin: 5, hitMax: 100,                       /* tỷ lệ trúng cuối cùng bị kẹp trong khoảng này (%) */
     critMode: 'bonus',                            /* 'bonus': sát thương chí mạng = 1 + stat% (nền 100% → ×2). 'total': ×stat% (nền 100% → ×1) */
@@ -37,7 +46,7 @@
     'magAcc', 'magCritRate', 'magCritDmg', 'projAcc', 'energyCtl', 'critRes', 'statusChance'];
   S.MECHA_KEYS = ['droneCtl', 'droneHangar', 'ohCap', 'ohThr', 'bagCap', 'radar'];
   /* Chỉ số cộng phẳng từ trang bị / đan dược / xuất thân (ST.p.bonus, ST.eqB.f). Khóa lạ bị bỏ qua. */
-  S.FLAT_KEYS = S.CORE_KEYS.concat(['shield', 'ohCap', 'ohThr', 'droneCtl', 'droneHangar', 'bagCap', 'radar'], S.COMB_KEYS);
+  S.FLAT_KEYS = S.CORE_KEYS.concat(['shield', 'ohCap', 'ohThr', 'ohThrPct', 'droneCtl', 'droneHangar', 'bagCap', 'radar'], S.COMB_KEYS);
 
   S.LABEL = {
     str: 'Sức mạnh (Str)', agi: 'Nhanh nhẹn (Agi)', int: 'Trí tuệ (Int)',
@@ -45,7 +54,7 @@
     physPen: 'Xuyên giáp vật lý', armorPenRate: 'Tỷ lệ xuyên giáp', meleeAcc: 'Trúng đòn cận chiến', statusRes: 'Kháng trạng thái', physCritRate: 'Tỷ lệ chí mạng vật lý', physCritDmg: 'ST chí mạng vật lý', comboDmg: 'ST combo (mỗi đòn)', overheatLoad: 'Overheat Load',
     hpRegen: 'Hồi HP / lượt', mpRegen: 'Hồi MP / lượt', physDmgRed: 'Giảm ST vật lý', magDmgRed: 'Giảm ST phép', shieldCap: 'Dung lượng lá chắn', debuffRes: 'Kháng suy yếu',
     magAcc: 'Trúng đòn phép', magCritRate: 'Tỷ lệ chí mạng phép', magCritDmg: 'ST chí mạng phép', projAcc: 'Trúng đường đạn', energyCtl: 'Kiểm soát năng lượng', critRes: 'Kháng chí mạng', statusChance: 'Tỷ lệ gây trạng thái',
-    droneCtl: 'Drone Control', droneHangar: 'Drone Hangar', ohCap: 'Overheat Capital', ohThr: 'Overheat Threshold', bagCap: 'Backpack Capacity', radar: 'Sensor Radar'
+    droneCtl: 'Drone Control', droneHangar: 'Drone Hangar', ohCap: 'Overheat Capital', ohThr: 'Overheat Threshold', ohThrPct: 'Ngưỡng quá tải (+% Capital)', bagCap: 'Backpack Capacity', radar: 'Sensor Radar'
   };
   S.PCT = { acc: 1, eva: 1, armorPenRate: 1, meleeAcc: 1, statusRes: 1, physCritRate: 1, physCritDmg: 1, comboDmg: 1, physDmgRed: 1, magDmgRed: 1, debuffRes: 1, magAcc: 1, magCritRate: 1, magCritDmg: 1, projAcc: 1, energyCtl: 1, critRes: 1, statusChance: 1 };
 
@@ -92,7 +101,7 @@
       meleeAcc: round2(85 + cap(0.15 * str + 0.25 * agi + F('meleeAcc'), 25)),
       statusRes: round2(cap(0.18 * str + 0.12 * agi + F('statusRes'), 75)),
       physCritRate: round2(5 + cap(0.10 * str + 0.25 * agi + F('physCritRate'), 70)),
-      physCritDmg: round2(Math.min(150, 100 + 0.15 * str + 0.10 * agi + F('physCritDmg'))),
+      physCritDmg: round2(Math.min(C.critDmgMax, Math.min(C.critDmgAttrCap, 100 + 0.15 * str + 0.10 * agi) + F('physCritDmg'))),
       comboDmg: round2(clamp(5 + 0.03 * str + 0.045 * agi + F('comboDmg'), 5, 20)),
       overheatLoad: round2(5 * str + 3 * agi + F('overheatLoad')),
       hpRegen: Math.round(0.8 * str + 0.4 * int + F('hpRegen')),
@@ -103,7 +112,7 @@
       debuffRes: round2(cap(0.12 * str + 0.20 * int + F('debuffRes'), 75)),
       magAcc: round2(90 + cap(0.10 * agi + 0.15 * int + F('magAcc'), 10)),
       magCritRate: round2(5 + cap(0.12 * agi + 0.22 * int + F('magCritRate'), 70)),
-      magCritDmg: round2(Math.min(150, 100 + 0.10 * agi + 0.15 * int + F('magCritDmg'))),
+      magCritDmg: round2(Math.min(C.critDmgMax, Math.min(C.critDmgAttrCap, 100 + 0.10 * agi + 0.15 * int) + F('magCritDmg'))),
       projAcc: round2(88 + cap(0.22 * agi + 0.10 * int + F('projAcc'), 12)),
       energyCtl: round2(cap(0.12 * agi + 0.28 * int + F('energyCtl'), 60)),
       critRes: round2(cap(0.18 * agi + 0.12 * int + F('critRes'), 65)),
@@ -116,7 +125,7 @@
       droneCtl: Math.max(0, Math.round(mb.droneCtl + F('droneCtl'))),
       droneHangar: Math.max(0, Math.round(mb.droneHangar + F('droneHangar'))),
       ohCap: ohCap,
-      ohThr: Math.min(ohCap, Math.round(ohCap * C.ohThresholdRatio + F('ohThr'))),
+      ohThr: Math.max(0, Math.min(ohCap, Math.round(ohCap * (C.ohThresholdRatio + (F('ohThrPct') + num(md.ohThrPct)) / 100) + F('ohThr') + num(md.ohThrAdd)))),
       bagCap: Math.max(0, Math.round(mb.bagCap + F('bagCap'))),
       radar: Math.max(0, round2(mb.radar + F('radar')))
     };
@@ -155,36 +164,66 @@
     p.shMax = Math.round(1.5 * p.str + 2 * p.int + num(p.bonus && p.bonus.shield)); if (!gear) p.shMax = p.shMax || 0;
     return ST;
   };
-  S.rankUp = function (p) {
-    var G = S.CFG.rankGrowth;
-    S.BASE_KEYS.forEach(function (k) { p[k] = (p[k] != null ? num(p[k]) : S.CFG.baseAttr[k]) + G[k]; });
-    return p;
+  /* Đột phá 1 cảnh giới: +10 điểm chưa cộng (p.pts). Người chơi tự chia vào Str/Agi/Int bằng S.alloc. */
+  S.rankUp = function (p) { p.pts = Math.max(0, num(p.pts)) + S.CFG.pointsPerRank; return p; };
+  S.alloc = function (ST, key, n) {
+    var p = ST && ST.p; n = Math.floor(num(n));
+    if (!p || S.BASE_KEYS.indexOf(key) < 0 || n < 1 || num(p.pts) < n) return false;
+    p[key] = num(p[key] != null ? p[key] : S.CFG.baseAttr[key]) + n; p.pts = num(p.pts) - n; S.sync(ST); return true;
+  };
+  /* Tổng điểm gốc ở một cảnh giới (dùng chung người chơi / quái / NPC): 30 + 10 × số cảnh giới trên rankBase */
+  S.pointsAt = function (rank) { var C = S.CFG; return 3 * 10 + C.pointsPerRank * Math.max(0, num(rank) - C.rankBase); };
+  /* Quái / NPC: attr tự khai báo (m.attr) hoặc chia tự động; mỗi khóa trống = tự động. Điểm thừa so với gốc 10 chia theo monSplit. */
+  S.unitAttr = function (m, rank) {
+    var C = S.CFG, extra = Math.max(0, S.pointsAt(rank != null ? rank : m && m.rank) - 30), a = (m && m.attr) || {}, o = {};
+    S.BASE_KEYS.forEach(function (k) { o[k] = a[k] != null && a[k] !== '' ? Math.max(0, num(a[k])) : C.baseAttr[k] + Math.round(extra * C.monSplit[k]); });
+    return o;
+  };
+  S.monQ = function (m) { var r = Math.round(num(m && m.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
+  /* PDef / ACC mặc định theo phẩm chất; m.pdef / m.acc (≥0, khác rỗng) ghi đè */
+  S.monDefaults = function (m, atk) {
+    var q = S.CFG.monQuality[S.monQ(m)], A = num(atk != null ? atk : m && m.atk);
+    return { pDef: Math.round(A * q.pDefRatio * 100) / 100, acc: q.acc };
   };
   /* Khởi tạo cho nhân vật mới (rank = cảnh giới hiện tại) */
   S.initAttr = function (p) {
     var C = S.CFG, n = Math.max(0, num(p.lv) - C.rankBase);
-    S.BASE_KEYS.forEach(function (k) { p[k] = C.baseAttr[k] + C.rankGrowth[k] * n; });
+    S.BASE_KEYS.forEach(function (k) { p[k] = C.baseAttr[k]; });
+    p.pts = C.pointsPerRank * n; p.attrV = C.attrVersion;
     p.bonus = p.bonus || {}; return p;
   };
   /* Save cũ (chưa có str/agi/int): tính Str/Agi/Int theo cảnh giới và GIỮ phần chênh so với số cũ dưới dạng cộng phẳng (không mất tiến trình; không âm). */
   S.migrate = function (ST) {
-    var p = ST.p; if (!p || (p.str != null && p.agi != null && p.int != null)) { if (p) { p.bonus = p.bonus || {}; } return ST; }
-    var old = { hp: num(p.max), pAtk: num(p.atk), speed: num(p.spd), mp: num(p.enMax), shield: num(p.shMax) };
-    S.initAttr(p); p.bonus = {};
-    var s = S.compute({ str: p.str, agi: p.agi, int: p.int }, {}), nw = { hp: s.core.hp, pAtk: s.core.pAtk, speed: s.core.speed, mp: s.core.mp, shield: s.comb.shieldCap };
-    Object.keys(old).forEach(function (k) { var d = Math.round(old[k] - nw[k]); if (old[k] && d > 0) p.bonus[k] = d; });
+    var p = ST.p, C = S.CFG; if (!p) return ST;
+    var hasAttr = p.str != null && p.agi != null && p.int != null;
+    if (hasAttr && num(p.attrV) >= C.attrVersion) { p.bonus = p.bonus || {}; return ST; }
+    var oldAttr, old;
+    if (hasAttr) { /* save hệ 40/40/20 (+4/+2/+2): đổi sang gốc 10/10/10 + điểm chưa cộng */
+      oldAttr = { str: num(p.str), agi: num(p.agi), int: num(p.int) };
+      var os = S.compute(oldAttr, S.flatOf({ p: p }, false));
+      old = { hp: os.core.hp, pAtk: os.core.pAtk, speed: os.core.speed, mp: os.core.mp, shield: os.comb.shieldCap };
+    } else old = { hp: num(p.max), pAtk: num(p.atk), speed: num(p.spd), mp: num(p.enMax), shield: num(p.shMax) };
+    p.bonus = hasAttr ? (p.bonus || {}) : {};
+    S.initAttr(p);
+    if (C.compensateOldSave) {
+      var s = S.compute({ str: p.str, agi: p.agi, int: p.int }, S.flatOf({ p: p }, false)), nw = { hp: s.core.hp, pAtk: s.core.pAtk, speed: s.core.speed, mp: s.core.mp, shield: s.comb.shieldCap };
+      Object.keys(old).forEach(function (k) { var d = Math.round(old[k] - nw[k]); if (old[k] && d > 0) p.bonus[k] = (p.bonus[k] || 0) + d; });
+    }
     return S.sync(ST);
   };
 
   /* ===== Quái: dựng "đơn vị" cùng cấu trúc phẳng để dùng chung attack() =====
      m = {atk, …, st:{pDef,mDef,eva,acc,physCritRate,physCritDmg,critRes,physPen,armorPenRate,physDmgRed,magDmgRed,mAtk,statusRes,debuffRes,…}} — thiếu khóa = trung tính (0) */
-  S.unitFromMonster = function (m, atk) {
-    var st = (m && m.st) || {}, u = {}, ph = num(atk != null ? atk : m && m.atk);
-    S.CORE_KEYS.concat(S.COMB_KEYS).forEach(function (k) { u[k] = num(st[k]); });
+  S.unitFromMonster = function (m, atk, rank) {
+    var st = (m && m.st) || {}, ph = num(atk != null ? atk : m && m.atk);
+    /* nền: chỉ số suy ra từ Str/Agi/Int của quái (gốc 10/10/10 + 10 điểm mỗi cảnh giới); hp/atk/spd thật vẫn lấy từ dữ liệu quái */
+    var base = S.compute(S.unitAttr(m, rank), {}).all, u = {};
+    S.CORE_KEYS.concat(S.COMB_KEYS).forEach(function (k) { u[k] = st[k] != null ? num(st[k]) : num(base[k]); });
+    var d = S.monDefaults(m, ph);
+    u.pDef = st.pDef != null ? num(st.pDef) : (m && m.pdef !== '' && m.pdef != null ? Math.max(0, num(m.pdef)) : d.pDef);
+    u.acc = st.acc != null ? num(st.acc) : (m && m.acc !== '' && m.acc != null ? Math.max(0, num(m.acc)) : d.acc);
     u.pAtk = st.pAtk != null ? num(st.pAtk) : ph; u.mAtk = st.mAtk != null ? num(st.mAtk) : ph;
-    u.acc = num(st.acc); u.meleeAcc = st.meleeAcc != null ? num(st.meleeAcc) : S.CFG.enemyAcc; u.projAcc = st.projAcc != null ? num(st.projAcc) : S.CFG.enemyAcc; u.magAcc = st.magAcc != null ? num(st.magAcc) : S.CFG.enemyAcc;
-    u.physCritDmg = st.physCritDmg != null ? num(st.physCritDmg) : 100; u.magCritDmg = st.magCritDmg != null ? num(st.magCritDmg) : 100;
-    u.comboDmg = st.comboDmg != null ? num(st.comboDmg) : 5;
+    u.meleeAcc = st.meleeAcc != null ? num(st.meleeAcc) : S.CFG.enemyAcc; u.projAcc = st.projAcc != null ? num(st.projAcc) : S.CFG.enemyAcc; u.magAcc = st.magAcc != null ? num(st.magAcc) : S.CFG.enemyAcc;
     return u;
   };
 
@@ -212,7 +251,7 @@
     var comboMul = 1 + Math.max(0, num(o.comboIdx)) * num(a.comboDmg) / 100;
     var rate = clamp(magic ? num(a.magCritRate) : num(a.physCritRate), 0, 100);
     var crit = o.crit != null ? !!o.crit : rng() * 100 < rate; res.crit = crit;
-    var cd = magic ? num(a.magCritDmg) : num(a.physCritDmg), cr = clamp(num(d.critRes), 0, 100) / 100, critMul = 1;
+    var cd = Math.min(C.critDmgMax, magic ? num(a.magCritDmg) : num(a.physCritDmg)), cr = clamp(num(d.critRes), 0, 100) / 100, critMul = 1;
     if (crit) critMul = C.critMode === 'total' ? 1 + (cd / 100 - 1) * (1 - cr) : 1 + (cd / 100) * (1 - cr);
     var red = clamp(magic ? num(d.magDmgRed) : num(d.physDmgRed), 0, 100) / 100;
     var elem = o.elem != null ? num(o.elem) : S.hooks.element(o.attEl, o.defEl);

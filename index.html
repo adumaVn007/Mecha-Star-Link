@@ -115,10 +115,10 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
 <script src="vg-github.js?v=202611302"></script>
-<script src="vg-stats.js?v=20261203"></script>
-<script src="vg-core.js?v=202611300"></script>
+<script src="vg-stats.js?v=20261203b"></script>
+<script src="vg-core.js?v=20261203b"></script>
 <script src="vg-solomon.js?v=202611291"></script>
-<script src="vg-skill.js?v=202611282"></script>
+<script src="vg-skill.js?v=20261203b"></script>
 <script src="vg-char-presets.js?v=202611281"></script>
 <script src="vg-char.js?v=202611284"></script>
 <script src="vg-bag.js?v=202612011"></script>
@@ -712,6 +712,8 @@ function charStatsHtml(){
 function statSheet(){
  const p=ST.p,S=VG.stats.fromState(ST),b=VG.stats.attrOf({p}),sg=k=>{const x=S.attr[k]-b[k];return Math.round(S.attr[k])+(x?' (+'+Math.round(x)+' trang bị)':'')};
  let h=row('HP hiện tại',Math.round(p.hp)+' / '+GM.fmt(S.core.hp))+row('MP hiện tại',Math.round(p.en)+' / '+GM.fmt(S.core.mp))+row('Lá chắn tối đa',p.gear?GM.fmt(S.comb.shieldCap):'Không mang');
+ const pts=Math.floor(+p.pts||0);
+ if(pts>0)h+='<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+pts+'</b> (mỗi lần đột phá +'+VG.stats.CFG.pointsPerRank+'). Chạm để cộng vào chỉ số gốc:</div><div class="g2">'+VG.stats.BASE_KEYS.map(k=>'<button class="btn" data-a="stat:'+k+':1">+1 '+esc(VG.stats.LABEL[k])+'</button><button class="btn" data-a="stat:'+k+':'+Math.min(5,pts)+'"'+(pts<2?' disabled':'')+'>+'+Math.min(5,pts)+' '+k.toUpperCase()+'</button>').join('')+'</div>';
  VG.stats.sheet(S).forEach(g=>{h+='<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">'+g.title+'</h2>'+g.rows.map(r=>row(esc(r.label),g.title==='Chỉ số gốc'?sg(r.k):r.text)).join('')});
  return h+'<div class="note">Mecha = nhân vật + trang bị. Overheat Capital: nhiệt vượt mức này trong chiến đấu thì Mecha phát nổ; chạm Threshold thì quá tải (giảm chỉ số). Drone Control/Hangar, Backpack Capacity, Sensor Radar đã tính nhưng chưa nối vào gameplay.</div>'}
 function charPassivesHtml(){
@@ -862,6 +864,7 @@ $('#ov').addEventListener('click',e=>{
  if(e.target.id==='ov'||e.target.id==='oX'){closeModal();return}
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
  if(a.indexOf('cfg:')===0){if(a==='cfg:fs'){toggleFS();setTimeout(()=>openCfg(),400);return}cfgAct(a);return}
+  if(a.indexOf('stat:')===0){const q=a.split(':');if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}

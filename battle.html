@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/battle.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-skin.css?v=10">
+<style>/* ATB chỉ ẩn khỏi giao diện; logic lượt (G.atb, tick) vẫn chạy bình thường */.row.atb{display:none!important}</style>
 </head>
 <body>
 
@@ -100,10 +101,10 @@
 <div id="rotate"><div><b>↻</b><br>Xoay ngang màn hình để chơi</div></div>
 
 <script src="vg-github.js?v=202611254"></script>
-<script src="vg-stats.js?v=20261203"></script>
-<script src="vg-core.js?v=202611300"></script>
+<script src="vg-stats.js?v=20261203b"></script>
+<script src="vg-core.js?v=20261203b"></script>
 <script src="vg-solomon.js?v=202611291"></script>
-<script src="vg-skill.js?v=202611282"></script>
+<script src="vg-skill.js?v=20261203b"></script>
 <script src="vg-bag.js?v=202612011"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
@@ -229,7 +230,7 @@ function newGame(){
 /* Tính lại toàn bộ chỉ số trận từ Str/Agi/Int. Buff (atk/spd) và trạng thái Quá tải đi qua tham số mods/overload = ĐIỂM NỐI Buff/Debuff (VG.stats.hooks.mods). */
 function refreshStats(){
  G.ST.p.gear=G.gear;
- const m={pAtkPct:bp("atk"),mAtkPct:bp("atk"),speedPct:bp("spd")};
+ const m={pAtkPct:bp("atk"),mAtkPct:bp("atk"),speedPct:bp("spd"),ohThrPct:bp("ohThr")+(G.passThr||0)};   /* Threshold chỉnh được: trang bị (ohThr/ohThrPct) + skill chủ động (buff ohThr) + bị động */
  G.S=VG.stats.fromState(G.ST,{overload:G.overload,mods:m});
  const c=G.S.core;G.max=c.hp;G.enMax=c.mp;G.atk=c.pAtk;G.spd=c.speed;G.shMax=G.S.comb.shieldCap;
  if(G.hp>G.max)G.hp=G.max;if(G.en>G.enMax)G.en=G.enMax;if(G.sh>G.shMax)G.sh=G.shMax}
@@ -241,7 +242,7 @@ function spawn(){
  const d=EV.def,m=EV.mon,own=m.rank!=null,lv=own?Math.min(MAXR,Math.max(0,m.rank)):Math.min(MAXR,Math.max(0,G.lv+(d.lvDelta||0))),i=own?0:lv-12,f=k=>Math.max(.5,1+k*i),hm=own?1:(d.hpMul||1),am=own?1:(d.atkMul||1);
  const hp=Math.round(m.hp*f(.15)*hm*(.95+Math.random()*.15)),sh=Math.round((m.sh||0)*f(.1));
  G.e={name:m.name,shape:SHP(m),tierName:"Sự kiện "+EV.tier.name,lv,hp,max:hp,sh,shMax:sh,atk:Math.round(m.atk*f(.13)*am),en:40,enMax:60,spd:Math.round(m.spd+ri(-30,30)),atb:0,dead:false};
- G.e.u=VG.stats.unitFromMonster(m,G.e.atk);   /* đơn vị quái cho công thức: thiếu m.st.* = trung tính */
+ G.e.u=VG.stats.unitFromMonster(m,G.e.atk,lv);   /* đơn vị quái cho công thức: thiếu m.st.* = trung tính */
  G.round=0;say(`${G.e.name} (${rankName(lv)}) xuất hiện.`);}
 function say(t){G.log.push(t);if(G.log.length>60)G.log.shift();UI.log(t)}
 
@@ -282,6 +283,7 @@ function buildSkills(){
  SK.forEach(s=>{s.d=VG.skill.effText(s)});
  PAS=own.filter(s=>!VG.skill.act(s));
  G.passRed=PAS.reduce((a,s)=>a+(s.type===3&&s.stat==="dmgRed"?s.pct:0),0);
+ G.passThr=PAS.reduce((a,s)=>a+(s.type===3&&s.stat==="ohThr"?s.pct:0),0);refreshStats();
  G.drone=comp("drone");G.pet=comp("pet")}
 function comp(slot){if(!SV.eq||!SV.eq.backpack)return null;const id=SV.eq[slot],q=id&&LIB&&(LIB.equips||[]).find(x=>x.id===id);if(!q)return null;const hp=Math.max(1,+q.hp||60);
  return{t:String(q.dtype||"").toLowerCase()||(slot==="pet"?"pet":"sentry"),slot,eq:q.id,name:q.name,hp,max:hp,atb:slot==="pet"?300:0,spd:slot==="pet"?520:0,dmg:+q.dmg||0,acc:+q.acc||100,sk:VG.skill.collect(SV,LIB).filter(s=>s.slot===slot)}}
@@ -327,7 +329,7 @@ function win(){const e=G.e,d=EV.def,g=EV.mon.xp||d.xp||40;G.xp+=g;say(`${e.name}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
  Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),en:Math.round(G.en),gear:G.gear});
- VG.stats.BASE_KEYS.forEach(k=>{p[k]=G.ST.p[k]});VG.stats.sync(SV);   /* ghi Str/Agi/Int mới + làm mới bản sao chỉ số cũ */
+ VG.stats.BASE_KEYS.forEach(k=>{p[k]=G.ST.p[k]});p.pts=G.ST.p.pts||0;p.attrV=G.ST.p.attrV;VG.stats.sync(SV);   /* ghi Str/Agi/Int mới + làm mới bản sao chỉ số cũ */
  SV.items=Object.assign({},G.items);commitCons();VG.pill.afterBattle(SV);
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
@@ -335,7 +337,7 @@ function finish(type,xp,st){
  SV.result={type,uid:EV.uid,mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};SV.pending=null;GM.save(SV)}
 function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
-function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! Str/Agi/Int tăng.`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
+function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! +${VG.stats.CFG.pointsPerRank} điểm để cộng vào Str/Agi/Int (mở bảng Nhân vật).`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
 function lose(){G.over=true;finish("lose");box("Mecha bị hạ gục","Bạn giữ nguyên cấp và kinh nghiệm. Hồi sinh tại điểm xuất phát.","Hồi sinh &amp; về bản đồ")}
 function pace(){G.lock=true;setTimeout(()=>{G.lock=false},420/G.spdX)}
 function startTurn(){G.turn=true;G.round++;G.combo=0;const cb=G.S.comb;G.en=Math.min(G.enMax,G.en+cb.mpRegen);G.hp=Math.min(G.max,G.hp+cb.hpRegen);setHeat(G.heat-VG.stats.coolAmount(G.S.mecha,false));PAS.filter(s=>s.type===6).forEach(s=>supEff(s,s.name));renderAll();if(G.auto)setTimeout(autoAct,600/G.spdX)}
