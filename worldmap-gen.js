@@ -40,6 +40,10 @@
     { k: 'tree',    name: 'Cây' },
     { k: 'pine',    name: 'Tùng' },
     { k: 'peak',    name: 'Đỉnh núi' },
+    { k: 'mount',      name: 'Núi lớn' },
+    { k: 'mount_snow', name: 'Núi lớn (tuyết)' },
+    { k: 'mount_warm', name: 'Núi lớn (đá đỏ)' },
+    { k: 'mount_fire', name: 'Núi lửa' },
     { k: 'boulder', name: 'Tảng đá' },
     { k: 'crystal', name: 'Linh thạch' },
     { k: 'pagoda',  name: 'Bảo tháp' },
@@ -48,7 +52,10 @@
     { k: 'chest',   name: 'Rương' },
     { k: 'banner',  name: 'Cờ hiệu' },
     { k: 'lotus',   name: 'Sen' },
-    { k: 'spring',  name: 'Linh tuyền' }
+    { k: 'spring',  name: 'Linh tuyền' },
+    { k: 'gate_x',  name: 'Cổng thành ↘' },
+    { k: 'gate_y',  name: 'Cổng thành ↙' },
+    { k: 'tower',   name: 'Tháp canh' }
   ];
   WM.tIndex = {}; WM.TERRAIN.forEach(function (t, i) { WM.tIndex[t.k] = i; });
   WM.isBlocked = function (code) { return !!(WM.TERRAIN[code] && WM.TERRAIN[code].block); };

@@ -15,7 +15,7 @@
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--txt);font:13px/1.35 "VGVi",Georgia,"Noto Serif","Times New Roman",serif;user-select:none;-webkit-user-select:none}
-#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(ellipse at 50% 20%,#304b53,#0a1117 75%)}
+#gl,#map{position:fixed;inset:0;width:100%;height:100%;display:block}#gl{z-index:0;background:radial-gradient(ellipse at 50% 20%,#304b53,#0a1117 75%)}#map{z-index:1;touch-action:none;background:transparent}
 .card{position:relative;background:linear-gradient(145deg,var(--p1),var(--p2));border:1px solid var(--bronze);border-radius:9px;box-shadow:0 2px 10px #000a,inset 0 0 0 1px #e4c27b22}
 .card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--gold);opacity:.7;pointer-events:none}
 .card::before{left:3px;top:3px;border-right:0;border-bottom:0;border-top-left-radius:4px}
@@ -95,7 +95,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <link rel="stylesheet" href="css/hud.css?v=6">
 </head>
 <body>
-<canvas id="map"></canvas>
+<canvas id="gl"></canvas><canvas id="map"></canvas>
 <header id="hdr" class="hud">
   <div class="hl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span><button class="pill" id="rQuit" data-a="realmquit" style="display:none;pointer-events:auto;color:#ff9a8f;font:inherit;font-size:12px;cursor:pointer">🚪 Bỏ cuộc</button></div>
   <div class="cur" id="cur"></div>
@@ -136,6 +136,10 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-pill.js?v=202612011"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
+<script src="js/wm/wm-textures.js?v=20261204"></script>
+<script src="js/wm/wm-ground.js?v=20261204"></script>
+<script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
+<script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=202611301"></script>
 <script src="vg-market.js?v=202611302"></script>
 <script src="vg-market-ui.js?v=202611302"></script>
@@ -163,7 +167,7 @@ let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null;
 const isTown=p=>p&&(p.kind==='city'||p.kind==='capital'||p.kind==='fortress'||p.kind==='village');
 const cv=$('#map'),g=cv.getContext('2d');
 const CFGK='vg_cfg_v1',MSK='vg_manual_save';
-const CFG=(()=>{const d={gfx:'high',orient:'landscape',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);if(d.orient==='portrait')d.orient='landscape';d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
+const CFG=(()=>{const d={gfx:'high',birds:1,orient:'landscape',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);if(d.orient==='portrait')d.orient='landscape';d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
 const GFX={low:{cap:1,fr:50,n:'Thấp'},mid:{cap:1.5,fr:33,n:'Vừa'},high:{cap:2.5,fr:30,n:'Cao'}};
 const gfx=()=>GFX[CFG.gfx]||GFX.high;
 function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
@@ -328,51 +332,73 @@ function block(px,py,hgt,col){const w=TW/2*zoom,h=TH/2*zoom,L=hgt*zoom;
  g.fillStyle=shade(col,.78);g.beginPath();g.moveTo(px+w,py+h-L);g.lineTo(px,py+2*h-L);g.lineTo(px,py+2*h);g.lineTo(px+w,py+h);g.closePath();g.fill();
  dia(px,py,L);g.fillStyle=col;g.fill();g.strokeStyle='#d6c18a66';g.lineWidth=1;g.stroke()}
 const imgs={};
-function getImg(src){let i=imgs[src];if(i)return i.ok?i.el:null;const el=new Image();imgs[src]=i={el,ok:false};el.onload=()=>{i.ok=true};el.src=src;return null}
-function drawAsset(key,x,y,z,ov){const a=ov?{src:ov,s:1,dy:0}:(wmap&&wmap.assets[key]);if(!a||!a.src)return false;const im=getImg(a.src);if(!im)return true;const w=TW*(a.s||1)*z,h=w*im.naturalHeight/im.naturalWidth;g.drawImage(im,x-w/2,y-h+TH/2*z*.5+(a.dy||0)*z,w,h);return true}
+function getImg(src){let i=imgs[src];if(i)return i.ok?i.el:null;const el=new Image();imgs[src]=i={el,ok:false};el.onload=()=>{i.ok=true};el.onerror=()=>{i.bad=true};el.src=src;return null}
+function drawAsset(key,x,y,z,ov,cx0,cy0){const a=ov?{src:ov,s:1,dy:0}:((wmap&&wmap.assets[key])||(window.WMR&&((WMR.kitVar&&WMR.kitVar(key,cx0,cy0))||(WMR.kitAsset&&WMR.kitAsset(key)))));if(!a||!a.src)return false;const im=getImg(a.src);if(!im)return !(imgs[a.src]&&imgs[a.src].bad);const w=TW*(a.s||1)*z,h=w*im.naturalHeight/im.naturalWidth;const by=y-h+TH/2*z*.5+(a.dy||0)*z;g.drawImage(im,x-w/2,by,w,h);if(cx0!=null&&key.indexOf('d_mount')===0&&window.WMR&&WMR.FX&&WMR.FX.add)WMR.FX.add(cx0,cy0,x-w/2,by,w,h);return true}
+/* ===== Nền bản đồ bằng engine dùng chung với Worldmap Studio (js/wm/*): splat-map + texture array + chuyển tiếp mềm giữa địa hình =====
+   Game chỉ vẽ: nền (WebGL) -> vách rìa map -> công trình/icon/NPC/người chơi (Canvas2D). Nếu WebGL lỗi, Ground tự rơi về Canvas2D. */
+let GR=null;
+const GQ={low:0,mid:1,high:2};
+function groundWorld(wm){
+ if(wm._gw)return wm._gw;
+ const W=wm.zone?wm.zone.w:Math.round(Math.sqrt(wm.ter.length)),H=wm.ter.length/W,tiles=new Uint8Array(W*H),T=window.WM&&WM.tIndex||{};
+ for(let i=0;i<tiles.length;i++){const k=T[wm.ter[i]];tiles[i]=k===undefined?0:k}
+ const countries=[];for(let id=1;id<wm.cols.length;id++)if(wm.cols[id])countries.push({id,name:wm.names[id]||'',color:wm.cols[id]});
+ return wm._gw={w:W,h:H,tiles,owner:wm.owner,countries,dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
+function applyGround(){
+ const gl=$('#gl');
+ if(!wmap||!window.WMR||!WMR.Ground){gl.style.display='none';return}
+ gl.style.display='block';const w=groundWorld(wmap);
+ try{if(!GR){GR=new WMR.Ground(gl,{world:w,assets:wmap.assets,quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx]});GR.set({grid:false,tint:false,borders:true,anim:true,cliffs:true})}
+  else{GR.setWorld(w);GR.setAssets(wmap.assets)}
+  GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
+ catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
  const r2=new Set(route.map(t=>t.x+','+t.y));
+ const useGR=WM&&!!GR;
+ if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx]});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
  let x0=0,x1=zone.w-1,y0=0,y1=zone.h-1;
  if(WM){const cs=[[0,0],[cw,0],[0,ch],[cw,ch]].map(p=>{const a=((p[0]-cw/2)/z+cam.x)/(TW/2),b=((p[1]-ch/2)/z+cam.y-TH/2)/(TH/2);return[(a+b)/2,(b-a)/2]});
-  x0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[0]))-3));x1=Math.min(zone.w-1,Math.ceil(Math.max(...cs.map(c=>c[0]))+3));
-  y0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[1]))-3));y1=Math.min(zone.h-1,Math.ceil(Math.max(...cs.map(c=>c[1]))+3))}
+  x0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[0]))-3));x1=Math.min(zone.w-1,Math.ceil(Math.max(...cs.map(c=>c[0]))+3+9));
+  y0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[1]))-3));y1=Math.min(zone.h-1,Math.ceil(Math.max(...cs.map(c=>c[1]))+3+9))}
  const seg={};
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
   const px=toSX(wx(x,y)),py=toSY(wy(x,y));
-  if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;
+  const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&!!window.WMR&&WMR.isBigDeco(dc0),padX=big?130*z:0,padB=big?260*z:0;
+  if(px<-mx-padX||px>cw+mx+padX||py<-my||py>ch+TH*z+10+padB)continue;
   const t=tiles[x][y];
-  let tex=false;
-  if(WM&&wmap.assets['t_'+t]){const im=getImg(wmap.assets['t_'+t].src);if(im){g.save();dia(px,py,0);g.clip();g.drawImage(im,px-TW/2*z,py,TW*z,TH*z);g.restore();tex=true}}
+  let tex=useGR;
+  if(!useGR&&WM&&wmap.assets['t_'+t]){const im=getImg(wmap.assets['t_'+t].src);if(im){g.save();dia(px,py,0);g.clip();g.drawImage(im,px-TW/2*z,py,TW*z,TH*z);g.restore();tex=true}}
   if(!tex){dia(px,py,0);g.fillStyle=COL[t];g.fill()}
-  if((x+y)%2){dia(px,py,0);g.fillStyle='#ffffff0d';g.fill()}
-  if(WM){const own=wmap.owner[y*zone.w+x];
+  if(!useGR&&(x+y)%2){dia(px,py,0);g.fillStyle='#ffffff0d';g.fill()}
+  if(WM&&!useGR){const own=wmap.owner[y*zone.w+x];
    if(own){dia(px,py,0);g.fillStyle=wmap.cols[own]+'26';g.fill();
     const w=TW/2*z,h=TH/2*z,L=(seg[own]=seg[own]||[]);
     if(y===0||wmap.owner[(y-1)*zone.w+x]!==own)L.push([px,py,px+w,py+h]);
     if(x===zone.w-1||wmap.owner[y*zone.w+x+1]!==own)L.push([px+w,py+h,px,py+2*h]);
     if(y===zone.h-1||wmap.owner[(y+1)*zone.w+x]!==own)L.push([px,py+2*h,px-w,py+h]);
     if(x===0||wmap.owner[y*zone.w+x-1]!==own)L.push([px-w,py+h,px,py])}}
-  dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke();
+  if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
   if(WM?(t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
- for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
+ if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  objs.push({k:pv.x+pv.y+.5,me:true});
  objs.sort((a,b)=>a.k-b.k);
+ if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
   if(o.me){drawMe(now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
-  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&!WM)block(px,py,13,COL.rock);
-  else if(t==='wall')block(px,py,10,COL.wall);
+  else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,COL.wall)}
   else if(t==='ruin'){g.fillStyle='#c6aa72';g.fillRect(cx-5*z,cy-11*z,10*z,13*z);g.fillStyle='#8a7248';g.fillRect(cx-5*z,cy-11*z,10*z,3*z)}
   else if(t==='herb'){g.fillStyle='#f0d48c';g.beginPath();g.arc(cx,cy,3.2*z,0,7);g.fill()}
   else if(t==='city'||t==='portal'){
@@ -388,6 +414,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
    if(im){const w=Math.max(rad*2.2,12*z),h=w*im.naturalHeight/im.naturalWidth;g.drawImage(im,cx-w/2,cy-h+bob*.5,w,h)}
    else{g.fillStyle=col;g.beginPath();g.arc(cx,by,rad,0,7);g.fill();g.fillStyle='#10181e';g.font='bold '+(Math.max(10,rad*1.3))+'px Georgia';g.textAlign='center';g.textBaseline='middle';const GL={wolf:'🐺',turtle:'🐢',tiger:'🐯'}[m&&m.shape];g.fillText(boss?'☠':(GL||'!'),cx,by+.5*z)}
    if(m&&z>=.55){const fs=Math.max(10,11*Math.min(z,1.2)),ty=by-rad-5*z;g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(m.name,cx,ty);g.fillStyle=boss?'#ff9a8f':'#f2e2b0';g.fillText(m.name,cx,ty)}}}
+ if(window.WMR&&WMR.FX&&WMR.FX.on){WMR.FX.drawClouds(g,z,now);WMR.FX.drawBirds(g,cw,ch,z,now)}
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130)continue;
@@ -409,7 +436,7 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
-  wmap={ter,owner,cols,names,dec,assets:(a&&a.assets)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}}})}
+  wmap={ter,owner,cols,names,dec,assets:(a&&a.assets)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawNpc(o,now){
  const n=o.npc,z=zoom,cx=o.px,cy=o.py+TH/2*z,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
@@ -661,8 +688,9 @@ function useRealm(R){
  wmap={ter,owner:new Uint8Array(W*H),cols:['#000'],names:['Bí cảnh'],dec,assets:(MAINCTX.wmap&&MAINCTX.wmap.assets)||{},zone:null};
  zone={id:MAINCTX.zone.id+'#realm',name:R.name,w:W,h:H,spawn:{x:W>>1,y:H>>1},places:[],eventCount:0};
  pmap={};VG.quest.res={};VG.quest.off=true;
- tiles=[];for(let x=0;x<W;x++){tiles[x]=[];for(let y=0;y<H;y++)tiles[x][y]=typ(x,y)}}
-function leaveRealmCtx(){if(!MAINCTX)return;zone=MAINCTX.zone;wmap=MAINCTX.wmap;tiles=MAINCTX.tiles;pmap=MAINCTX.pmap;VG.quest.res=MAINCTX.res;VG.quest.off=false;MAINCTX=null}
+ tiles=[];for(let x=0;x<W;x++){tiles[x]=[];for(let y=0;y<H;y++)tiles[x][y]=typ(x,y)}
+ applyGround()}
+function leaveRealmCtx(){if(!MAINCTX)return;zone=MAINCTX.zone;wmap=MAINCTX.wmap;tiles=MAINCTX.tiles;pmap=MAINCTX.pmap;VG.quest.res=MAINCTX.res;VG.quest.off=false;MAINCTX=null;applyGround()}
 function farFromMons(x,y,gap){for(const e of ST.events){const m=monOf(e);if(Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=(m?GM.monRange(m)+GM.monFoot(m):1)+gap)return false}return true}
 function genRealmEvents(R){
  const out=[],want=realmCount(R.danger),tp=realmTiers(R.danger).filter(t=>world.events.some(e=>e.tier===t));
@@ -973,6 +1001,7 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
  else{
   h=tabs+`<div class="cs">ĐỒ HỌA</div>
   <div class="cr"><span>Chất lượng</span>${seg('gfx',[['low','Thấp'],['mid','Vừa'],['high','Cao']],CFG.gfx)}</div>
+  <div class="cr"><span>Đàn chim</span>${seg('birds',[[0,'Tắt'],[1,'Ít'],[2,'Nhiều']],CFG.birds)}</div>
   <p style="font-size:11px">Thấp = tiết kiệm pin, mượt trên máy yếu. Cao = nét nhất.</p>
   <div class="cr"><span>Cỡ chữ (bảng)</span>${seg('fs',[[1,'Vừa'],[1.15,'Lớn'],[1.3,'Rất lớn']],CFG.fs)}</div>
   <div class="cr"><span>Cỡ icon (thanh chức năng)</span>${seg('ic',[[1,'Vừa'],[1.2,'Lớn'],[1.4,'Rất lớn']],CFG.ic)}</div>
@@ -985,6 +1014,7 @@ function beep(){try{const v=CFG.vol.master*CFG.vol.sfx/10000;if(v<=0)return;ac=a
 function cfgAct(a){const p=a.split(':'),k=p[1],v=p[2];
  if(k==='tab')return openCfg(v);
  if(k==='gfx'){CFG.gfx=v;saveCfg();resize();return openCfg()}
+ if(k==='birds'){CFG.birds=+v;saveCfg();return openCfg()}
  if(k==='fs'){CFG.fs=+v;saveCfg();applyCfg();return openCfg()}
  if(k==='ic'){CFG.ic=+v;saveCfg();applyCfg();return openCfg()}
  if(k==='orient'){CFG.orient=v;saveCfg();lockOrient(true);return openCfg()}
