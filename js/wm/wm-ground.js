@@ -111,10 +111,10 @@
     return true;
   };
   P._prog = function () {
-    var q = this.quality | 0, key = q + (this.anim ? 'a' : ''), gl = this.gl;
+    var q = this.quality | 0, key = q + (this.anim ? 'a' : '') + (this.crisp ? 'c' : ''), gl = this.gl;
     if (this._progs[key]) return this._progs[key];
     var defs = '';
-    if (q >= 1) defs += '#define MACRO\n'; if (q >= 2) defs += '#define ANTI\n'; if (this.anim) defs += '#define WATERANIM\n';
+    if (q >= 1 && !this.crisp) defs += '#define MACRO\n'; if (q >= 2 && !this.crisp) defs += '#define ANTI\n'; if (this.anim) defs += '#define WATERANIM\n';
     var fs = FS.replace('#version 300 es', '#version 300 es\n' + defs);
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('GLSL: ' + gl.getShaderInfoLog(o)); return o; }
     var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
@@ -238,7 +238,7 @@
     gl.useProgram(pr.p);
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height); gl.uniform2f(u.uView, view.cw, view.ch); gl.uniform2f(u.uCam, view.camx, view.camy);
     gl.uniform1f(u.uDpr, view.dpr); gl.uniform1f(u.uZoom, view.zoom); gl.uniform1f(u.uTime, view.time || 0); gl.uniform1f(u.uAnim, this.anim ? 1 : 0);
-    gl.uniform1f(u.uTexCells, WMR.TEX_CELLS); gl.uniform1f(u.uSoft, this.soft); gl.uniform1f(u.uNoise, this.quality >= 1 ? this.noise : 0); gl.uniform1f(u.uHeight, this.quality >= 1 ? this.height : 0);
+    gl.uniform1f(u.uTexCells, WMR.TEX_CELLS); gl.uniform1f(u.uSoft, this.crisp ? .09 : this.soft); gl.uniform1f(u.uNoise, this.quality >= 1 ? (this.crisp ? .1 : this.noise) : 0); gl.uniform1f(u.uHeight, this.quality >= 1 ? this.height : 0);
     gl.uniform2i(u.uMap, this.world.w, this.world.h); gl.uniform1i(u.uWater, this.L.water.i); gl.uniform1i(u.uWaterT, g.WM.tIndex.water); gl.uniform1i(u.uMode, this.mode | 0); gl.uniform1i(u.uFlags, fl);
     gl.uniform1iv(u['uLut[0]'], this.lut); gl.uniform1fv(u['uBias[0]'], this.bias); gl.uniform3fv(u['uFlat[0]'], this.flat); gl.uniform3fv(u['uOwn[0]'], this.ownCols);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.ctrlTex); gl.uniform1i(u.uCtrl, 0);
