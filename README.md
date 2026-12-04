@@ -4,7 +4,7 @@ Repo: https://github.com/adumaVn007/Mecha-Star-Link
 Trang chính (GitHub Pages): https://adumavn007.github.io/Mecha-Star-Link/
 
 ## ▶ Vào game
-- https://adumavn007.github.io/Mecha-Star-Link/index.html — game
+- https://mecha-star-link.pages.dev/ — game
 - https://adumavn007.github.io/Mecha-Star-Link/play.html — đường dẫn ngắn, tự chuyển vào game
 - https://adumavn007.github.io/Mecha-Star-Link/battle.html — màn chiến đấu (game tự mở, không vào trực tiếp)
 - https://adumavn007.github.io/Mecha-Star-Link/bag-test.html — test Túi đồ & Trang bị (không đụng save thật)
