@@ -115,7 +115,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
 <script src="vg-github.js?v=202611302"></script>
-<script src="vg-stats.js?v=202612031b"></script>
+<script src="vg-stats.js?v=202612032"></script>
 <script src="vg-core.js?v=20261203b"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261203b"></script>
@@ -724,7 +724,7 @@ function statSheet(){
 /* Chi tiết 1 chỉ số gốc (chạm 1 lần): gốc / điểm cảnh giới / trang bị / tổng + hiệu ứng mỗi +1 điểm */
 function statInfo(key){
  const VS=VG.stats;VS.reconcile(ST);const d=VS.attrDetail(ST,key),lb=VS.LABEL[key]||key,n=k=>Math.min(k,d.pts);
- let h=row('Chỉ số gốc ban đầu',d.base)+row('Điểm từ lên cấp bậc (đã cộng)','<b style="color:var(--gold)">+'+d.rank+'</b>')+row('Điểm từ trang bị','<b style="color:#77c5a6">+'+Math.round(d.equip)+'</b>')+row('<b>Tổng hiện tại</b>','<b>'+Math.round(d.total)+'</b>')+
+ let h=row('Chỉ số gốc ban đầu',d.base)+row('Điểm từ lên cấp bậc (đã cộng)','<b style="color:var(--gold)">+'+d.rank+'</b>')+(d.auto?row('Cộng tự động theo cấp bậc (bảng database)','<b style="color:var(--gold)">+'+Math.round(d.auto)+'</b>'):'')+row('Điểm từ trang bị','<b style="color:#77c5a6">+'+Math.round(d.equip)+'</b>')+row('<b>Tổng hiện tại</b>','<b>'+Math.round(d.total)+'</b>')+
   '<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+d.pts+'</b></div>'+
   '<div class="g2" style="margin-top:8px">'+[1,5,10].map(k=>'<button class="btn pri" data-a="stat:'+key+':'+k+':m"'+(d.pts<k?' disabled':'')+'>＋'+k+'</button>').join('')+'<button class="btn" data-a="stat:'+key+':'+Math.max(1,d.pts)+':m"'+(d.pts<1?' disabled':'')+'>＋Tất cả ('+d.pts+')</button></div>'+
   '<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">Mỗi +1 điểm '+esc(lb)+' tăng</h2>'+(d.eff.map(e=>row(esc(e.label),'<span style="color:#77c5a6">'+esc(e.text)+'</span>')).join('')||'<p>Không có hiệu ứng.</p>')+
@@ -1023,7 +1023,7 @@ VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.plac
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
 VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
-loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
+loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 window.__vg={get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
 })();

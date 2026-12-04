@@ -138,7 +138,8 @@
   S.attrOf = function (ST) {
     var p = (ST && ST.p) || {}, b = (ST && ST.eqB) || {}, C = S.CFG;
     var base = function (k) { return p[k] != null ? num(p[k]) : C.baseAttr[k]; };
-    return { str: base('str') + num(b.str), agi: base('agi') + num(b.agi), int: base('int') + num(b.int) };
+    var ra = p.rankAuto || {}; /* cộng tự động theo cảnh giới từ bảng database/stat-formula.json (nếu có) */
+    return { str: base('str') + num(ra.str) + num(b.str), agi: base('agi') + num(ra.agi) + num(b.agi), int: base('int') + num(ra.int) + num(b.int) };
   };
   S.flatOf = function (ST, withEquip) {
     var p = (ST && ST.p) || {}, f = {}, add = function (o) { if (o) S.FLAT_KEYS.forEach(function (k) { if (o[k]) f[k] = (f[k] || 0) + num(o[k]); }); };
@@ -160,18 +161,33 @@
   /* Ghi bản sao chỉ số CŨ (p.max/atk/spd/enMax/reg/shMax) để các module chưa chuyển (túi đồ, thành, đan dược…) vẫn đọc đúng. Nguồn thật là p.str/agi/int + p.bonus. */
   S.sync = function (ST) {
     var p = ST.p, s = S.fromState(ST, { equip: false }), gear = p.gear !== false;
-    p.str = S.attrOf({ p: p }).str; p.agi = S.attrOf({ p: p }).agi; p.int = S.attrOf({ p: p }).int;
+    S.BASE_KEYS.forEach(function (k) { p[k] = p[k] != null ? num(p[k]) : S.CFG.baseAttr[k]; }); /* p.str/agi/int = điểm gốc + điểm đã cộng (KHÔNG gồm rankAuto/trang bị) */
     p.max = s.core.hp; p.atk = Math.round(s.core.pAtk); p.spd = Math.round(s.core.speed); p.enMax = s.core.mp; p.reg = s.comb.mpRegen;
-    p.shMax = Math.round(1.5 * p.str + 2 * p.int + num(p.bonus && p.bonus.shield)); if (!gear) p.shMax = p.shMax || 0;
+    var ea = S.attrOf({ p: p }); p.shMax = Math.round(1.5 * ea.str + 2 * ea.int + num(p.bonus && p.bonus.shield)); if (!gear) p.shMax = p.shMax || 0;
     return ST;
   };
   /* Đồng bộ điểm: tổng điểm đã nhận = (Str−gốc)+(Agi−gốc)+(Int−gốc)+điểm chưa cộng phải ≥ pointsPerRank × (cảnh giới − rankBase).
      Chỉ BÙ phần thiếu (lên cấp mà chưa gọi rankUp), không bao giờ trừ → chạy nhiều lần vẫn an toàn, không cấp trùng. Trả về số điểm vừa bù. */
   S.reconcile = function (ST) {
     var p = ST && ST.p, C = S.CFG; if (!p || p.str == null || p.agi == null || p.int == null) return 0;
-    var spent = S.spentOf(p), want = C.pointsPerRank * Math.max(0, num(p.lv) - C.rankBase), have = spent.total + Math.max(0, num(p.pts)), d = want - have;
-    if (d > 0) { p.pts = Math.max(0, num(p.pts)) + d; return d; }
-    return 0;
+    var lv = Math.max(0, Math.floor(num(p.lv))), spent = S.spentOf(p), have = spent.total + Math.max(0, num(p.pts));
+    var want = Math.max(C.pointsPerRank * Math.max(0, lv - C.rankBase), S.tableFree(lv)), d = want - have, ch = false;
+    if (d > 0) { p.pts = Math.max(0, num(p.pts)) + d; ch = true; }
+    if (S.table) { var a = S.tableAuto(lv), o = p.rankAuto || {}; if (a.str !== num(o.str) || a.agi !== num(o.agi) || a.int !== num(o.int)) { p.rankAuto = a; ch = true; } }
+    if (ch) S.sync(ST);
+    return d > 0 ? d : 0;
+  };
+  /* ===== Bảng cấp bậc từ database/stat-formula.json (v3): ranks[i] = {str,agi,int,free,...}, i = số thứ tự cảnh giới (trùng p.lv) ===== */
+  S.table = null;
+  S.setTable = function (j) { S.table = j && j.v == 3 && Array.isArray(j.ranks) ? j.ranks : null; return !!S.table; };
+  S.tableFree = function (lv) { if (!S.table) return 0; var t = 0, i; for (i = 0; i <= lv && i < S.table.length; i++) { var f = S.table[i] && S.table[i].free; t += f === undefined || f === null ? 3 : Math.max(0, num(f)); } return t; };
+  S.tableAuto = function (lv) { var o = { str: 0, agi: 0, int: 0 }, i; if (!S.table) return o; for (i = 0; i <= lv && i < S.table.length; i++) { var r = S.table[i] || {}; S.BASE_KEYS.forEach(function (k) { o[k] += num(r[k]); }); } return o; };
+  S.loadTable = function () {
+    var g = typeof window != 'undefined' ? window : globalThis, p = 'database/stat-formula.json';
+    if (typeof fetch != 'function') return Promise.resolve(false);
+    return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return g.VG && g.VG.fetchJSON ? g.VG.fetchJSON(p).catch(function () { return null; }) : null; })
+      .then(function (j) { return S.setTable(j); }).catch(function () { return false; });
   };
   /* Điểm đã cộng tay vào từng chỉ số gốc (so với gốc 10) */
   S.spentOf = function (p) {
@@ -183,7 +199,8 @@
     var a = S.attrOf(ST), b = { str: a.str, agi: a.agi, int: a.int }; b[key] += 1;
     var f = S.flatOf(ST, true), cur = S.compute(a, f).all, nxt = S.compute(b, f).all, eff = [];
     Object.keys(nxt).forEach(function (k) { var d = Math.round((nxt[k] - cur[k]) * 100) / 100; if (d) eff.push({ k: k, label: S.LABEL[k] || k, d: d, text: (d > 0 ? '+' : '') + S.fmt(k, d) }); });
-    return { key: key, base: base, rank: sp, equip: eq, total: base + sp + eq, pts: Math.max(0, Math.floor(num(p.pts))), eff: eff };
+    var au = num(p.rankAuto && p.rankAuto[key]);
+    return { key: key, base: base, rank: sp, auto: au, equip: eq, total: base + sp + au + eq, pts: Math.max(0, Math.floor(num(p.pts))), eff: eff };
   };
   /* Reset toàn bộ điểm đã cộng tay: hoàn lại thành điểm chưa cộng, thu phí CFG.resetCost từ ST.stones. {ok,msg,refund} */
   S.reset = function (ST) {
