@@ -1,0 +1,256 @@
+{
+ "v": 1,
+ "note": "Phi thuyền + truyền tống. Giá tính theo khoảng cách (|dx|+|dy| ô, tính lúc chạy từ tọa độ trong worldmap.json). Đơn vị giá = Linh thạch Thường; trả bằng tiền quốc gia thì nhân tỉ lệ rate trong currency.json. Phi thuyền chỉ nối thành Capital/City (và Vân Giáp Thành); truyền tống chỉ giữa Capital/City CÙNG quốc gia.",
+ "ships": [
+  {
+   "id": "ship_thuong",
+   "name": "Thương thuyền Vân Phàm",
+   "icon": "⛵",
+   "rarity": 1,
+   "capacity": 20,
+   "speed": 30,
+   "pricePerTile": 0.5,
+   "desc": "Thuyền buôn bay thấp, rẻ, chạy các tuyến nội quốc."
+  },
+  {
+   "id": "ship_tuan",
+   "name": "Tuần hạm Lăng Không",
+   "icon": "🚁",
+   "rarity": 2,
+   "capacity": 30,
+   "speed": 45,
+   "pricePerTile": 0.8,
+   "desc": "Tuần hạm vũ trang nhẹ, chạy tuyến liên quốc gia."
+  },
+  {
+   "id": "ship_chien",
+   "name": "Chiến hạm Thiên Phong",
+   "icon": "🛸",
+   "rarity": 3,
+   "capacity": 60,
+   "speed": 70,
+   "pricePerTile": 1.2,
+   "desc": "Hạm đội hạng nặng nối các kinh đô, đường bay nhiều hiểm nguy."
+  }
+ ],
+ "routes": [
+  {
+   "id": "rt_pl_1_pl_12",
+   "from": "pl_1",
+   "to": "pl_12",
+   "ship": "ship_chien",
+   "danger": 4
+  },
+  {
+   "id": "rt_pl_1_pl_2",
+   "from": "pl_1",
+   "to": "pl_2",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_1_pl_23",
+   "from": "pl_1",
+   "to": "pl_23",
+   "ship": "ship_chien",
+   "danger": 4
+  },
+  {
+   "id": "rt_pl_1_pl_3",
+   "from": "pl_1",
+   "to": "pl_3",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_1_pl_4",
+   "from": "pl_1",
+   "to": "pl_4",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_1_pl_5",
+   "from": "pl_1",
+   "to": "pl_5",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_12_pl_13",
+   "from": "pl_12",
+   "to": "pl_13",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_12_pl_14",
+   "from": "pl_12",
+   "to": "pl_14",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_12_pl_15",
+   "from": "pl_12",
+   "to": "pl_15",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_12_pl_16",
+   "from": "pl_12",
+   "to": "pl_16",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_12_pl_23",
+   "from": "pl_12",
+   "to": "pl_23",
+   "ship": "ship_chien",
+   "danger": 4
+  },
+  {
+   "id": "rt_pl_12_pl_van_giap_thanh",
+   "from": "pl_12",
+   "to": "pl_van_giap_thanh",
+   "ship": "ship_tuan",
+   "danger": 2
+  },
+  {
+   "id": "rt_pl_13_pl_14",
+   "from": "pl_13",
+   "to": "pl_14",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_13_pl_3",
+   "from": "pl_13",
+   "to": "pl_3",
+   "ship": "ship_tuan",
+   "danger": 3
+  },
+  {
+   "id": "rt_pl_15_pl_16",
+   "from": "pl_15",
+   "to": "pl_16",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_15_pl_van_giap_thanh",
+   "from": "pl_15",
+   "to": "pl_van_giap_thanh",
+   "ship": "ship_tuan",
+   "danger": 2
+  },
+  {
+   "id": "rt_pl_16_pl_26",
+   "from": "pl_16",
+   "to": "pl_26",
+   "ship": "ship_tuan",
+   "danger": 3
+  },
+  {
+   "id": "rt_pl_16_pl_van_giap_thanh",
+   "from": "pl_16",
+   "to": "pl_van_giap_thanh",
+   "ship": "ship_tuan",
+   "danger": 2
+  },
+  {
+   "id": "rt_pl_2_pl_5",
+   "from": "pl_2",
+   "to": "pl_5",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_23_pl_24",
+   "from": "pl_23",
+   "to": "pl_24",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_23_pl_25",
+   "from": "pl_23",
+   "to": "pl_25",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_23_pl_26",
+   "from": "pl_23",
+   "to": "pl_26",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_23_pl_27",
+   "from": "pl_23",
+   "to": "pl_27",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_24_pl_25",
+   "from": "pl_24",
+   "to": "pl_25",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_24_pl_27",
+   "from": "pl_24",
+   "to": "pl_27",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_25_pl_26",
+   "from": "pl_25",
+   "to": "pl_26",
+   "ship": "ship_thuong",
+   "danger": 1
+  },
+  {
+   "id": "rt_pl_26_pl_4",
+   "from": "pl_26",
+   "to": "pl_4",
+   "ship": "ship_tuan",
+   "danger": 3
+  },
+  {
+   "id": "rt_pl_3_pl_4",
+   "from": "pl_3",
+   "to": "pl_4",
+   "ship": "ship_thuong",
+   "danger": 1
+  }
+ ],
+ "gate": {
+  "base": 100,
+  "perTile": 1.5
+ },
+ "msgs": {
+  "gate": [
+   "Truyền tống thành công! Linh quang tan đi, chúc đạo hữu một đường thuận lợi nơi {to}.",
+   "Trận pháp hoàn tất — {to} đã ở ngay trước mắt. Chúc đạo hữu vạn sự hanh thông!",
+   "Một cái chớp mắt, ngàn dặm đã qua. Chào mừng đến {to}, chúc đạo hữu tu vi tinh tiến!",
+   "Truyền tống an toàn đến {to}. Cầu mong cơ duyên đang chờ phía trước!",
+   "Hào quang trận pháp lắng xuống, {to} chào đón đạo hữu. Chúc mã đáo thành công!",
+   "Đã đến {to}! Phúc duyên dày, bước chân vững — chúc đạo hữu bình an.",
+   "Không gian xoay chuyển, {to} hiện ra. Chúc đạo hữu gặp nhiều may mắn trên đường tu đạo!"
+  ],
+  "ship": [
+   "Phi thuyền hạ cánh êm ái tại {to}. Chúc đạo hữu chuyến đi vui vẻ và buôn may bán đắt!",
+   "Đã đến {to} an toàn! Cảm ơn đạo hữu đã chọn phi thuyền, chúc vạn sự như ý.",
+   "Mây trời lướt qua, {to} hiện ra phía dưới. Chúc đạo hữu bình an, gặp nhiều cơ duyên!",
+   "Hạ cánh thành công tại {to}. Chúc đạo hữu một ngày tốt lành và đường đi suôn sẻ!",
+   "Chuyến bay kết thúc tại {to}. Chúc đạo hữu thượng lộ bình an, thu hoạch đầy túi!"
+  ]
+ }
+}
