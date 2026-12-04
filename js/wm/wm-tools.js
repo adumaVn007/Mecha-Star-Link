@@ -1,0 +1,309 @@
+/* wm-tools.js — bộ công cụ chỉnh sửa Worldmap (không phụ thuộc DOM, thao tác qua WMC.World).
+   Mượn bố cục từ Unity Tile Palette (Pencil / Line / Box / Flood fill / Picker / Erase), Godot TileMap (select + copy/paste pattern),
+   Unreal Foliage (scatter có mật độ, Shift = xoá) và Unreal Landscape (Smooth).
+   Mỗi tool: down/move/up(ctx, cell, ev) + preview(ctx, cell). Một lần kéo = 1 transaction (1 bước Undo). */
+(function (g) {
+  'use strict';
+  var WMT = g.WMT = {}, WM = g.WM;
+
+  /* ---------- tiện ích ---------- */
+  function brushIdx(w, cx, cy, size, shape) {
+    var r = Math.floor(size / 2), a = [];
+    for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+      if (shape === 'circle' && dx * dx + dy * dy > r * r + r) continue;
+      if (shape === 'diamond' && Math.abs(dx) + Math.abs(dy) > r) continue;
+      var x = cx + dx, y = cy + dy; if (x >= 0 && y >= 0 && x < w.w && y < w.h) a.push(y * w.w + x);
+    }
+    return a;
+  }
+  WMT.brushIdx = brushIdx;
+  function lineCells(x0, y0, x1, y1) {
+    var a = [], dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx - dy, n = 0;
+    for (;;) { a.push([x0, y0]); if ((x0 === x1 && y0 === y1) || ++n > 4000) break; var e2 = 2 * e; if (e2 > -dy) { e -= dy; x0 += sx; } if (e2 < dx) { e += dx; y0 += sy; } }
+    return a;
+  }
+  WMT.lineCells = lineCells;
+  function locked(ctx, layer) { if (ctx.layers && ctx.layers[layer] && ctx.layers[layer].locked) { ctx.toast('Layer đang khoá 🔒'); return true; } return false; }
+  /* Tự động theo địa hình: ưu tiên deco có ảnh asset (núi lớn trong assets/worldmap/kit), icon code chỉ là phần đệm.
+     Lặp lại một mục = tăng xác suất. SMALL = deco nhỏ thay thế khi chỗ đó không đủ khoảng cách cho núi lớn. */
+  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['lotus', 'tree'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
+  var SMALL = { rock: 'boulder', snow: 'pine', sand: 'boulder' };
+  WMT.autoDeco = function (w, i, R) { var t = WM.TERRAIN[w.tiles[i]]; var a = t && AUTO[t.k]; return a ? a[Math.floor(R() * a.length)] : null; };
+  WMT.autoSmall = function (w, i) { var t = WM.TERRAIN[w.tiles[i]]; return t && SMALL[t.k] || null; };
+  /* Nâng cấp icon 'Đỉnh núi' (peak, vẽ bằng code) cũ thành Núi lớn dùng ảnh asset. Chỗ chật (<3 ô tới núi lớn khác) -> thành tảng đá. 1 bước Undo. */
+  WMT.upgradePeaks = function (w) {
+    var isBig = function (t) { return !!(g.WMR && g.WMR.isBigDeco(t)); }, list = [], big = {}, nb = 0, ns = 0;
+    w.decos.forEach(function (d) { if (d.t === 'peak') list.push(d); else if (isBig(d.t)) big[d.y * w.w + d.x] = 1; });
+    list.sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+    var near = function (x, y) { for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) if (big[(y + dy) * w.w + x + dx] && w.inb(x + dx, y + dy)) return true; return false; };
+    w.begin('Nâng cấp ' + list.length + ' đỉnh núi → núi lớn');
+    list.forEach(function (d) {
+      var x = d.x, y = d.y, k = (WM.TERRAIN[w.tiles[y * w.w + x]] || {}).k, h = (Math.imul(x + 3, 73856093) ^ Math.imul(y + 5, 19349663)) >>> 0, r = (h >>> 6) % 100, t;
+      if (near(x, y)) { w.removeDeco(d); if (w.addDeco('boulder', x, y)) ns++; return; }
+      t = k === 'snow' ? 'mount_snow' : k === 'sand' ? 'mount_warm' : k === 'rock' ? (r < 68 ? 'mount' : r < 88 ? 'mount_warm' : 'mount_fire') : 'mount';
+      w.removeDeco(d); if (w.addDeco(t, x, y)) { big[y * w.w + x] = 1; nb++; }
+    });
+    w.commit(); return { big: nb, small: ns };
+  };
+  function spawnIdx(w) { return w.spawn.y * w.w + w.spawn.x; }
+  function canTerrain(ctx, i, code) { var w = ctx.world; if (ctx.opt.protect && WM.isBlocked(code) && (w.placeMap.has(i) || i === spawnIdx(w))) return false; return true; }
+  function setTerrain(ctx, i, code) {
+    var w = ctx.world; if (!canTerrain(ctx, i, code)) return false;
+    var ch = w.setTileI(i, code);
+    if (ch && ctx.opt.cleanDecos) { var d = w.decoMap.get(i); if (d && ((code === WM.tIndex.wall) || (code === WM.tIndex.water && d.t !== 'lotus' && d.t !== 'spring'))) w.removeDeco(d); }
+    return ch;
+  }
+  function setOwner(ctx, i, id) { var w = ctx.world; if (ctx.opt.landOnly && id && w.tiles[i] === WM.tIndex.water) return false; return w.setOwnerI(i, id); }
+  function applyIdx(ctx, idxs) {
+    var o = ctx.opt, n = 0, code = WM.tIndex[o.terrain], i;
+    if (o.layer === 'owner') { for (i = 0; i < idxs.length; i++) if (setOwner(ctx, idxs[i], o.country)) n++; }
+    else for (i = 0; i < idxs.length; i++) if (setTerrain(ctx, idxs[i], code)) n++;
+    return n;
+  }
+  function layerName(ctx) { var o = ctx.opt; return o.layer === 'owner' ? 'quốc gia ' + (o.country ? (WM.COUNTRIES[o.country - 1] || {}).name : 'vô chủ') : (WM.TERRAIN[WM.tIndex[o.terrain]] || {}).name; }
+  function layerKey(ctx) { return ctx.opt.layer === 'owner' ? 'owner' : 'terrain'; }
+  function cellOK(w, c) { return c && w.inb(c.x, c.y); }
+
+  /* ---------- Hit-test & chọn ---------- */
+  WMT.hit = function (w, c, L) {
+    if (!cellOK(w, c)) return null; L = L || {};
+    var pl = L.places || {}, dc = L.decos || {};
+    var p = w.placeAt(c.x, c.y); if (p && pl.visible !== false && !pl.locked) return { t: 'place', o: p };
+    var d = w.decoAt(c.x, c.y); if (d && dc.visible !== false && !dc.locked) return { t: 'deco', o: d }; return null;
+  };
+  WMT.isSel = function (sel, it) { return sel.items.some(function (s) { return s.o === it.o; }); };
+
+  var TOOLS = {};
+  WMT.TOOLS = TOOLS;
+  WMT.ORDER = ['select', 'region', 'brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'place', 'deco', 'erase'];
+
+  /* ===== Chọn & dời (V) ===== */
+  TOOLS.select = {
+    name: 'Chọn & Dời', key: 'V', icon: '⬚', hint: 'Bấm chọn · kéo vật đã chọn để dời · kéo vùng trống để quét chọn · Shift = cộng dồn · Del = xoá',
+    down: function (ctx, c, ev) {
+      var w = ctx.world, s = ctx.sel; this.st = { start: c, last: c, moved: false, mode: null, shift: ev.shiftKey };
+      if (!cellOK(w, c)) return;
+      var h = WMT.hit(w, c, ctx.layers);
+      if (h && WMT.isSel(s, h) && s.items.length) { this.st.mode = 'move'; w.begin('Dời ' + (s.items.length > 1 ? s.items.length + ' đối tượng' : (h.t === 'place' ? h.o.name : 'icon'))); return; }
+      if (h) { if (!ev.shiftKey) s.items = []; if (!WMT.isSel(s, h)) s.items.push(h); s.tile = null; this.st.mode = 'move'; w.begin('Dời ' + (h.t === 'place' ? h.o.name : 'icon')); ctx.selChanged(); return; }
+      this.st.mode = 'marquee';
+    },
+    move: function (ctx, c, ev) {
+      var st = this.st, w = ctx.world; if (!st || !cellOK(w, c)) return;
+      if (c.x === st.last.x && c.y === st.last.y) return;
+      if (st.mode === 'move') {
+        var dx = c.x - st.last.x, dy = c.y - st.last.y, items = ctx.sel.items, ok = true, i;
+        for (i = 0; i < items.length && ok; i++) { var it = items[i], nx = it.o.x + dx, ny = it.o.y + dy; if (!w.inb(nx, ny)) { ok = false; break; }
+          if (it.t === 'place') { if (WM.isBlocked(w.tiles[ny * w.w + nx])) ok = false; var q = w.placeAt(nx, ny); if (q && q !== it.o && !items.some(function (z) { return z.o === q; })) ok = false; }
+          else { var d2 = w.decoAt(nx, ny); if (d2 && d2 !== it.o && !items.some(function (z) { return z.o === d2; })) ok = false; } }
+        if (!ok) return;
+        /* dời theo thứ tự tránh va chạm ô tạm thời */
+        var order = items.slice().sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.o.x + a.o.y) - (b.o.x + b.o.y)); });
+        order.forEach(function (it2) { if (it2.t === 'place') w.editPlace(it2.o, { x: it2.o.x + dx, y: it2.o.y + dy }); else w.moveDeco(it2.o, it2.o.x + dx, it2.o.y + dy); });
+        st.moved = true; st.last = c; ctx.selChanged(true);
+      } else if (st.mode === 'marquee') { st.moved = true; st.last = c; ctx.marquee = { x0: Math.min(st.start.x, c.x), y0: Math.min(st.start.y, c.y), x1: Math.max(st.start.x, c.x), y1: Math.max(st.start.y, c.y) }; }
+    },
+    up: function (ctx, c, ev) {
+      var st = this.st, w = ctx.world, s = ctx.sel; this.st = null; if (!st) return;
+      if (st.mode === 'move') { if (st.moved) w.commit(); else w.cancel(); ctx.selChanged(); return; }
+      var m = ctx.marquee; ctx.marquee = null;
+      if (st.mode === 'marquee' && st.moved && m) {
+        if (!st.shift) s.items = []; s.tile = null;
+        w.queryPlaces(m.x0, m.y0, m.x1, m.y1, function (p) { if (!WMT.isSel(s, { o: p })) s.items.push({ t: 'place', o: p }); });
+        if (ctx.layers.decos.visible && !ctx.layers.decos.locked) w.queryDecos(m.x0, m.y0, m.x1, m.y1, function (d) { if (!WMT.isSel(s, { o: d })) s.items.push({ t: 'deco', o: d }); });
+        ctx.selChanged(); return;
+      }
+      if (cellOK(w, c)) { if (!st.shift) s.items = []; s.tile = { x: c.x, y: c.y }; ctx.selChanged(); }
+    },
+    cancel: function (ctx) { if (this.st && this.st.mode === 'move') ctx.world.cancel(); this.st = null; ctx.marquee = null; },
+    preview: function () { return null; }
+  };
+
+  /* ===== Vùng chọn chữ nhật (M) — để copy/paste ===== */
+  TOOLS.region = {
+    name: 'Chọn vùng', key: 'M', icon: '▭', hint: 'Kéo chữ nhật · Ctrl+C sao chép · Ctrl+V dán (Shift+R xoay, Shift+F lật) · Del xoá icon trong vùng',
+    down: function (ctx, c) { if (!cellOK(ctx.world, c)) return; this.st = { s: c }; ctx.sel.region = { x0: c.x, y0: c.y, x1: c.x, y1: c.y }; ctx.selChanged(true); },
+    move: function (ctx, c) { if (!this.st || !cellOK(ctx.world, c)) return; var s = this.st.s; ctx.sel.region = { x0: Math.min(s.x, c.x), y0: Math.min(s.y, c.y), x1: Math.max(s.x, c.x), y1: Math.max(s.y, c.y) }; ctx.selChanged(true); },
+    up: function (ctx) { this.st = null; ctx.selChanged(); }, cancel: function () { this.st = null; }, preview: function () { return null; }
+  };
+
+  /* ===== Cọ vẽ (B) ===== */
+  function strokeTool(name, key, icon, hint, stepFn, label) {
+    return {
+      name: name, key: key, icon: icon, hint: hint,
+      down: function (ctx, c, ev) { if (!cellOK(ctx.world, c) || locked(ctx, layerKey(ctx))) { this.st = null; return; } this.st = { last: c, ev: ev, any: 0 }; ctx.world.begin(label(ctx, ev)); this.st.any += stepFn(ctx, c, c, ev); },
+      move: function (ctx, c, ev) { var st = this.st; if (!st || !cellOK(ctx.world, c) || (c.x === st.last.x && c.y === st.last.y)) return; st.any += stepFn(ctx, st.last, c, ev); st.last = c; },
+      up: function (ctx) { var st = this.st; this.st = null; if (!st) return; ctx.world.commit(); },
+      cancel: function (ctx) { if (this.st) ctx.world.cancel(); this.st = null; },
+      preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: brushIdx(ctx.world, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null; }
+    };
+  }
+  TOOLS.brush = strokeTool('Cọ', 'B', '🖌', 'Kéo để vẽ lớp đang chọn · [ ] đổi cỡ · Alt = hút mẫu', function (ctx, a, b) {
+    var n = 0, pts = lineCells(a.x, a.y, b.x, b.y), w = ctx.world;
+    for (var i = 0; i < pts.length; i++) n += applyIdx(ctx, brushIdx(w, pts[i][0], pts[i][1], ctx.opt.size, ctx.opt.shape)); return n;
+  }, function (ctx) { return 'Vẽ ' + layerName(ctx); });
+
+  /* ===== Làm mịn (S) — majority filter (Unreal Landscape Smooth) ===== */
+  TOOLS.smooth = strokeTool('Làm mịn', 'S', '≈', 'Kéo để bo tròn mép loang lổ (chỉ lớp Địa hình): ô lẻ loi bị thay bằng loại chiếm đa số quanh nó', function (ctx, a, b) {
+    var w = ctx.world, n = 0, pts = lineCells(a.x, a.y, b.x, b.y), seen = {}, i, j, k;
+    if (ctx.opt.layer === 'owner') { var arr = w.owner; }
+    for (j = 0; j < pts.length; j++) {
+      var idxs = brushIdx(w, pts[j][0], pts[j][1], ctx.opt.size, ctx.opt.shape);
+      for (i = 0; i < idxs.length; i++) {
+        var id = idxs[i]; if (seen[id]) continue; seen[id] = 1;
+        var x = id % w.w, y = (id / w.w) | 0, cnt = {}, best = -1, bc = 0, src = ctx.opt.layer === 'owner' ? w.owner : w.tiles;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; var xx = x + dx, yy = y + dy; if (!w.inb(xx, yy)) continue; var v = src[yy * w.w + xx]; cnt[v] = (cnt[v] || 0) + 1; if (cnt[v] > bc) { bc = cnt[v]; best = v; } }
+        if (best >= 0 && best !== src[id] && bc >= 5) { if (ctx.opt.layer === 'owner') { if (setOwner(ctx, id, best)) n++; } else if (setTerrain(ctx, id, best)) n++; }
+      }
+    }
+    return n;
+  }, function () { return 'Làm mịn'; });
+
+  /* ===== Đường thẳng (L) ===== */
+  TOOLS.line = {
+    name: 'Đường thẳng', key: 'L', icon: '╱', hint: 'Kéo từ điểm đầu tới điểm cuối rồi thả · dùng đúng cỡ cọ',
+    down: function (ctx, c) { if (!cellOK(ctx.world, c) || locked(ctx, layerKey(ctx))) { this.st = null; return; } this.st = { a: c, b: c }; },
+    move: function (ctx, c) { if (this.st && cellOK(ctx.world, c)) this.st.b = c; },
+    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Đường ' + layerName(ctx)); lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { applyIdx(ctx, brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape)); }); w.commit(); },
+    cancel: function () { this.st = null; },
+    preview: function (ctx, c) { var w = ctx.world, st = this.st; if (!st) return cellOK(w, c) ? { cells: brushIdx(w, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null; var m = {}, out = []; lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (!m[i]) { m[i] = 1; out.push(i); } }); }); return { cells: out }; }
+  };
+
+  /* ===== Chữ nhật (R) ===== */
+  TOOLS.rect = {
+    name: 'Chữ nhật', key: 'R', icon: '▢', hint: 'Kéo góc đối góc · Tuỳ chọn Đặc/Viền ở bảng Palette',
+    down: function (ctx, c) { if (!cellOK(ctx.world, c) || locked(ctx, layerKey(ctx))) { this.st = null; return; } this.st = { a: c, b: c }; },
+    move: function (ctx, c) { if (this.st && cellOK(ctx.world, c)) this.st.b = c; },
+    rectIdx: function (ctx, st) { var w = ctx.world, x0 = Math.min(st.a.x, st.b.x), x1 = Math.max(st.a.x, st.b.x), y0 = Math.min(st.a.y, st.b.y), y1 = Math.max(st.a.y, st.b.y), a = [], fill = ctx.opt.rectFill; for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) if (fill || x === x0 || x === x1 || y === y0 || y === y1) a.push(y * w.w + x); return a; },
+    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Chữ nhật ' + layerName(ctx)); applyIdx(ctx, this.rectIdx(ctx, st)); w.commit(); },
+    cancel: function () { this.st = null; },
+    preview: function (ctx, c) { var st = this.st; if (!st) return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; var x0 = Math.min(st.a.x, st.b.x), x1 = Math.max(st.a.x, st.b.x), y0 = Math.min(st.a.y, st.b.y), y1 = Math.max(st.a.y, st.b.y); return { rect: { x0: x0, y0: y0, x1: x1, y1: y1 }, count: (x1 - x0 + 1) * (y1 - y0 + 1) }; }
+  };
+
+  /* ===== Đổ đầy (G) ===== */
+  TOOLS.fill = {
+    name: 'Đổ đầy', key: 'G', icon: '🪣', hint: 'Bấm để đổ vùng liền kề cùng loại · Shift = thay MỌI ô cùng loại trên cả map',
+    down: function (ctx, c, ev) {
+      var w = ctx.world, o = ctx.opt; if (!cellOK(w, c) || locked(ctx, layerKey(ctx))) return;
+      var own = o.layer === 'owner', src = own ? w.owner : w.tiles, nv = own ? o.country : WM.tIndex[o.terrain], from = src[c.y * w.w + c.x];
+      if (from === nv) { ctx.toast('Ô này đã đúng loại rồi'); return; }
+      var N = w.w * w.h, hit = [], i;
+      if (ev.shiftKey) { for (i = 0; i < N; i++) if (src[i] === from) hit.push(i); }
+      else {
+        var seen = new Uint8Array(N), q = [c.y * w.w + c.x], W = w.w, water = WM.tIndex.water; seen[q[0]] = 1;
+        for (var h = 0; h < q.length; h++) {
+          var cur = q[h]; hit.push(cur); var x = cur % W, y = (cur / W) | 0, nb = [x > 0 ? cur - 1 : -1, x < W - 1 ? cur + 1 : -1, y > 0 ? cur - W : -1, y < w.h - 1 ? cur + W : -1];
+          for (var k = 0; k < 4; k++) { var j = nb[k]; if (j < 0 || seen[j] || src[j] !== from) continue; if (own && o.landOnly && nv && w.tiles[j] === water) continue; seen[j] = 1; q.push(j); }
+          if (q.length > 400000) break;
+        }
+      }
+      w.begin('Đổ ' + layerName(ctx)); var n = applyIdx(ctx, hit); w.commit(); ctx.toast('Đã đổ ' + n + ' ô');
+    },
+    move: function () { }, up: function () { }, cancel: function () { },
+    preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; }
+  };
+
+  /* ===== Hút mẫu (I) ===== */
+  WMT.pick = function (ctx, c, ev) {
+    var w = ctx.world, o = ctx.opt; if (!cellOK(w, c)) return;
+    var d = w.decoAt(c.x, c.y);
+    if ((ev && ev.ctrlKey) || (d && o.layer === 'deco')) { if (d) { o.deco = d.t; ctx.toast('Hút icon: ' + d.t); ctx.paletteChanged(); } return; }
+    if (o.layer === 'owner') { o.country = w.owner[c.y * w.w + c.x]; ctx.toast('Hút quốc gia: ' + (o.country ? WM.COUNTRIES[o.country - 1].name : 'Vô chủ')); }
+    else { o.terrain = WM.TERRAIN[w.tiles[c.y * w.w + c.x]].k; ctx.toast('Hút địa hình: ' + WM.TERRAIN[w.tiles[c.y * w.w + c.x]].name); }
+    ctx.paletteChanged();
+  };
+  TOOLS.picker = { name: 'Hút mẫu', key: 'I', icon: '💧', hint: 'Bấm để lấy loại đất/quốc gia tại ô (Ctrl = lấy icon) · Alt+bấm hoạt động ở mọi tool', down: function (ctx, c, ev) { WMT.pick(ctx, c, ev); }, move: function () { }, up: function () { }, cancel: function () { }, preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; } };
+
+  /* ===== Đặt địa điểm (P) ===== */
+  TOOLS.place = {
+    name: 'Đặt địa điểm', key: 'P', icon: '📍', hint: 'Bấm để đặt địa điểm đúng loại đang chọn (không đặt được trên nước/núi/tường)',
+    down: function (ctx, c) {
+      var w = ctx.world, o = ctx.opt; if (!cellOK(w, c) || locked(ctx, 'places')) return;
+      var ex = w.placeAt(c.x, c.y); if (ex) { ctx.sel.items = [{ t: 'place', o: ex }]; ctx.sel.tile = null; ctx.selChanged(); ctx.setTool('select'); return; }
+      var tc = WM.TERRAIN[w.tiles[c.y * w.w + c.x]]; if (tc.block) { ctx.toast('Ô ' + tc.name + ' không đặt được địa điểm'); return; }
+      var kind = WM.KINDS.filter(function (k) { return k.k === o.kind; })[0] || WM.KINDS[0];
+      var p = { id: 'pl_' + Date.now().toString(36) + Math.floor(Math.random() * 999), name: (o.placeName || '').trim() || kind.name + ' mới', kind: o.kind, x: c.x, y: c.y, country: w.owner[c.y * w.w + c.x], parent: '', desc: '' };
+      if (o.kind === 'realm' && o.realmCfg) Object.keys(o.realmCfg).forEach(function (k) { p[k] = JSON.parse(JSON.stringify(o.realmCfg[k])); });
+      w.begin('Đặt ' + p.name); w.addPlace(p); w.commit(); ctx.sel.items = [{ t: 'place', o: p }]; ctx.sel.tile = null; ctx.selChanged(); ctx.toast('Đã đặt ' + p.name); ctx.setTool('select');
+    },
+    move: function () { }, up: function () { }, cancel: function () { }, preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; }
+  };
+
+  /* ===== Rải icon (D) — kiểu Unreal Foliage ===== */
+  function scatterStep(ctx, a, b, ev) {
+    var w = ctx.world, o = ctx.opt, erase = ev.shiftKey, n = 0, pts = lineCells(a.x, a.y, b.x, b.y), R = ctx.rng || Math.random, seen = {}, isBig = function (t) { return !!(g.WMR && g.WMR.isBigDeco(t)); };
+    pts.forEach(function (p) { brushIdx(w, p[0], p[1], o.size, 'circle').forEach(function (i) {
+      if (seen[i]) return; seen[i] = 1; var x = i % w.w, y = (i / w.w) | 0, d = w.decoMap.get(i);
+      if (erase) { if (d && w.removeDeco(d)) n++; return; }
+      var big0 = !o.decoAuto && isBig(o.deco);                      // núi lớn được phép thay icon nhỏ ở ô tâm
+      if ((d && !(big0 && !isBig(d.t))) || w.placeMap.has(i) || i === spawnIdx(w)) return;
+      if (R() > o.density) return;
+      var tc = WM.TERRAIN[w.tiles[i]]; if (tc.k === 'wall') return;
+      var t = o.decoAuto ? WMT.autoDeco(w, i, R) : o.deco; if (!t) return;
+      if (tc.k === 'water' && t !== 'lotus' && t !== 'spring') return;
+      var big = isBig(t), spc = big ? Math.max(o.spacing, 3) : o.spacing;
+      var clashAt = function (spc, big) { if (spc <= 1) return false; var r = spc - 1, nd, dy, dx; for (dy = -r; dy <= r; dy++) for (dx = -r; dx <= r; dx++) { if (!(dx || dy) || !w.inb(x + dx, y + dy)) continue; nd = w.decoMap.get(i + dy * w.w + dx); if (nd && (!big || isBig(nd.t))) return true; } return false; };
+      if (clashAt(spc, big)) {
+        var sm = o.decoAuto && big ? WMT.autoSmall(w, i) : null;      // chỗ chật cho núi lớn -> đệm bằng deco nhỏ thay vì bỏ trống
+        if (!sm || clashAt(o.spacing, false)) return; t = sm; big = false;
+      }
+      if (d) w.removeDeco(d);
+      if (w.addDeco(t, x, y)) { n++;
+        if (big && o.mountRock) {                         // chân núi 3×3: tô Núi đá (chặn đường), dọn icon nhỏ; không đụng nước/tường/địa điểm/xuất phát
+          var RK = WM.tIndex.rock, WT = WM.tIndex.water, WL = WM.tIndex.wall, fx, fy, fi, fd;
+          for (fy = y - 1; fy <= y + 1; fy++) for (fx = x - 1; fx <= x + 1; fx++) { if (!w.inb(fx, fy)) continue; fi = fy * w.w + fx;
+            if (w.placeMap.has(fi) || fi === spawnIdx(w)) continue; if (fi !== i) { fd = w.decoMap.get(fi); if (fd && !isBig(fd.t)) w.removeDeco(fd); }
+            if (w.tiles[fi] !== WT && w.tiles[fi] !== WL && w.tiles[fi] !== RK) w.setTileI(fi, RK); }
+        } }
+    }); });
+    return n;
+  }
+  TOOLS.deco = strokeTool('Rải icon', 'D', '🌲', 'Kéo để rải icon theo mật độ · Shift+kéo = xoá icon · chọn "Tự động theo địa hình" để cây/đá hợp đất', scatterStep, function (ctx, ev) { return ev && ev.shiftKey ? 'Xoá icon' : 'Rải icon'; });
+  TOOLS.deco.preview = function (ctx, c) { return cellOK(ctx.world, c) ? { cells: brushIdx(ctx.world, c.x, c.y, ctx.opt.size, 'circle') } : null; };
+
+  /* ===== Xoá (E) ===== */
+  TOOLS.erase = strokeTool('Xoá', 'E', '🧽', 'Kéo để xoá icon · bấm vào địa điểm để xoá (có hỏi)', function (ctx, a, b) {
+    var w = ctx.world, n = 0, pts = lineCells(a.x, a.y, b.x, b.y);
+    pts.forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, 'circle').forEach(function (i) { var d = w.decoMap.get(i); if (d && w.removeDeco(d)) n++; }); });
+    if (a === b || (a.x === b.x && a.y === b.y)) { var pl = w.placeAt(b.x, b.y); if (pl && !n && ctx.opt.size <= 1) { ctx.confirm('Xoá địa điểm <b>' + pl.name + '</b>?', function () { w.transact('Xoá ' + pl.name, function () { w.removePlace(pl); }); ctx.sel.items = ctx.sel.items.filter(function (s) { return s.o !== pl; }); ctx.selChanged(); }); } }
+    return n;
+  }, function () { return 'Xoá icon'; });
+
+  /* ---------- Copy / Paste vùng ---------- */
+  WMT.copyRegion = function (w, r) {
+    var cw = r.x1 - r.x0 + 1, chh = r.y1 - r.y0 + 1, c = { w: cw, h: chh, tiles: new Uint8Array(cw * chh), owner: new Uint8Array(cw * chh), decos: [] };
+    for (var y = 0; y < chh; y++) for (var x = 0; x < cw; x++) { var i = (r.y0 + y) * w.w + r.x0 + x; c.tiles[y * cw + x] = w.tiles[i]; c.owner[y * cw + x] = w.owner[i]; var d = w.decoMap.get(i); if (d) c.decos.push({ t: d.t, x: x, y: y }); }
+    return c;
+  };
+  WMT.transformClip = function (c, how) {
+    var nw = how === 'rot' ? c.h : c.w, nh = how === 'rot' ? c.w : c.h, t = new Uint8Array(nw * nh), o = new Uint8Array(nw * nh), map;
+    if (how === 'rot') map = function (x, y) { return [c.h - 1 - y, x]; }; else if (how === 'flipx') map = function (x, y) { return [c.w - 1 - x, y]; }; else map = function (x, y) { return [x, c.h - 1 - y]; };
+    for (var y = 0; y < c.h; y++) for (var x = 0; x < c.w; x++) { var m = map(x, y); t[m[1] * nw + m[0]] = c.tiles[y * c.w + x]; o[m[1] * nw + m[0]] = c.owner[y * c.w + x]; }
+    return { w: nw, h: nh, tiles: t, owner: o, decos: c.decos.map(function (d) { var m = map(d.x, d.y); return { t: d.t, x: m[0], y: m[1] }; }) };
+  };
+  WMT.paste = function (ctx, clip, ox, oy) {
+    var w = ctx.world; w.begin('Dán vùng ' + clip.w + '×' + clip.h);
+    for (var y = 0; y < clip.h; y++) for (var x = 0; x < clip.w; x++) {
+      var gx = ox + x, gy = oy + y; if (!w.inb(gx, gy)) continue; var i = gy * w.w + gx;
+      if (!ctx.layers.terrain.locked) setTerrain(ctx, i, clip.tiles[y * clip.w + x]);
+      if (!ctx.layers.owner.locked) w.setOwnerI(i, clip.owner[y * clip.w + x]);
+      if (!ctx.layers.decos.locked) { var d = w.decoMap.get(i); if (d) w.removeDeco(d); }
+    }
+    if (!ctx.layers.decos.locked) clip.decos.forEach(function (d) { var gx = ox + d.x, gy = oy + d.y; if (w.inb(gx, gy) && !w.placeMap.has(gy * w.w + gx)) w.addDeco(d.t, gx, gy); });
+    w.commit();
+  };
+  TOOLS.paste = {
+    name: 'Dán', key: '', icon: '📋', hint: 'Bấm để dán · Shift+R xoay · Shift+F lật · Esc huỷ', internal: true,
+    down: function (ctx, c) { if (cellOK(ctx.world, c) && ctx.clip) WMT.paste(ctx, ctx.clip, c.x - (ctx.clip.w >> 1), c.y - (ctx.clip.h >> 1)); },
+    move: function () { }, up: function () { }, cancel: function () { },
+    preview: function (ctx, c) { if (!ctx.clip || !cellOK(ctx.world, c)) return null; var x0 = c.x - (ctx.clip.w >> 1), y0 = c.y - (ctx.clip.h >> 1); return { rect: { x0: x0, y0: y0, x1: x0 + ctx.clip.w - 1, y1: y0 + ctx.clip.h - 1 }, count: ctx.clip.w * ctx.clip.h }; }
+  };
+
+  /* xoá toàn bộ đối tượng đang chọn (Del) */
+  WMT.deleteSelection = function (ctx) {
+    var w = ctx.world, s = ctx.sel, n = 0;
+    if (s.items.length) { var items = s.items.slice(); w.begin('Xoá ' + items.length + ' đối tượng'); items.forEach(function (it) { if (it.t === 'place') { if (!ctx.layers.places.locked && w.removePlace(it.o)) n++; } else if (!ctx.layers.decos.locked && w.removeDeco(it.o)) n++; }); w.commit(); s.items = []; ctx.selChanged(); return n; }
+    if (s.region && !ctx.layers.decos.locked) { var r = s.region, arr = []; w.queryDecos(r.x0, r.y0, r.x1, r.y1, function (d) { arr.push(d); }); if (arr.length) { w.begin('Xoá ' + arr.length + ' icon trong vùng'); arr.forEach(function (d) { w.removeDeco(d); }); w.commit(); } return arr.length; }
+    return 0;
+  };
+})(typeof window != 'undefined' ? window : globalThis);
