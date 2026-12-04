@@ -9,7 +9,8 @@
 
 /* map nằm giữa 2 thanh, không bị che */
 /* canvas là phần tử thay thế: phải đặt height tường minh, nếu để auto nó giữ tỉ lệ cũ và hở dải đen khi cửa sổ cao/phóng to */
-#map{inset:auto;left:0;right:0;top:var(--H);bottom:auto;width:100%;height:calc(100% - var(--H) - var(--B))}
+#map{inset:auto;left:0;right:0;top:var(--H);bottom:auto;width:100%;height:calc(100% - var(--H));height:calc(100dvh - var(--H))}
+/* map chạy xuống tận đáy, nằm dưới thanh bar: phần trong suốt phía trên của khung hiện bản đồ thay vì dải nền đen. 100dvh = đúng chiều cao thấy được khi fullscreen/ẩn thanh địa chỉ (100% có thể ngắn hơn bar fixed -> hở dải đen). Tâm nhìn (cy trong index.html) trừ chiều cao bar */
 
 /* ---------- HEADER ---------- */
 #hdr{position:fixed;left:0;right:0;top:0;height:var(--H);z-index:6;display:flex;align-items:center;gap:10px;
@@ -55,7 +56,11 @@
 #bar{position:fixed;left:0;right:0;bottom:0;height:var(--B);z-index:6;display:flex;align-items:center;gap:calc(var(--bh)*.04);
  padding:0 calc(var(--sc)*300 + var(--sar)) var(--sab) 0;pointer-events:none}
 #bar>*{pointer-events:auto}
-#bar .barart{position:absolute;left:0;right:0;bottom:0;height:calc(var(--A) + var(--sab));display:flex;z-index:-1;pointer-events:none}
+/* khung nằm trong vùng an toàn (tai thỏ/thanh cử chỉ): cap trái/phải bám theo --sal/--sar để ô chân dung + minimap luôn khớp khung; phần hở dưới tai thỏ tô nền đặc */
+#bar .barart{position:absolute;left:var(--sal);right:var(--sar);bottom:var(--sab);height:var(--A);display:flex;z-index:-1;pointer-events:none}
+#bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--A)*.56 + var(--sab));background:linear-gradient(#0c161b,#070e12);z-index:-2;pointer-events:none}
+/* chặn chạm xuyên xuống bản đồ ở đúng vùng thanh bar cũ (trước đây map kết thúc ở đây) */
+#bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--B);pointer-events:auto;z-index:-1}
 .barart i{display:block;height:100%;background-repeat:no-repeat;background-size:100% 100%}
 .barart .cl,.barart .cr{flex:none;width:calc(var(--sc)*300);background-image:url(../assets/ui/hud/bar_cap.webp)}
 .barart .cr{transform:scaleX(-1)}
