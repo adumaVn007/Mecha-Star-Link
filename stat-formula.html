@@ -95,7 +95,7 @@ stats:[
 {k:'acc',l:'Chính xác',max:100,g:0,pt:0,mb:0,pm:1,f:'min(100,base+agi*acc_per_agi)',mf:'min(100,mbase+p_acc*pm)'},
 {k:'mana',l:'Mana',max:1000,g:0,pt:0,mb:100,pm:1,f:'base+int*mana_per_int',mf:'mbase+p_mana*pm'},
 {k:'eff',l:'Khả năng áp dụng hiệu ứng %',max:100,g:0,pt:0,mb:0,pm:1,f:'min(100,base+int*eff_per_int)',mf:'min(100,mbase+p_eff*pm)'}],
-pilot:{name:'Phi công',level:1,rank:0,exp:0,base:{str:10,agi:10,int:10,hp:100,atk:10,shield:5,spd:10,acc:50,mana:30,eff:0},pts:{str:0,agi:0,int:0,hp:0,atk:0,shield:0,spd:0,acc:0,mana:0,eff:0}}};
+pilot:{name:'Phi công',level:1,rank:0,exp:0,base:{str:10,agi:10,int:10,hp:100,atk:10,shield:5,spd:50,acc:50,mana:30,eff:0},pts:{str:0,agi:0,int:0,hp:0,atk:0,shield:0,spd:0,acc:0,mana:0,eff:0}}};
 var MAIN=['str','agi','int'];
 function ensureRanks(D){var i,r,e;if(!Array.isArray(D.ranks))D.ranks=[];for(i=0;i<RK.length;i++){r=D.ranks[i]=D.ranks[i]||{};MAIN.forEach(function(k){r[k]=+r[k]||0});r.exp=r.exp===undefined?1000+500*i:(+r.exp||0);r.free=r.free===undefined?10:(+r.free||0);if(!Array.isArray(r.cond))r.cond=[]}D.ranks.length=RK.length;e=D.pilot;e.spent=e.spent||{};MAIN.forEach(function(k){e.spent[k]=Math.max(0,+e.spent[k]||0)});e.extra=+e.extra||0;e.have=e.have||{};return D}
 function curRank(D){return Math.max(0,Math.min(RK.length-1,Math.floor(+D.pilot.rank)||0))}

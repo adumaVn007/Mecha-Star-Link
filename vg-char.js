@@ -38,7 +38,7 @@
     if (/[<>&"'\\\u0000-\u001f]/.test(s)) return { ok: false, msg: 'Tên không được chứa ký tự đặc biệt < > & " \' \\.' };
     return { ok: true, name: s };
   };
-  function isFresh(ST) { return ST.kills === 0 && ST.cleared === 0 && ST.p.lv === 12 && ST.p.xp === 0; }
+  function isFresh(ST) { return ST.kills === 0 && ST.cleared === 0 && ST.p.lv === (VG.stats ? VG.stats.CFG.rankBase : 0) && ST.p.xp === 0; }
   /* Chỉ xác nhận mới ghi lựa chọn; ngoại hình không tham gia tính chỉ số. */
   CH.apply = function (ST, c, origin, spawn, zoneId) {
     var fresh = !ST.char && isFresh(ST), model = CH.resolveModel(c);
@@ -107,70 +107,6 @@
         '<div class="cc-submit-wrap"><p class="cc-error" id="ccE" role="alert"></p><button class="cc-go" type="button" id="ccGo" disabled>Bắt đầu hành trình <span aria-hidden="true">→</span></button></div><div class="cc-sr" id="ccAnnounce" aria-live="polite"></div></div>';
       document.body.appendChild(root);
       var $ = function (s) { return root.querySelector(s); };
-      /* Dropdown tự vẽ thay popup <select> gốc của trình duyệt (trên Android nó là bảng hệ thống, lệch hẳn giao diện).
-         <select> thật vẫn giữ (ẩn) làm nguồn giá trị: chọn xong set .value và bắn 'change' nên logic bên dưới không đổi. */
-      function dropdown(selEl) {
-        var wrap = document.createElement('div'), btn = document.createElement('button'), lab = document.createElement('span'),
-          list = document.createElement('ul'), open = false, act = -1, rawLabel = root.querySelector('label[for="' + selEl.id + '"]');
-        wrap.className = 'cc-dd'; btn.type = 'button'; btn.className = 'cc-dd-btn'; btn.id = selEl.id + 'Dd';
-        btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); lab.className = 'cc-dd-label';
-        btn.appendChild(lab); btn.insertAdjacentHTML('beforeend', '<i class="cc-dd-arr" aria-hidden="true"></i>');
-        list.className = 'cc-dd-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
-        selEl.classList.add('cc-dd-native'); selEl.tabIndex = -1; selEl.setAttribute('aria-hidden', 'true');
-        selEl.parentNode.insertBefore(wrap, selEl); wrap.appendChild(btn); wrap.appendChild(selEl); root.appendChild(list);
-        if (rawLabel) rawLabel.setAttribute('for', btn.id);
-        function sync() {
-          var o = selEl.options[selEl.selectedIndex];
-          lab.textContent = o ? o.text : ''; wrap.setAttribute('data-empty', selEl.value === '' ? '1' : '0');
-        }
-        function items() { return Array.prototype.slice.call(list.children); }
-        function mark(i) {
-          var it = items(); act = Math.max(0, Math.min(it.length - 1, i));
-          it.forEach(function (li, k) { li.classList.toggle('act', k === act); });
-          if (it[act]) { var t = it[act].offsetTop, h = it[act].offsetHeight; if (t < list.scrollTop) list.scrollTop = t; else if (t + h > list.scrollTop + list.clientHeight) list.scrollTop = t + h - list.clientHeight; }
-        }
-        function place() {
-          var r = btn.getBoundingClientRect(), vh = window.innerHeight, need = Math.min(list.scrollHeight + 10, 300),
-            below = vh - r.bottom - 8, above = r.top - 8, up = below < need && above > below, room = Math.max(120, up ? above : below);
-          list.style.left = Math.round(r.left) + 'px'; list.style.width = Math.round(r.width) + 'px';
-          list.style.maxHeight = Math.min(300, room) + 'px';
-          if (up) { list.style.top = 'auto'; list.style.bottom = Math.round(vh - r.top + 4) + 'px'; } else { list.style.bottom = 'auto'; list.style.top = Math.round(r.bottom + 4) + 'px'; }
-        }
-        function close(focusBtn) {
-          if (!open) return; open = false; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); wrap.classList.remove('open');
-          document.removeEventListener('pointerdown', outside, true); window.removeEventListener('resize', place);
-          if (focusBtn) btn.focus();
-        }
-        function outside(e) { if (!list.contains(e.target) && !btn.contains(e.target)) close(false); }
-        function choose(i) {
-          var o = selEl.options[i]; if (!o) return; close(true);
-          if (selEl.selectedIndex !== i) { selEl.selectedIndex = i; selEl.dispatchEvent(new Event('change', { bubbles: true })); }
-          sync();
-        }
-        function show() {
-          if (open || selEl.disabled) return; open = true;
-          list.innerHTML = Array.prototype.map.call(selEl.options, function (o, i) {
-            return '<li role="option" data-i="' + i + '"' + (i === selEl.selectedIndex ? ' aria-selected="true"' : '') + (o.value === '' ? ' class="ph"' : '') + '>' + esc(o.text) + '</li>';
-          }).join('');
-          list.hidden = false; btn.setAttribute('aria-expanded', 'true'); wrap.classList.add('open'); place(); mark(selEl.selectedIndex < 0 ? 0 : selEl.selectedIndex);
-          document.addEventListener('pointerdown', outside, true); window.addEventListener('resize', place);
-        }
-        btn.addEventListener('click', function () { open ? close(false) : show(); });
-        btn.addEventListener('keydown', function (e) {
-          var k = e.key;
-          if (!open) { if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); show(); } return; }
-          if (k === 'ArrowDown') { e.preventDefault(); mark(act + 1); } else if (k === 'ArrowUp') { e.preventDefault(); mark(act - 1); }
-          else if (k === 'Home') { e.preventDefault(); mark(0); } else if (k === 'End') { e.preventDefault(); mark(1e6); }
-          else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(act); }
-          else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (k === 'Tab') close(false);
-        });
-        list.addEventListener('click', function (e) { var li = e.target.closest && e.target.closest('li'); if (li) choose(+li.getAttribute('data-i')); });
-        list.addEventListener('pointermove', function (e) { var li = e.target.closest && e.target.closest('li'); if (li) mark(+li.getAttribute('data-i')); });
-        var panel = selEl.closest('.cc-panel'); if (panel) panel.addEventListener('scroll', function () { if (open) place(); }, { passive: true });
-        selEl.addEventListener('change', sync); sync();
-        return sync;
-      }
-      var ddSync = [dropdown(root.querySelector('#ccOrigin')), dropdown(root.querySelector('#ccCountry'))];
       function model() { return catalog && catalog.find(sel.modelId); }
       function org() { return origins.find(function (o) { return o.id === sel.origin; }); }
       function validCatalog() {

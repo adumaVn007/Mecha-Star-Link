@@ -15,7 +15,9 @@
   /* ===== Hằng số cân bằng (chủ dự án chỉnh ở đây, KHÔNG nằm trong công thức đặc tả) ===== */
   S.CFG = {
     baseAttr: { str: 10, agi: 10, int: 10 },     /* GỐC chung cho người chơi, quái, NPC: 10 Str / 10 Agi / 10 Int ở cảnh giới rankBase */
-    rankBase: 12,
+    rankBase: 0,                                  /* cảnh giới KHỞI ĐẦU của nhân vật mới = 0 (Hoàng Giai Sơ kỳ): 10/10/10 + 0 điểm; mỗi cảnh giới sau +pointsPerRank điểm */
+    legacyRankBase: 12,                           /* save cũ (chưa có p.rb) được tính điểm theo mốc 12 như trước → không bị cấp thêm điểm */
+    legacySpeedBase: 580,                         /* save cũ được bù (580 − speedBase) SPEED một lần để không bị chậm đi */
     pointsPerRank: 10,                            /* mỗi lần đột phá 1 cảnh giới chỉ cho 10 điểm để CỘNG vào Str/Agi/Int (người chơi tự chia; quái/NPC tự chia theo monSplit) */
     monSplit: { str: 0.4, agi: 0.3, int: 0.3 },   /* quái/NPC chưa khai báo attr: chia điểm theo tỷ lệ này */
     freeDefault: 10,                              /* điểm tự do mặc định mỗi cảnh giới nếu bảng không ghi (khớp editor) */
@@ -29,7 +31,9 @@
       1: { pDefRatio: 0.10, acc: 0 }, 2: { pDefRatio: 0.20, acc: 5 }, 3: { pDefRatio: 0.30, acc: 10 },
       4: { pDefRatio: 0.45, acc: 15 }, 5: { pDefRatio: 0.60, acc: 20 }
     },
-    speedBase: 580,                               /* SPEED nền của Mecha (thang ATB của quái là 300–600; SPEED = nền + 0,5×Agi + trang bị) */
+    speedBase: 50,                                /* SPEED nền của Mecha khi chưa tính chỉ số (SPEED = nền + 0,5×Agi + trang bị) */
+    monMul: { min: 1.5, max: 4 },                 /* QUÁI: HP/ATK/SPEED = công thức Player × hệ số, tăng tuyến tính từ min (cảnh giới 0) tới max (cảnh giới cuối). m.mul ghi đè */
+    atbScale: 10,                                 /* nhân tốc độ nạp thanh lượt trong chiến đấu (giữ nhịp trận khi SPEED nền chỉ còn 50) */
     hitMin: 5, hitMax: 100,                       /* tỷ lệ trúng cuối cùng bị kẹp trong khoảng này (%) */
     critMode: 'bonus',                            /* 'bonus': sát thương chí mạng = 1 + stat% (nền 100% → ×2). 'total': ×stat% (nền 100% → ×1) */
     variance: [0.95, 1.05],                       /* dao động sát thương ngẫu nhiên mỗi đòn */
@@ -173,7 +177,7 @@
   S.reconcile = function (ST) {
     var p = ST && ST.p, C = S.CFG; if (!p || p.str == null || p.agi == null || p.int == null) return 0;
     var lv = Math.max(0, Math.floor(num(p.lv))), spent = S.spentOf(p), have = spent.total + Math.max(0, num(p.pts));
-    var want = Math.max(C.pointsPerRank * Math.max(0, lv - C.rankBase), S.tableFree(lv)), d = want - have, ch = false;
+    var want = Math.max(C.pointsPerRank * Math.max(0, lv - S.rbOf(p)), S.tableFree(lv)), d = want - have, ch = false;
     if (d > 0) { p.pts = Math.max(0, num(p.pts)) + d; ch = true; }
     if (S.table) { var a = S.tableAuto(lv), o = p.rankAuto || {}; if (a.str !== num(o.str) || a.agi !== num(o.agi) || a.int !== num(o.int)) { p.rankAuto = a; ch = true; } }
     if (ch) S.sync(ST);
@@ -195,7 +199,7 @@
   };
   /* Số liệu chẩn đoán điểm của người chơi (hiện trong panel Nhân vật để biết game đã đọc gì) */
   S.diag = function (ST) {
-    var p = ST.p, lv = Math.max(0, Math.floor(num(p.lv))), C = S.CFG, sp = S.spentOf(p).total, pts = Math.max(0, num(p.pts)), flat = C.pointsPerRank * Math.max(0, lv - C.rankBase), tb = S.tableFree(lv);
+    var p = ST.p, lv = Math.max(0, Math.floor(num(p.lv))), C = S.CFG, sp = S.spentOf(p).total, pts = Math.max(0, num(p.pts)), flat = C.pointsPerRank * Math.max(0, lv - S.rbOf(p)), tb = S.tableFree(lv);
     return { state: S.tableState, lv: lv, flat: flat, table: S.table ? tb : null, want: Math.max(flat, tb), have: sp + pts, auto: S.tableAuto(lv) };
   };
   S.tableFree = function (lv) { if (!S.table) return 0; var t = 0, i; for (i = 0; i <= lv && i < S.table.length; i++) { var f = S.table[i] && S.table[i].free; t += f === undefined || f === null ? S.CFG.freeDefault : Math.max(0, num(f)); } return t; };
@@ -245,15 +249,41 @@
     S.BASE_KEYS.forEach(function (k) { o[k] = a[k] != null && a[k] !== '' ? Math.max(0, num(a[k])) : C.baseAttr[k] + Math.round(extra * C.monSplit[k]); });
     return o;
   };
+  /* Hệ số quái so với Player cùng cảnh giới: min → max theo cảnh giới (tuyến tính). m.mul > 0 ghi đè. */
+  S.monMul = function (m, rank) {
+    var o = num(m && m.mul); if (o > 0) return o;
+    var C = S.CFG.monMul, r = Math.max(0, Math.min(S.CFG.maxRank || 48, num(rank != null ? rank : m && m.rank)));
+    return C.min + (C.max - C.min) * r / (S.CFG.maxRank || 48);
+  };
+  /* Chỉ số tự tính của quái: điểm tự cộng (unitAttr) → công thức Player → nhân hệ số. Trả {hp, atk, spd, mul, attr}. */
+  S.monStats = function (m, rank) {
+    var rk = rank != null ? rank : m && m.rank, attr = S.unitAttr(m, rk), mul = S.monMul(m, rk), c = S.compute(attr, {}).core;
+    return { hp: Math.max(1, Math.round(c.hp * mul)), atk: Math.max(1, Math.round(c.pAtk * mul)), spd: Math.max(1, Math.round(c.speed * mul)), mul: Math.round(mul * 1000) / 1000, attr: attr };
+  };
   S.monQ = function (m) { var r = Math.round(num(m && m.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
   /* PDef / ACC mặc định theo phẩm chất; m.pdef / m.acc (≥0, khác rỗng) ghi đè */
   S.monDefaults = function (m, atk) {
     var q = S.CFG.monQuality[S.monQ(m)], A = num(atk != null ? atk : m && m.atk);
     return { pDef: Math.round(A * q.pDefRatio * 100) / 100, acc: q.acc };
   };
+  /* Mốc cảnh giới tính điểm của TỪNG nhân vật: p.rb (save mới = 0; save cũ = 12, do GM.load đánh dấu) */
+  S.LEGACY_RANK_BASE = S.CFG.legacyRankBase;
+  S.rbOf = function (p) { return p && p.rb != null && isFinite(+p.rb) ? +p.rb : S.CFG.rankBase; };
+  /* Save "mới tạo" bị đặt nhầm Thánh Giai (cảnh giới 12, chưa có tiến trình nào) → đưa về khởi đầu chuẩn: Hoàng Giai Sơ kỳ, 10/10/10, 0 điểm. */
+  S.untouchedLegacy = function (ST) {
+    var p = ST && ST.p; if (!p || num(p.rb) !== S.LEGACY_RANK_BASE || Math.floor(num(p.lv)) !== 12 || num(p.xp) > 0 || num(ST.kills) > 0 || num(ST.cleared) > 0) return false;
+    if (S.spentOf(p).total > 0 || num(p.pts) > 0) return false;
+    var q = ST.q && ST.q.st; if (q) for (var k in q) if (q[k] && num(q[k].n) > 0) return false;
+    return true;
+  };
+  S.resetFresh = function (ST) {
+    var p = ST.p; p.lv = 0; p.xp = 0; p.rb = S.CFG.rankBase; p.spdFix = 1; p.bonus = {}; S.initAttr(p); S.sync(ST);
+    p.hp = p.max; p.en = p.enMax; p.sh = p.shMax; return ST;
+  };
   /* Khởi tạo cho nhân vật mới (rank = cảnh giới hiện tại) */
   S.initAttr = function (p) {
-    var C = S.CFG, n = Math.max(0, num(p.lv) - C.rankBase);
+    var C = S.CFG; if (p.rb == null) p.rb = C.rankBase;
+    var n = Math.max(0, num(p.lv) - S.rbOf(p));
     S.BASE_KEYS.forEach(function (k) { p[k] = C.baseAttr[k]; });
     p.pts = C.pointsPerRank * n; p.attrV = C.attrVersion;
     p.bonus = p.bonus || {}; return p;
@@ -261,6 +291,11 @@
   /* Save cũ (chưa có str/agi/int): tính Str/Agi/Int theo cảnh giới và GIỮ phần chênh so với số cũ dưới dạng cộng phẳng (không mất tiến trình; không âm). */
   S.migrate = function (ST) {
     var p = ST.p, C = S.CFG; if (!p) return ST;
+    if (S.untouchedLegacy(ST)) return S.resetFresh(ST);
+    if (num(p.rb) === S.LEGACY_RANK_BASE && !p.spdFix) { /* save cũ: bù SPEED nền đã giảm để sức mạnh không đổi */
+      p.spdFix = 1; var dsp = num(C.legacySpeedBase) - num(C.speedBase);
+      if (dsp > 0 && p.attrV != null && num(p.attrV) >= C.attrVersion) { p.bonus = p.bonus || {}; p.bonus.speed = (p.bonus.speed || 0) + dsp; S.sync(ST); }
+    }
     var hasAttr = p.str != null && p.agi != null && p.int != null;
     if (hasAttr && num(p.attrV) >= C.attrVersion) { p.bonus = p.bonus || {}; S.reconcile(ST); return ST; }
     var oldAttr, old;
