@@ -92,7 +92,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 </head>
 <body>
 <canvas id="map"></canvas>
-<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span><button class="pill" id="rQuit" data-a="realmquit" style="display:none;pointer-events:auto;color:#ff9a8f;font:inherit;font-size:12px;cursor:pointer">🚪 Bỏ cuộc</button></div>
+<div id="lcol"><div class="hud tl"><span class="pill" id="pZone">Đang tải…</span><span class="pill" id="pDay"></span><span class="pill" id="pSta"></span><button class="pill" id="rQuit" data-a="realmquit" style="display:none;pointer-events:auto;color:#ff9a8f;font:inherit;font-size:12px;cursor:pointer">🚪 Bỏ cuộc</button></div>
 <div class="hud card" id="qtrack"></div>
 <div class="hud zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div></div>
 <div class="hud rt">
@@ -115,19 +115,21 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <div id="ov"><div class="box"><header><h2 id="oT"></h2><button class="x" id="oX" aria-label="Đóng">✕</button></header><div class="bd" id="oB"></div></div></div>
 
 <script src="vg-github.js?v=202611302"></script>
-<script src="vg-stats.js?v=202612032"></script>
+<script src="vg-stats.js?v=202612031b"></script>
 <script src="vg-core.js?v=20261203b"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261203b"></script>
 <script src="vg-char-presets.js?v=202611281"></script>
 <script src="vg-char.js?v=202611284"></script>
-<script src="vg-bag.js?v=202612011"></script>
+<script src="vg-wallet.js?v=202612051"></script>
+<script src="vg-transport.js?v=202612051"></script>
+<script src="vg-bag.js?v=202612042"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-quest.js?v=202611301"></script>
 <script src="vg-farm.js?v=202612011"></script>
-<script src="city-ui.js?v=3"></script>
+<script src="city-ui.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -442,15 +444,17 @@ function onTap(px,py){
  select(t);
  {const nn=VG.quest.npcAt(t.x,t.y);if(nn&&!mv&&Math.max(Math.abs(t.x-ST.pos.x),Math.abs(t.y-ST.pos.y))<=1){route=[];VG.quest.openNpc(nn);return}}
  if(blocked(tiles[t.x][t.y])){toast('Địa hình hiểm trở, không thể đi qua.');return}
+ if(!ST.realm&&!mv&&VG.wallet.sta(ST).v<1){VG.wallet.hud(ST);toast('Hết thể lực: mỗi giờ hồi '+VG.wallet.cfg().stamina.regenPerHour+' điểm.');return}
  const start=mv?{x:mv.tx,y:mv.ty}:ST.pos;
  if(!mv&&t.x===start.x&&t.y===start.y){route=[];arrive();return}
  const r=bfs(start,t);if(!r){toast('Không có đường tới ô này.');return}
  route=r;follow=true}
 function stepUpdate(now){
  if(!ST)return;
+ if(!mv&&route.length&&!modal&&!ST.realm&&!VG.wallet.useSta(ST)){route=[];VG.wallet.hud(ST);toast('Hết thể lực: mỗi giờ hồi '+VG.wallet.cfg().stamina.regenPerHour+' điểm, mỗi ô đi tốn '+VG.wallet.cfg().stamina.costPerStep+'.');persist()}
  if(!mv&&route.length&&!modal){const n=route.shift();mv={fx:ST.pos.x,fy:ST.pos.y,tx:n.x,ty:n.y,t0:now}}
  if(mv){const k=Math.min(1,(now-mv.t0)/150);pv={x:mv.fx+(mv.tx-mv.fx)*k,y:mv.fy+(mv.ty-mv.fy)*k};
-  if(k>=1){ST.prev={x:mv.fx,y:mv.fy};ST.pos={x:mv.tx,y:mv.ty};pv={x:mv.tx,y:mv.ty};mv=null;persist();VG.quest.move();if(!route.length)arrive()}}
+  if(k>=1){ST.prev={x:mv.fx,y:mv.fy};ST.pos={x:mv.tx,y:mv.ty};pv={x:mv.tx,y:mv.ty};mv=null;VG.wallet.hud(ST);persist();VG.quest.move();if(!route.length)arrive()}}
  else pv={x:ST.pos.x,y:ST.pos.y}}
 
 function arrive(){
@@ -484,7 +488,7 @@ function rest(full){
 function openCity(pl){
  if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}
  modal=true;$('#ov').classList.remove('show');
- CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city'})}
+ CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city',placeId:pl.id})}
 /* ===== Bí cảnh: mini world map riêng (20×20 ở mức nguy hiểm thấp nhất, lớn dần theo mức nguy hiểm). Chỉ rời khi THẮNG (hạ hết dị thú), có bảng thông báo trước khi truyền tống; THUA thì hồi sinh tại điểm vào. ===== */
 const RLM={names:['','Thấp','Trung bình','Cao','Rất cao','Cực hiểm'],tiers:[null,['small'],['small','medium'],['medium','large'],['large'],['large','super']],size:[0,20,26,32,38,44],count:[0,10,24,46,79,126]};
 let RCFG=null;
@@ -724,7 +728,7 @@ function statSheet(){
 /* Chi tiết 1 chỉ số gốc (chạm 1 lần): gốc / điểm cảnh giới / trang bị / tổng + hiệu ứng mỗi +1 điểm */
 function statInfo(key){
  const VS=VG.stats;VS.reconcile(ST);const d=VS.attrDetail(ST,key),lb=VS.LABEL[key]||key,n=k=>Math.min(k,d.pts);
- let h=row('Chỉ số gốc ban đầu',d.base)+row('Điểm từ lên cấp bậc (đã cộng)','<b style="color:var(--gold)">+'+d.rank+'</b>')+(d.auto?row('Cộng tự động theo cấp bậc (bảng database)','<b style="color:var(--gold)">+'+Math.round(d.auto)+'</b>'):'')+row('Điểm từ trang bị','<b style="color:#77c5a6">+'+Math.round(d.equip)+'</b>')+row('<b>Tổng hiện tại</b>','<b>'+Math.round(d.total)+'</b>')+
+ let h=row('Chỉ số gốc ban đầu',d.base)+row('Điểm từ lên cấp bậc (đã cộng)','<b style="color:var(--gold)">+'+d.rank+'</b>')+row('Điểm từ trang bị','<b style="color:#77c5a6">+'+Math.round(d.equip)+'</b>')+row('<b>Tổng hiện tại</b>','<b>'+Math.round(d.total)+'</b>')+
   '<div class="note" style="color:var(--gold)">Điểm tiềm năng chưa cộng: <b>'+d.pts+'</b></div>'+
   '<div class="g2" style="margin-top:8px">'+[1,5,10].map(k=>'<button class="btn pri" data-a="stat:'+key+':'+k+':m"'+(d.pts<k?' disabled':'')+'>＋'+k+'</button>').join('')+'<button class="btn" data-a="stat:'+key+':'+Math.max(1,d.pts)+':m"'+(d.pts<1?' disabled':'')+'>＋Tất cả ('+d.pts+')</button></div>'+
   '<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">Mỗi +1 điểm '+esc(lb)+' tăng</h2>'+(d.eff.map(e=>row(esc(e.label),'<span style="color:#77c5a6">'+esc(e.text)+'</span>')).join('')||'<p>Không có hiệu ứng.</p>')+
@@ -886,6 +890,7 @@ $('#ov').addEventListener('click',e=>{
    if(q[1]==='info')return statInfo(q[2]);if(q[1]==='reset')return statReset();
    if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();q[3]==='m'?statInfo(q[1]):openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
+  if(a.indexOf('tp:')===0){VG.transport.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}
  else if(a.indexOf('use:')===0)useItem(a.slice(4));
@@ -912,7 +917,7 @@ function renderHUD(){
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
  const S=ST.stones;$('#cur').innerHTML=[['thuong','Thường','#cfd8d6'],['trung','Trung','#8fd0ff'],['cao','Cao','#d9a6ff'],['sieu','Siêu','#ffb16b']].map(c=>`<div title="Linh Thạch ${c[1]}"><b style="color:${c[2]}">${nf(S[c[0]])}</b><small>${c[1]}</small></div>`).join('');
  const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
- $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
+ $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;VG.wallet.hud(ST);
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}
  const rl=realmLabel();$('#pZone').textContent=rl||zone.name;const rq=$('#rQuit');if(rq)rq.style.display=ST.realm&&!ST.realm.paid?'inline-block':'none'}
@@ -964,8 +969,8 @@ function init(w){
  world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(p=>{pmap[p.x*1000+p.y]=p});
  tiles=[];for(let x=0;x<zone.w;x++){tiles[x]=[];for(let y=0;y<zone.h;y++)tiles[x][y]=typ(x,y)}
  ST=GM.load(zone);
- if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt'].forEach(x=>{if(k[x])ST[x]=k[x]})}
- VG.quest.ensure(ST);VG.pill.ensure(ST);
+ if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt','sta','cur'].forEach(x=>{if(k[x])ST[x]=k[x]})}
+ VG.quest.ensure(ST);VG.pill.ensure(ST);VG.wallet.init(ST);
  if(ST.realm){if(realmOK(ST.realm))useRealm(ST.realm);else{const R=ST.realm;ST.events=(R.stash&&R.stash.events)||[];if(R.stash&&R.stash.pos)ST.pos=R.stash.pos;ST.realm=null}}
  if(VG.bag.grantStarter(ST))GM.save(ST);
  if(!ST.char)return startCreate();
@@ -1019,11 +1024,16 @@ function boot(){
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+VG.wallet.bind({ST:()=>ST,persist,renderHUD,toast});
+VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal,closeModal,
+ relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
+ enter:()=>{closeModal();arrive()}});VG.transport.load();
+CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
 VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
-loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
+loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 window.__vg={get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
 })();
