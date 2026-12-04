@@ -18,6 +18,8 @@
     rankBase: 12,
     pointsPerRank: 10,                            /* mỗi lần đột phá 1 cảnh giới chỉ cho 10 điểm để CỘNG vào Str/Agi/Int (người chơi tự chia; quái/NPC tự chia theo monSplit) */
     monSplit: { str: 0.4, agi: 0.3, int: 0.3 },   /* quái/NPC chưa khai báo attr: chia điểm theo tỷ lệ này */
+    freeDefault: 10,                              /* điểm tự do mặc định mỗi cảnh giới nếu bảng không ghi (khớp editor) */
+    rankCount: 49,                                /* số cảnh giới (trùng GM.MAXR + 1) */
     resetCost: { thuong: 5000 },                  /* phí Reset điểm chỉ số gốc (linh thạch trong ST.stones) */
     attrVersion: 2,                               /* save có p.attrV < 2 sẽ được đổi sang hệ 10/10/10 + điểm chưa cộng (p.pts) */
     compensateOldSave: true,                      /* true: save cũ giữ nguyên HP/ATK/SPEED/MP/Giáp bằng cộng phẳng p.bonus (không mất sức mạnh). Nhân vật mới KHÔNG có bù này */
@@ -178,16 +180,32 @@
     return d > 0 ? d : 0;
   };
   /* ===== Bảng cấp bậc từ database/stat-formula.json (v3): ranks[i] = {str,agi,int,free,...}, i = số thứ tự cảnh giới (trùng p.lv) ===== */
-  S.table = null;
-  S.setTable = function (j) { S.table = j && j.v == 3 && Array.isArray(j.ranks) ? j.ranks : null; return !!S.table; };
-  S.tableFree = function (lv) { if (!S.table) return 0; var t = 0, i; for (i = 0; i <= lv && i < S.table.length; i++) { var f = S.table[i] && S.table[i].free; t += f === undefined || f === null ? 3 : Math.max(0, num(f)); } return t; };
+  S.table = null; S.tableState = 'chưa tải';
+  S.setTable = function (j) {
+    S.table = null;
+    if (!j || typeof j !== 'object') { S.tableState = 'không đọc được file'; return false; }
+    var N = S.CFG.rankCount, src = Array.isArray(j.ranks) ? j.ranks : [], had = src.length, t = [], i;
+    for (i = 0; i < N; i++) { /* đủ 49 bậc như editor (ensureRanks): thiếu bậc nào thì thêm mặc định free=10, str/agi/int=0 */
+      var r = src[i] || {}, f = r.free === undefined || r.free === null ? S.CFG.freeDefault : Math.max(0, num(r.free));
+      t.push({ str: num(r.str), agi: num(r.agi), int: num(r.int), free: f });
+    }
+    S.table = t;
+    S.tableState = 'đã nạp ' + N + ' bậc' + (had < N ? ' (file chưa đủ bậc: tự thêm ' + (N - had) + ' bậc mặc định — hãy mở stat-formula.html bấm Lưu lên GitHub)' : '');
+    return true;
+  };
+  /* Số liệu chẩn đoán điểm của người chơi (hiện trong panel Nhân vật để biết game đã đọc gì) */
+  S.diag = function (ST) {
+    var p = ST.p, lv = Math.max(0, Math.floor(num(p.lv))), C = S.CFG, sp = S.spentOf(p).total, pts = Math.max(0, num(p.pts)), flat = C.pointsPerRank * Math.max(0, lv - C.rankBase), tb = S.tableFree(lv);
+    return { state: S.tableState, lv: lv, flat: flat, table: S.table ? tb : null, want: Math.max(flat, tb), have: sp + pts, auto: S.tableAuto(lv) };
+  };
+  S.tableFree = function (lv) { if (!S.table) return 0; var t = 0, i; for (i = 0; i <= lv && i < S.table.length; i++) { var f = S.table[i] && S.table[i].free; t += f === undefined || f === null ? S.CFG.freeDefault : Math.max(0, num(f)); } return t; };
   S.tableAuto = function (lv) { var o = { str: 0, agi: 0, int: 0 }, i; if (!S.table) return o; for (i = 0; i <= lv && i < S.table.length; i++) { var r = S.table[i] || {}; S.BASE_KEYS.forEach(function (k) { o[k] += num(r[k]); }); } return o; };
   S.loadTable = function () {
     var g = typeof window != 'undefined' ? window : globalThis, p = 'database/stat-formula.json';
     if (typeof fetch != 'function') return Promise.resolve(false);
     return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function () { return g.VG && g.VG.fetchJSON ? g.VG.fetchJSON(p).catch(function () { return null; }) : null; })
-      .then(function (j) { return S.setTable(j); }).catch(function () { return false; });
+      .then(function (j) { return S.setTable(j); }).catch(function () { S.tableState = 'lỗi khi đọc file'; return false; });
   };
   /* Điểm đã cộng tay vào từng chỉ số gốc (so với gốc 10) */
   S.spentOf = function (p) {
