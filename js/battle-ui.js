@@ -253,7 +253,7 @@
     P.hp = mountBar('#ppHp', { kind: 'slant', color: 'green', width: BAR_W });
     P.atb = mountBar('#ppAtb', { kind: 'pill_sm', color: 'silver', width: BAR_W, clipDiv: true, fillId: 'pa' });
     P.nl = mountBar('#ppNl', { kind: 'pill_lg', color: 'yellow', width: 70, lag: false });
-    P.hl = mountBar('#ppHl', { kind: 'slant', color: 'purple', width: 70 });
+    P.hl = mountBar('#ppHl', { kind: 'slant', color: 'maroon', width: 70 }); /* thanh OVERHEAT LOAD (thay Hồn lực) */
     P.esh = mountBar('#epSh', { kind: 'slant', color: 'cyan', width: BAR_W });
     P.ehp = mountBar('#epHp', { kind: 'slant', color: 'red', width: BAR_W });
     P.eatb = mountBar('#epAtb', { kind: 'pill_sm', color: 'silver', width: BAR_W, clipDiv: true, fillId: 'ea' });
@@ -267,7 +267,12 @@
     if (has('shield') || has('shieldMax')) { P.sh.set(d.shield, d.shieldMax || 1, u.first); $('#ppShN').textContent = Math.round(d.shield) + '/' + (d.shieldMax || 0); }
     if (has('atb')) P.atb.set(d.atb, 1, true);
     if (has('nl') || has('nlMax')) { P.nl.set(d.nl, d.nlMax, true); $('#ppNlN').textContent = Math.round(d.nl) + '/' + d.nlMax; }
-    if (has('hl') || has('hlMax')) { P.hl.set(d.hl, d.hlMax, u.first); $('#ppHlN').textContent = Math.round(d.hl) + '/' + d.hlMax; }
+    if (has('hl') || has('hlMax') || has('hlThr')) {
+      P.hl.set(d.hl, d.hlMax, u.first); const hn = $('#ppHlN'); hn.textContent = Math.round(d.hl) + '/' + d.hlMax; hn.style.color = d.hlState === 'overload' ? '#ff6a4d' : '';
+      const sl = $('#ppHl'); let mk = sl.querySelector('.ohmark');   /* vạch Overheat Threshold */
+      if (!mk) { mk = document.createElement('i'); mk.className = 'ohmark'; mk.style.cssText = 'position:absolute;top:-1px;bottom:-1px;width:1px;background:#fff;opacity:.85;pointer-events:none;z-index:3'; sl.style.position = 'relative'; sl.appendChild(mk); }
+      if (d.hlThr != null && d.hlMax) mk.style.left = Math.min(100, d.hlThr / d.hlMax * 100) + '%';
+    }
     if (has('spd')) $('#ppSpd').textContent = d.spd != null ? 'SPD ' + Math.round(d.spd) : '';
     if (has('buffs')) renderStatus($('#ppBuffs'), d.buffs, d.id);
   }
@@ -323,7 +328,7 @@
   }
 
   /* ============ bài quạt cong — chỉ skill ============ */
-  const can = s => !s.locked && UI.hand.canAct && UI.hand.nl >= (s.nl || 0) && UI.hand.hl >= (s.hl || 0);
+  const can = s => !s.locked && UI.hand.canAct && UI.hand.nl >= (s.nl || 0);   /* nhiệt không chặn dùng skill (người chơi tự chịu rủi ro quá tải) */
 
   UI.setHand = function (skills, ctx) {
     Object.assign(UI.hand, ctx || {}); UI.hand.skills = skills || [];
@@ -346,7 +351,7 @@
       b.style.setProperty('--z', i + 1);
       b.style.setProperty('--rc', RC[clamp(s.r || 1, 0, 5)]);
       b.innerHTML = '<span class="sk-face"></span>' +
-        '<span class="sk-cb sk-nl">' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">✦' + (s.hl || 0) + '</span>' +
+        '<span class="sk-cb sk-nl">' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">🔥' + (s.hl || 0) + '</span>' +
         '<span class="sk-stars">' + '★'.repeat(clamp(s.r || 0, 0, 5)) + '</span>' +
         '<span class="sk-ic">' + (s.img ? '<img src="' + esc(s.img) + '" alt="">' : esc(s.ic || '✦')) + '</span>' +
         '<span class="sk-type">' + label + '</span><span class="sk-name' + ((s.n || '').length > 10 ? ' long' : '') + '">' + esc(s.n) + '</span>';
@@ -372,7 +377,7 @@
     const s = b._s, tip = $('#skill-tip');
     tip.style.setProperty('--tc', getComputedStyle(b).getPropertyValue('--tc') || '#277da1');
     tip.innerHTML = '<div class="tt">' + esc(s.n) + '<span class="tg">' + b._label + '</span></div>' + esc(s.d || '') +
-      '<div class="cost">Tiêu hao: <span class="nl">⚡ ' + (s.nl || 0) + ' NL</span> · <span class="hl">✦ ' + (s.hl || 0) + ' HL</span></div>';
+      '<div class="cost">Tiêu hao: <span class="nl">⚡ ' + (s.nl || 0) + ' NL</span> · <span class="hl">🔥 +' + (s.hl || 0) + ' Nhiệt</span></div>';
     tip.classList.remove('hidden');
     const cx = parseFloat(b.style.getPropertyValue('--x')) + CFG.fan.w / 2;       // căn giữa theo lá bài, giữ trong vùng 330..590
     const tw = tip.offsetWidth || 214;                                          // theo bề rộng thật (CSS có thể đổi 214 → 230)

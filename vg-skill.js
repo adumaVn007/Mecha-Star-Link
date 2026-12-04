@@ -14,7 +14,7 @@
     6: { n: 'Hỗ trợ bị động', s: 'HT bị động', act: false },
     7: { n: 'Kỹ năng cơ bản', s: 'Cơ bản', act: true }
   };
-  S.STATS = { atk: 'Tấn công', spd: 'Tốc độ', max: 'HP tối đa', sh: 'Lá chắn tối đa', dmgRed: 'Giảm sát thương nhận' };
+  S.STATS = { atk: 'Tấn công', spd: 'Tốc độ', max: 'HP tối đa', sh: 'Lá chắn tối đa', dmgRed: 'Giảm sát thương nhận', ohThr: 'Ngưỡng quá tải (+% Overheat Capital)' };
   S.EFFS = { 1: ['dmg'], 2: ['dmg'], 3: ['stat'], 4: ['buff'], 5: ['heal', 'shield', 'buff'], 6: ['heal', 'shield', 'en', 'soul'], 7: ['dmg', 'heal', 'shield', 'buff'] };
   S.EFFN = { dmg: 'Gây sát thương', heal: 'Hồi HP', shield: 'Nạp lá chắn', buff: 'Cường hóa', en: 'Hồi năng lượng', soul: 'Hồi hồn lực', stat: 'Cộng chỉ số' };
   var num = function (v) { v = +v; return isFinite(v) ? v : 0; };
@@ -26,7 +26,7 @@
     s = s || {}; var t = Math.round(num(s.type)); if (t < 1 || t > 7) t = 7;
     var ok = S.EFFS[t], eff = ok.indexOf(s.eff) >= 0 ? s.eff : ok[0];
     return { id: String(s.id || ''), name: String(s.name || 'Skill'), type: t, ic: s.ic || '✨', lv: Math.max(0, Math.round(num(s.lv))), en: Math.max(0, num(s.en)), so: Math.max(0, num(s.so)),
-      mul: num(s.mul) > 0 ? num(s.mul) : 1, hits: Math.max(1, Math.round(num(s.hits)) || 1), eff: eff, stat: S.STATS[s.stat] ? s.stat : 'atk', pct: num(s.pct), val: num(s.val), turns: Math.max(1, Math.round(num(s.turns)) || 1), desc: String(s.desc || '') };
+      dt: (s.dt === 'melee' || s.dt === 'projectile' || s.dt === 'magic') ? s.dt : '', heat: Math.max(0, num(s.heat)), mul: num(s.mul) > 0 ? num(s.mul) : 1, hits: Math.max(1, Math.round(num(s.hits)) || 1), eff: eff, stat: S.STATS[s.stat] ? s.stat : 'atk', pct: num(s.pct), val: num(s.val), turns: Math.max(1, Math.round(num(s.turns)) || 1), desc: String(s.desc || '') };
   };
   S.blank = function () { return { id: 'sk_' + Math.random().toString(36).slice(2, 8), name: 'Skill mới', type: 1, ic: '✨', en: 10, so: 3, mul: 1.5, hits: 1, eff: 'dmg', stat: 'atk', pct: 0, val: 0, turns: 3, desc: '' }; };
   S.act = function (s) { return !!(S.TYPES[s.type] && S.TYPES[s.type].act); };

@@ -45,11 +45,17 @@
     ST.char = { v: 2, name: c.name, gender: c.gender, modelId: model ? model.id : '', origin: c.origin, originName: origin ? origin.name : '', country: c.country, created: Date.now() };
     if (fresh && origin && origin.bonus) {
       var b = origin.bonus, p = ST.p;
+      if (VG.stats) { /* hệ chỉ số mới: thưởng xuất thân = cộng phẳng (max→HP, atk→P.ATK, spd→SPEED, en→MP). soul (Hồn lực) không còn trong hệ chỉ số */
+        p.bonus = p.bonus || {};
+        [['max', 'hp'], ['atk', 'pAtk'], ['spd', 'speed'], ['en', 'mp']].forEach(function (m) { if (b[m[0]]) p.bonus[m[1]] = (p.bonus[m[1]] || 0) + b[m[0]]; });
+        VG.stats.sync(ST); p.hp = p.max; p.en = p.enMax;
+      } else {
       if (b.max) { p.max += b.max; p.hp = p.max; }
       if (b.atk) p.atk += b.atk;
       if (b.spd) p.spd += b.spd;
       if (b.en) { p.enMax += b.en; p.en = p.enMax; }
       if (b.soul) { p.soulMax += b.soul; p.soul = p.soulMax; }
+      }
       Object.keys(b.stones || {}).forEach(function (k) { ST.stones[k] = (ST.stones[k] || 0) + b.stones[k]; });
       Object.keys(b.items || {}).forEach(function (k) { ST.items[k] = (ST.items[k] || 0) + b.items[k]; });
     }

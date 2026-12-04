@@ -238,6 +238,7 @@ function placeAt(t){
  if(TER[M.tiles[idx(t.x,t.y)]].block){toast('Ô '+TER[M.tiles[idx(t.x,t.y)]].name+' không đặt được địa điểm');return}
  if(pidx[t.x+','+t.y]){selectTile(t);return}
  var nm=($('#pn')&&$('#pn').value||opt.name).trim()||'Địa điểm mới',p={id:'pl_'+Date.now().toString(36)+Math.floor(Math.random()*999),name:nm,kind:opt.kind,x:t.x,y:t.y,country:M.owner[idx(t.x,t.y)],parent:'',desc:''};
+ if(opt.kind==='realm'&&opt.rl)Object.keys(opt.rl).forEach(function(k){p[k]=JSON.parse(JSON.stringify(opt.rl[k]))});
  begin();M.places.push(p);rec({k:'padd',p:p});end();rebuildPidx();toast('Đã đặt '+nm);sel={p:p};redraw();setTool('select',true)}
 function selectTile(t){tapTile=t;var p=pidx[t.x+','+t.y],d=decoAt(t.x,t.y);sel=p?{p:p}:d?{d:d}:{t:t};beforeEdit=p?JSON.stringify(p):null;renderPanel();redraw()}
 var beforeEdit=null;
@@ -249,17 +250,32 @@ function buildTools(){var t=$('#tools');t.innerHTML='';TOOLS.forEach(function(a)
 function setTool(t,keep){tool=t;moveMode=false;[].forEach.call($('#tools').children,function(b){b.classList.toggle('on',b.dataset.t===t)});if(!keep&&t!=='select')sel=sel&&sel.p&&t==='select'?sel:null;renderPanel();redraw()}
 function chips(list,cur,fn){return'<div class="chips">'+list.map(function(c){return'<div class="chip'+(cur===c.k?' on':'')+'" data-k="'+c.k+'" data-f="'+fn+'">'+(c.sw?'<i class="sw" style="background:'+c.sw+'"></i>':'')+(c.cv?'<canvas width="36" height="36" data-cv="'+c.k+'" style="width:30px;height:30px"></canvas>':'')+esc(c.n)+'</div>'}).join('')+'</div>'}
 function brushChips(){return'<div class="hint">Cỡ cọ</div><div class="chips">'+[1,3,5,9,15].map(function(n){return'<div class="chip'+(opt.brush===n?' on':'')+'" data-f="brush" data-k="'+n+'">'+n+'×'+n+'</div>'}).join('')+'</div>'}
+/* ===== Bí cảnh: độ khó / địa hình / thưởng linh thạch (ghi vào địa điểm: danger, biome, rewards.stones; để trống = theo database/secret-realms.json) ===== */
+var RSTK=[['thuong','Linh thạch thường (sơ cấp)'],['trung','Linh thạch trung cấp'],['cao','Linh thạch cao (thượng phẩm)'],['sieu','Linh thạch siêu cấp']];
+function realmForm(o){var st=(o.rewards&&o.rewards.stones)||{};
+ return'<div class="hint" style="margin-top:8px"><b>🌀 Cấu hình bí cảnh</b> — để trống/“Theo database” thì lấy từ editSecretReam.html</div>'
+ +'<div class="row2"><div><label class="f">Độ khó</label><select data-rf="danger"><option value="0">Theo database</option>'+[1,2,3,4,5].map(function(i){return'<option value="'+i+'"'+(+o.danger===i?' selected':'')+'>Độ khó '+i+'</option>'}).join('')+'</select></div>'
+ +'<div><label class="f">Địa hình ngẫu nhiên</label><select data-rf="biome"><option value="">Theo database</option>'+WM.BIOMES.map(function(b){return'<option value="'+b.k+'"'+(o.biome===b.k?' selected':'')+'>'+b.name+'</option>'}).join('')+'</select></div></div>'
+ +'<label class="f">Thưởng linh thạch khi thắng (tối thiểu – tối đa)</label>'+RSTK.map(function(k){var a=st[k[0]]||['',''];return'<div class="row2" style="align-items:center"><div style="font-size:12px">'+k[1]+'</div><div style="display:flex;gap:4px"><input type="number" min="0" placeholder="min" data-rf="st" data-k="'+k[0]+'" data-i="0" value="'+a[0]+'"><input type="number" min="0" placeholder="max" data-rf="st" data-k="'+k[0]+'" data-i="1" value="'+a[1]+'"></div></div>'}).join('')}
+function realmApply(o,el,box){var f=el.dataset.rf;
+ if(f==='danger'){if(+el.value>=1)o.danger=+el.value;else delete o.danger}
+ else if(f==='biome'){if(el.value)o.biome=el.value;else delete o.biome}
+ else if(f==='st'){var k=el.dataset.k,ins=box.querySelectorAll('[data-rf="st"][data-k="'+k+'"]'),lo=ins[0].value,hi=ins[1].value;o.rewards=o.rewards||{};var S=o.rewards.stones=o.rewards.stones||{};
+  if(lo===''&&hi==='')delete S[k];else{var a=Math.max(0,Math.round(+lo)||0),b=Math.max(a,Math.round(+hi)||0);S[k]=[a,b]}
+  if(!Object.keys(S).length)delete o.rewards}}
+function bindRealm(box,o,cb){[].forEach.call(box.querySelectorAll('[data-rf]'),function(e){e.onchange=function(){cb(function(){realmApply(o,e,box)})}})}
 function renderPanel(){var p=$('#panel'),h='';
  if(tool==='pan'){h='<h4>✋ Kéo bản đồ</h4><div class="hint">Một ngón kéo, hai ngón phóng to/thu nhỏ. Chạm một ô để xem thông tin ô đó.</div>'+(sel&&sel.t?'<div>'+esc(tileInfo(sel.t))+'</div>':'')}
  else if(tool==='brush'){h='<h4>🖌 Vẽ địa hình</h4>'+chips(TER.map(function(t){return{k:t.k,n:t.name,sw:t.col}}),opt.terrain,'terrain')+brushChips()+'<div class="hint">Chạm hoặc kéo ngón tay để vẽ. Muốn kéo bản đồ: dùng hai ngón hoặc công cụ ✋.</div>'}
  else if(tool==='country'){h='<h4>🏴 Phạm vi quốc gia</h4>'+chips(WM.COUNTRIES.map(function(c){return{k:String(c.id),n:c.name+' ('+c.cn+')',sw:c.color}}).concat([{k:'0',n:'Vô chủ (xóa)',sw:'#555'}]),String(opt.country),'country')+brushChips()+'<label class="f"><input type="checkbox" id="lo"'+(opt.landOnly?' checked':'')+'> Chỉ tô đất liền (bỏ qua nước)</label><div class="hint">Vòng viền ngoài cùng tự vẽ theo màu quốc gia.</div>'}
- else if(tool==='place'){h='<h4>📍 Đặt địa điểm</h4>'+chips(WM.KINDS.map(function(k){return{k:k.k,n:k.glyph+' '+k.name}}),opt.kind,'kind')+'<label class="f">Tên hiển thị (nổi trên bản đồ)</label><input type="text" id="pn" value="'+esc(opt.name)+'" placeholder="VD: Thanh Lam Thành"><div class="hint">Nhập tên rồi chạm đúng ô cần đặt. Ô nước/núi không đặt được.</div>'}
+ else if(tool==='place'){h='<h4>📍 Đặt địa điểm</h4>'+chips(WM.KINDS.map(function(k){return{k:k.k,n:k.glyph+' '+k.name}}),opt.kind,'kind')+'<label class="f">Tên hiển thị (nổi trên bản đồ)</label><input type="text" id="pn" value="'+esc(opt.name)+'" placeholder="VD: Thanh Lam Thành"><div class="hint">Nhập tên rồi chạm đúng ô cần đặt. Ô nước/núi không đặt được.</div>'+(opt.kind==='realm'?realmForm(opt.rl=opt.rl||{}):'')}
  else if(tool==='deco'){h='<h4>🌲 Icon 2.5D</h4>'+chips(WM.DECOS.map(function(d){return{k:d.k,n:d.name,cv:1}}),opt.deco,'deco')+'<div class="hint">Chạm hoặc kéo để rải icon (mỗi ô một icon).</div>'}
  else if(tool==='erase'){h='<h4>🧽 Xóa</h4><div class="hint">Chạm/kéo để xóa icon trang trí. Chạm ô có địa điểm để xóa địa điểm (có hỏi xác nhận).</div>'}
  else if(tool==='select'){h=selPanel()}
  p.innerHTML=h;p.classList.toggle('show',!!h);
  [].forEach.call(p.querySelectorAll('canvas[data-cv]'),function(c){var x=c.getContext('2d');if(!drawAsset(x,'d_'+c.dataset.cv,18,30,.9))DRAW[c.dataset.cv](x,18,30,.7)});
  [].forEach.call(p.querySelectorAll('.chip'),function(e){e.onclick=function(){var f=e.dataset.f,k=e.dataset.k;if(f==='terrain')opt.terrain=k;else if(f==='country')opt.country=+k;else if(f==='kind')opt.kind=k;else if(f==='deco')opt.deco=k;else if(f==='brush')opt.brush=+k;var n=$('#pn');if(n)opt.name=n.value;renderPanel()}});
+ if(tool==='place'&&opt.kind==='realm')bindRealm(p,opt.rl=opt.rl||{},function(fn){fn()});
  var lo=$('#lo');if(lo)lo.onchange=function(){opt.landOnly=lo.checked};var pn=$('#pn');if(pn)pn.oninput=function(){opt.name=pn.value};
  if(tool==='select')bindSel()}
 function selPanel(){
@@ -271,7 +287,7 @@ function selPanel(){
  +'<div class="row2"><div><label class="f">Loại</label><select id="eK">'+WM.KINDS.map(function(k){return'<option value="'+k.k+'"'+(k.k===p.kind?' selected':'')+'>'+k.name+'</option>'}).join('')+'</select></div>'
  +'<div><label class="f">Quốc gia</label><select id="eC"><option value="0">Vô chủ</option>'+WM.COUNTRIES.map(function(c){return'<option value="'+c.id+'"'+(c.id===p.country?' selected':'')+'>'+c.name+'</option>'}).join('')+'</select></div></div>'
  +'<label class="f">Phụ thuộc (thành chủ)</label><select id="eP"><option value="">— Không —</option>'+par.map(function(q){return'<option value="'+q.id+'"'+(q.id===p.parent?' selected':'')+'>'+esc(q.name)+'</option>'}).join('')+'</select>'
- +'<label class="f">Mô tả</label><textarea id="eD">'+esc(p.desc)+'</textarea>'
+ +'<label class="f">Mô tả</label><textarea id="eD">'+esc(p.desc)+'</textarea>'+(p.kind==='realm'?realmForm(p):'')
  +'<div class="chips"><button id="bMove">'+(moveMode?'Chạm ô đích…':'↔ Dời vị trí')+'</button><button id="bImg">🖼 Ảnh riêng</button>'+(p.img?'<button id="bImgX">Gỡ ảnh</button>':'')+'<button id="bSpawn">⚑ Xuất phát</button><button class="dng" id="bDelP">Xóa</button></div><input type="file" id="fImg" accept="image/*" style="display:none">'}
 function bindSel(){var p=sel&&sel.p;
  var on=function(id,ev,fn){var e=$(id);if(e)e[ev]=fn};
@@ -281,7 +297,8 @@ function bindSel(){var p=sel&&sel.p;
  if(!p)return;
  function chg(fn){begin();rec({k:'pedit',p:p,before:JSON.parse(beforeEdit)});fn();end();beforeEdit=JSON.stringify(p);redraw()}
  on('#eN','onchange',function(){chg(function(){p.name=$('#eN').value.trim()||p.name})});
- on('#eK','onchange',function(){chg(function(){p.kind=$('#eK').value})});
+ on('#eK','onchange',function(){chg(function(){p.kind=$('#eK').value});renderPanel()});
+ bindRealm($('#panel'),p,chg);
  on('#eC','onchange',function(){chg(function(){p.country=+$('#eC').value;p.parent=''});renderPanel()});
  on('#eP','onchange',function(){chg(function(){p.parent=$('#eP').value})});
  on('#eD','onchange',function(){chg(function(){p.desc=$('#eD').value})});

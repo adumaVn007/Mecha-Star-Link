@@ -155,6 +155,7 @@
 
   BG.eff = function (ST) {
     var p = ST.p, b = ST.eqB || {};
+    if (VG.stats) { var s = VG.stats.fromState(ST); return { max: s.core.hp, atk: Math.round(s.core.pAtk), spd: Math.round(s.core.speed), sh: p.gear ? s.comb.shieldCap : 0, b: b, S: s }; }
     return {
       max: p.max + num(b.max),
       atk: p.atk + num(b.atk),
@@ -165,7 +166,7 @@
   };
 
   BG.calc = function (ST) {
-    var b = { max: 0, atk: 0, spd: 0, sh: 0 }, eq = (ST && ST.eq) || {};
+    var b = { max: 0, atk: 0, spd: 0, sh: 0, str: 0, agi: 0, int: 0, f: {} }, eq = (ST && ST.eq) || {};
     Object.keys(eq).forEach(function (s) {
       if (NEEDBP[s] && !eq.backpack) return; /* Bỏ qua wing/pet/drone nếu chưa mặc Backpack */
       if (s === 'pet' || s === 'drone') return; /* HP/DMG của Pet/Drone là chỉ số riêng */
@@ -175,6 +176,9 @@
       b.atk += num(it.d.atk);
       b.spd += num(it.d.spd);
       b.sh += num(it.d.shield);
+      /* Hệ chỉ số mới (đặc tả MSL): trang bị có thể khai báo str/agi/int và các chỉ số cộng phẳng (pDef, mAtk, mDef, mp, acc, eva, ohCap, ohThr, droneCtl, droneHangar, bagCap, radar, …) */
+      b.str += num(it.d.str); b.agi += num(it.d.agi); b.int += num(it.d.int);
+      if (VG.stats) VG.stats.FLAT_KEYS.forEach(function (k) { if (k !== 'hp' && k !== 'shield' && it.d[k] != null && num(it.d[k])) b.f[k] = (b.f[k] || 0) + num(it.d[k]); });
     });
     if (VG.skill && LIB) {
       var bs = { max: ST.p.max, atk: ST.p.atk, spd: ST.p.spd, sh: ST.p.gear ? ST.p.shMax : 0 };
@@ -1258,7 +1262,7 @@
       }
     } else if (it.k === 'c' || it.k === 'i') {
       var isBattleOnly = (it.k === 'c' && it.id === 'shcell') || (it.k === 'i' && d.type === 'shcell');
-      var effLabel = { cell: 'Hồi Năng lượng', tonic: 'Hồi Hồn lực', nano: 'Hồi HP (%)', shcell: 'Nạp Lá chắn' }[d.type] || d.type || 'Hồi phục';
+      var effLabel = { cell: 'Hồi Năng lượng', tonic: 'Làm mát (giảm nhiệt)', nano: 'Hồi HP (%)', shcell: 'Nạp Lá chắn' }[d.type] || d.type || 'Hồi phục';
       var pillTxt = it.k === 'i' && VG.pill && VG.pill.handles(d) ? VG.pill.label(d) : '';
       if (it.k === 'i') {
         bodyHtml += '<div class="diff-tbl"><div class="diff-row"><span>Tác dụng</span><b>' + esc(pillTxt || effLabel) + (!pillTxt && d.val ? ' +' + fmt(num(d.val)) + (d.type === 'nano' ? '%' : '') : '') + '</b></div></div>';
@@ -1585,7 +1589,7 @@
     n = pu ? pu.used : Math.min(n, q);
     for (var i = 0; !pu && i < n; i++) {
       if (d.type === 'cell') p.en = Math.min(p.enMax, p.en + v);
-      else if (d.type === 'tonic') p.soul = Math.min(p.soulMax, p.soul + v);
+      else if (d.type === 'tonic') return say('Vật phẩm làm mát chỉ dùng trong chiến đấu.');
       else p.hp = Math.min(e.max, p.hp + Math.round(e.max * v / 100));
     }
     ST.inv[id] = q - n;
