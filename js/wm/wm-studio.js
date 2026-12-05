@@ -13,7 +13,7 @@
   var S = g.WMS = { PATHS: PATHS, ASSET_DIR: ASSET_DIR, esc: esc, $: $, $$: $$, panels: {} };
   var st = S.st = {
     world: null, ground: null, assets: {}, style: { wallH: 1, wallRough: 0 }, view: { cw: 0, ch: 0, dpr: 1, zoom: .6, camx: 0, camy: 0, time: 0 },
-    opt: { layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {} },
+    opt: { layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {} },
     tool: 'select', sel: { items: [], tile: null, region: null },
     layers: { terrain: { visible: true, locked: false, name: 'Địa hình' }, owner: { visible: true, locked: false, name: 'Quốc gia' }, decos: { visible: true, locked: false, name: 'Icon' }, places: { visible: true, locked: false, name: 'Địa điểm' } },
     flags: { grid: false, chunks: false, tint: false, borders: true, objects: true, labels: true, cliffs: true, minimap: true, stats: true, anim: false, fx: false, birds: 1, issues: true },
@@ -73,7 +73,7 @@
   function drawLabelsAndObjects() {
     var w = st.world, z = v.zoom, r = visRect(), objs = [], A = VG.art, i, x, y, c = g2, sh = 16 * z;
     if (st.layers.decos.visible && z >= .3) w.queryDecos(r.x0, r.y0, r.x1 + 9, r.y1 + 9, function (d) { objs.push({ k: d.x + d.y, d: d }); });
-    if (z >= .4) { var WL = WM.tIndex.wall; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10); y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); }
+    if (z >= .12) { var WL = WM.tIndex.wall, nwl = 0; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10) && nwl < 12000; y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) { objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); nwl++; } }   /* zoom xa vẫn vẽ tường 3D (trước đây <0.4 chỉ còn mảng xám phẳng) */
     if (st.layers.places.visible) w.queryPlaces(r.x0 - 3, r.y0 - 3, r.x1 + 3, r.y1 + 6, function (p) { objs.push({ k: p.x + p.y + .2, p: p }); });
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
@@ -134,7 +134,7 @@
     g2.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     WMR.FX.on = !!f.fx; WMR.FX.birdLevel = f.birds == null ? 1 : f.birds; WMR.FX.onload = S.redraw; WMR.FX.begin();
     if (f.objects) drawLabelsAndObjects();
-    if (f.fx) WMR.FX.drawBirds(g2, v.cw, v.ch, v.zoom, now);
+    if (f.fx) WMR.FX.drawBirds(g2, { cw: v.cw, ch: v.ch, z: v.zoom, camx: v.camx, camy: v.camy }, now);
     drawOverlays(); drawMinimap();
     frameMs = performance.now() - t0; updateHud();
   }
@@ -169,7 +169,7 @@
   };
   S.setLayer = function (l) { st.opt.layer = l; if (l === 'terrain' || l === 'owner') { if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); } else if (l === 'deco') S.setTool('deco'); else if (l === 'place') S.setTool('place'); S.refresh(['palette']); };
   function buildToolbar() {
-    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker'], ['place', 'deco', 'erase']];
+    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh'], ['place', 'deco', 'erase']];
     groups.forEach(function (gp, i) { if (i) h += '<hr>'; gp.forEach(function (id) { h += '<button data-t="' + id + '" title="' + esc(T[id].name + ' (' + T[id].key + ')\n' + T[id].hint) + '"><em>' + T[id].icon + '</em><small>' + T[id].key + '</small></button>'; }); });
     h += '<hr><button data-a="undo" title="Hoàn tác (Ctrl+Z)"><em>↩</em><small>Undo</small></button><button data-a="redo" title="Làm lại (Ctrl+Y)"><em>↪</em><small>Redo</small></button>';
     $('#toolbar').innerHTML = h;

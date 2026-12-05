@@ -44,7 +44,15 @@
       h += '<div class="chips">' + WM.KINDS.map(function (k) { return '<div class="chip' + (o.kind === k.k ? ' on' : '') + '" data-kind="' + k.k + '">' + k.glyph + ' ' + esc(k.name) + '</div>'; }).join('') + '</div>';
       h += '<label class="f">Tên hiển thị (nổi trên bản đồ)</label><input type="text" id="pName" value="' + esc(o.placeName) + '" placeholder="VD: Thanh Lam Thành"><div class="hint">Nhập tên rồi bấm đúng ô cần đặt. Không đặt được trên nước/núi/tường.</div>' + (o.kind === 'realm' ? realmForm(o.realmCfg) : '');
     }
-    if (L === 'terrain' || L === 'owner' || L === 'deco') {
+    if ((L === 'terrain' && o.terrain === 'wall') || st.tool === 'wallh') {
+      var hv = function (v) { return v ? '×' + v.toFixed(1) : 'mặc định chung'; };
+      h += '<div class="sec">🧱 Độ cao tường (theo từng đường vẽ)</div><label class="f">' + (o.wallRamp ? 'Đầu đường' : 'Độ cao') + ': <b id="wHv">' + hv(o.wallH) + '</b></label><input type="range" id="wH" min="5" max="60" value="' + Math.round((o.wallH || 1) * 10) + '">';
+      if (o.wallRamp) h += '<label class="f">Cuối đường: <b id="wH2v">' + hv(o.wallH2) + '</b></label><input type="range" id="wH2" min="5" max="60" value="' + Math.round((o.wallH2 || 1) * 10) + '">';
+      h += '<div class="chips">' + [[0, 'Mặc định'], [.5, 'Thấp ×0.5'], [1, '×1'], [2, 'Cao ×2'], [3, 'Vạn Lý ×3'], [4.5, 'Rất cao ×4.5']].map(function (s) { return '<div class="chip' + ((o.wallH || 0) === s[0] ? ' on' : '') + '" data-wh="' + s[0] + '">' + s[1] + '</div>'; }).join('') + '</div>';
+      h += '<label class="f"><input type="checkbox" id="wRamp"' + (o.wallRamp ? ' checked' : '') + '> Dốc: cao dần từ đầu đến cuối đường kéo (dùng với Đường thẳng <kbd>L</kbd> hoặc công cụ Độ cao tường <kbd>H</kbd>)</label>';
+      h += '<div class="hint">Vẽ tường bằng Cọ/Đường/Chữ nhật → tường mới có đúng độ cao đang chọn. Muốn sửa tường đã vẽ: công cụ <kbd>H</kbd> (🧱) rồi kéo lên tường. <kbd>Shift</kbd>+kéo = về cao mặc định · <kbd>Alt</kbd>+bấm = hút độ cao. Cao mặc định chung chỉnh ở Xem → Tường thành.</div>';
+    }
+    if (L === 'terrain' || L === 'owner' || L === 'deco' || st.tool === 'wallh') {
       h += '<div class="sec">Cọ</div><div class="chips">' + [1, 3, 5, 9, 15, 25].map(function (n) { return '<div class="chip' + (o.size === n ? ' on' : '') + '" data-size="' + n + '">' + n + '×' + n + '</div>'; }).join('') + '</div>';
       if (L !== 'deco') h += '<div class="seg">' + [['circle', '● Tròn'], ['square', '■ Vuông'], ['diamond', '◆ Thoi']].map(function (s) { return '<button data-shape="' + s[0] + '" class="' + (o.shape === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div><div class="seg"><button data-fill="1" class="' + (o.rectFill ? 'on' : '') + '">▢ Chữ nhật đặc</button><button data-fill="0" class="' + (!o.rectFill ? 'on' : '') + '">▭ Chỉ viền</button></div>';
       if (L === 'terrain') h += '<label class="f"><input type="checkbox" id="oProt"' + (o.protect ? ' checked' : '') + '> Bảo vệ ô có địa điểm / điểm xuất phát (không phủ nước/núi/tường)</label><label class="f"><input type="checkbox" id="oClean"' + (o.cleanDecos ? ' checked' : '') + '> Tự xoá icon bị chôn khi vẽ nước/tường</label>';
@@ -64,15 +72,16 @@
     if ((q = t.closest('[data-kind]'))) { var n = $('#pName', el); if (n) o.placeName = n.value; o.kind = q.dataset.kind; S.setTool('place'); P.palette(); return; }
     if ((q = t.closest('[data-size]'))) { o.size = +q.dataset.size; P.palette(); S.redraw(); return; }
     if ((q = t.closest('[data-shape]'))) { o.shape = q.dataset.shape; P.palette(); S.redraw(); return; }
+    if ((q = t.closest('[data-wh]'))) { o.wallH = +q.dataset.wh; P.palette(); return; }
     if ((q = t.closest('[data-fill]'))) { o.rectFill = q.dataset.fill === '1'; P.palette(); return; }
     if ((q = t.closest('[data-eye]'))) { var L = st.layers[q.dataset.eye]; L.visible = !L.visible; S.redraw(); P.palette(); return; }
     if ((q = t.closest('[data-lock]'))) { var L2 = st.layers[q.dataset.lock]; L2.locked = !L2.locked; P.palette(); return; }
   });
   document.addEventListener('change', function (e) {
     var t = e.target, o = st.opt; if (!t.closest('#pPalette')) return;
-    if (t.id === 'dMR') o.mountRock = t.checked; else if (t.id === 'oLand') o.landOnly = t.checked; else if (t.id === 'dAuto') { o.decoAuto = t.checked; P.palette(); } else if (t.id === 'oProt') o.protect = t.checked; else if (t.id === 'oClean') o.cleanDecos = t.checked;
+    if (t.id === 'dMR') o.mountRock = t.checked; else if (t.id === 'oLand') o.landOnly = t.checked; else if (t.id === 'dAuto') { o.decoAuto = t.checked; P.palette(); } else if (t.id === 'oProt') o.protect = t.checked; else if (t.id === 'oClean') o.cleanDecos = t.checked; else if (t.id === 'wRamp') { o.wallRamp = t.checked; if (t.checked && !o.wallH) o.wallH = 1; P.palette(); }
   });
-  document.addEventListener('input', function (e) { var t = e.target, o = st.opt; if (t.id === 'dDen') { o.density = +t.value / 100; t.previousElementSibling.querySelector('b').textContent = t.value + '%'; } else if (t.id === 'dSp') { o.spacing = +t.value; t.previousElementSibling.querySelector('b').textContent = t.value + ' ô'; } });
+  document.addEventListener('input', function (e) { var t = e.target, o = st.opt; if (t.id === 'dDen') { o.density = +t.value / 100; t.previousElementSibling.querySelector('b').textContent = t.value + '%'; } else if (t.id === 'dSp') { o.spacing = +t.value; t.previousElementSibling.querySelector('b').textContent = t.value + ' ô'; } else if (t.id === 'wH') { o.wallH = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH.toFixed(1); t.parentNode.querySelectorAll('.chip[data-wh]').forEach(function (c) { c.classList.remove('on'); }); } else if (t.id === 'wH2') { o.wallH2 = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH2.toFixed(1); } });
 
   /* ---- Cấu hình bí cảnh (giữ nguyên chức năng bản cũ: danger / biome / rewards.stones) ---- */
   var RSTK = [['thuong', 'Linh thạch thường (sơ cấp)'], ['trung', 'Linh thạch trung cấp'], ['cao', 'Linh thạch cao (thượng phẩm)'], ['sieu', 'Linh thạch siêu cấp']];
