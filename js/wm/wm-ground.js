@@ -17,7 +17,7 @@
     '#version 300 es', 'precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;',
     'uniform vec2 uRes,uView,uCam;uniform float uDpr,uZoom,uTime,uAnim,uTexCells,uSoft,uNoise,uHeight;uniform ivec2 uMap;',
     'uniform sampler2D uCtrl;uniform sampler2DArray uTex;uniform int uLut[64];uniform float uBias[24];uniform vec3 uFlat[24];uniform vec3 uOwn[4];',
-    'uniform int uWater,uWaterT,uMode,uFlags;out vec4 oc;',
+    'uniform int uWater,uWaterT,uSwamp,uMode,uFlags;out vec4 oc;',
     'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}',
     'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}',
     'vec4 fetch(ivec2 c){return texelFetch(uCtrl,clamp(c,ivec2(0),uMap-ivec2(1)),0);}',
@@ -33,6 +33,14 @@
     'float crest=smoothstep(.86,.985,rA)*smoothstep(.5,.85,rB+.3*rA);w+=vec3(.52,.68,.72)*crest*.15*zf;',
     'float sp=smoothstep(.9,.99,vn(g*8.+vec2(t*.6,t*.4)))*smoothstep(.45,.85,vn(g*1.1-vec2(t*.22,-t*.17)));w+=vec3(1.,.97,.86)*sp*.42*zf;',
     'w*=.94+.12*vn(g*.33+t*.13);return w;}', '#endif',
+    'if(L==uSwamp&&uMode==0){float t=uAnim>0.?uTime:0.;float zf=smoothstep(.22,.6,uZoom);',
+    'vec3 b0=textureGrad(uTex,vec3(uv,float(L)),ddx,ddy).rgb;float pl=smoothstep(.36,.22,dot(b0,vec3(.299,.587,.114)));',
+    'vec2 wv=vec2(vn(g*1.1+vec2(t*.12,t*.08)),vn(g*1.1+vec2(-t*.1,t*.14)+5.))-.5;',
+    'vec3 c=textureGrad(uTex,vec3(uv+wv*.025*pl,float(L)),ddx,ddy).rgb;',
+    'vec3 wc=vec3(.11,.21,.19)+vec3(.09,.15,.14)*vn(g*.7+t*.05);c=mix(c,wc,pl*.62);',
+    'float rp=1.-abs(2.*vn(g*vec2(2.2,3.4)+vec2(t*.3,-t*.2))-1.);c+=vec3(.5,.72,.62)*smoothstep(.9,.99,rp)*pl*.2*zf;',
+    'float sg=smoothstep(.93,.995,vn(g*7.+vec2(t*.5,t*.3)))*pl;c+=vec3(1.,.97,.8)*sg*.32*zf;',
+    'c=mix(c,vec3(.34,.5,.2),smoothstep(.55,.8,vn(g*3.+4.))*pl*.3);return c;}',
     'vec3 c=textureGrad(uTex,vec3(uv,float(L)),ddx,ddy).rgb;',
     '#ifdef ANTI', 'vec2 uv2=vec2(uv.y,-uv.x)*.8+vec2(.31,.57);vec3 c2=textureGrad(uTex,vec3(uv2,float(L)),vec2(ddx.y,-ddx.x)*.8,vec2(ddy.y,-ddy.x)*.8).rgb;c=mix(c,c2,smoothstep(.42,.58,vn(g*.085+float(L)*7.1)));', '#endif',
     '#ifdef MACRO', 'c*=.9+.2*vn(g*.06+float(L)*3.7);', '#endif', 'return c;}',
@@ -119,7 +127,7 @@
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('GLSL: ' + gl.getShaderInfoLog(o)); return o; }
     var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('GL link: ' + gl.getProgramInfoLog(p));
-    var u = {}; ['uRes', 'uView', 'uCam', 'uDpr', 'uZoom', 'uTime', 'uAnim', 'uTexCells', 'uSoft', 'uNoise', 'uHeight', 'uMap', 'uCtrl', 'uTex', 'uWater', 'uWaterT', 'uMode', 'uFlags', 'uLut[0]', 'uBias[0]', 'uFlat[0]', 'uOwn[0]'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    var u = {}; ['uRes', 'uView', 'uCam', 'uDpr', 'uZoom', 'uTime', 'uAnim', 'uTexCells', 'uSoft', 'uNoise', 'uHeight', 'uMap', 'uCtrl', 'uTex', 'uWater', 'uWaterT', 'uSwamp', 'uMode', 'uFlags', 'uLut[0]', 'uBias[0]', 'uFlat[0]', 'uOwn[0]'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
     return this._progs[key] = { p: p, u: u };
   };
 
@@ -239,7 +247,7 @@
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height); gl.uniform2f(u.uView, view.cw, view.ch); gl.uniform2f(u.uCam, view.camx, view.camy);
     gl.uniform1f(u.uDpr, view.dpr); gl.uniform1f(u.uZoom, view.zoom); gl.uniform1f(u.uTime, view.time || 0); gl.uniform1f(u.uAnim, this.anim ? 1 : 0);
     gl.uniform1f(u.uTexCells, WMR.TEX_CELLS); gl.uniform1f(u.uSoft, this.crisp ? .09 : this.soft); gl.uniform1f(u.uNoise, this.quality >= 1 ? (this.crisp ? .1 : this.noise) : 0); gl.uniform1f(u.uHeight, this.quality >= 1 ? this.height : 0);
-    gl.uniform2i(u.uMap, this.world.w, this.world.h); gl.uniform1i(u.uWater, this.L.water.i); gl.uniform1i(u.uWaterT, g.WM.tIndex.water); gl.uniform1i(u.uMode, this.mode | 0); gl.uniform1i(u.uFlags, fl);
+    gl.uniform2i(u.uMap, this.world.w, this.world.h); gl.uniform1i(u.uWater, this.L.water.i); gl.uniform1i(u.uWaterT, g.WM.tIndex.water); gl.uniform1i(u.uSwamp, this.L.swamp ? this.L.swamp.i : -1); gl.uniform1i(u.uMode, this.mode | 0); gl.uniform1i(u.uFlags, fl);
     gl.uniform1iv(u['uLut[0]'], this.lut); gl.uniform1fv(u['uBias[0]'], this.bias); gl.uniform3fv(u['uFlat[0]'], this.flat); gl.uniform3fv(u['uOwn[0]'], this.ownCols);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.ctrlTex); gl.uniform1i(u.uCtrl, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.texArr); gl.uniform1i(u.uTex, 1);
@@ -305,17 +313,18 @@
   /* ảnh bộ mẫu ngoài thư mục wall/: vách đá (1 ảnh) và núi lớn (nhiều biến thể, engine chọn theo toạ độ ô).
      Cỡ = số ô chiều ngang chân ảnh, dy = 16*Cỡ-8 để đáy ảnh trùng đỉnh dưới hình thoi chân (căn giữa ô). */
   WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.png', s: 1, dy: 0, kit: 1 } };
-  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4 };      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
+  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 3, d_deadtree: 3, d_mangrove: 2, d_lily: 3 };
+  WMR.KIT_S = { d_reed: 1, d_deadtree: 1.4, d_mangrove: 1.8, d_lily: 1.1 };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
   WMR.KIT_FOOT = 3;
   WMR.kitFile = function (key, i) { return 'assets/worldmap/kit/' + key + '_' + i + '.webp'; };
   WMR.kitVar = function (key, x, y) {      // biến thể + lệch cỡ ±12% theo toạ độ ô (ổn định, không nhấp nháy)
     var n = WMR.KIT_VAR[key]; if (!n || x == null) return null;
     var h = (Math.imul(x | 0, 73856093) ^ Math.imul(y | 0, 19349663)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h = (h ^ (h >>> 13)) >>> 0;
-    var sc = WMR.KIT_FOOT * (0.88 + ((h >>> 8) & 255) / 255 * 0.24);
+    var sc = (WMR.KIT_S[key] || WMR.KIT_FOOT) * (0.88 + ((h >>> 8) & 255) / 255 * 0.24);
     return { src: WMR.kitFile(key, 1 + h % n), s: sc, dy: Math.round(16 * sc - 8), kit: 1 };
   };
   WMR.kitAsset = function (key) {
-    if (WMR.KIT_VAR[key]) return { src: WMR.kitFile(key, 1), s: WMR.KIT_FOOT, dy: 16 * WMR.KIT_FOOT - 8, kit: 1, variants: WMR.KIT_VAR[key] };
+    if (WMR.KIT_VAR[key]) return { src: WMR.kitFile(key, 1), s: WMR.KIT_S[key] || WMR.KIT_FOOT, dy: 16 * (WMR.KIT_S[key] || WMR.KIT_FOOT) - 8, kit: 1, variants: WMR.KIT_VAR[key] };
     if (WMR.KIT_EXTRA[key]) { var e = WMR.KIT_EXTRA[key]; return { src: e.src, s: e.s, dy: e.dy, kit: 1 }; }
     return KITSET[key] ? { src: WMR.KIT_BASE + key + '.png', s: 1, dy: 8, kit: 1 } : null;
   };
@@ -334,11 +343,30 @@
     var hs = (((x * 73856093) ^ (y * 19349663)) >>> 0) % 3;
     return { base: 'w_' + pad2(mask), key: 'w_' + pad2(mask) + (hs === 0 ? '_b' : '') };
   };
+  /* độ cao tường tại ô (x,y) so với mặc định: (wallH-1) + gập ghềnh nhẹ theo địa hình (nhiễu giá trị tần số thấp) — như Vạn Lý Trường Thành lượn theo sườn núi */
+  function vnoise(x, y) { var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi; function r(a, b) { var h = (Math.imul(a + 17, 73856093) ^ Math.imul(b + 31, 19349663)) >>> 0; h ^= h >>> 13; h = Math.imul(h, 1274126177) >>> 0; return (h & 65535) / 65535; } fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return (r(xi, yi) * (1 - fx) + r(xi + 1, yi) * fx) * (1 - fy) + (r(xi, yi + 1) * (1 - fx) + r(xi + 1, yi + 1) * fx) * fy; }
+  P.wallExtra = function (x, y) {
+    var m = this.wallH == null ? 1 : this.wallH, r = this.wallRough || 0;
+    if (r) m *= 1 + r * (vnoise(x / 5, y / 5) * 2 - 1);
+    m = Math.max(.5, Math.min(5, m)); return m - 1;
+  };
   P.drawWall = function (c, px, py, z, x, y) {
     var k = this.wallKey(x, y), A = this.assets || {}, a = A[k.key] || (k.key !== k.base && A[k.base]) || WMR.kitAsset(k.key);
     if (a && a.src) {
       var me = this, i = WMR.img(a.src, function () { me.requestRedraw(); });
-      if (i.ok) { var w = 64 * (a.s || 1) * z, h = w * i.el.naturalHeight / i.el.naturalWidth; c.drawImage(i.el, px - w / 2, py + 32 * z - h + (a.kit ? 0 : (a.dy || 0) * z), w, h); return; }
+      if (i.ok) {
+        var w = 64 * (a.s || 1) * z, nw = i.el.naturalWidth, nh = i.el.naturalHeight, f = w / nw, h = nh * f, by = py + 32 * z - h + (a.kit ? 0 : (a.dy || 0) * z), ex = this.wallExtra(x, y) * 56;   /* ex = số px ảnh cần thêm (âm = thấp hơn) */
+        if (!ex) { c.drawImage(i.el, px - w / 2, by, w, h); return; }
+        if (ex > 0) {   /* cao hơn: xếp chồng nhiều lớp thân tường (cách nhau ≤ chiều cao thân nên lớp trên che khít lớp dưới), lớp trên cùng có mũ răng cưa */
+          for (var p = 0, st = 32; ; p += st) { var last = p >= ex - .5; if (last) p = ex; c.drawImage(i.el, px - w / 2, by - p * f, w, h); if (last) break; }
+        } else {        /* thấp hơn: ép dải thân giữa (hàng 44..76 của ảnh 96px) */
+          var d = Math.min(-ex, 28), T = Math.round(nh * 44 / 96), B = Math.round(nh * 76 / 96), sc = (B - T - d) / (B - T);
+          c.drawImage(i.el, 0, 0, nw, T, px - w / 2, by + d * f, w, T * f);
+          c.drawImage(i.el, 0, T, nw, B - T, px - w / 2, by + (T + d) * f, w, (B - T) * f * sc);
+          c.drawImage(i.el, 0, B, nw, nh - B, px - w / 2, by + B * f, w, (nh - B) * f);
+        }
+        return;
+      }
       if (!i.bad) return;
     }
     this.drawWallBlock(c, px, py, z, x, y);
