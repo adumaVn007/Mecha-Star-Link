@@ -108,21 +108,25 @@
     if (z >= .12) { var WL = WM.tIndex.wall, nwl = 0; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10) && nwl < 12000; y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) { objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); nwl++; } }   /* zoom xa vẫn vẽ tường 3D (trước đây <0.4 chỉ còn mảng xám phẳng) */
     if (st.layers.places.visible) w.queryPlaces(r.x0 - 5, r.y0 - 5, r.x1 + 12, r.y1 + 12, function (p) {
       var cc = WMR.placeCenter(p); objs.push({ k: cc[0] + cc[1] + .2, p: p });
-      if (WMR.hasRing(p) && z >= .12) { var rg = WMR.ringCells(p), ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p }); }
+      if (WMR.hasRing(p) && z >= .12) { var rg = WMR.ringCells(p), ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p });
+        if (WMR.interiorAlpha(z) > .02) { var II = WMR.interior(p); if (II) II.items.forEach(function (it) { objs.push({ k: it.k, ii: it, p: p }); }); } }
     });
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
     var labels = [], selSet = new Set(st.sel.items.map(function (s) { return s.o; })), seenRing = new Set();
-    objs.forEach(function (o) { if (o.rc && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); } });
+    var IA = WMR.interiorAlpha(z); objs.forEach(function (o) { if (o.rc && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
     objs.forEach(function (o) {
+      if (o.ii) { var pc1 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawInteriorItem(c, g2s, z, o.p, o.ii, pc1 ? shade(pc1, .85) : null, IA); return; }
       if (o.rc) { var pc0 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawRingCell(c, g2s, z, o.p, o.rc, pc0 ? shade(pc0, .85) : null); return; }
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
       if (o.d && WMR.isGrove(o.d.t)) { var dg = o.d, qg = g2s(dg.x + .5, dg.y + .5); if (qg[0] < -60 || qg[0] > v.cw + 60 || qg[1] < -40 || qg[1] > v.ch + 90) return; WMR.drawGrove(c, dg, qg[0], qg[1], z, function (k, x, y, zz, gx, gy) { return S.drawAsset(c, k, x, y, zz, null, gx, gy); }); return; }
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, pcn = WMR.placeCenter(p), q3 = g2s(pcn[0], pcn[1]); var bigP = p.kind === 'capital' ? 1 : p.kind === 'city' ? .7 : 0; if (p.w) bigP = Math.max(bigP, p.w / 6); if (q3[0] < -90 - 230 * z * bigP || q3[0] > v.cw + 90 + 230 * z * bigP || q3[1] < -50 || q3[1] > v.ch + 130 + 460 * z * bigP) return;
         var col = p.country ? (st.world.countries.filter(function (cc) { return cc.id === p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6', zz = Math.max(z, .28);
-        if (!S.drawPlaceArt(c, p, q3[0], q3[1], zz) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
-        labels.push({ p: p, px: q3[0], py: q3[1] - Math.max((p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, S.placeLift(p, zz)), col: col }); return; }
+        var sa = WMR.hasRing(p) ? 1 - IA : 1, ga = c.globalAlpha; c.globalAlpha = ga * sa;
+        if (sa < .02) { } else if (!S.drawPlaceArt(c, p, q3[0], q3[1], zz) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
+        c.globalAlpha = ga;
+        labels.push({ p: p, px: q3[0], py: q3[1] - Math.max((p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, S.placeLift(p, zz) * sa, WMR.hasRing(p) ? (p.kind === 'capital' ? 100 : 72) * zz * IA : 0), col: col }); return; }
       if (o.sp) { var q4 = g2s(w.spawn.x + .5, w.spawn.y + .5), zz2 = Math.max(z, .5); c.fillStyle = '#8fe3cf'; c.beginPath(); c.moveTo(q4[0], q4[1] - 22 * zz2); c.lineTo(q4[0] + 7 * zz2, q4[1] - 18 * zz2); c.lineTo(q4[0] - 7 * zz2, q4[1] - 18 * zz2); c.fill(); c.strokeStyle = '#8fe3cf'; c.lineWidth = 2; c.beginPath(); c.ellipse(q4[0], q4[1], 10 * zz2, 5 * zz2, 0, 0, 7); c.stroke(); }
     });
     WMR.FX.drawSwamp(c, { w: w, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z: z, proj: g2s }, performance.now());

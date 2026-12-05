@@ -146,6 +146,66 @@
     }
   };
 
+  /* ---------- nội thành (LOD): zoom gần thì ảnh nguyên khối mờ đi, hiện từng ô lõi có đường + nhà + cung điện ---------- */
+  WMR.LOD_Z = [.7, 1.05];
+  WMR.interiorAlpha = function (z) { var t = Math.max(0, Math.min(1, (z - WMR.LOD_Z[0]) / (WMR.LOD_Z[1] - WMR.LOD_Z[0]))); return t * t * (3 - 2 * t); };
+  /* bố cục lõi: Kinh đô (lõi ≥6×6) = cung điện 2×2 giữa + đường vòng + trục từ cổng; thành khác = 1 khối "thành chủ" phủ cả lõi (lõi nhỏ ≤2×2 / 1×2) */
+  WMR.interior = function (p) {
+    if (!WMR.hasRing(p)) return null;
+    var f = WMR.footprint(p), cx0 = f.x0 + 1, cy0 = f.y0 + 1, cw = f.w - 2, ch = f.h - 2, roads = {}, items = [], u, v, big = p.kind === 'capital' && cw >= 6 && ch >= 6;
+    function key(x, y) { return x + ',' + y; }
+    if (big) {
+      var pu = cx0 + ((cw - 2) >> 1), pv = cy0 + ((ch - 2) >> 1);
+      for (v = pv - 1; v <= pv + 2; v++) for (u = pu - 1; u <= pu + 2; u++) if (u < pu || u > pu + 1 || v < pv || v > pv + 1) roads[key(u, v)] = 1;
+      var gs = p.gate || 'sw', dc = WMR.doorCell(p);
+      if (dc) { /* trục từ cổng vào tới đường vòng */
+        var x = dc.x, y = dc.y, dx = gs === 'se' ? -1 : gs === 'nw' ? 1 : 0, dy = gs === 'sw' ? -1 : gs === 'ne' ? 1 : 0, n = 0;
+        if (gs === 'sw' || gs === 'ne') x = Math.max(cx0, Math.min(cx0 + cw - 1, x)); else y = Math.max(cy0, Math.min(cy0 + ch - 1, y));
+        for (x += dx, y += dy; n < 12 && x >= cx0 && x < cx0 + cw && y >= cy0 && y < cy0 + ch && !roads[key(x, y)]; x += dx, y += dy, n++) { if (x >= pu && x <= pu + 1 && y >= pv && y <= pv + 1) break; roads[key(x, y)] = 1; }
+      }
+      items.push({ t: 'palace', x: pu, y: pv, w: 2, h: 2, k: pu + pv + 2.2 });
+      for (v = cy0; v < cy0 + ch; v++) for (u = cx0; u < cx0 + cw; u++) {
+        if (roads[key(u, v)] || (u >= pu && u <= pu + 1 && v >= pv && v <= pv + 1)) continue;
+        items.push({ t: 'cell', x: u, y: v, k: u + v + 1 });
+      }
+    } else if (cw >= 1 && ch >= 1) items.push({ t: 'keep', x: cx0, y: cy0, w: cw, h: ch, k: cx0 + cy0 + (cw + ch) / 2 + .2 });
+    return { roads: roads, items: items, core: { x0: cx0, y0: cy0, w: cw, h: ch } };
+  };
+  WMR.drawInteriorGround = function (c, proj, z, p, ia) {
+    var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha;
+    c.globalAlpha = A * ia * .9;
+    var c0 = I.core, u, v; for (v = c0.y0; v < c0.y0 + c0.h; v++) for (u = c0.x0; u < c0.x0 + c0.w; u++) cellPoly(c, proj, u, v, I.roads[u + ',' + v] ? '#b8a272' : '#8fa56a');
+    c.globalAlpha = A;
+  };
+  WMR.drawInteriorItem = function (c, proj, z, p, it, col, ia) {
+    if (ia <= .02) return; col = col || '#9a8a6a'; var A = c.globalAlpha; c.globalAlpha = A * ia;
+    if (it.t === 'palace') {
+      var x = it.x, y = it.y;
+      prism(c, proj, z, x + .08, y + .08, x + 1.92, y + 1.92, 0, 14, { top: '#cdc5b2', sw: '#a39b8a', se: '#7d776a' }, 2);
+      prism(c, proj, z, x + .3, y + .3, x + 1.7, y + 1.7, 14, 38, { top: '#d8d0bd', sw: '#b7ae9b', se: '#8a8374' }, 3);
+      prism(c, proj, z, x + .55, y + .55, x + 1.45, y + 1.45, 38, 58, { top: '#e0d8c5', sw: '#c2b8a3', se: '#948c7b' }, 2);
+      pyramid(c, proj, z, x + .4, y + .4, x + 1.6, y + 1.6, 58, 30, col);
+    } else if (it.t === 'keep') {
+      var kx = it.x, ky = it.y, kw = it.w, kh = it.h, hh = 26 + 5 * (kw + kh);
+      prism(c, proj, z, kx + .12, ky + .12, kx + kw - .12, ky + kh - .12, 0, hh, { top: '#d3cbb8', sw: '#aea592', se: '#827b6c' }, 3);
+      pyramid(c, proj, z, kx + .02, ky + .02, kx + kw - .02, ky + kh - .02, hh, 14 + 6 * (kw + kh), col);
+    } else {
+      var r = H(it.x, it.y, 5), x0 = it.x, y0 = it.y;
+      if (r < .14) { /* sân / cây nhỏ */
+        c.fillStyle = '#4f8a54'; var q = proj(x0 + .5, y0 + .5); c.beginPath(); c.arc(q[0], q[1] - 12 * z, 8 * z, 0, 7); c.fill(); c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.5 * z, q[1] - 6 * z, 3 * z, 6 * z);
+      } else {
+        var nh = r < .55 ? 2 : 3, i, bodies = ['#d9cdb0', '#cdbf9f', '#e2d6bb', '#c9b895'];
+        var P = nh === 2 ? [[.3, .3], [.7, .68]] : [[.26, .26], [.72, .3], [.5, .74]];
+        for (i = 0; i < nh; i++) {
+          var hv = H(it.x, it.y, 20 + i), hx = x0 + P[i][0] + (hv - .5) * .1, hy = y0 + P[i][1] + (H(it.x, it.y, 30 + i) - .5) * .1, hh2 = 10 + hv * 10, bc = bodies[(hv * 4) | 0] || bodies[0];
+          prism(c, proj, z, hx - .17, hy - .17, hx + .17, hy + .17, 0, hh2, { top: '#e8dfc8', sw: bc, se: shade(bc, .78) }, 0);
+          pyramid(c, proj, z, hx - .22, hy - .22, hx + .22, hy + .22, hh2, 8 + hv * 4, col);
+        }
+      }
+    }
+    c.globalAlpha = A;
+  };
+
   /* ---------- rừng nhiều cây nhỏ trong 1 ô ---------- */
   var GROVES = {
     grove: { keys: ['d_tree', 'd_tree', 'd_pine', 'd_bush', 'd_fern'], n: 5, s: [.36, .5] },

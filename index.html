@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-flags-data.js?v=20261205b"></script>
-<script src="js/wm/wm-compound.js?v=20261205d"></script>
+<script src="js/wm/wm-compound.js?v=20261205e"></script>
 <script src="js/wm/wm-ground.js?v=20261205d"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261205b"></script>
@@ -323,7 +323,7 @@ function hit(px,py){
  return(x<0||y<0||x>=zone.w||y>=zone.h)?null:{x,y}}
 function zoomAt(px,py,f){
  const ax=(px-cw/2)/zoom+cam.x,ay=(py-ch/2)/zoom+cam.y;
- zoom=Math.max(.5,Math.min(2.6,zoom*f));cam.x=ax-(px-cw/2)/zoom;cam.y=ay-(py-ch/2)/zoom;follow=false}
+ zoom=Math.max(.5,Math.min(4,zoom*f));cam.x=ax-(px-cw/2)/zoom;cam.y=ay-(py-ch/2)/zoom;follow=false}
 function focusPlayer(){cam.x=wx(pv.x,pv.y);cam.y=wy(pv.x,pv.y)+TH/2}
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,gfx().cap);cw=cv.clientWidth;ch=cv.clientHeight;
@@ -401,15 +401,17 @@ function draw(now){
  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  objs.push({k:pv.x+pv.y+.5,me:true});
+ const IA=window.WMR&&WMR.interiorAlpha?WMR.interiorAlpha(z):0;
  if(WM&&window.WMR&&WMR.footprint){for(const p of zone.places){const f=WMR.footprint(p);if(!f)continue;const sx=toSX(wx(f.cx,f.cy)),sy=toSY(wy(f.cx,f.cy)),rr=(f.w+f.h)*TW/4*z+TW*z;if(sx<-rr-120||sx>cw+rr+120||sy<-rr||sy>ch+rr+260*z)continue;
   objs.push({k:f.cx+f.cy+.2,fp:p,f,sx,sy});
-  if(WMR.hasRing(p)&&z>=.12){if(!ringG)ringG=[];ringG.push(p);for(const c of WMR.ringCells(p))objs.push({k:c.x+c.y+1,rc:c,pl:p})}}}
- if(ringG)for(const p of ringG)WMR.drawRingGround(g,projG,z,p);
+  if(WMR.hasRing(p)&&z>=.12){if(!ringG)ringG=[];ringG.push(p);for(const c of WMR.ringCells(p))objs.push({k:c.x+c.y+1,rc:c,pl:p});if(IA>.02){const II=WMR.interior(p);if(II)for(const it of II.items)objs.push({k:it.k,ii:it,pl:p})}}}}
+ if(ringG)for(const p of ringG){WMR.drawRingGround(g,projG,z,p);WMR.drawInteriorGround(g,projG,z,p,IA)}
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
   if(o.rc){WMR.drawRingCell(g,projG,z,o.pl,o.rc,o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null);continue}
-  if(o.fp){const pl=o.fp,zz=Math.max(z,.28);if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);continue}
+  if(o.ii){const cl=o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null;WMR.drawInteriorItem(g,projG,z,o.pl,o.ii,cl,IA);continue}
+  if(o.fp){const pl=o.fp,zz=Math.max(z,.28),sa=WMR.hasRing(pl)?1-IA:1;if(sa>=.02){const ga=g.globalAlpha;g.globalAlpha=ga*sa;if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);g.globalAlpha=ga}continue}
   if(o.me){drawMe(now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
@@ -439,7 +441,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const pc=window.WMR&&WMR.placeCenter?WMR.placeCenter(p):[p.x+.5,p.y+.5],px=toSX(wx(pc[0]-.5,pc[1]-.5)),py=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
-   L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
+   L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)*(window.WMR&&WMR.hasRing&&WMR.hasRing(p)?1-IA:1),window.WMR&&WMR.hasRing&&WMR.hasRing(p)?(p.kind==='capital'?100:72)*zz*IA:0),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false);const fi=l.p.country&&window.WMR&&WMR.FLAG_ICONS&&WMR.FLAG_ICONS[l.p.country]?getImg(WMR.FLAG_ICONS[l.p.country]):null;if(fi){const fh=30*s,fw=fh*fi.naturalWidth/fi.naturalHeight;WMR.FX.drawIconFlag(g,fi,l.px-tw/2-fw-2*s,l.py-fh,fw,fh,performance.now(),!!WMR.FX.on)}}}
