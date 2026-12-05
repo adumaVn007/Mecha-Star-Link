@@ -36,6 +36,30 @@
       if (p.parent && !w.places.some(function (q) { return q.id === p.parent; })) add('warn', 'place-parent', '“' + p.name + '” thuộc thành chủ không còn tồn tại (' + p.parent + ')', p.x, p.y, 'parent', p);
       var ow = w.owner[i]; if (p.country && ow !== p.country) add('warn', 'place-country', '“' + p.name + '” khai báo quốc gia ' + p.country + ' nhưng ô nằm ở ' + (ow ? 'quốc gia ' + ow : 'vô chủ'), p.x, p.y, 'country', p);
     });
+    /* ô đất (footprint): tràn bản đồ, đè nhau, ô nằm ngoài quốc gia, vành tường thiếu cổng */
+    if (g.WMR && g.WMR.footprint) {
+      var WR = g.WMR, fps = [];
+      w.places.forEach(function (p) {
+        var f = WR.footprint(p); if (!f) return; fps.push({ p: p, f: f });
+        if (!w.inb(f.x0, f.y0) || !w.inb(f.x1, f.y1)) { add('error', 'fp-oob', '“' + p.name + '” cỡ ' + f.w + '×' + f.h + ' tràn ra ngoài bản đồ', p.x, p.y, null, p); return; }
+        var foreign = 0, water = 0, x, y; for (y = f.y0; y <= f.y1; y++) for (x = f.x0; x <= f.x1; x++) { var o2 = w.owner[y * W + x]; if (p.country && o2 !== p.country) foreign++; if (WM.isBlocked(w.tiles[y * W + x])) water++; }
+        if (foreign) add('warn', 'fp-country', '“' + p.name + '” có ' + foreign + '/' + (f.w * f.h) + ' ô footprint nằm ngoài quốc gia ' + p.country, p.x, p.y, null, p);
+        if (water) add('warn', 'fp-blocked', '“' + p.name + '” có ' + water + ' ô footprint là nước/núi/tường (đất thuê phải đi được)', p.x, p.y, null, p);
+        if (p.ring && !WR.ringCells(p).some(function (c) { return c.gate; })) add('warn', 'ring-nogate', '“' + p.name + '” có vành tường nhưng không có cổng', p.x, p.y, null, p);
+      });
+      for (i = 0; i < fps.length; i++) for (var j = i + 1; j < fps.length; j++) { var A = fps[i].f, B = fps[j].f; if (!(A.x1 < B.x0 || A.x0 > B.x1 || A.y1 < B.y0 || A.y0 > B.y1)) add('error', 'fp-overlap', '“' + fps[i].p.name + '” và “' + fps[j].p.name + '” đè lên nhau (footprint)', fps[i].p.x, fps[i].p.y, null, fps[i].p); }
+      /* quốc gia có vùng 20×20: ô thuộc vùng nhưng không ai sở hữu, hoặc sở hữu ngoài vùng */
+      (w.countries || []).forEach(function (c) {
+        if (!c.anchor) return; var sh = WR.countryShape(c), cells = WR.countryCells(c.anchor, sh), inReg = new Set(), miss = 0, out = 0, oob = 0;
+        cells.forEach(function (q) { if (!w.inb(q.x, q.y)) { oob++; return; } var ii = q.y * W + q.x; inReg.add(ii); if (w.owner[ii] !== c.id) miss++; });
+        for (i = 0; i < w.owner.length; i++) if (w.owner[i] === c.id && !inReg.has(i)) out++;
+        if (oob) add('error', 'cn-oob', 'Vùng quốc gia “' + c.name + '” tràn ' + oob + ' ô ra ngoài bản đồ', c.anchor.x, c.anchor.y);
+        if (miss) add('warn', 'cn-miss', 'Vùng ' + sh.w + '×' + sh.h + ' của “' + c.name + '” có ' + miss + ' ô chưa thuộc quốc gia (đặt lại vùng hoặc tô thêm)', c.anchor.x, c.anchor.y);
+        if (out) add('info', 'cn-out', '“' + c.name + '” còn ' + out + ' ô đất nằm ngoài vùng ' + sh.w + '×' + sh.h, c.anchor.x, c.anchor.y);
+        var caps = w.places.filter(function (p) { return p.country === c.id && p.kind === 'capital'; }); caps.forEach(function (p) { var f = WR.footprint(p); if (f && !(inReg.has(f.y0 * W + f.x0) && inReg.has(f.y1 * W + f.x1) && inReg.has(f.y0 * W + f.x1) && inReg.has(f.y1 * W + f.x0))) add('warn', 'cap-outside', 'Kinh đô “' + p.name + '” không nằm trọn trong vùng quốc gia “' + c.name + '”', p.x, p.y, null, p); });
+        if (sh.w * sh.h !== 400) add('info', 'cn-size', '“' + c.name + '” vùng ' + sh.w + '×' + sh.h + ' = ' + (sh.w * sh.h) + ' ô (chuẩn 20×20 = 400)', c.anchor.x, c.anchor.y);
+      });
+    }
     /* icon */
     var dpos = {}, nd = 0;
     w.decos.forEach(function (d) {

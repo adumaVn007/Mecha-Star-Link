@@ -25,19 +25,23 @@
   ];
   /* Loại địa điểm (hiện chữ nổi trên bản đồ) */
   WM.KINDS = [
-    { k: 'capital',  name: 'Kinh thành',  glyph: '👑' },
-    { k: 'city',     name: 'Thành phố',   glyph: '🏯' },
-    { k: 'fortress', name: 'Thành trì',   glyph: '🛡' },
+    { k: 'capital',  name: 'Kinh đô',     glyph: '👑' },
+    { k: 'city',     name: 'Thành trì',   glyph: '🏯' },
+    { k: 'fortress', name: 'Thị trấn',    glyph: '🛡' },
     { k: 'sect',     name: 'Tông môn',    glyph: '⛩' },
     { k: 'cave',     name: 'Hang động',   glyph: '🕳' },
     { k: 'realm',    name: 'Bí cảnh',     glyph: '🌀' },
-    { k: 'village',  name: 'Thôn làng',   glyph: '🏘' },
+    { k: 'village',  name: 'Làng',        glyph: '🏘' },
     { k: 'farm',     name: 'Linh điền',   glyph: '🌾' },
     { k: 'other',    name: 'Khác',        glyph: '📍' }
   ];
   /* Biểu tượng trang trí 2.5D (vẽ bằng canvas, có thể thay bằng ảnh qua công cụ Đồ họa) */
   WM.DECOS = [
     { k: 'tree',    name: 'Cây' },
+    { k: 'grove',   name: 'Rừng cây nhỏ (nhiều cây/ô)' },
+    { k: 'pinegrove', name: 'Rừng thông nhỏ (nhiều cây/ô)' },
+    { k: 'orchard', name: 'Vườn anh đào (nhiều cây/ô)' },
+    { k: 'meadow',  name: 'Bãi hoa cỏ (nhiều bụi/ô)' },
     { k: 'pine',    name: 'Tùng' },
     { k: 'peak',    name: 'Đỉnh núi' },
     { k: 'mount',      name: 'Núi lớn' },

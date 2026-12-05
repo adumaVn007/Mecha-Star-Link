@@ -1,7 +1,7 @@
 /* wm-panels.js — các bảng của Studio: Palette · Outliner · Details · Content Browser · Undo History · Map Check · Log. */
 (function (g) {
   'use strict';
-  var S = g.WMS, st = S.st, $ = S.$, $$ = S.$$, esc = S.esc, WM = g.WM, WMT = g.WMT, WMK = g.WMK, VG = g.VG || {}, P = S.panels;
+  var S = g.WMS, st = S.st, $ = S.$, $$ = S.$$, esc = S.esc, WM = g.WM, WMT = g.WMT, WMK = g.WMK, WMR = g.WMR, VG = g.VG || {}, P = S.panels;
   var hms = function (t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); };
   var KGLYPH = {}; WM.KINDS.forEach(function (k) { KGLYPH[k.k] = k.glyph; });
   var thumbCache = {};
@@ -35,6 +35,11 @@
       h += '<div class="hint">⛔ = ô chặn đường (nước/núi/tường). Phím <kbd>1</kbd>–<kbd>0</kbd> chọn nhanh · Alt+bấm để hút mẫu.</div>';
     } else if (L === 'owner') {
       h += '<div class="chips">' + w.countries.map(function (c) { return '<div class="chip' + (o.country === c.id ? ' on' : '') + '" data-own="' + c.id + '"><i class="sw" style="background:' + c.color + '"></i>' + esc(c.name) + '</div>'; }).join('') + '<div class="chip' + (o.country === 0 ? ' on' : '') + '" data-own="0"><i class="sw" style="background:#555"></i>Vô chủ (xoá)</div></div>';
+      if (st.tool === 'country') {
+        var cn0 = w.countries.filter(function (q) { return q.id === o.country; })[0], sh0 = cn0 ? WMR.countryShape(cn0) : null;
+        h += '<div class="sec">🏴 Vùng quốc gia</div><div class="row2"><div><label class="f">Rộng</label><input type="number" min="4" max="60" id="cW" value="' + (o.cW || 20) + '"></div><div><label class="f">Sâu</label><input type="number" min="4" max="60" id="cH" value="' + (o.cH || 20) + '"></div></div>';
+        h += '<label class="f">Nghiêng: <b id="cSkv">' + (o.cSkew > 0 ? 'phải +' + o.cSkew : o.cSkew < 0 ? 'trái ' + o.cSkew : 'thẳng') + '</b> ô (toàn vùng)</label><input type="range" id="cSk" min="-12" max="12" value="' + (o.cSkew || 0) + '"><div class="hint">' + ((o.cW || 20) * (o.cH || 20)) + ' ô · bấm lên bản đồ = điểm mốc (góc trên). ' + (cn0 && cn0.anchor ? 'Hiện: mốc (' + cn0.anchor.x + ',' + cn0.anchor.y + ') · ' + sh0.w + '×' + sh0.h : 'Quốc gia này chưa có vùng.') + '</div>';
+      }
       h += '<label class="f"><input type="checkbox" id="oLand"' + (o.landOnly ? ' checked' : '') + '> Chỉ tô đất liền (bỏ qua nước)</label><div class="hint">Viền quốc gia tự vẽ theo màu. Bật “Phủ màu quốc gia” ở menu Hiển thị nếu muốn tô nền.</div>';
     } else if (L === 'deco') {
       var DK = WM.DECOS;
@@ -42,6 +47,13 @@
       h += '<label class="f">Mật độ: <b>' + Math.round(o.density * 100) + '%</b></label><input type="range" id="dDen" min="2" max="100" value="' + Math.round(o.density * 100) + '"><label class="f">Khoảng cách tối thiểu giữa icon: <b>' + o.spacing + ' ô</b></label><input type="range" id="dSp" min="1" max="5" value="' + o.spacing + '"><div class="hint">Kéo = rải · <kbd>Shift</kbd>+kéo = xoá icon (kiểu Unreal Foliage).</div>' + (!o.decoAuto && g.WMR.isBigDeco(o.deco) ? '<label class="f"><input type="checkbox" id="dMR"' + (o.mountRock ? ' checked' : '') + '> Tự tô 3×3 ô Núi đá + dọn icon nhỏ dưới chân núi (để núi chặn đường)</label><div class="hint">Núi lớn rộng 3 ô: tự giãn cách tối thiểu 3 ô. Dãy núi: chọn Núi lớn, mật độ 30–50%, kéo dọc theo sống núi; mỗi ngọn tự chọn dáng + cỡ khác nhau.</div>' : '');
     } else {
       h += '<div class="chips">' + WM.KINDS.map(function (k) { return '<div class="chip' + (o.kind === k.k ? ' on' : '') + '" data-kind="' + k.k + '">' + k.glyph + ' ' + esc(k.name) + '</div>'; }).join('') + '</div>';
+      var cdim = WMR.defaultDim(o.kind, o.citySize || 'L');
+      if (cdim) {
+        h += '<div class="sec">🧱 Cỡ ô đất</div>';
+        if (o.kind === 'city') h += '<div class="chips">' + ['L', 'M', 'S'].map(function (k) { return '<div class="chip' + ((o.citySize || 'L') === k ? ' on' : '') + '" data-csize="' + k + '">' + WMR.CITY_SIZE_NAME[k] + '</div>'; }).join('') + '</div>';
+        h += '<div class="hint">Cỡ ' + cdim[0] + '×' + cdim[1] + ' = ' + (cdim[0] * cdim[1]) + ' ô — ô bấm là tâm.</div>';
+        if (WMR.RING_KINDS[o.kind]) h += '<label class="f"><input type="checkbox" id="pRingOpt"' + (o.ring !== false ? ' checked' : '') + '> Có vành tường 50/50</label><label class="f">Hướng cổng</label><select id="pGateOpt">' + Object.keys(WMR.GATE_SIDES).map(function (k) { return '<option value="' + k + '"' + ((o.gate || 'sw') === k ? ' selected' : '') + '>' + WMR.GATE_SIDES[k] + '</option>'; }).join('') + '</select>';
+      }
       h += '<label class="f">Tên hiển thị (nổi trên bản đồ)</label><input type="text" id="pName" value="' + esc(o.placeName) + '" placeholder="VD: Thanh Lam Thành"><div class="hint">Nhập tên rồi bấm đúng ô cần đặt. Không đặt được trên nước/núi/tường.</div>' + (o.kind === 'realm' ? realmForm(o.realmCfg) : '');
     }
     if ((L === 'terrain' && o.terrain === 'wall') || st.tool === 'wallh') {
@@ -67,9 +79,10 @@
     var el = e.target.closest('#pPalette'); if (!el) return; var o = st.opt, t = e.target, q;
     if ((q = t.closest('[data-seg]'))) { S.setLayer(q.dataset.seg); return; }
     if ((q = t.closest('[data-terr]'))) { o.terrain = q.dataset.terr; o.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
-    if ((q = t.closest('[data-own]'))) { o.country = +q.dataset.own; o.layer = 'owner'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
+    if ((q = t.closest('[data-own]'))) { o.country = +q.dataset.own; o.layer = 'owner'; if (['brush', 'line', 'rect', 'fill', 'smooth', 'country'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
     if ((q = t.closest('[data-deco]'))) { o.deco = q.dataset.deco; S.setTool('deco'); P.palette(); return; }
     if ((q = t.closest('[data-kind]'))) { var n = $('#pName', el); if (n) o.placeName = n.value; o.kind = q.dataset.kind; S.setTool('place'); P.palette(); return; }
+    if ((q = t.closest('[data-csize]'))) { o.citySize = q.dataset.csize; P.palette(); S.redraw(); return; }
     if ((q = t.closest('[data-size]'))) { o.size = +q.dataset.size; P.palette(); S.redraw(); return; }
     if ((q = t.closest('[data-shape]'))) { o.shape = q.dataset.shape; P.palette(); S.redraw(); return; }
     if ((q = t.closest('[data-wh]'))) { o.wallH = +q.dataset.wh; P.palette(); return; }
@@ -79,9 +92,10 @@
   });
   document.addEventListener('change', function (e) {
     var t = e.target, o = st.opt; if (!t.closest('#pPalette')) return;
+    if (t.id === 'pRingOpt') { o.ring = t.checked; return; } if (t.id === 'pGateOpt') { o.gate = t.value; return; } if (t.id === 'cW' || t.id === 'cH') { o[t.id] = Math.max(4, Math.min(60, +t.value || 20)); P.palette(); S.redraw(); return; }
     if (t.id === 'dMR') o.mountRock = t.checked; else if (t.id === 'oLand') o.landOnly = t.checked; else if (t.id === 'dAuto') { o.decoAuto = t.checked; P.palette(); } else if (t.id === 'oProt') o.protect = t.checked; else if (t.id === 'oClean') o.cleanDecos = t.checked; else if (t.id === 'wRamp') { o.wallRamp = t.checked; if (t.checked && !o.wallH) o.wallH = 1; P.palette(); }
   });
-  document.addEventListener('input', function (e) { var t = e.target, o = st.opt; if (t.id === 'dDen') { o.density = +t.value / 100; t.previousElementSibling.querySelector('b').textContent = t.value + '%'; } else if (t.id === 'dSp') { o.spacing = +t.value; t.previousElementSibling.querySelector('b').textContent = t.value + ' ô'; } else if (t.id === 'wH') { o.wallH = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH.toFixed(1); t.parentNode.querySelectorAll('.chip[data-wh]').forEach(function (c) { c.classList.remove('on'); }); } else if (t.id === 'wH2') { o.wallH2 = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH2.toFixed(1); } });
+  document.addEventListener('input', function (e) { var t = e.target, o = st.opt; if (t.id === 'cSk') { o.cSkew = +t.value; var b = document.getElementById('cSkv'); if (b) b.textContent = o.cSkew > 0 ? 'phải +' + o.cSkew : o.cSkew < 0 ? 'trái ' + o.cSkew : 'thẳng'; S.redraw(); return; } if (t.id === 'dDen') { o.density = +t.value / 100; t.previousElementSibling.querySelector('b').textContent = t.value + '%'; } else if (t.id === 'dSp') { o.spacing = +t.value; t.previousElementSibling.querySelector('b').textContent = t.value + ' ô'; } else if (t.id === 'wH') { o.wallH = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH.toFixed(1); t.parentNode.querySelectorAll('.chip[data-wh]').forEach(function (c) { c.classList.remove('on'); }); } else if (t.id === 'wH2') { o.wallH2 = +t.value / 10; t.previousElementSibling.querySelector('b').textContent = '×' + o.wallH2.toFixed(1); } });
 
   /* ---- Cấu hình bí cảnh (giữ nguyên chức năng bản cũ: danger / biome / rewards.stones) ---- */
   var RSTK = [['thuong', 'Linh thạch thường (sơ cấp)'], ['trung', 'Linh thạch trung cấp'], ['cao', 'Linh thạch cao (thượng phẩm)'], ['sieu', 'Linh thạch siêu cấp']];
@@ -125,6 +139,24 @@
 
   /* ================= DETAILS ================= */
   function countryOpts(sel) { return '<option value="0">Vô chủ</option>' + st.world.countries.map(function (c) { return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join(''); }
+  /* ---- Ô đất: cỡ footprint, vành tường 50/50, cổng ---- */
+  function plotForm(p) {
+    var R = WMR, f = R.footprint(p), std = R.defaultDim(p.kind, p.size || 'L'), h = '<div class="sec">🧱 Ô đất (footprint)</div>';
+    if (!f && !std) return h + '<div class="hint">Loại này là điểm 1 ô, chưa có cỡ riêng.</div>';
+    if (!f) return h + '<div class="hint">Địa điểm cũ — chưa có cỡ. Cỡ chuẩn: ' + std[0] + '×' + std[1] + ' ô.</div><div class="chips"><button data-pa="stdsize">Áp cỡ chuẩn ' + std[0] + '×' + std[1] + '</button></div>';
+    if (p.kind === 'city') h += '<label class="f">Cỡ thành trì</label><select data-pf="size">' + ['L', 'M', 'S'].map(function (k) { return '<option value="' + k + '"' + ((p.size || 'L') === k ? ' selected' : '') + '>' + R.CITY_SIZE_NAME[k] + '</option>'; }).join('') + '</select>';
+    h += '<div class="row2"><div><label class="f">Rộng (ô)</label><input type="number" min="1" max="16" data-pf="w" value="' + f.w + '"></div><div><label class="f">Sâu (ô)</label><input type="number" min="1" max="16" data-pf="h" value="' + f.h + '"></div></div>';
+    h += '<div class="hint">' + f.w + '×' + f.h + ' = <b>' + (f.w * f.h) + ' ô</b> · từ (' + f.x0 + ',' + f.y0 + ') đến (' + f.x1 + ',' + f.y1 + ')' + (std && (std[0] !== f.w || std[1] !== f.h) ? ' · cỡ chuẩn là ' + std[0] + '×' + std[1] : '') + '</div>';
+    if (f.w >= 3 && f.h >= 3) {
+      h += '<label class="chk" style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" data-pf="ring"' + (p.ring ? ' checked' : '') + '> Vành tường (ô ngoài cùng: nửa ngoài tường · nửa trong đất ở)</label>';
+      if (p.ring) {
+        var rc = R.ringCells(p), nG = rc.filter(function (c) { return c.gate; }).length;
+        h += '<label class="f">Hướng cổng</label><select data-pf="gate">' + Object.keys(R.GATE_SIDES).map(function (k) { return '<option value="' + k + '"' + ((p.gate || 'sw') === k ? ' selected' : '') + '>' + R.GATE_SIDES[k] + '</option>'; }).join('') + '</select><div class="hint">Vành: ' + rc.length + ' ô (' + nG + ' ô cổng) · lõi ' + (f.w - 2) + '×' + (f.h - 2) + ' = ' + ((f.w - 2) * (f.h - 2)) + ' ô</div>';
+      }
+    }
+    h += '<div class="hint">Thuê theo <b>cả ô</b>' + (p.kind === 'capital' || p.kind === 'city' ? ' · thành trì chỉ thủ lĩnh / phó thủ lĩnh clan thuê, clan thuê cả thành' : '') + '. Dữ liệu thuê sẽ nối backend sau.</div>';
+    return h;
+  }
   P.details = function () {
     var el = $('#pDetails'), w = st.world, s = st.sel, h = '';
     var focus = document.activeElement; if (focus && el.contains(focus) && (focus.tagName === 'TEXTAREA' || (focus.tagName === 'INPUT' && focus.type === 'text')) && el._busy) return;
@@ -135,6 +167,7 @@
         '<div class="row2"><div><label class="f">Loại</label><select data-pf="kind">' + WM.KINDS.map(function (k) { return '<option value="' + k.k + '"' + (k.k === p.kind ? ' selected' : '') + '>' + k.name + '</option>'; }).join('') + '</select></div><div><label class="f">Quốc gia</label><select data-pf="country">' + countryOpts(p.country) + '</select></div></div>' +
         '<div class="row2"><div><label class="f">X</label><input type="number" data-pf="x" value="' + p.x + '"></div><div><label class="f">Y</label><input type="number" data-pf="y" value="' + p.y + '"></div></div><label class="chk" style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" id="pMoveKids"' + (st.opt.moveKids ? ' checked' : '') + '> Dời kèm địa điểm phụ thuộc (' + w.places.filter(function (q) { return q.parent === p.id; }).length + ')</label><div class="hint">Kéo thẳng trên ảnh để dời · chuột phải ô khác → “Dời tới ô này” · ô nước/núi/tường sẽ tự mở thành đường.</div><div class="hint">Ô ' + esc(tc.name) + (tc.block ? ' <b class="bad">⛔ chặn đường</b>' : '') + ' · chủ ô: ' + (w.owner[p.y * w.w + p.x] ? esc(w.countries[w.owner[p.y * w.w + p.x] - 1].name) : 'vô chủ') + '</div>' +
         '<label class="f">Phụ thuộc (thành chủ)</label><select data-pf="parent"><option value="">— Không —</option>' + par.map(function (q) { return '<option value="' + esc(q.id) + '"' + (q.id === p.parent ? ' selected' : '') + '>' + esc(q.name) + '</option>'; }).join('') + '</select>' +
+        plotForm(p) +
         '<label class="f">Mô tả</label><textarea data-pf="desc">' + esc(p.desc || '') + '</textarea>' + (p.kind === 'realm' ? realmForm(p) : '') +
         '<div class="sec">Hình riêng</div><div class="row2" style="align-items:center"><div class="hint" style="margin:0">' + (p.img ? (p.img.indexOf('data:') === 0 ? 'Ảnh tải lên (chưa lưu)' : esc(p.img)) : 'Đang dùng hình theo loại') + '</div></div><div class="chips"><button data-pa="img">🖼 Chọn ảnh…</button>' + (p.img ? '<button data-pa="imgx">Gỡ ảnh</button>' : '') + '</div><input type="file" id="fPlaceImg" accept="image/png,image/webp,image/jpeg" style="display:none">' +
         '<div class="chips" style="margin-top:8px"><button data-pa="focus">🎯 Tới</button><button data-pa="spawn">⚑ Xuất phát</button><button class="dng" data-pa="del">Xoá</button></div>';
@@ -167,7 +200,12 @@
     if (t.dataset.pf && it && it.t === 'place') {
       var p = it.o, f = t.dataset.pf, v = t.value, patch = {};
       if (f === 'x' || f === 'y') { var nx = f === 'x' ? +v : p.x, ny = f === 'y' ? +v : p.y; if (!S.movePlaceTo(p, nx, ny)) P.details(); else S.selChangedAll(); return; }
-      else if (f === 'country') { patch.country = +v; patch.parent = ''; } else if (f === 'name') patch.name = v.trim() || p.name; else patch[f] = v;
+      else if (f === 'country') { patch.country = +v; patch.parent = ''; } else if (f === 'name') patch.name = v.trim() || p.name;
+      else if (f === 'w' || f === 'h') { patch[f] = Math.max(1, Math.min(16, Math.round(+v) || 1)); if (patch.w == null && patch.h == null) return; var tp = Object.assign({}, p, patch), bad = WMT.footprintFree(w, tp); if (bad) { S.toast('Không đổi được: ' + bad); P.details(); return; } if (WMR.hasRing(tp) === false && p.ring && (tp.w < 3 || tp.h < 3)) patch.ring = undefined; }
+      else if (f === 'ring') { patch.ring = t.checked ? 1 : undefined; if (t.checked) patch.gate = p.gate || 'sw'; }
+      else if (f === 'size') { var dd = WMR.defaultDim('city', v); patch.size = v; patch.w = dd[0]; patch.h = dd[1]; var tq = Object.assign({}, p, patch), bd = WMT.footprintFree(w, tq); if (bd) { S.toast('Không đổi được: ' + bd); P.details(); return; } }
+      else if (f === 'kind') { patch.kind = v; var nd = WMR.defaultDim(v, p.size || 'L'); if (nd) { patch.w = nd[0]; patch.h = nd[1]; if (WMR.RING_KINDS[v] && nd[0] >= 3) { patch.ring = 1; patch.gate = p.gate || 'sw'; } else patch.ring = undefined; var tk = Object.assign({}, p, patch), bk = WMT.footprintFree(w, tk); if (bk) { S.toast('Đổi loại bị đè: ' + bk + ' — giữ nguyên cỡ cũ'); delete patch.w; delete patch.h; delete patch.ring; delete patch.gate; } } else if (p.w) { patch.w = undefined; patch.h = undefined; patch.ring = undefined; patch.gate = undefined; } }
+      else patch[f] = v;
       w.begin('Sửa ' + p.name); w.editPlace(p, patch); w.commit(); S.selChangedAll(); return;
     }
     if (t.dataset.df && it && it.t === 'deco') { var d = it.o; var nn = { t: t.value }; w.begin('Đổi loại icon'); /* đổi loại = xoá + thêm tại cùng ô */ w.removeDeco(d); var nd = w.addDeco(t.value, d.x, d.y); w.commit(); st.sel.items = nd ? [{ t: 'deco', o: nd }] : []; S.selChangedAll(); return; }
@@ -186,6 +224,7 @@
     else if (act === 'spawn') { var o2 = it ? it.o : st.sel.tile; if (o2) S.setSpawn(o2.x, o2.y); }
     else if (act === 'del') { if (st.sel.items.length === 1 && it.t === 'place') S.confirm('Xoá địa điểm <b>' + esc(it.o.name) + '</b>?', function () { S.runCmd('edit.delete'); }, 'Xoá'); else S.runCmd('edit.delete'); }
     else if (act === 'img') $('#fPlaceImg').click(); else if (act === 'imgx') { w.begin('Gỡ ảnh riêng'); w.editPlace(it.o, { img: undefined }); w.commit(); S.selChangedAll(); }
+    else if (act === 'stdsize') { var dp = it.o, sd = WMR.defaultDim(dp.kind, dp.size || 'L'); if (sd) { var pt = { w: sd[0], h: sd[1] }; if (WMR.RING_KINDS[dp.kind] && sd[0] >= 3) { pt.ring = 1; pt.gate = dp.gate || 'sw'; } var bd2 = WMT.footprintFree(w, Object.assign({}, dp, pt)); if (bd2) { S.toast('Không áp được: ' + bd2); return; } w.begin('Áp cỡ chuẩn ' + dp.name); w.editPlace(dp, pt); w.commit(); S.selChangedAll(); } }
     else if (act === 'copy') S.runCmd('edit.copy'); else if (act === 'paste') S.runCmd('edit.paste');
   });
 

@@ -357,7 +357,13 @@
   /* khoá ảnh của 1 địa điểm theo thứ tự ưu tiên: riêng theo quốc gia (k_<loại>_c<id>) rồi chung (k_<loại>) */
   WMR.placeKeys = function (p) { return ['k_' + p.kind + '_c' + (p.country || 0), 'k_' + p.kind]; };
   /* ảnh đang dùng cho địa điểm: {key, a} hoặc null (chưa có ảnh -> icon vẽ code) */
-  WMR.placeAsset = function (p, assets) { var ks = WMR.placeKeys(p); for (var i = 0; i < ks.length; i++) { var a = (assets && assets[ks[i]] && assets[ks[i]].src ? assets[ks[i]] : null) || WMR.kitAsset(ks[i]); if (a && a.src) return { key: ks[i], a: a }; } return null; };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
+  WMR.placeAsset = function (p, assets) {
+    var ks = WMR.placeKeys(p), r = null;
+    for (var i = 0; i < ks.length; i++) { var a = (assets && assets[ks[i]] && assets[ks[i]].src ? assets[ks[i]] : null) || WMR.kitAsset(ks[i]); if (a && a.src) { r = { key: ks[i], a: a }; break; } }
+    /* địa điểm có footprint w×h (wm-compound.js): cỡ + đáy ảnh theo footprint, không theo cỡ ghi trong slot */
+    if (r && WMR.artDim) { var d = WMR.artDim(p); if (d) { var se = (d[0] + d[1]) / 2; r.a = Object.assign({}, r.a, { s: se, dy: Math.round(16 * se - 8), fp: 1 }); } }
+    return r;
+  };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
   WMR.KIT_FOOT = 3;
   WMR.kitFile = function (key, i) { return 'assets/worldmap/kit/' + key + '_' + i + '.webp'; };
   WMR.kitVar = function (key, x, y) {      // biến thể + lệch cỡ ±12% theo toạ độ ô (ổn định, không nhấp nháy)

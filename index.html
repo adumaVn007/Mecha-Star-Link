@@ -138,7 +138,8 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-flags-data.js?v=20261205b"></script>
-<script src="js/wm/wm-ground.js?v=20261205c"></script>
+<script src="js/wm/wm-compound.js?v=20261205d"></script>
+<script src="js/wm/wm-ground.js?v=20261205d"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261205b"></script>
 <script src="vg-quest.js?v=202611301"></script>
@@ -196,6 +197,8 @@ const FREE_MOVE=true;
 const hard=t=>t==='water'||t==='rock'||t==='wall';
 const blocked=t=>t===null||t===undefined||(!FREE_MOVE&&hard(t));
 const placeAt=(x,y)=>pmap?pmap[x*1000+y]:zone.places.find(p=>p.x===x&&p.y===y);
+/* địa điểm có footprint w×h (wm-compound.js): mọi ô trong footprint đều thuộc địa điểm đó */
+function pIndex(p){pmap[p.x*1000+p.y]=p;const f=window.WMR&&WMR.footprint?WMR.footprint(p):null;if(f)for(let yy=f.y0;yy<=f.y1;yy++)for(let xx=f.x0;xx<=f.x1;xx++)if(!pmap[xx*1000+yy])pmap[xx*1000+yy]=p}
 /* ===== Quái trên bản đồ: cấu hình, kích thước theo bậc, di chuyển, mật độ theo vùng (database/monsters.json) ===== */
 const MCFG={mult:3,reroll:.35,roamMin:1100,roamMax:2600,roamChance:.55,townSafe:2,saveMs:10000};
 let monById=new Map(),evMap=new Map(),nextRoam=0,lastSaveT=0,moved=false;
@@ -364,7 +367,7 @@ function applyGround(){
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
- const r2=new Set(route.map(t=>t.x+','+t.y));
+ const r2=new Set(route.map(t=>t.x+','+t.y));let ringG=null;const projG=(x,y)=>[toSX(wx(x,y)),toSY(wy(x,y))];
  const useGR=WM&&!!GR;
  if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0,tile:CFG.tile!==0});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
  let x0=0,x1=zone.w-1,y0=0,y1=zone.h-1;
@@ -398,13 +401,20 @@ function draw(now){
  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  objs.push({k:pv.x+pv.y+.5,me:true});
+ if(WM&&window.WMR&&WMR.footprint){for(const p of zone.places){const f=WMR.footprint(p);if(!f)continue;const sx=toSX(wx(f.cx,f.cy)),sy=toSY(wy(f.cx,f.cy)),rr=(f.w+f.h)*TW/4*z+TW*z;if(sx<-rr-120||sx>cw+rr+120||sy<-rr||sy>ch+rr+260*z)continue;
+  objs.push({k:f.cx+f.cy+.2,fp:p,f,sx,sy});
+  if(WMR.hasRing(p)&&z>=.12){if(!ringG)ringG=[];ringG.push(p);for(const c of WMR.ringCells(p))objs.push({k:c.x+c.y+1,rc:c,pl:p})}}}
+ if(ringG)for(const p of ringG)WMR.drawRingGround(g,projG,z,p);
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
+  if(o.rc){WMR.drawRingCell(g,projG,z,o.pl,o.rc,o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null);continue}
+  if(o.fp){const pl=o.fp,zz=Math.max(z,.28);if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);continue}
   if(o.me){drawMe(now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
-  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  if(WM&&o.dc&&window.WMR&&WMR.isGrove&&WMR.isGrove(o.dc)){WMR.drawGrove(g,{t:o.dc,x:o.x,y:o.y},cx,cy,z,(k,x,y,zz,gx,gy)=>drawAsset(k,x,y,zz,null,gx,gy))}
+  else if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&!WM)block(px,py,13,COL.rock);
   else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,COL.wall)}
@@ -412,7 +422,8 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   else if(t==='herb'){g.fillStyle='#f0d48c';g.beginPath();g.arc(cx,cy,3.2*z,0,7);g.fill()}
   else if(t==='city'||t==='portal'){
    const pl=WM?placeAt(o.x,o.y):null;
-   if(pl){const zz=Math.max(z,.28);if(!drawPlaceArt(pl,cx,cy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
+   if(pl&&pl.w){}
+   else if(pl){const zz=Math.max(z,.28);if(!drawPlaceArt(pl,cx,cy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
    else if(t==='city'){block(px,py,5,COL.city);g.fillStyle='#7a5a34';g.fillRect(cx-9*z,cy-14*z,18*z,12*z);g.fillStyle='#2f7d6f';g.beginPath();g.moveTo(cx-14*z,cy-13*z);g.lineTo(cx,cy-24*z);g.lineTo(cx+14*z,cy-13*z);g.closePath();g.fill();g.fillStyle='#e4c27b';g.fillRect(cx-1.5*z,cy-27*z,3*z,5*z)}
    else{const r=(11+3*pulse)*z;g.strokeStyle='#8fe3cf';g.lineWidth=2.5*z;g.beginPath();g.ellipse(cx,cy-8*z,r*.7,r,0,0,7);g.stroke();g.fillStyle='#8fe3cf33';g.fill()}}
   if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
@@ -427,7 +438,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  if(window.WMR&&WMR.FX&&WMR.FX.on){WMR.FX.drawClouds(g,z,now);WMR.FX.drawBirds(g,{cw,ch,z,camx:cam.x,camy:cam.y},now)}
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
-  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
+  for(const p of zone.places){const pc=window.WMR&&WMR.placeCenter?WMR.placeCenter(p):[p.x+.5,p.y+.5],px=toSX(wx(pc[0]-.5,pc[1]-.5)),py=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
    L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
@@ -436,9 +447,11 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}}
 /* ===== Nạp bản đồ thế giới (database/worldmap.json). Không có file -> dùng khu 22×22 cũ trong world-events.json ===== */
 const TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall'};
+/* ?map=v2 → bản đồ ô đất mới; không có tham số = bản cũ */
+const MAPFILE=(()=>{try{const q=(new URLSearchParams(location.search).get('map')||'').replace(/[^a-z0-9_-]/gi,'');return q?'database/worldmap-'+q+'.json':'database/worldmap.json'}catch(e){return'database/worldmap.json'}})();
 function loadMap(){
  const get=p=>fetch(p+'?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON(p).catch(()=>null):null);
- return Promise.all([get('database/worldmap.json'),get('database/worldmap-assets.json')]).then(([j,a])=>{
+ return Promise.all([get(MAPFILE),get('database/worldmap-assets.json')]).then(([j,a])=>{
   if(!j||!j.tiles||!j.tiles.length||!j.w||!j.h)return;
   const W=j.w,H=j.h,ter=new Array(W*H),owner=new Uint8Array(W*H),cols=['#000'],names=['Vô chủ'];
   for(let y=0;y<H;y++){const r=j.tiles[y]||'',o=(j.owner&&j.owner[y])||'';for(let x=0;x<W;x++){ter[y*W+x]=TCODE[r[x]]||'grass';owner[y*W+x]=+o[x]||0}}
@@ -559,11 +572,14 @@ function info(t){
  const ty=tiles[t.x][t.y],pl=placeAt(t.x,t.y),ev=evAt(t.x,t.y),np=VG.quest.npcAt(t.x,t.y);
  let n=TN[ty][0],d=TN[ty][1];
  if(pl){n=pl.name;d=pl.desc||d}
+ let plot='';
+ if(pl&&pl.w&&window.WMR&&WMR.cellRole){const role=WMR.cellRole(pl,t.x,t.y);plot=' · 🏷 '+(WMR.ROLE_NAME[role]||'Ô đất');n+=' · '+({wall:'Ô tường',gate:'Cổng',core:'Ô lõi',plain:'Ô trong'}[role]||'')}
+ else if(!pl&&wmap&&!blocked(ty))plot=' · 🏷 Ô đất chưa có người thuê'
  if(np){n=np.name+' · NPC';d=(np.title||'')+(np.faction?' · '+np.faction:'')}
  let st=blocked(ty)?'⛔ Bị chặn':'✔ Có thể di chuyển';
  if(wmap){const o=wmap.owner[t.y*zone.w+t.x];st+=' · '+(o?wmap.names[o]:(ST.realm?'Bí cảnh':'Vô chủ'))}
  if(ev){const T=tierOf(ev),mm=monOf(ev);n+=' · Sự kiện '+T.name+(mm?' · '+mm.name+' ('+GM.rankShort(GM.monRank(mm))+(GM.monFoot(mm)?' · 3×3 ô':'')+' · tầm '+GM.monRange(mm)+' ô · Angry '+GM.monAngry(mm)+')':'');st+=' · ⚔ '+T.name}
- $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st}
+ $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st+plot}
 function select(t){sel=t;info(t)}
 function onTap(px,py){
  if(modal||!zone)return;
@@ -1144,7 +1160,7 @@ function loop(now){
 
 function fail(msg){$('#pZone').textContent='Lỗi dữ liệu';openModal('Không tải được dữ liệu',`<p>${esc(msg)}</p><div class="note">Cần file <b>database/world-events.json</b> cùng thư mục với index.html (hoặc đã up lên GitHub). Nếu mở file trực tiếp từ bộ nhớ điện thoại, trình duyệt sẽ chặn đọc file: hãy mở qua link Cloudflare/GitHub Pages.</div><button class="btn pri" onclick="location.reload()">Thử lại</button>`)}
 function init(w){
- world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(p=>{pmap[p.x*1000+p.y]=p});
+ world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(pIndex);
  tiles=[];for(let x=0;x<zone.w;x++){tiles[x]=[];for(let y=0;y<zone.h;y++)tiles[x][y]=typ(x,y)}
  ST=GM.load(zone);
  if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt'].forEach(x=>{if(k[x])ST[x]=k[x]})}

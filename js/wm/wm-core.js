@@ -162,6 +162,15 @@
     for (var k in f) { if (f[k] === undefined) delete p[k]; else p[k] = JSON.parse(JSON.stringify(f[k])); }
     if (mv) this._pIdx(p);
   };
+  /* sửa thông tin quốc gia (điểm mốc, hình dạng 20×20…): patch = {field: value}, undefined = xoá */
+  World.prototype.editCountry = function (id, patch) {
+    var c = this.countries.filter(function (q) { return q.id === id; })[0]; if (!c) return false;
+    var before = {}, after = {}, n = 0, k;
+    for (k in patch) { if (JSON.stringify(patch[k]) === JSON.stringify(c[k])) continue; before[k] = c[k] === undefined ? undefined : JSON.parse(JSON.stringify(c[k])); after[k] = patch[k] === undefined ? undefined : JSON.parse(JSON.stringify(patch[k])); n++; }
+    if (!n) return false;
+    var a = this._auto(); this._applyCountry(c, after); this._rec({ k: 'cmeta', c: c, before: before, after: after }, 200); this.emit('change', 'countries'); if (a) this.commit(); return true;
+  };
+  World.prototype._applyCountry = function (c, f) { for (var k in f) { if (f[k] === undefined) delete c[k]; else c[k] = JSON.parse(JSON.stringify(f[k])); } };
   World.prototype.setSpawn = function (x, y) {
     if (this.spawn.x === x && this.spawn.y === y) return false;
     var a = this._auto(), old = { x: this.spawn.x, y: this.spawn.y }; this.spawn = { x: x, y: y }; this._rec({ k: 'spawn', old: old, neu: { x: x, y: y } }); this.emit('change', 'spawn'); if (a) this.commit(); return true;
@@ -204,6 +213,7 @@
       case 'padd': this.places.push(o.p); this._pIdx(o.p); break;
       case 'pdel': i = this.places.indexOf(o.p); if (i >= 0) this.places.splice(i, 1); this._pUn(o.p); break;
       case 'pedit': this._applyPlaceFields(o.p, o.after); break;
+      case 'cmeta': this._applyCountry(o.c, o.after); break;
       case 'spawn': this.spawn = { x: o.neu.x, y: o.neu.y }; break;
       case 'snap': this._loadState(o.b); break;
     }
@@ -220,6 +230,7 @@
       case 'padd': i = this.places.indexOf(o.p); if (i >= 0) this.places.splice(i, 1); this._pUn(o.p); break;
       case 'pdel': this.places.push(o.p); this._pIdx(o.p); break;
       case 'pedit': this._applyPlaceFields(o.p, o.before); break;
+      case 'cmeta': this._applyCountry(o.c, o.before); break;
       case 'spawn': this.spawn = { x: o.old.x, y: o.old.y }; break;
       case 'snap': this._loadState(o.a); break;
     }

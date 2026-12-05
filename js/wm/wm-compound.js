@@ -1,0 +1,188 @@
+/* wm-compound.js — "Ô đất": footprint chữ nhật w×h, vành tường 50/50 NẰM TRONG ô, cổng, tháp góc, nhà ven tường, rừng nhiều cây nhỏ.
+   Dùng chung game (index.html) + Studio. Phần vẽ là hình vẽ bằng code (tạm), sau này thay bằng bộ ảnh tường mỏng.
+   Quy ước (sếp chốt 2026-12-05): Kinh đô 8×8, Thành trì lớn 4×4 / vừa 3×4 / nhỏ 3×3, Thị trấn 2×2, Làng 1×1.
+   Ô ngoài cùng của footprint = ô tường: nửa NGOÀI ô là thân tường, nửa TRONG là đất ở (nhà kế tường). */
+(function (g) {
+  'use strict';
+  var WMR = g.WMR = g.WMR || {};
+  WMR.PLACE_DIM = { capital: [8, 8], fortress: [2, 2], village: [1, 1] };
+  WMR.CITY_DIM = { L: [4, 4], M: [3, 4], S: [3, 3] };
+  WMR.CITY_SIZE_NAME = { L: 'Lớn 4×4 (16 ô)', M: 'Vừa 3×4 (12 ô)', S: 'Nhỏ 3×3 (9 ô)' };
+  WMR.GATE_SIDES = { ne: 'Đông Bắc (trên-phải)', se: 'Đông Nam (dưới-phải)', sw: 'Tây Nam (dưới-trái)', nw: 'Tây Bắc (trên-trái)' };
+  /* loại có vành tường mặc định khi đặt mới */
+  WMR.RING_KINDS = { capital: 1, city: 1 };
+
+  WMR.defaultDim = function (kind, size) {
+    if (kind === 'city') return (WMR.CITY_DIM[size] || WMR.CITY_DIM.L).slice();
+    return WMR.PLACE_DIM[kind] ? WMR.PLACE_DIM[kind].slice() : null;
+  };
+  WMR.placeDim = function (p) { return p && p.w > 0 && p.h > 0 ? [p.w | 0, p.h | 0] : null; };
+  /* footprint theo ô: ô neo (p.x,p.y) nằm giữa (lệch về phía nhỏ với cỡ chẵn) */
+  WMR.footprint = function (p) {
+    var d = WMR.placeDim(p); if (!d) return null;
+    var x0 = p.x - ((d[0] - 1) >> 1), y0 = p.y - ((d[1] - 1) >> 1);
+    return { x0: x0, y0: y0, x1: x0 + d[0] - 1, y1: y0 + d[1] - 1, w: d[0], h: d[1], cx: x0 + d[0] / 2, cy: y0 + d[1] / 2 };
+  };
+  /* tâm vẽ (toạ độ lưới): tâm footprint, hoặc tâm ô neo nếu địa điểm cũ không có cỡ */
+  WMR.placeCenter = function (p) { var f = WMR.footprint(p); return f ? [f.cx, f.cy] : [p.x + .5, p.y + .5]; };
+  WMR.hasRing = function (p) { var d = WMR.placeDim(p); return !!(p && p.ring && d && d[0] >= 3 && d[1] >= 3); };
+  /* cỡ ảnh vẽ nguyên khối: có vành thì thu vào lõi (trừ 1 ô mỗi phía; nửa trong ô tường chừa cho nhà ở), không thì đúng footprint */
+  WMR.artDim = function (p) { var d = WMR.placeDim(p); if (!d) return null; return WMR.hasRing(p) ? [d[0] - 2, d[1] - 2] : d; };
+  WMR.inFootprint = function (p, x, y) { var f = WMR.footprint(p); return !!f && x >= f.x0 && x <= f.x1 && y >= f.y0 && y <= f.y1; };
+  /* địa điểm có footprint che ô (x,y) — duyệt danh sách (map nhỏ) */
+  WMR.placeCover = function (places, x, y) {
+    for (var i = 0; i < places.length; i++) { var p = places[i]; if (p.x === x && p.y === y) return p; }
+    for (i = 0; i < places.length; i++) if (WMR.inFootprint(places[i], x, y)) return places[i];
+    return null;
+  };
+
+  /* các ô vành: {x,y,ne,se,sw,nw (cạnh ngoài), gate, corner}. Cạnh: y==y0 → ne, x==x1 → se, y==y1 → sw, x==x0 → nw */
+  WMR.ringCells = function (p) {
+    var f = WMR.footprint(p); if (!f || !WMR.hasRing(p)) return [];
+    var gs = p.gate || 'sw', out = [], x, y;
+    function gateIdx(n) { var gw = n >= 6 ? 2 : 1, s = Math.floor((n - gw) / 2); return [s, s + gw - 1]; }
+    for (y = f.y0; y <= f.y1; y++) for (x = f.x0; x <= f.x1; x++) {
+      var ne = y === f.y0, se = x === f.x1, sw = y === f.y1, nw = x === f.x0;
+      if (!(ne || se || sw || nw)) continue;
+      var c = { x: x, y: y, ne: ne, se: se, sw: sw, nw: nw, gate: false, corner: (ne || sw) && (se || nw) };
+      if (!c.corner) {
+        var n, i2, gi;
+        if (gs === 'sw' && sw) { n = f.w; i2 = x - f.x0; } else if (gs === 'ne' && ne) { n = f.w; i2 = x - f.x0; }
+        else if (gs === 'se' && se) { n = f.h; i2 = y - f.y0; } else if (gs === 'nw' && nw) { n = f.h; i2 = y - f.y0; }
+        if (n) { gi = gateIdx(n); if (i2 >= gi[0] && i2 <= gi[1]) c.gate = true; }
+      }
+      out.push(c);
+    }
+    return out;
+  };
+  /* ô cửa ngay ngoài cổng (để nối đường) */
+  WMR.doorCell = function (p) {
+    var f = WMR.footprint(p), cs = WMR.ringCells(p).filter(function (c) { return c.gate; }); if (!f || !cs.length) return null;
+    var m = cs[cs.length >> 1], gs = p.gate || 'sw';
+    return gs === 'sw' ? { x: m.x, y: f.y1 + 1 } : gs === 'ne' ? { x: m.x, y: f.y0 - 1 } : gs === 'se' ? { x: f.x1 + 1, y: m.y } : { x: f.x0 - 1, y: m.y };
+  };
+  /* vai trò 1 ô trong địa điểm (cho panel ô đất): wall | gate | core | plain | null */
+  WMR.cellRole = function (p, x, y) {
+    var f = WMR.footprint(p); if (!f || !WMR.inFootprint(p, x, y)) return null;
+    if (!WMR.hasRing(p)) return 'plain';
+    var cs = WMR.ringCells(p); for (var i = 0; i < cs.length; i++) if (cs[i].x === x && cs[i].y === y) return cs[i].gate ? 'gate' : 'wall';
+    return 'core';
+  };
+  WMR.ROLE_NAME = { wall: 'Ô tường (nửa ngoài tường · nửa trong đất ở)', gate: 'Cổng', core: 'Ô lõi', plain: 'Ô trong địa điểm' };
+
+  /* ---------- vẽ ---------- */
+  var COL = { top: '#bdb6a6', sw: '#968f80', se: '#746e62', line: 'rgba(30,26,20,.28)', dirt: '#a5916a', road: '#b99f6d' };
+  function hx(n) { return parseInt(n.slice(1), 16); }
+  function shade(col, k) {
+    var r, gg, b, m = /^rgb\((\d+),(\d+),(\d+)\)$/.exec(col);
+    if (m) { r = +m[1]; gg = +m[2]; b = +m[3]; } else { var n = hx(col); r = n >> 16; gg = (n >> 8) & 255; b = n & 255; }
+    var f = function (q) { return Math.max(0, Math.min(255, Math.round(q * k))); }; return 'rgb(' + f(r) + ',' + f(gg) + ',' + f(b) + ')';
+  }
+  function H(x, y, k) { var h = (Math.imul(x | 0, 73856093) ^ Math.imul(y | 0, 19349663) ^ Math.imul(k | 0, 83492791)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967295; }
+  WMR.hash3 = H;
+  function poly(c, pts, fill) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); c.fillStyle = fill; c.fill(); }
+  /* khối hộp trục: nền [ax0,ay0]-[ax1,ay1] (toạ độ lưới), từ cao h0 tới h1 (px ở zoom 1) */
+  function prism(c, proj, z, ax0, ay0, ax1, ay1, h0, h1, cols, courses) {
+    var a = proj(ax0, ay1), b = proj(ax1, ay1), d = proj(ax1, ay0), p0 = proj(ax0, ay0), z0 = h0 * z, z1 = h1 * z;
+    poly(c, [[a[0], a[1] - z0], [b[0], b[1] - z0], [b[0], b[1] - z1], [a[0], a[1] - z1]], cols.sw);
+    poly(c, [[b[0], b[1] - z0], [d[0], d[1] - z0], [d[0], d[1] - z1], [b[0], b[1] - z1]], cols.se);
+    poly(c, [[p0[0], p0[1] - z1], [d[0], d[1] - z1], [b[0], b[1] - z1], [a[0], a[1] - z1]], cols.top);
+    if (courses && z >= .45) {
+      c.strokeStyle = COL.line; c.lineWidth = Math.max(.6, z * .8); c.beginPath();
+      for (var k = 1; k <= courses; k++) { var t = h0 + (h1 - h0) * k / (courses + 1), q = t * z; c.moveTo(a[0], a[1] - q); c.lineTo(b[0], b[1] - q); c.lineTo(d[0], d[1] - q); }
+      c.stroke();
+    }
+  }
+  function pyramid(c, proj, z, ax0, ay0, ax1, ay1, h0, rh, col) {
+    var a = proj(ax0, ay1), b = proj(ax1, ay1), d = proj(ax1, ay0), m = proj((ax0 + ax1) / 2, (ay0 + ay1) / 2), z0 = h0 * z, ap = [m[0], m[1] - (h0 + rh) * z];
+    poly(c, [[a[0], a[1] - z0], [b[0], b[1] - z0], ap], shade(col, .82)); poly(c, [[b[0], b[1] - z0], [d[0], d[1] - z0], ap], shade(col, .6));
+    var p0 = proj(ax0, ay0); poly(c, [[p0[0], p0[1] - z0], [d[0], d[1] - z0], ap], shade(col, .98));
+  }
+  var STONE = { top: COL.top, sw: COL.sw, se: COL.se };
+  var WALL_H = 26, TOWER_H = 54;
+  function stripRect(side, x, y) { return side === 'ne' ? [x, y, x + 1, y + .5] : side === 'se' ? [x + .5, y, x + 1, y + 1] : side === 'sw' ? [x, y + .5, x + 1, y + 1] : [x, y, x + .5, y + 1]; }
+  function cellPoly(c, proj, x, y, fill) { var a = proj(x, y), b = proj(x + 1, y), d = proj(x + 1, y + 1), e = proj(x, y + 1); poly(c, [a, b, d, e], fill); }
+
+  /* lớp đất phẳng của các ô vành: đất ở (nửa trong) + đường qua cổng. Gọi TRƯỚC khi vẽ vật đứng. */
+  WMR.drawRingGround = function (c, proj, z, p) {
+    WMR.ringCells(p).forEach(function (r) {
+      var A = c.globalAlpha; c.globalAlpha = A * (r.gate ? .9 : .62); cellPoly(c, proj, r.x, r.y, r.gate ? COL.road : COL.dirt); c.globalAlpha = A;
+    });
+  };
+  /* 1 ô vành: thân tường nửa ngoài, tháp góc, trụ cổng + nhà nửa trong. col = màu quốc gia (mái). */
+  WMR.drawRingCell = function (c, proj, z, p, r, col) {
+    col = col || '#9a8a6a'; var x = r.x, y = r.y, i, s, q, sides = ['nw', 'ne', 'sw', 'se'];
+    if (r.gate) {
+      var gs = p.gate || 'sw', run = gs === 'sw' || gs === 'ne', sr = stripRect(gs, x, y);
+      var r0 = run ? [sr[0], sr[1], sr[0] + .2, sr[3]] : [sr[0], sr[1], sr[2], sr[1] + .2], r1 = run ? [sr[2] - .2, sr[1], sr[2], sr[3]] : [sr[0], sr[3] - .2, sr[2], sr[3]];
+      prism(c, proj, z, r0[0], r0[1], r0[2], r0[3], 0, 40, STONE, 3);
+      prism(c, proj, z, sr[0], sr[1], sr[2], sr[3], 31, 41, { top: '#a89c86', sw: '#7f7565', se: '#625a4d' }, 0);
+      prism(c, proj, z, r1[0], r1[1], r1[2], r1[3], 0, 40, STONE, 3);
+      pyramid(c, proj, z, sr[0] - .04, sr[1] - .04, sr[2] + .04, sr[3] + .04, 41, 10, col);
+      return;
+    }
+    /* thân tường theo từng cạnh ngoài: cạnh phía sau trước, phía trước sau */
+    for (i = 0; i < sides.length; i++) {
+      s = sides[i]; if (!r[s]) continue; q = stripRect(s, x, y); prism(c, proj, z, q[0], q[1], q[2], q[3], 0, WALL_H, STONE, 2);
+      /* răng cưa */
+      var run2 = s === 'ne' || s === 'sw', k;
+      for (k = 0; k < 2; k++) {
+        var t = k ? .62 : .12, m;
+        if (s === 'ne') m = [x + t, y, x + t + .22, y + .18]; else if (s === 'sw') m = [x + t, y + .82, x + t + .22, y + 1];
+        else if (s === 'se') m = [x + .82, y + t, x + 1, y + t + .22]; else m = [x, y + t, x + .18, y + t + .22];
+        if (!r.corner || (k === 0) === (run2 ? true : true)) prism(c, proj, z, m[0], m[1], m[2], m[3], WALL_H, WALL_H + 6, { top: '#cfc8b6', sw: '#a29a89', se: '#7f786b' }, 0);
+      }
+    }
+    if (r.corner) {
+      var tq = r.nw && r.ne ? [x, y, x + .72, y + .72] : r.ne && r.se ? [x + .28, y, x + 1, y + .72] : r.se && r.sw ? [x + .28, y + .28, x + 1, y + 1] : [x, y + .28, x + .72, y + 1];
+      prism(c, proj, z, tq[0], tq[1], tq[2], tq[3], 0, TOWER_H, { top: '#c8c0ae', sw: '#9d9585', se: '#7a7367' }, 4);
+      pyramid(c, proj, z, tq[0] - .07, tq[1] - .07, tq[2] + .07, tq[3] + .07, TOWER_H, 24, col);
+    }
+    /* nhà ở nửa trong (tạm bằng hình hộp): lệch vào phía trong theo cạnh ngoài của ô */
+    if (z >= .3) {
+      var hx0 = x + .5 + (r.nw ? .2 : 0) - (r.se ? .2 : 0), hy0 = y + .5 + (r.ne ? .2 : 0) - (r.sw ? .2 : 0), hv = H(x, y, 7), hh = 9 + hv * 5, bodies = ['#d9cdb0', '#cdbf9f', '#e2d6bb'];
+      prism(c, proj, z, hx0 - .17, hy0 - .17, hx0 + .17, hy0 + .17, 0, hh, { top: '#e8dfc8', sw: bodies[(hv * 3) | 0] || bodies[0], se: shade(bodies[(hv * 3) | 0] || bodies[0], .78) }, 0);
+      pyramid(c, proj, z, hx0 - .22, hy0 - .22, hx0 + .22, hy0 + .22, hh, 9, col);
+    }
+  };
+
+  /* ---------- rừng nhiều cây nhỏ trong 1 ô ---------- */
+  var GROVES = {
+    grove: { keys: ['d_tree', 'd_tree', 'd_pine', 'd_bush', 'd_fern'], n: 5, s: [.36, .5] },
+    pinegrove: { keys: ['d_pine', 'd_pine', 'd_pine', 'd_tree', 'd_fern'], n: 5, s: [.36, .5] },
+    orchard: { keys: ['d_sakura', 'd_sakura', 'd_sakura', 'd_bush'], n: 4, s: [.36, .48] },
+    meadow: { keys: ['d_bush', 'd_flowers', 'd_fern', 'd_flowers', 'd_flowers'], n: 6, s: [.5, .75] }
+  };
+  WMR.isGrove = function (t) { return !!GROVES[t]; };
+  WMR.GROVE_NAMES = { grove: 'Rừng cây nhỏ', pinegrove: 'Rừng thông nhỏ', orchard: 'Vườn anh đào', meadow: 'Bãi hoa cỏ' };
+  /* danh sách cây trong ô: gx,gy = vị trí trong ô (0..1), s = hệ số cỡ, đã sắp theo độ sâu */
+  WMR.groveSpec = function (t, x, y) {
+    var G = GROVES[t]; if (!G) return [];
+    var out = [], i; for (i = 0; i < G.n; i++) {
+      var gx = .16 + .68 * H(x, y, 11 + i * 3), gy = .16 + .68 * H(x, y, 12 + i * 3), s = G.s[0] + (G.s[1] - G.s[0]) * H(x, y, 13 + i * 3);
+      out.push({ key: G.keys[(H(x, y, 100 + i) * G.keys.length) | 0], gx: gx, gy: gy, s: s, i: i });
+    }
+    out.sort(function (a, b) { return (a.gx + a.gy) - (b.gx + b.gy); }); return out;
+  };
+
+  /* vẽ cả cụm cây nhỏ của 1 ô: (cx,cy) = tâm ô trên màn hình; drawFn(key,x,y,zz,gx,gy) vẽ ảnh, trả true nếu có ảnh */
+  WMR.drawGrove = function (c, d, cx, cy, z, drawFn) {
+    var sp = WMR.groveSpec(d.t, d.x, d.y), i;
+    for (i = 0; i < sp.length; i++) {
+      var q = sp[i], px = cx + ((q.gx - .5) - (q.gy - .5)) * 32 * z, py = cy + ((q.gx - .5) + (q.gy - .5)) * 16 * z, zz = z * q.s, a = WMR.kitAsset ? WMR.kitAsset(q.key) : null, by = py - (8 + (a && a.dy || 0)) * zz;
+      if (!(a && drawFn(q.key, px, by, zz, d.x * 31 + q.i * 7, d.y * 17 + q.i * 5))) { c.fillStyle = q.key === 'd_pine' ? '#2d6150' : '#3f8a56'; c.beginPath(); c.arc(px, py - 7 * zz * 2, 6 * zz * 2, 0, 7); c.fill(); }
+    }
+  };
+  /* hình dự phòng trong bảng chọn icon (ô vuông nhỏ) khi chưa có ảnh */
+  function regGroveDraw() { var A = g.VG && g.VG.art; if (!A || !A.DRAW || A.DRAW.grove) return; Object.keys(GROVES).forEach(function (k) { A.DRAW[k] = function (c, x, y, z) { WMR.drawGrove(c, { t: k, x: 3, y: 5 }, x, y - 8 * z, z, function () { return false; }); }; }); }
+  regGroveDraw(); if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', regGroveDraw);
+
+  /* ---------- quốc gia: vùng 20×20 từ điểm mốc, nghiêng (shear) theo hàng ---------- */
+  WMR.countryShape = function (cn) { var s = cn && cn.shape || {}; return { w: s.w || 20, h: s.h || 20, skew: +s.skew || 0 }; };
+  WMR.countryRowShift = function (skew, v) { return Math.floor(skew * v + .5); };
+  /* danh sách ô {x,y} của vùng: hàng v (0..h-1) lệch x thêm round(skew·v) */
+  WMR.countryCells = function (anchor, shape) {
+    var out = [], u, v; for (v = 0; v < shape.h; v++) { var sh = WMR.countryRowShift(shape.skew, v); for (u = 0; u < shape.w; u++) out.push({ x: anchor.x + u + sh, y: anchor.y + v }); }
+    return out;
+  };
+})(typeof window != 'undefined' ? window : globalThis);
