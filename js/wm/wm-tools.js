@@ -26,7 +26,7 @@
   function locked(ctx, layer) { if (ctx.layers && ctx.layers[layer] && ctx.layers[layer].locked) { ctx.toast('Layer đang khoá 🔒'); return true; } return false; }
   /* Tự động theo địa hình: ưu tiên deco có ảnh asset (núi lớn trong assets/worldmap/kit), icon code chỉ là phần đệm.
      Lặp lại một mục = tăng xác suất. SMALL = deco nhỏ thay thế khi chỗ đó không đủ khoảng cách cho núi lớn. */
-  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['lotus', 'tree'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
+  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['reed', 'reed', 'lily', 'lily', 'deadtree', 'mangrove', 'reed'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
   var SMALL = { rock: 'boulder', snow: 'pine', sand: 'boulder' };
   WMT.autoDeco = function (w, i, R) { var t = WM.TERRAIN[w.tiles[i]]; var a = t && AUTO[t.k]; return a ? a[Math.floor(R() * a.length)] : null; };
   WMT.autoSmall = function (w, i) { var t = WM.TERRAIN[w.tiles[i]]; return t && SMALL[t.k] || null; };
@@ -44,6 +44,33 @@
       w.removeDeco(d); if (w.addDeco(t, x, y)) { big[y * w.w + x] = 1; nb++; }
     });
     w.commit(); return { big: nb, small: ns };
+  };
+  /* Biome đầm lầy: tô vùng (elip lệch bởi nhiễu cho viền tự nhiên) = đầm lầy + vũng nước, rồi rải lau sậy / lá sen / cây khô / cây đước.
+     Không đụng tường thành, địa điểm, ô xuất phát. 1 bước Undo. rect = {x0,y0,x1,y1}. */
+  WMT.makeSwamp = function (w, rect, seed) {
+    var T = g.WM.tIndex, W = w.w, rs = (seed || (Date.now() & 0xffff)) >>> 0, R = function () { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 4294967296; };
+    var ox = R() * 1000, oy = R() * 1000, cx = (rect.x0 + rect.x1) / 2, cy = (rect.y0 + rect.y1) / 2, rx = (rect.x1 - rect.x0 + 1) / 2, ry = (rect.y1 - rect.y0 + 1) / 2;
+    function h(a, b) { var q = (Math.imul(a + 3, 73856093) ^ Math.imul(b + 5, 19349663)) >>> 0; q ^= q >>> 13; q = Math.imul(q, 1274126177) >>> 0; return (q & 65535) / 65535; }
+    function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return (h(xi, yi) * (1 - fx) + h(xi + 1, yi) * fx) * (1 - fy) + (h(xi, yi + 1) * (1 - fx) + h(xi + 1, yi + 1) * fx) * fy; }
+    var locked = {}; w.places.forEach(function (p) { locked[p.y * W + p.x] = 1; }); locked[w.spawn.y * W + w.spawn.x] = 1;
+    var cells = [], nW = 0, nS = 0, pool = {};
+    w.begin('Tạo biome đầm lầy');
+    for (var y = Math.max(0, rect.y0); y <= Math.min(w.h - 1, rect.y1); y++) for (var x = Math.max(0, rect.x0); x <= Math.min(w.w - 1, rect.x1); x++) {
+      var i = y * W + x, dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry, e = Math.sqrt(dx * dx + dy * dy) + (vn(x / 6 + ox, y / 6 + oy) - .5) * .5 + (vn(x / 2.3 + oy, y / 2.3 + ox) - .5) * .12;
+      if (e > 1 || locked[i] || w.tiles[i] === T.wall) continue;
+      var isPool = e < .8 && vn(x / 4.2 + oy, y / 4.2 + ox) < .34 - e * .12;
+      w.setTile(x, y, isPool ? T.water : T.swamp); if (isPool) { pool[i] = 1; nW++; } else { nS++; cells.push(i); }
+      var d = w.decoAt(x, y); if (d && !(d.t === 'gate_x' || d.t === 'gate_y' || d.t === 'tower')) w.removeDeco(d);
+    }
+    var near = function (i) { return pool[i - 1] || pool[i + 1] || pool[i - W] || pool[i + W] || pool[i - W - 1] || pool[i + W + 1]; }, nd = 0;
+    cells.forEach(function (i) {
+      var x = i % W, y = (i / W) | 0, r = R(), nr = near(i), t = null;
+      if (w.decoAt(x, y)) return;
+      if (nr) t = r < .42 ? 'reed' : r < .62 ? 'lily' : null; else t = r < .08 ? 'reed' : r < .13 ? 'lily' : r < .165 ? 'deadtree' : r < .185 ? 'mangrove' : null;
+      if ((t === 'deadtree' || t === 'mangrove')) { for (var k = -2; k <= 2 && t; k++) for (var m = -2; m <= 2; m++) { var q = w.decoAt(x + m, y + k); if (q && (q.t === 'deadtree' || q.t === 'mangrove')) { t = null; break; } } }
+      if (t && w.addDeco(t, x, y)) nd++;
+    });
+    w.commit(); return { swamp: nS, water: nW, decos: nd };
   };
   function spawnIdx(w) { return w.spawn.y * w.w + w.spawn.x; }
   function canTerrain(ctx, i, code) { var w = ctx.world; if (ctx.opt.protect && WM.isBlocked(code) && (w.placeMap.has(i) || i === spawnIdx(w))) return false; return true; }

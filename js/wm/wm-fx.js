@@ -35,6 +35,37 @@
     }
     c.restore();
   };
+  /* Sương & đom đóm trên vùng đầm lầy. v = { w: world(tiles,w), x0,y0,x1,y1: ô nhìn thấy, proj(x,y)->[px,py đỉnh trên ô], z } */
+  FX.swamp = true; var SWI = -1;
+  FX.drawSwamp = function (c, v, now) {
+    if (!FX.on || !FX.swamp || !v.w || v.z < .28) return;
+    if (SWI < 0) SWI = g.WM && g.WM.tIndex ? g.WM.tIndex.swamp : -1; if (SWI < 0) return;
+    var w = v.w, W = w.w, T = w.tiles, z = v.z, t = now / 1000, puffs = 0, flies = 0, step = z < .45 ? 4 : 3;
+    var x0 = Math.max(0, v.x0 - 2), y0 = Math.max(0, v.y0 - 2), x1 = Math.min(W - 1, v.x1 + 2), y1 = Math.min(w.h - 1, v.y1 + 2);
+    c.save();
+    for (var y = y0 - (y0 % step); y <= y1 && puffs < 90; y += step) for (var x = x0 - (x0 % step); x <= x1 && puffs < 90; x += step) {
+      var h = hash(x, y), gx = x + (h & 3) % step, gy = y + ((h >>> 2) & 3) % step; if (gx > x1 || gy > y1 || T[gy * W + gx] !== SWI) continue;
+      var n = 0; if (gx > 1 && T[gy * W + gx - 2] === SWI) n++; if (gx < W - 2 && T[gy * W + gx + 2] === SWI) n++; if (gy > 1 && T[(gy - 2) * W + gx] === SWI) n++; if (gy < w.h - 2 && T[(gy + 2) * W + gx] === SWI) n++;
+      if (n < 2) continue;
+      var p = v.proj(gx, gy), ph = (h >>> 8 & 1023) / 1023 * 6.2832, dx = Math.sin(t * .09 + ph) * 26 * z, dy = Math.sin(t * .13 + ph * 1.7) * 5 * z,
+        cx = p[0] + dx, cy = p[1] + 16 * z + dy - (6 + (h >>> 20 & 7)) * z, rw = (110 + (h >>> 12 & 63)) * z, rh = rw * .3,
+        a = (.16 + .07 * Math.sin(t * .21 + ph * 2)) * Math.min(1, (z - .28) * 5);
+      var gr = c.createRadialGradient(cx, cy, 0, cx, cy, rw); gr.addColorStop(0, 'rgba(196,222,206,' + a + ')'); gr.addColorStop(.55, 'rgba(176,206,192,' + a * .5 + ')'); gr.addColorStop(1, 'rgba(176,206,192,0)');
+      c.save(); c.translate(cx, cy); c.scale(1, .3); c.translate(-cx, -cy); c.fillStyle = gr; c.fillRect(cx - rw, cy - rw, rw * 2, rw * 2); c.restore(); puffs++;
+    }
+    if (z >= .5) {   /* đom đóm: nhấp nháy, cộng sáng */
+      c.globalCompositeOperation = 'lighter';
+      for (y = y0 - (y0 % 4); y <= y1 && flies < 70; y += 4) for (x = x0 - (x0 % 4); x <= x1 && flies < 70; x += 4) {
+        h = hash(x + 5, y + 9); if (h % 100 > 34) continue; gx = x + (h & 3); gy = y + ((h >>> 2) & 3); if (gx > x1 || gy > y1 || T[gy * W + gx] !== SWI) continue;
+        p = v.proj(gx, gy); ph = (h >>> 8 & 1023) / 1023 * 6.2832;
+        for (var k = 0; k < 2; k++) {
+          var fx = p[0] + Math.sin(t * (.4 + k * .17) + ph + k * 2) * 30 * z, fy = p[1] + 4 * z - (14 + 12 * Math.sin(t * (.31 + k * .1) + ph * 1.3)) * z, bl = Math.pow(Math.max(0, Math.sin(t * 1.5 + ph * (k + 1))), 3), r = (1.5 + 3 * bl) * z;
+          if (bl < .03) continue; var fg = c.createRadialGradient(fx, fy, 0, fx, fy, r * 2.2); fg.addColorStop(0, 'rgba(220,255,150,' + (.85 * bl) + ')'); fg.addColorStop(1, 'rgba(160,230,90,0)'); c.fillStyle = fg; c.fillRect(fx - r * 2.2, fy - r * 2.2, r * 4.4, r * 4.4); flies++;
+        }
+      }
+    }
+    c.restore();
+  };
   /* đàn chim: [rộng cơ sở px (ở zoom 1), tung độ 0..1, chu kỳ đi-về (s), pha, tốc độ vỗ cánh khung/s]
      Kích thước theo zoom bản đồ để giữ tỉ lệ với núi (núi lớn rộng ~190 px ở zoom 1; đàn 7 con chỉ ~45 px). */
   var FLOCKS = [[46, .16, 52, 0, 9], [32, .28, 71, .37, 8], [24, .2, 93, .71, 10]];
