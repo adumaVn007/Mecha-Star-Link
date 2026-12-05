@@ -103,6 +103,41 @@
     f.t0 = t; f.legs = 2; f.ph = rnd(0, 6.28); f.live = true; f.vw = vw;
   }
   FX.resetBirds = function () { fl.length = 0; };
+
+  /* ===== Cờ bay trên công trình =====
+     Ảnh công trình đã được tách cờ ra lớp riêng (<key>_fl.webp, cùng toạ độ ảnh chính; vị trí/loại cờ ở WMR.PLACE_FLAGS, wm-flags-data.js).
+     Cờ đuôi nheo ('pen', cột bên trái): cắt thành dải đứng, dải càng xa cột càng lượn lên-xuống.
+     Cờ treo ('ban', treo từ xà ngang): cắt thành dải ngang, dải càng thấp càng đung đưa sang hai bên. Biên độ nhỏ cho "bay nhẹ nhẹ". */
+  FX.flagsOn = true; FX.flagSpeed = 1;
+  FX.drawPlaceFlags = function (c, pf, im, x0, y0, w, now, anim) {
+    if (!pf || !im || !FX.flagsOn) return; var k = w / pf.w, f = pf.f, i, j, n, sp = FX.flagSpeed;
+    if (!anim) { c.drawImage(im, x0, y0, im.naturalWidth * k, im.naturalHeight * k); return; }
+    var t = (now || 0) * .001 * sp;
+    for (i = 0; i < f.length; i++) {
+      var b = f[i], ph = b.x * .013 + b.y * .007, pad;
+      if (b.t === 'pen') {
+        pad = b.h * .35; n = Math.max(6, Math.min(26, Math.round(b.w * k / 3)));
+        for (j = 0; j < n; j++) {
+          var u = (j + .5) / n, sw = b.w / n, sx = b.x + sw * j, amp = b.h * .15 * (.2 + .8 * u), ph2 = t * 5.2 - u * 4.4 + ph;
+          var dy = amp * Math.sin(ph2), dx = -b.w * .06 * u * (.5 + .5 * Math.sin(ph2 + 1.3));
+          c.drawImage(im, sx, b.y - pad, sw + .6, b.h + pad * 2, x0 + (sx + dx) * k, y0 + (b.y - pad + dy) * k, (sw + .6) * k + .6, (b.h + pad * 2) * k);
+        }
+      } else {
+        pad = b.w * .4; n = Math.max(6, Math.min(34, Math.round(b.h * k / 3)));
+        for (j = 0; j < n; j++) {
+          var v = (j + .5) / n, sh = b.h / n, sy = b.y + sh * j, ph3 = t * 2.9 - v * 2.6 + ph, dx2 = b.w * .12 * v * (.35 + .65 * v) * Math.sin(ph3), dy2 = -b.h * .012 * v * (1 + Math.sin(ph3 * 2));
+          c.drawImage(im, b.x - pad, sy, b.w + pad * 2, sh + .6, x0 + (b.x - pad + dx2) * k, y0 + (sy + dy2) * k, (b.w + pad * 2) * k, sh * k + .6);
+        }
+      }
+    }
+  };
+  /* Cờ quốc gia (icon riêng từng nước, assets/worldmap/kit/flag_c<id>.webp): treo cạnh nhãn địa điểm, đung đưa nhẹ.
+     (x,y) = góc trên-trái, (w,h) = cỡ vẽ; anim=false thì vẽ tĩnh. */
+  FX.drawIconFlag = function (c, im, x, y, w, h, now, anim) {
+    if (!im) return; if (!anim || !FX.flagsOn) { c.drawImage(im, x, y, w, h); return; }
+    var n = Math.max(6, Math.min(24, Math.round(h / 2.5))), t = (now || 0) * .001 * FX.flagSpeed, j, ph = x * .013 + y * .007;
+    for (j = 0; j < n; j++) { var v = (j + .5) / n, sh = im.naturalHeight / n, dx = w * .13 * v * (.35 + .65 * v) * Math.sin(t * 2.9 - v * 2.6 + ph); c.drawImage(im, 0, sh * j, im.naturalWidth, sh + .5, x + dx, y + h / n * j, w, h / n + .6); }
+  };
   FX.drawBirds = function (c, v, now) {
     var lv = FX.birdLevel | 0; if (!FX.on || !FX.birds || lv < 1 || v.z < .25) return; var S = atlas('birds'); if (!S) return;
     var t = now / 1000, F = S.a.frames, fw = S.a.fw, fh = S.a.fh, z = v.z, n = lv >= 2 ? FLOCKS.length : 1, cw = v.cw, ch = v.ch;

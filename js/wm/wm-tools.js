@@ -26,7 +26,7 @@
   function locked(ctx, layer) { if (ctx.layers && ctx.layers[layer] && ctx.layers[layer].locked) { ctx.toast('Layer đang khoá 🔒'); return true; } return false; }
   /* Tự động theo địa hình: ưu tiên deco có ảnh asset (núi lớn trong assets/worldmap/kit), icon code chỉ là phần đệm.
      Lặp lại một mục = tăng xác suất. SMALL = deco nhỏ thay thế khi chỗ đó không đủ khoảng cách cho núi lớn. */
-  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['reed', 'reed', 'reed', 'lily', 'lily', 'mossrock', 'mossrock', 'deadtree', 'deadtree', 'mangrove', 'willow', 'glowlog', 'bones', 'pillar', 'grave', 'spiritpond'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
+  var AUTO = { forest: ['tree', 'tree', 'pine', 'fern', 'bush', 'sakura'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['reed', 'reed', 'reed', 'lily', 'lily', 'mossrock', 'mossrock', 'deadtree', 'deadtree', 'mangrove', 'willow', 'glowlog', 'bones', 'pillar', 'grave', 'spiritpond'], herb: ['spring'], grass: ['tree', 'bush', 'fern', 'flowers', 'flowers', 'sakura', 'boulder', 'crystal'], ruin: ['ruinpil', 'ruinarch', 'vinestone', 'ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
   var SMALL = { rock: 'boulder', snow: 'pine', sand: 'boulder' };
   WMT.autoDeco = function (w, i, R) { var t = WM.TERRAIN[w.tiles[i]]; var a = t && AUTO[t.k]; return a ? a[Math.floor(R() * a.length)] : null; };
   WMT.autoSmall = function (w, i) { var t = WM.TERRAIN[w.tiles[i]]; return t && SMALL[t.k] || null; };
@@ -94,7 +94,16 @@
   function layerName(ctx) { var o = ctx.opt; return o.layer === 'owner' ? 'quốc gia ' + (o.country ? (WM.COUNTRIES[o.country - 1] || {}).name : 'vô chủ') : (WM.TERRAIN[WM.tIndex[o.terrain]] || {}).name; }
   function layerKey(ctx) { return ctx.opt.layer === 'owner' ? 'owner' : 'terrain'; }
   function cellOK(w, c) { return c && w.inb(c.x, c.y); }
+  /* ô đích của địa điểm bị chặn (nước/núi/tường) → mở thành đường, bỏ độ cao tường */
+  WMT.openCell = function (w, x, y) { var i = y * w.w + x; if (!WM.isBlocked(w.tiles[i])) return false; w.setTileI(i, WM.tIndex.road); if (w.wallH && w.wallH[i] && w.setWallHI) w.setWallHI(i, 0); return true; };
 
+  /* địa điểm phụ thuộc (parent = id) của các địa điểm đang kéo, khi bật 'dời kèm' */
+  function kidsOf(ctx, items) {
+    if (!ctx.opt.moveKids) return []; var w = ctx.world, ids = {}, out = [];
+    items.forEach(function (it) { if (it.t === 'place') ids[it.o.id] = 1; });
+    w.places.forEach(function (p) { if (p.parent && ids[p.parent] && !items.some(function (z) { return z.o === p; })) out.push(p); });
+    return out;
+  }
   /* ---------- Hit-test & chọn ---------- */
   WMT.hit = function (w, c, L) {
     if (!cellOK(w, c)) return null; L = L || {};
@@ -110,11 +119,12 @@
 
   /* ===== Chọn & dời (V) ===== */
   TOOLS.select = {
-    name: 'Chọn & Dời', key: 'V', icon: '⬚', hint: 'Bấm chọn · kéo vật đã chọn để dời · kéo vùng trống để quét chọn · Shift = cộng dồn · Del = xoá',
+    name: 'Chọn & Dời', key: 'V', icon: '⬚', hint: 'Bấm lên ảnh thành/trấn/làng để chọn · kéo để dời tự do (kể cả lên nước/núi) · kéo vùng trống để quét chọn · Shift = cộng dồn · Del = xoá',
     down: function (ctx, c, ev) {
       var w = ctx.world, s = ctx.sel; this.st = { start: c, last: c, moved: false, mode: null, shift: ev.shiftKey };
       if (!cellOK(w, c)) return;
       var h = WMT.hit(w, c, ctx.layers);
+      if ((!h || h.t !== 'place') && ctx.artHit && ev && ev.px != null) { var ap = ctx.artHit(ev.px, ev.py); if (ap) h = { t: 'place', o: ap }; }
       if (h && WMT.isSel(s, h) && s.items.length) { this.st.mode = 'move'; w.begin('Dời ' + (s.items.length > 1 ? s.items.length + ' đối tượng' : (h.t === 'place' ? h.o.name : 'icon'))); return; }
       if (h) { if (!ev.shiftKey) s.items = []; if (!WMT.isSel(s, h)) s.items.push(h); s.tile = null; this.st.mode = 'move'; w.begin('Dời ' + (h.t === 'place' ? h.o.name : 'icon')); ctx.selChanged(); return; }
       this.st.mode = 'marquee';
@@ -125,18 +135,21 @@
       if (st.mode === 'move') {
         var dx = c.x - st.last.x, dy = c.y - st.last.y, items = ctx.sel.items, ok = true, i;
         for (i = 0; i < items.length && ok; i++) { var it = items[i], nx = it.o.x + dx, ny = it.o.y + dy; if (!w.inb(nx, ny)) { ok = false; break; }
-          if (it.t === 'place') { if (WM.isBlocked(w.tiles[ny * w.w + nx])) ok = false; var q = w.placeAt(nx, ny); if (q && q !== it.o && !items.some(function (z) { return z.o === q; })) ok = false; }
+          if (it.t === 'place') { var q = w.placeAt(nx, ny); if (q && q !== it.o && !items.some(function (z) { return z.o === q; }) && !kidsOf(ctx, items).some(function (z) { return z === q; })) ok = false; }
           else { var d2 = w.decoAt(nx, ny); if (d2 && d2 !== it.o && !items.some(function (z) { return z.o === d2; })) ok = false; } }
         if (!ok) return;
         /* dời theo thứ tự tránh va chạm ô tạm thời */
         var order = items.slice().sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.o.x + a.o.y) - (b.o.x + b.o.y)); });
+        var kids = kidsOf(ctx, items), kok = kids.every(function (k) { var kx = k.x + dx, ky = k.y + dy; if (!w.inb(kx, ky)) return false; var kq = w.placeAt(kx, ky); return !kq || kq === k || kids.indexOf(kq) >= 0 || items.some(function (z) { return z.o === kq; }); });
+        if (!kok) return;
+        order = order.concat(kids.map(function (k) { return { t: 'place', o: k }; })).sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.o.x + a.o.y) - (b.o.x + b.o.y)); });
         order.forEach(function (it2) { if (it2.t === 'place') w.editPlace(it2.o, { x: it2.o.x + dx, y: it2.o.y + dy }); else w.moveDeco(it2.o, it2.o.x + dx, it2.o.y + dy); });
         st.moved = true; st.last = c; ctx.selChanged(true);
       } else if (st.mode === 'marquee') { st.moved = true; st.last = c; ctx.marquee = { x0: Math.min(st.start.x, c.x), y0: Math.min(st.start.y, c.y), x1: Math.max(st.start.x, c.x), y1: Math.max(st.start.y, c.y) }; }
     },
     up: function (ctx, c, ev) {
       var st = this.st, w = ctx.world, s = ctx.sel; this.st = null; if (!st) return;
-      if (st.mode === 'move') { if (st.moved) w.commit(); else w.cancel(); ctx.selChanged(); return; }
+      if (st.mode === 'move') { if (st.moved) { var opened = 0; ctx.sel.items.concat(kidsOf(ctx, ctx.sel.items).map(function (k) { return { t: 'place', o: k }; })).forEach(function (it) { if (it.t === 'place' && WMT.openCell(w, it.o.x, it.o.y)) opened++; }); w.commit(); if (opened) ctx.toast('Đã mở đường dưới ' + opened + ' địa điểm (ô cũ là nước/núi/tường)'); } else w.cancel(); ctx.selChanged(); return; }
       var m = ctx.marquee; ctx.marquee = null;
       if (st.mode === 'marquee' && st.moved && m) {
         if (!st.shift) s.items = []; s.tile = null;

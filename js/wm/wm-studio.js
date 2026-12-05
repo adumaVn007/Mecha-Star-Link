@@ -13,7 +13,7 @@
   var S = g.WMS = { PATHS: PATHS, ASSET_DIR: ASSET_DIR, esc: esc, $: $, $$: $$, panels: {} };
   var st = S.st = {
     world: null, ground: null, assets: {}, style: { wallH: 1, wallRough: 0 }, view: { cw: 0, ch: 0, dpr: 1, zoom: .6, camx: 0, camy: 0, time: 0 },
-    opt: { layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {} },
+    opt: { moveKids: true, layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {} },
     tool: 'select', sel: { items: [], tile: null, region: null },
     layers: { terrain: { visible: true, locked: false, name: 'Địa hình' }, owner: { visible: true, locked: false, name: 'Quốc gia' }, decos: { visible: true, locked: false, name: 'Icon' }, places: { visible: true, locked: false, name: 'Địa điểm' } },
     flags: { grid: false, chunks: false, tint: false, borders: true, objects: true, labels: true, cliffs: true, minimap: true, stats: true, anim: false, fx: false, birds: 1, issues: true },
@@ -25,6 +25,7 @@
     toast: function (m) { S.toast(m); }, confirm: function (m, y) { S.confirm(m, y); },
     selChanged: function (soft) { S.redraw(); S.refresh(soft ? ['details'] : ['details', 'outliner']); }, paletteChanged: function () { S.refresh(['palette']); },
     setTool: function (t) { S.setTool(t); } };
+  ctx.artHit = function (px, py) { return S.artHit(px, py); };
   Object.defineProperty(ctx, 'world', { get: function () { return st.world; } });
 
   /* ---------------- Toast / Log / Modal ---------------- */
@@ -47,9 +48,34 @@
   S.badImgs = function () { var r = []; for (var k in imgs) if (imgs[k].bad) r.push(k); return r; };
   S.retryImgs = function () { var n = 0; for (var k in imgs) if (imgs[k].bad) { delete imgs[k]; n++; } S.redraw(); S.refresh(['content']); return n; };
   /* ảnh công trình của địa điểm (xem WMR.placeKeys): riêng theo quốc gia rồi chung; trả về true nếu đã vẽ/đang tải */
-  S.drawPlaceArt = function (c, p, x, y, z) { if (p.img) return S.drawAsset(c, 'k_' + p.kind, x, y, z, p.img); var ks = WMR.placeKeys(p); for (var i = 0; i < ks.length; i++) if (S.drawAsset(c, ks[i], x, y, z)) return true; return false; };
+  S.drawPlaceArt = function (c, p, x, y, z) {
+    if (p.img) return S.drawAsset(c, 'k_' + p.kind, x, y, z, p.img); var ks = WMR.placeKeys(p);
+    for (var i = 0; i < ks.length; i++) if (S.drawAsset(c, ks[i], x, y, z)) { S.drawPlaceFlags(c, p, x, y, z); return true; }
+    return false; };
+  /* lớp cờ bay của công trình (ảnh riêng, vẽ đè lên ảnh chính) */
+  S.drawPlaceFlags = function (c, p, x, y, z) {
+    var pa = WMR.placeAsset(p, st.assets); if (!pa || !pa.a.kit || !WMR.PLACE_FLAGS) return; var pf = WMR.PLACE_FLAGS[pa.key]; if (!pf) return;
+    var im = S.getImg(pa.a.src), fl = S.getImg(pf.fl); if (!im || !fl) return; var w = 64 * (pa.a.s || 1) * z, h = w * im.naturalHeight / im.naturalWidth;
+    WMR.FX.drawPlaceFlags(c, pf, fl, x - w / 2, y - h + 8 * z + (pa.a.dy || 0) * z, w, performance.now(), !!(st.flags.anim || st.flags.fx)); };
   /* nhãn nổi cao thêm bao nhiêu px để nằm trên mái ảnh lớn */
   S.placeLift = function (p, z) { if (p.img) return 0; var pa = WMR.placeAsset(p, st.assets); if (!pa || !(pa.a.s >= 2)) return 0; var im = S.getImg(pa.a.src); if (!im) return 0; var w = 64 * pa.a.s * z, h = w * im.naturalHeight / im.naturalWidth; return Math.max(0, h - (pa.a.dy + 8) * z + 4); };
+  /* ---- bấm trúng ảnh công trình (không chỉ ô neo): hộp ảnh + kiểm alpha ---- */
+  var alphaCache = {};
+  function alphaMask(im) { var k = im.src, m = alphaCache[k]; if (m) return m; var W = 96, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth)), cvm = document.createElement('canvas'); cvm.width = W; cvm.height = H; var cc = cvm.getContext('2d', { willReadFrequently: true }); cc.drawImage(im, 0, 0, W, H); var d; try { d = cc.getImageData(0, 0, W, H).data; } catch (e) { return alphaCache[k] = { W: W, H: H, none: 1 }; } var a = new Uint8Array(W * H); for (var i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] > 40 ? 1 : 0; return alphaCache[k] = { W: W, H: H, a: a }; }
+  /* hộp ảnh (toạ độ màn hình) của địa điểm p; null nếu không có ảnh lớn */
+  S.placeBox = function (p, z) {
+    if (p.img) return null; var pa = WMR.placeAsset(p, st.assets); if (!pa || !pa.a || !pa.a.src) return null; var im = S.getImg(pa.a.src); if (!im) return null; var zz = Math.max(z, .28), q = g2s(p.x + .5, p.y + .5), w = 64 * (pa.a.s || 1) * zz, h = w * im.naturalHeight / im.naturalWidth;
+    return { x: q[0] - w / 2, y: q[1] - h + 8 * zz + (pa.a.dy || 0) * zz, w: w, h: h, im: im, flip: !!pa.a.flip, s: pa.a.s || 1 };
+  };
+  /* địa điểm có ảnh nằm dưới điểm màn hình (px,py); trong số trùng thì lấy cái phía trước (x+y lớn nhất) */
+  S.artHit = function (px, py) {
+    var w = st.world, z = v.zoom, best = null, bk = -1e9; if (!st.layers.places.visible || st.layers.places.locked) return null;
+    var r = visRect(); w.queryPlaces(r.x0 - 8, r.y0 - 8, r.x1 + 14, r.y1 + 14, function (p) {
+      var b = S.placeBox(p, z); if (!b || b.s < 1.5) return; if (px < b.x || px > b.x + b.w || py < b.y || py > b.y + b.h) return;
+      var m = alphaMask(b.im); if (!m.none) { var u = (px - b.x) / b.w; if (b.flip) u = 1 - u; var ix = Math.min(m.W - 1, Math.max(0, (u * m.W) | 0)), iy = Math.min(m.H - 1, Math.max(0, (((py - b.y) / b.h) * m.H) | 0)); if (!m.a[iy * m.W + ix]) return; }
+      var k = p.x + p.y; if (k > bk) { bk = k; best = p; } });
+    return best;
+  };
   S.drawAsset = function (c, key, x, y, z, override, cx, cy) {
     var a = override ? { src: override, s: 1, dy: 0 } : (st.assets[key] || WMR.kitVar(key, cx, cy) || WMR.kitAsset(key)); if (!a || !a.src) return false; var im = S.getImg(a.src); if (!im) return !S.imgBad(a.src);
     var w = 64 * (a.s || 1) * z, h = w * im.naturalHeight / im.naturalWidth; var by = y - h + 8 * z + (a.dy || 0) * z; if (a.flip) { c.save(); c.translate(x, 0); c.scale(-1, 1); c.drawImage(im, -w / 2, by, w, h); c.restore(); } else c.drawImage(im, x - w / 2, by, w, h); if (cx != null && key.indexOf('d_mount') === 0 && WMR.FX && WMR.FX.add) WMR.FX.add(cx, cy, x - w / 2, by, w, h); return true;
@@ -97,7 +123,8 @@
       var pr = { capital: 0, city: 1, fortress: 2, sect: 3, realm: 4, cave: 5, village: 6, farm: 6, other: 7 }, minZ = { capital: .12, city: .2, fortress: .28, sect: .22, realm: .22, cave: .28, village: .5, farm: .5, other: .5 }, taken = [], s = Math.max(.75, Math.min(1.25, z + .3));
       labels.sort(function (a, b) { return (selSet.has(b.p) ? 1 : 0) - (selSet.has(a.p) ? 1 : 0) || (pr[a.p.kind] || 7) - (pr[b.p.kind] || 7); });
       labels.forEach(function (L) { var on = selSet.has(L.p); if (!on && z < (minZ[L.p.kind] || .5)) return; c.font = 'bold ' + (12 * s) + 'px Georgia'; var tw = c.measureText(L.p.name).width + 14 * s, rr = [L.px - tw / 2, L.py - 22 * s, tw, 22 * s];
-        if (!on && taken.some(function (q) { return rr[0] < q[0] + q[2] && rr[0] + rr[2] > q[0] && rr[1] < q[1] + q[3] && rr[1] + rr[3] > q[1]; })) return; taken.push(rr); A.banner(c, L.px, L.py, L.p.name, L.col, s, on); });
+        if (!on && taken.some(function (q) { return rr[0] < q[0] + q[2] && rr[0] + rr[2] > q[0] && rr[1] < q[1] + q[3] && rr[1] + rr[3] > q[1]; })) return; taken.push(rr); A.banner(c, L.px, L.py, L.p.name, L.col, s, on);
+        var fi = L.p.country && WMR.FLAG_ICONS && WMR.FLAG_ICONS[L.p.country] ? S.getImg(WMR.FLAG_ICONS[L.p.country]) : null; if (fi) { var fh = 30 * s, fw = fh * fi.naturalWidth / fi.naturalHeight; WMR.FX.drawIconFlag(c, fi, L.px - tw / 2 - fw - 2 * s, L.py - fh, fw, fh, performance.now(), !!(st.flags.anim || st.flags.fx)); } });
     }
   }
   function drawOverlays() {
@@ -108,7 +135,8 @@
     if (st.flags.chunks && z >= .3) { c.font = 'bold 11px Segoe UI,sans-serif'; c.textAlign = 'center'; c.fillStyle = '#ffa6e6'; for (var cy = 0; cy * 16 < w.h; cy++) for (var cx = 0; cx * 16 < w.w; cx++) { var q = g2s(cx * 16 + 8, cy * 16 + 8); if (q[0] < -30 || q[0] > v.cw + 30 || q[1] < -10 || q[1] > v.ch + 10) continue; c.fillText(cx + ',' + cy, q[0], q[1]); } }
     /* vùng chọn */
     c.lineJoin = 'round';
-    st.sel.items.forEach(function (s) { var o = s.o; if (o.x < 0) return; c.beginPath(); cellPath(c, o.x, o.y); c.strokeStyle = '#ffe08b'; c.lineWidth = 2.2; c.stroke(); if (s.t === 'place') { c.fillStyle = '#ffe08b22'; c.fill(); } });
+    st.sel.items.forEach(function (s) { var o = s.o; if (o.x < 0) return; c.beginPath(); cellPath(c, o.x, o.y); c.strokeStyle = '#ffe08b'; c.lineWidth = 2.2; c.stroke(); if (s.t === 'place') { c.fillStyle = '#ffe08b22'; c.fill();
+      var pa = WMR.placeAsset(o, st.assets), fs = pa && pa.a ? (pa.a.s || 1) : 0; if (fs >= 1.5) { var h2 = fs / 2, A1 = g2s(o.x + .5 - h2, o.y + .5 - h2), B1 = g2s(o.x + .5 + h2, o.y + .5 - h2), C1 = g2s(o.x + .5 + h2, o.y + .5 + h2), D1 = g2s(o.x + .5 - h2, o.y + .5 + h2), bl = WM.isBlocked(w.tiles[o.y * w.w + o.x]); c.save(); c.setLineDash([7, 5]); c.beginPath(); c.moveTo(A1[0], A1[1]); c.lineTo(B1[0], B1[1]); c.lineTo(C1[0], C1[1]); c.lineTo(D1[0], D1[1]); c.closePath(); c.strokeStyle = bl ? '#ff8a7a' : '#ffe08b'; c.lineWidth = 1.6; c.stroke(); c.restore(); } } });
     if (st.sel.tile) { c.beginPath(); cellPath(c, st.sel.tile.x, st.sel.tile.y); c.strokeStyle = '#ffe08b'; c.lineWidth = 2.2; c.stroke(); }
     c.setLineDash([6, 4]);
     if (st.sel.region) { var R = st.sel.region; c.beginPath(); rectPath(c, R.x0, R.y0, R.x1, R.y1); c.fillStyle = '#6fa8dc22'; c.fill(); c.strokeStyle = '#8fc4ff'; c.lineWidth = 2; c.stroke(); }
@@ -185,6 +213,14 @@
   function reg(id, title, keys, run, o) { var c = { id: id, title: title, keys: keys ? (Array.isArray(keys) ? keys : [keys]) : [], run: run, o: o || {} }; CMD.push(c); CBY[id] = c; return c; }
   function runCmd(id) { var c = CBY[id]; if (c) c.run(); }
   S.runCmd = runCmd;
+  /* dời 1 địa điểm tới ô (x,y) tự do: ô chặn (nước/núi/tường) thì mở thành đường; kèm địa điểm phụ thuộc nếu bật */
+  S.movePlaceTo = function (p, x, y) {
+    var w = st.world; if (!w.inb(x, y)) { S.toast('Ô ngoài bản đồ'); return false; } var q = w.placeAt(x, y); if (q && q !== p) { S.toast('Ô đó đã có địa điểm “' + q.name + '”'); return false; }
+    var dx = x - p.x, dy = y - p.y, kids = st.opt.moveKids ? w.places.filter(function (k) { return k.parent === p.id && k !== p; }) : [];
+    for (var i = 0; i < kids.length; i++) { var kx = kids[i].x + dx, ky = kids[i].y + dy; if (!w.inb(kx, ky)) { S.toast('“' + kids[i].name + '” (phụ thuộc) sẽ rơi ra ngoài bản đồ — tắt “Dời kèm địa điểm phụ thuộc” nếu muốn dời riêng'); return false; } var kq = w.placeAt(kx, ky); if (kq && kq !== kids[i] && kq !== p && kids.indexOf(kq) < 0) { S.toast('Chỗ mới của “' + kids[i].name + '” (phụ thuộc) đã có “' + kq.name + '” — tắt “Dời kèm…” để dời riêng'); return false; } }
+    w.begin('Dời ' + p.name); var all = [p].concat(kids); all.sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.x + a.y) - (b.x + b.y)); });
+    all.forEach(function (o) { var nx = o.x + dx, ny = o.y + dy; w.editPlace(o, { x: nx, y: ny }); WMT.openCell(w, nx, ny); }); w.commit(); S.refresh(['details', 'outliner']); S.redraw(); return true;
+  };
   function undo() { var w = st.world, n = w.undo(); if (n) { S.toast('Hoàn tác: ' + n); } else S.toast('Không còn gì để hoàn tác'); st.sel.items = st.sel.items.filter(function (s) { return s.t === 'place' ? w.places.indexOf(s.o) >= 0 : w.decos.indexOf(s.o) >= 0; }); S.refresh(['details', 'outliner']); S.redraw(); }
   function redo() { var w = st.world, n = w.redo(); S.toast(n ? 'Làm lại: ' + n : 'Không còn gì để làm lại'); st.sel.items = st.sel.items.filter(function (s) { return s.t === 'place' ? w.places.indexOf(s.o) >= 0 : w.decos.indexOf(s.o) >= 0; }); S.refresh(['details', 'outliner']); S.redraw(); }
   function copyRegion() { if (!st.sel.region) { S.toast('Chọn vùng trước (công cụ M)'); return; } st.clip = ctx.clip = WMT.copyRegion(st.world, st.sel.region); S.toast('Đã sao chép ' + st.clip.w + '×' + st.clip.h + ' ô (' + st.clip.decos.length + ' icon)'); }
@@ -198,8 +234,8 @@
   reg('edit.deselect', 'Bỏ chọn / huỷ thao tác', 'Escape', function () { var T = WMT.TOOLS[st.tool]; if (T.cancel) T.cancel(ctx); if (st.tool === 'paste') S.setTool(st.prevTool || 'select'); st.sel.items = []; st.sel.tile = null; st.sel.region = null; S.refresh(['details', 'outliner']); S.redraw(); }, { cat: 'Sửa' });
   reg('edit.nudge', '', null, function () { });
   ['ArrowLeft:-1:0', 'ArrowRight:1:0', 'ArrowUp:0:-1', 'ArrowDown:0:1'].forEach(function (s) { var a = s.split(':'); reg('nudge.' + a[0], 'Dịch chuyển đối tượng chọn (Alt+mũi tên)', 'Alt+' + a[0], function () { nudge(+a[1], +a[2]); }, { hide: 1 }); });
-  function nudge(dx, dy) { var w = st.world, items = st.sel.items; if (!items.length) return; var ok = items.every(function (it) { var nx = it.o.x + dx, ny = it.o.y + dy; if (!w.inb(nx, ny)) return false; if (it.t === 'place') { if (WM.isBlocked(w.tiles[ny * w.w + nx])) return false; var q = w.placeAt(nx, ny); return !q || items.some(function (z) { return z.o === q; }); } var d = w.decoAt(nx, ny); return !d || items.some(function (z) { return z.o === d; }); }); if (!ok) { S.toast('Không dịch được'); return; }
-    var ord = items.slice().sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.o.x + a.o.y) - (b.o.x + b.o.y)); }); w.begin('Dịch ' + items.length + ' đối tượng'); ord.forEach(function (it) { if (it.t === 'place') w.editPlace(it.o, { x: it.o.x + dx, y: it.o.y + dy }); else w.moveDeco(it.o, it.o.x + dx, it.o.y + dy); }); w.commit(); S.refresh(['details']); S.redraw(); }
+  function nudge(dx, dy) { var w = st.world, items = st.sel.items; if (!items.length) return; var ok = items.every(function (it) { var nx = it.o.x + dx, ny = it.o.y + dy; if (!w.inb(nx, ny)) return false; if (it.t === 'place') { var q = w.placeAt(nx, ny); return !q || items.some(function (z) { return z.o === q; }); } var d = w.decoAt(nx, ny); return !d || items.some(function (z) { return z.o === d; }); }); if (!ok) { S.toast('Không dịch được'); return; }
+    var ord = items.slice().sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.o.x + a.o.y) - (b.o.x + b.o.y)); }); w.begin('Dịch ' + items.length + ' đối tượng'); ord.forEach(function (it) { if (it.t === 'place') { w.editPlace(it.o, { x: it.o.x + dx, y: it.o.y + dy }); WMT.openCell(w, it.o.x, it.o.y); } else w.moveDeco(it.o, it.o.x + dx, it.o.y + dy); }); w.commit(); S.refresh(['details']); S.redraw(); }
   reg('view.focus', 'Tới đối tượng đang chọn', 'F', function () { var it = st.sel.items[0] && st.sel.items[0].o, t = st.sel.tile; if (it) S.focus(it.x, it.y); else if (t) S.focus(t.x, t.y); else if (st.sel.region) { var r = st.sel.region; S.focus((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2); } }, { cat: 'Xem' });
   reg('nav.spawn', 'Về điểm xuất phát', 'Home', function () { S.focus(st.world.spawn.x, st.world.spawn.y); }, { cat: 'Xem' });
   reg('nav.goto', 'Tới toạ độ…', 'Ctrl+G', gotoModal, { cat: 'Xem' });
@@ -291,7 +327,7 @@
   /* ---------------- Nhập liệu chuột/cảm ứng ---------------- */
   var ptrs = {}, pan = null, pinch = null, gesture = null, longT = 0;
   function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  function evi(e) { return { alt: e.altKey, shift: e.shiftKey, ctrlKey: e.ctrlKey || e.metaKey, button: e.button, pointerType: e.pointerType }; }
+  function evi(e) { var q = pos(e); return { alt: e.altKey, shift: e.shiftKey, ctrlKey: e.ctrlKey || e.metaKey, button: e.button, pointerType: e.pointerType, px: q.x, py: q.y }; }
   function cancelGesture() { if (gesture) { var T = WMT.TOOLS[gesture.tool]; if (T.cancel) T.cancel(ctx); gesture = null; } }
   function bindInput() {
     cv.addEventListener('pointerdown', function (e) {
@@ -301,7 +337,7 @@
       if (btn === 1 || btn === 2 || (st.space && btn === 0)) { pan = { sx: p.x, sy: p.y, cx: v.camx, cy: v.camy, btn: btn, moved: false, cell: c }; return; }
       if (e.altKey && btn === 0) { WMT.pick(ctx, c, evi(e)); return; }
       var tool = WMT.TOOLS[st.tool];
-      if (e.pointerType === 'touch' && st.tool === 'select' && !(c && WMT.hit(st.world, c, st.layers))) { pan = { sx: p.x, sy: p.y, cx: v.camx, cy: v.camy, btn: 0, moved: false, cell: c, tap: true }; return; }
+      if (e.pointerType === 'touch' && st.tool === 'select' && !((c && WMT.hit(st.world, c, st.layers)) || S.artHit(p.x, p.y))) { pan = { sx: p.x, sy: p.y, cx: v.camx, cy: v.camy, btn: 0, moved: false, cell: c, tap: true }; return; }
       gesture = { tool: st.tool }; tool.down(ctx, c, evi(e)); st.hover = c; S.redraw();
     });
     cv.addEventListener('pointermove', function (e) {
@@ -322,7 +358,7 @@
     cv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { st.hover = null; S.redraw(); } });
     cv.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e); zoomAt(p.x, p.y, e.deltaY < 0 ? 1.14 : 1 / 1.14); }, { passive: false });
     cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    cv.addEventListener('dblclick', function (e) { var p = pos(e), c = cellAt(p.x, p.y); if (c && st.tool === 'select') { var h = WMT.hit(st.world, c, st.layers); if (h) S.focus(h.o.x, h.o.y, Math.max(v.zoom, 1)); } });
+    cv.addEventListener('dblclick', function (e) { var p = pos(e), c = cellAt(p.x, p.y); if (c && st.tool === 'select') { var h = WMT.hit(st.world, c, st.layers); var ap = !h || h.t !== 'place' ? S.artHit(p.x, p.y) : null; if (ap) h = { t: 'place', o: ap }; if (h) S.focus(h.o.x, h.o.y, Math.max(v.zoom, 1)); } });
     /* minimap */
     var mmDrag = false; function mmGo(e) { var r = mm.getBoundingClientRect(), w = st.world; S.focus(Math.max(0, Math.min(w.w - 1, (e.clientX - r.left) / r.width * w.w)), Math.max(0, Math.min(w.h - 1, (e.clientY - r.top) / r.height * w.h))); }
     mm.addEventListener('pointerdown', function (e) { mm.setPointerCapture(e.pointerId); mmDrag = true; mmGo(e); e.stopPropagation(); }); mm.addEventListener('pointermove', function (e) { if (mmDrag) mmGo(e); }); mm.addEventListener('pointerup', function () { mmDrag = false; });
@@ -359,6 +395,7 @@
     if (cell) { var h = WMT.hit(w, cell, st.layers), t = w.tiles[cell.y * w.w + cell.x]; items.push({ t: 'Ô ' + cell.x + ', ' + cell.y + ' · ' + WM.TERRAIN[t].name, f: function () { }, dis: function () { return true; } }, '-');
       if (h) items.push({ t: 'Chọn ' + (h.t === 'place' ? h.o.name : 'icon ' + h.o.t), f: function () { st.sel.items = [h]; st.sel.tile = null; S.selChangedAll(); } });
       items.push({ t: 'Chọn ô này', f: function () { st.sel.items = []; st.sel.tile = { x: cell.x, y: cell.y }; S.selChangedAll(); } }, { t: 'Hút mẫu địa hình', f: function () { WMT.pick(ctx, cell, {}); } }, { t: 'Đặt điểm xuất phát tại đây', f: function () { S.setSpawn(cell.x, cell.y); } }, { t: 'Đặt địa điểm ' + (WM.KINDS.filter(function (k) { return k.k === st.opt.kind; })[0] || {}).name + ' tại đây', f: function () { WMT.TOOLS.place.down(ctx, cell, {}); } });
+      var selP = st.sel.items.length === 1 && st.sel.items[0].t === 'place' ? st.sel.items[0].o : null; if (selP && !(selP.x === cell.x && selP.y === cell.y)) items.push({ t: 'Dời “' + selP.name + '” tới ô này', f: function () { var ok = S.movePlaceTo(selP, cell.x, cell.y); if (ok) S.toast('Đã dời ' + selP.name + ' tới ' + cell.x + ', ' + cell.y); } });
       if (h && h.t === 'place') items.push({ t: 'Xoá “' + h.o.name + '”', f: function () { S.confirm('Xoá địa điểm <b>' + esc(h.o.name) + '</b>?', function () { w.transact('Xoá ' + h.o.name, function () { w.removePlace(h.o); }); st.sel.items = []; S.selChangedAll(); }, 'Xoá'); } });
       items.push('-', { t: 'Sao chép toạ độ', f: function () { try { navigator.clipboard.writeText(cell.x + ',' + cell.y); S.toast('Đã chép ' + cell.x + ',' + cell.y); } catch (e) { } } });
     }

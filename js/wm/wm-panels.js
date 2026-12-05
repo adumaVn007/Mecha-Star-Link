@@ -133,7 +133,7 @@
       var p = pl[0].o, par = w.places.filter(function (q) { return q !== p && (q.kind === 'capital' || q.kind === 'city') && (!p.country || q.country === p.country); }), tc = WM.TERRAIN[w.tiles[p.y * w.w + p.x]];
       h = '<div class="sec">' + (KGLYPH[p.kind] || '📍') + ' Địa điểm · ' + esc(p.id) + '</div><label class="f">Tên</label><input type="text" data-pf="name" value="' + esc(p.name) + '">' +
         '<div class="row2"><div><label class="f">Loại</label><select data-pf="kind">' + WM.KINDS.map(function (k) { return '<option value="' + k.k + '"' + (k.k === p.kind ? ' selected' : '') + '>' + k.name + '</option>'; }).join('') + '</select></div><div><label class="f">Quốc gia</label><select data-pf="country">' + countryOpts(p.country) + '</select></div></div>' +
-        '<div class="row2"><div><label class="f">X</label><input type="number" data-pf="x" value="' + p.x + '"></div><div><label class="f">Y</label><input type="number" data-pf="y" value="' + p.y + '"></div></div><div class="hint">Ô ' + esc(tc.name) + (tc.block ? ' <b class="bad">⛔ chặn đường</b>' : '') + ' · chủ ô: ' + (w.owner[p.y * w.w + p.x] ? esc(w.countries[w.owner[p.y * w.w + p.x] - 1].name) : 'vô chủ') + '</div>' +
+        '<div class="row2"><div><label class="f">X</label><input type="number" data-pf="x" value="' + p.x + '"></div><div><label class="f">Y</label><input type="number" data-pf="y" value="' + p.y + '"></div></div><label class="chk" style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" id="pMoveKids"' + (st.opt.moveKids ? ' checked' : '') + '> Dời kèm địa điểm phụ thuộc (' + w.places.filter(function (q) { return q.parent === p.id; }).length + ')</label><div class="hint">Kéo thẳng trên ảnh để dời · chuột phải ô khác → “Dời tới ô này” · ô nước/núi/tường sẽ tự mở thành đường.</div><div class="hint">Ô ' + esc(tc.name) + (tc.block ? ' <b class="bad">⛔ chặn đường</b>' : '') + ' · chủ ô: ' + (w.owner[p.y * w.w + p.x] ? esc(w.countries[w.owner[p.y * w.w + p.x] - 1].name) : 'vô chủ') + '</div>' +
         '<label class="f">Phụ thuộc (thành chủ)</label><select data-pf="parent"><option value="">— Không —</option>' + par.map(function (q) { return '<option value="' + esc(q.id) + '"' + (q.id === p.parent ? ' selected' : '') + '>' + esc(q.name) + '</option>'; }).join('') + '</select>' +
         '<label class="f">Mô tả</label><textarea data-pf="desc">' + esc(p.desc || '') + '</textarea>' + (p.kind === 'realm' ? realmForm(p) : '') +
         '<div class="sec">Hình riêng</div><div class="row2" style="align-items:center"><div class="hint" style="margin:0">' + (p.img ? (p.img.indexOf('data:') === 0 ? 'Ảnh tải lên (chưa lưu)' : esc(p.img)) : 'Đang dùng hình theo loại') + '</div></div><div class="chips"><button data-pa="img">🖼 Chọn ảnh…</button>' + (p.img ? '<button data-pa="imgx">Gỡ ảnh</button>' : '') + '</div><input type="file" id="fPlaceImg" accept="image/png,image/webp,image/jpeg" style="display:none">' +
@@ -162,10 +162,11 @@
   };
   document.addEventListener('change', function (e) {
     var t = e.target, w = st.world; if (!t.closest('#pDetails')) return;
+    if (t.id === 'pMoveKids') { st.opt.moveKids = t.checked; return; }
     var it = st.sel.items.length === 1 ? st.sel.items[0] : null;
     if (t.dataset.pf && it && it.t === 'place') {
       var p = it.o, f = t.dataset.pf, v = t.value, patch = {};
-      if (f === 'x' || f === 'y') { var nx = f === 'x' ? +v : p.x, ny = f === 'y' ? +v : p.y; if (!w.inb(nx, ny) || WM.isBlocked(w.tiles[ny * w.w + nx]) || (w.placeAt(nx, ny) && w.placeAt(nx, ny) !== p)) { S.toast('Ô đích không hợp lệ (ngoài bản đồ / chặn đường / đã có địa điểm)'); P.details(); return; } patch.x = nx; patch.y = ny; }
+      if (f === 'x' || f === 'y') { var nx = f === 'x' ? +v : p.x, ny = f === 'y' ? +v : p.y; if (!S.movePlaceTo(p, nx, ny)) P.details(); else S.selChangedAll(); return; }
       else if (f === 'country') { patch.country = +v; patch.parent = ''; } else if (f === 'name') patch.name = v.trim() || p.name; else patch[f] = v;
       w.begin('Sửa ' + p.name); w.editPlace(p, patch); w.commit(); S.selChangedAll(); return;
     }

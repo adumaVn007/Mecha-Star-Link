@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Xử lý ảnh sprite từ Gemini/AI: xoá nền hồng #FF00FF -> trong suốt, cắt sát viền, chuẩn hoá chân hình thoi, đổi cỡ, lưu PNG.
 
-    python3 tools/prep_sprite.py vao.png ra.png [--width 640] [--fade 0.04] [--cells 3] [--iso auto|off] [--slab auto|off]
+    python3 tools/prep_sprite.py vao.png ra.png [--width 640] [--fade 0.04] [--cells 3] [--iso auto|off] [--slab auto|off] [--info crop.json]
 
 - --width: chiều rộng ảnh ra (px). Chỉ quyết định độ nét, KHÔNG quyết định to/nhỏ trong game
   (to/nhỏ do "Cỡ" trong Content Browser: Cỡ = số ô chiều ngang). Mặc định 640.
@@ -25,6 +25,7 @@ ap.add_argument('src'); ap.add_argument('dst')
 ap.add_argument('--width', type=int, default=640)
 ap.add_argument('--fade', type=float, default=0.0); ap.add_argument('--cells', type=int, default=3)
 ap.add_argument('--iso', default='auto'); ap.add_argument('--slab', default='auto')
+ap.add_argument('--info', default='')   # ghi JSON {x0,y0,cw,width}: gốc cắt trong ảnh nguồn + bề rộng ảnh ra, để quy đổi toạ độ (vd. cờ) sang ảnh ra
 a = ap.parse_args()
 
 px = np.asarray(Image.open(a.src).convert('RGB')).astype(np.float32)
@@ -55,7 +56,7 @@ rgba = np.dstack([np.clip(F, 0, 255), alpha * 255]).astype(np.uint8)
 
 # ---- 2. cắt sát
 A = rgba[..., 3]
-ys, xs = np.where(A > 8); rgba = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+ys, xs = np.where(A > 8); CROP = (int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1)); rgba = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 H, W = rgba.shape[:2]; A = rgba[..., 3]
 
 # ---- 3. đo hình thoi chân: độ dốc cạnh dưới (trung vị trên 2 nửa), độ dày mặt hông ở 2 đỉnh trái/phải
@@ -110,6 +111,8 @@ if a.fade > 0:
     arr[..., 3] *= t
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
 img.save(a.dst, optimize=True)
+if a.info:
+    import json; json.dump({'x0': CROP[0], 'y0': CROP[1], 'cw': CROP[2], 'width': a.width}, open(a.info, 'w'))
 k = max(1, a.cells)
 print('ok %s -> %s (%dx%d)' % (a.src, a.dst, img.width, img.height))
 print('Chân %d ô  ->  Cỡ = %d, Dịch dọc = %d' % (k, k, 16 * k - 8))

@@ -328,11 +328,25 @@
   /* ảnh bộ mẫu ngoài thư mục wall/: vách đá (1 ảnh) và núi lớn (nhiều biến thể, engine chọn theo toạ độ ô).
      Cỡ = số ô chiều ngang chân ảnh, dy = 16*Cỡ-8 để đáy ảnh trùng đỉnh dưới hình thoi chân (căn giữa ô). */
   WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.png', s: 1, dy: 0, kit: 1 },
-    k_capital_c1: { src: 'assets/worldmap/kit/k_capital_c1.webp', s: 6, dy: 88, kit: 1 } };   /* Kinh thành Hi Thủ (QG 1): chân 6 ô, đáy ảnh = đỉnh dưới hình thoi chân */
-  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 2, d_deadtree: 1, d_mangrove: 2, d_willow: 1, d_lily: 2, d_mossrock: 2, d_pillar: 2, d_grave: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1 };
-  WMR.KIT_S = { d_reed: 1.15, d_deadtree: 1.5, d_mangrove: 1.7, d_willow: 1.8, d_lily: 1.1, d_mossrock: 1.3, d_pillar: 1.1, d_grave: 1.1, d_glowlog: 1.2, d_spiritpond: 1.4, d_bones: 1.1 };
+    k_capital_c1: { src: 'assets/worldmap/kit/k_capital_c1.webp', s: 6, dy: 88, kit: 1 },
+    k_capital_c2: { src: 'assets/worldmap/kit/k_capital_c2.webp', s: 6, dy: 88, kit: 1 },
+    k_capital_c3: { src: 'assets/worldmap/kit/k_capital_c3.webp', s: 6, dy: 88, kit: 1 },
+    k_city_c1: { src: 'assets/worldmap/kit/k_city_c1.webp', s: 4, dy: 56, kit: 1 },
+    k_city_c2: { src: 'assets/worldmap/kit/k_city_c2.webp', s: 4, dy: 56, kit: 1 },
+    k_city_c3: { src: 'assets/worldmap/kit/k_city_c3.webp', s: 4, dy: 56, kit: 1 },
+    k_fortress_c1: { src: 'assets/worldmap/kit/k_fortress_c1.webp', s: 2, dy: 24, kit: 1 },
+    k_fortress_c2: { src: 'assets/worldmap/kit/k_fortress_c2.webp', s: 2, dy: 24, kit: 1 },
+    k_fortress_c3: { src: 'assets/worldmap/kit/k_fortress_c3.webp', s: 2, dy: 24, kit: 1 },
+    k_village_c1: { src: 'assets/worldmap/kit/k_village_c1.webp', s: 1, dy: 8, kit: 1 },
+    k_village_c2: { src: 'assets/worldmap/kit/k_village_c2.webp', s: 1, dy: 8, kit: 1 },
+    k_village_c3: { src: 'assets/worldmap/kit/k_village_c3.webp', s: 1, dy: 8, kit: 1 } };   /* công trình theo QG (1 Hi Thủ, 2 Thiên Đô, 3 Di Luân): chân Cỡ ô, đáy ảnh = đỉnh dưới hình thoi chân */   /* Kinh thành Hi Thủ (QG 1): chân 6 ô, đáy ảnh = đỉnh dưới hình thoi chân */
+  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 2, d_deadtree: 1, d_mangrove: 2, d_willow: 1, d_lily: 2, d_mossrock: 2, d_pillar: 2, d_grave: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1,
+    d_tree: 2, d_pine: 1, d_sakura: 1, d_boulder: 1, d_ruinpil: 1, d_ruinarch: 1, d_vinestone: 1, d_lotus: 1, d_bush: 1, d_fern: 1, d_flowers: 1, d_shrine: 1, d_gotable: 1, d_well: 1, d_signpost: 1 };
+  WMR.KIT_S = { d_reed: 1.15, d_deadtree: 1.5, d_mangrove: 1.7, d_willow: 1.8, d_lily: 1.1, d_mossrock: 1.3, d_pillar: 1.1, d_grave: 1.1, d_glowlog: 1.2, d_spiritpond: 1.4, d_bones: 1.1,
+    d_tree: 1.7, d_pine: 1.5, d_sakura: 1.6, d_boulder: 1.3, d_ruinpil: 1.3, d_ruinarch: 1.4, d_vinestone: 1.3, d_lotus: 1.2, d_bush: 1.15, d_fern: 1.15, d_flowers: 1.1, d_shrine: 1.2, d_gotable: 1.3, d_well: 1.1, d_signpost: 1.05 };
   /* deco nhỏ được lật ngang ngẫu nhiên theo toạ độ ô (thêm đa dạng); núi KHÔNG lật vì ánh sáng cố định trên-trái */
-  WMR.KIT_FLIP = { d_reed: 1, d_deadtree: 1, d_mangrove: 1, d_willow: 1, d_lily: 1, d_mossrock: 1, d_pillar: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1 };
+  WMR.KIT_FLIP = { d_reed: 1, d_deadtree: 1, d_mangrove: 1, d_willow: 1, d_lily: 1, d_mossrock: 1, d_pillar: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1,
+    d_tree: 1, d_pine: 1, d_sakura: 1, d_boulder: 1, d_ruinpil: 1, d_vinestone: 1, d_lotus: 1, d_bush: 1, d_fern: 1, d_flowers: 1 };
   /* Cỡ chân (số ô) khuyến nghị cho công trình theo loại địa điểm: Kinh thành 6, Thành 4, Trấn (thành trì) 2, Làng 1 */
   WMR.PLACE_S = { capital: 6, city: 4, fortress: 2, village: 1 };
   /* khoá ảnh của 1 địa điểm theo thứ tự ưu tiên: riêng theo quốc gia (k_<loại>_c<id>) rồi chung (k_<loại>) */
