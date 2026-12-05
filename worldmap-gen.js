@@ -77,7 +77,7 @@
 
   WM.empty = function () {
     var n = WM.W * WM.H;
-    return { v: 1, w: WM.W, h: WM.H, tiles: new Uint8Array(n), owner: new Uint8Array(n), places: [], decos: [], countries: WM.COUNTRIES.map(function (c) { return { id: c.id, name: c.name, color: c.color }; }), spawn: { x: 150, y: 300 } };
+    return { v: 1, w: WM.W, h: WM.H, tiles: new Uint8Array(n), owner: new Uint8Array(n), wallH: new Uint8Array(n), places: [], decos: [], countries: WM.COUNTRIES.map(function (c) { return { id: c.id, name: c.name, color: c.color }; }), spawn: { x: 150, y: 300 } };
   };
 
   /* Rải icon trang trí 2.5D theo địa hình hiện có (không đè lên địa điểm) */
@@ -250,18 +250,20 @@
 
   /* ===== Lưu / đọc JSON gọn: mỗi hàng là chuỗi ký tự ===== */
   WM.toJSON = function (m) {
-    var W = m.w, H = m.h, rows = [], own = [], x, y, ch = WM.TERRAIN.map(function (t) { return t.c; });
+    var W = m.w, H = m.h, rows = [], own = [], wh = [], x, y, ch = WM.TERRAIN.map(function (t) { return t.c; });
     for (y = 0; y < H; y++) {
       var a = '', b = '';
       for (x = 0; x < W; x++) { a += ch[m.tiles[y * W + x]] || '.'; b += m.owner[y * W + x]; }
       rows.push(a); own.push(b);
     }
+    /* độ cao tường theo ô (chỉ lưu ô là tường có độ cao riêng): [[x,y,hệ số]] — 1 = cao mặc định */
+    if (m.wallH) for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var q = m.wallH[y * W + x]; if (q && WM.TERRAIN[m.tiles[y * W + x]] && WM.TERRAIN[m.tiles[y * W + x]].k === 'wall') wh.push([x, y, q / 10]); }
     return { v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
       w: W, h: H, seed: m.seed || 0, spawn: m.spawn,
       terrainLegend: WM.TERRAIN.reduce(function (o, t) { o[t.c] = t.k; return o; }, {}),
       countries: m.countries, kinds: WM.KINDS.map(function (k) { return k.k; }),
       places: m.places, decos: m.decos.map(function (d) { return [d.t, d.x, d.y]; }),
-      tiles: rows, owner: own };
+      tiles: rows, owner: own, wallH: wh };
   };
   WM.fromJSON = function (j) {
     if (!j || !j.tiles || !j.tiles.length) throw new Error('File không phải bản đồ hợp lệ');
@@ -269,6 +271,7 @@
     WM.TERRAIN.forEach(function (t, i) { code[t.c] = i; });
     m.w = W; m.h = H; m.tiles = new Uint8Array(W * H); m.owner = new Uint8Array(W * H);
     for (y = 0; y < H; y++) { var a = j.tiles[y] || '', b = (j.owner && j.owner[y]) || ''; for (x = 0; x < W; x++) { m.tiles[y * W + x] = code[a[x]] || 0; m.owner[y * W + x] = +b[x] || 0; } }
+    m.wallH = new Uint8Array(W * H); (j.wallH || []).forEach(function (e) { if (e && e[0] >= 0 && e[1] >= 0 && e[0] < W && e[1] < H) m.wallH[e[1] * W + e[0]] = Math.max(5, Math.min(60, Math.round(e[2] * 10))); });
     m.places = (j.places || []).map(function (p) { return Object.assign({ parent: '', country: 0, desc: '' }, p); });
     m.decos = (j.decos || []).map(function (d) { return Array.isArray(d) ? { t: d[0], x: d[1], y: d[2] } : d; });
     m.countries = j.countries || m.countries; m.spawn = j.spawn || m.spawn; m.seed = j.seed || 0;

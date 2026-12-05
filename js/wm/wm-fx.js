@@ -1,6 +1,6 @@
 /* Hiệu ứng khí quyển dùng chung cho game (index.html) và Worldmap Studio:
    - Mây: gắn vào núi lớn (mount*), trôi lơ lửng ở lưng chừng núi.
-   - Chim: đàn ngỗng bay qua lại ở tầng trời (screen-space), flipbook 11 khung, quay đầu khi đổi hướng.
+   - Chim: đàn ngỗng bay trên đường bay riêng trong TOẠ ĐỘ THẾ GIỚI (kéo camera không kéo chim theo), flipbook 11 khung, quay đầu khi đổi hướng.
    Ảnh: assets/worldmap/fx/atlas.js (sinh bởi tools/make_fx_atlas.py). Thiếu ảnh -> tự bỏ qua, không lỗi. */
 (function (g) {
   var WMR = g.WMR = g.WMR || {}, FX = WMR.FX = WMR.FX || {};
@@ -14,24 +14,49 @@
     return im && im.ok ? { im: im.el, a: A[k] } : null;
   }
   FX.begin = function () { items.length = 0; if (FX.on) { atlas('clouds'); atlas('birds'); } };
+  /* Mây dùng bản "đã làm mờ viền": mỗi ảnh mây được nướng 1 lần ra canvas phụ — viền mờ dần (mặt nạ elip), pha nhẹ tông xanh lạnh
+     cho ăn với màu núi. Ưu tiên các ảnh dạng "sương/khói cuộn" (WISP) cho cảm giác mây quấn núi, ít dùng cụm mây hoạt hình. */
+  var WISP = [1, 2, 7, 12, 13, 16, 17, 11, 15], baked = null, shadowCv = null;
+  function bake(S) {
+    if (baked) return baked; baked = [];
+    S.a.rects.forEach(function (r) {
+      var cv = document.createElement('canvas'); cv.width = r[2]; cv.height = r[3]; var x = cv.getContext('2d');
+      x.drawImage(S.im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+      x.globalCompositeOperation = 'destination-in'; x.save(); x.translate(r[2] / 2, r[3] / 2); x.scale(1, r[3] / r[2]);
+      var gr = x.createRadialGradient(0, 0, 0, 0, 0, r[2] / 2); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.9)'); gr.addColorStop(.82, 'rgba(0,0,0,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gr; x.fillRect(-r[2] / 2, -r[2] / 2, r[2], r[2]); x.restore();
+      x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(190,206,222,.30)'; x.fillRect(0, 0, r[2], r[3]);
+      baked.push(cv);
+    });
+    shadowCv = document.createElement('canvas'); shadowCv.width = 128; shadowCv.height = 64; var q = shadowCv.getContext('2d'), g2 = q.createRadialGradient(64, 32, 0, 64, 32, 62);
+    g2.addColorStop(0, 'rgba(18,30,28,.55)'); g2.addColorStop(1, 'rgba(18,30,28,0)'); q.save(); q.translate(0, 0); q.fillStyle = g2; q.fillRect(0, 0, 128, 64); q.restore();
+    return baked;
+  }
+  FX.cloudScale = 1;   /* nhân thêm cỡ mây (1 = mặc định) */
   /* gọi ngay sau khi vẽ một núi lớn: (ô x,y, hộp ảnh núi trên màn hình) */
   FX.add = function (gx, gy, bx, by, bw, bh) {
     if (!FX.on || !FX.clouds || items.length >= MAXC) return;
-    var h = hash(gx, gy); if (h % 100 >= 38) return;
+    var h = hash(gx, gy); if (h % 100 >= 34) return;
     items.push({ bx: bx, by: by, bw: bw, bh: bh, h: h });
   };
   FX.drawClouds = function (c, z, now) {
     if (!FX.on || !FX.clouds || !items.length || z < .3) return;
-    var S = atlas('clouds'); if (!S) return; var t = now / 1000, R = S.a.rects, n = R.length;
+    var S = atlas('clouds'); if (!S) return; var B = bake(S), t = now / 1000, R = S.a.rects, n = R.length, W = [];
+    WISP.forEach(function (i) { if (i < n) W.push(i); }); if (!W.length) for (var q = 0; q < n; q++) W.push(q);
     c.save();
     for (var i = 0; i < items.length; i++) {
-      var o = items[i], h = o.h, r = R[(h >>> 8) % n], ph = (h & 1023) / 1023 * 6.2832,
-        drift = Math.sin(t * .11 + ph) * .6 + Math.sin(t * .047 + ph * 2.3) * .4,   /* -1..1, chu kỳ ~1 phút */
-        cw = o.bw * (.75 + ((h >>> 14) & 15) / 15 * .55), ch = cw * r[3] / r[2],
-        cx = o.bx + o.bw / 2 + drift * o.bw * .5,
-        cy = o.by + o.bh * (.36 + ((h >>> 18) & 15) / 15 * .22) + Math.sin(t * .35 + ph) * 3 * z,  /* lưng chừng núi */
-        a = (.72 + .2 * Math.sin(t * .17 + ph * 1.7)) * (1 - Math.pow(Math.abs(drift), 3) * .8);
-      c.globalAlpha = Math.max(0, a); c.drawImage(S.im, r[0], r[1], r[2], r[3], cx - cw / 2, cy - ch / 2, cw, ch);
+      var o = items[i], h = o.h;
+      for (var L = 0; L < 2; L++) {   /* lớp 0: mây chính; lớp 1: dải sương nhỏ hơn, trôi ngược chiều, thấp hơn — tạo chiều sâu */
+        var hh = L ? Math.imul(h, 2654435761) >>> 0 : h, k = W[(hh >>> 8) % W.length], r = R[k], ph = (hh & 1023) / 1023 * 6.2832,
+          drift = (Math.sin(t * (.09 + L * .04) + ph) * .6 + Math.sin(t * .041 + ph * 2.3) * .4) * (L ? -1 : 1),
+          cw = o.bw * (L ? .26 + ((hh >>> 14) & 15) / 15 * .14 : .36 + ((hh >>> 14) & 15) / 15 * .24) * FX.cloudScale, ch = cw * r[3] / r[2],
+          cx = o.bx + o.bw / 2 + drift * o.bw * .24 + (L ? o.bw * .1 : 0),
+          cy = o.by + o.bh * ((L ? .56 : .42) + ((hh >>> 18) & 15) / 15 * .16) + Math.sin(t * .3 + ph) * 2 * z,
+          a = ((L ? .32 : .46) + .08 * Math.sin(t * .17 + ph * 1.7)) * (1 - Math.pow(Math.abs(drift), 3) * .85);
+        if (a <= .01) continue;
+        c.globalAlpha = a * .5; c.drawImage(shadowCv, cx - cw * .42, cy + ch * .22, cw * .84, ch * .5);   /* bóng mờ đổ xuống sườn núi */
+        c.globalAlpha = a; c.drawImage(B[k], cx - cw / 2, cy - ch / 2, cw, ch);
+      }
     }
     c.restore();
   };
@@ -66,20 +91,38 @@
     }
     c.restore();
   };
-  /* đàn chim: [rộng cơ sở px (ở zoom 1), tung độ 0..1, chu kỳ đi-về (s), pha, tốc độ vỗ cánh khung/s]
-     Kích thước theo zoom bản đồ để giữ tỉ lệ với núi (núi lớn rộng ~190 px ở zoom 1; đàn 7 con chỉ ~45 px). */
-  var FLOCKS = [[46, .16, 52, 0, 9], [32, .28, 71, .37, 8], [24, .2, 93, .71, 10]];
-  FX.drawBirds = function (c, cw, ch, z, now) {
-    var lv = FX.birdLevel | 0; if (!FX.on || !FX.birds || lv < 1) return; var S = atlas('birds'); if (!S) return;
-    var t = now / 1000, F = S.a.frames, fw = S.a.fw, fh = S.a.fh, k = Math.max(.55, Math.min(1.6, z)), n = lv >= 2 ? FLOCKS.length : 1;
+  /* đàn chim: [rộng cơ sở (px thế giới, = px màn hình ở zoom 1), tung độ lệch so với tâm màn hình lúc xuất hiện (nửa chiều cao nhìn), tốc độ px thế giới/s, tốc độ vỗ cánh khung/s]
+     Mỗi đàn có "đường bay" riêng cố định trong toạ độ thế giới: sinh ra ngoài mép màn hình lúc xuất hiện, bay thẳng sang phía đối diện, quay về rồi biến mất;
+     sau một quãng nghỉ thì xuất hiện lại ở đường bay mới quanh chỗ người chơi đang nhìn. Kéo/phóng to camera chỉ đổi góc nhìn, KHÔNG kéo chim theo. */
+  var FLOCKS = [[48, -.34, 44, 9], [34, -.1, 58, 8], [26, -.46, 70, 10]], fl = [];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function spawn(f, i, v, t) {
+    var vw = v.cw / v.z, vh = v.ch / v.z, dir = Math.random() < .5 ? 1 : -1, ang = rnd(-.28, .28) , half = vw * .5 + 220, F = FLOCKS[i],
+      cx = v.camx + rnd(-.18, .18) * vw, cy = v.camy + F[1] * vh + rnd(-.08, .08) * vh, dx = Math.cos(ang) * dir, dy = Math.sin(ang) * dir;
+    f.ax = cx - dx * half; f.ay = cy - dy * half; f.bx = cx + dx * half; f.by = cy + dy * half; f.len = half * 2; f.spd = F[2] * rnd(.85, 1.15);
+    f.t0 = t; f.legs = 2; f.ph = rnd(0, 6.28); f.live = true; f.vw = vw;
+  }
+  FX.resetBirds = function () { fl.length = 0; };
+  FX.drawBirds = function (c, v, now) {
+    var lv = FX.birdLevel | 0; if (!FX.on || !FX.birds || lv < 1 || v.z < .25) return; var S = atlas('birds'); if (!S) return;
+    var t = now / 1000, F = S.a.frames, fw = S.a.fw, fh = S.a.fh, z = v.z, n = lv >= 2 ? FLOCKS.length : 1, cw = v.cw, ch = v.ch;
     c.save();
     for (var i = 0; i < n; i++) {
-      var f = FLOCKS[i], w = f[0] * k, h = w * fh / fw, u = ((t / f[2]) + f[3]) % 1, right = u < .5, p = right ? u * 2 : 2 - u * 2,
-        x = -w * .6 + (cw + w * 1.2) * p, y = ch * f[1] + Math.sin(t * .6 + i * 2) * 6 + Math.sin(t * .23 + i) * 9,
-        fr = F[Math.floor(t * f[4] + i * 3) % F.length];
-      c.globalAlpha = .9; c.translate(x, y); if (right) c.scale(-1, 1);   /* ảnh gốc bay sang trái */
+      var f = fl[i] || (fl[i] = { live: false, next: t + 1.2 + i * 4 });
+      if (!f.live) { if (t < f.next) continue; spawn(f, i, v, t); }
+      var dur = f.len / f.spd, u = (t - f.t0) / dur;
+      if (u >= f.legs) { f.live = false; f.next = t + rnd(6, 16); continue; }
+      var leg = Math.floor(u), p = u - leg, fwd = !(leg & 1); if (!fwd) p = 1 - p;
+      var wob = Math.sin(t * .6 + f.ph) * 7 + Math.sin(t * .23 + f.ph * 2) * 12,       /* lắc nhẹ theo phương vuông góc đường bay (px thế giới) */
+        ux = (f.bx - f.ax) / f.len, uy = (f.by - f.ay) / f.len, X = f.ax + (f.bx - f.ax) * p - uy * wob, Y = f.ay + (f.by - f.ay) * p + ux * wob,
+        sx = cw / 2 + (X - v.camx) * z, sy = ch / 2 + (Y - v.camy) * z, w = FLOCKS[i][0] * z, h = w * fh / fw;
+      /* lạc quá xa tầm nhìn (người chơi dịch chuyển/kéo đi chỗ khác) -> thu hồi, lát sau sinh lại gần chỗ đang nhìn */
+      if (Math.abs(sx - cw / 2) > cw * 2.2 + 600 || Math.abs(sy - ch / 2) > ch * 2.2 + 600) { f.live = false; f.next = t + 1.5; continue; }
+      if (sx < -w || sx > cw + w || sy < -h || sy > ch + h) continue;
+      var right = (fwd ? f.bx - f.ax : f.ax - f.bx) > 0, al = Math.min(1, p / .05, (1 - p) / .05) * .9, fr = F[Math.floor(t * FLOCKS[i][3] + i * 3) % F.length];
+      c.globalAlpha = Math.max(0, al); c.translate(sx, sy); if (right) c.scale(-1, 1);   /* ảnh gốc bay sang trái */
       c.drawImage(S.im, fr[0], fr[1], fr[2], fr[3], -w / 2, -h / 2, w, h);
-      if (right) c.scale(-1, 1); c.translate(-x, -y);
+      if (right) c.scale(-1, 1); c.translate(-sx, -sy);
     }
     c.restore();
   };

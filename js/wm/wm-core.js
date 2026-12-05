@@ -35,7 +35,7 @@
 
   World.prototype._loadMap = function (m) {
     this.w = m.w; this.h = m.h;
-    this.tiles = m.tiles; this.owner = m.owner;
+    this.tiles = m.tiles; this.owner = m.owner; this.wallH = m.wallH && m.wallH.length === m.tiles.length ? m.wallH : new Uint8Array(m.tiles.length);   /* độ cao tường theo ô: 0 = mặc định, n = ×n/10 */
     this.places = m.places || []; this.decos = m.decos || [];
     this.spawn = m.spawn || { x: m.w >> 1, y: m.h >> 1 };
     this.countries = m.countries || g.WM.COUNTRIES.map(function (c) { return { id: c.id, name: c.name, color: c.color }; });
@@ -115,6 +115,15 @@
     this.tiles[i] = code; this._mark(i % this.w, (i / this.w) | 0);
     if (a) this.commit(); return true;
   };
+  /* độ cao tường riêng của 1 ô (hệ số 0.3..6, 0 = dùng mặc định chung). Ghi vào transaction như tile/owner. */
+  World.prototype.setWallHI = function (i, v) {
+    v = v ? Math.max(5, Math.min(60, Math.round(v * 10))) : 0;
+    var old = this.wallH[i]; if (old === v) return false;
+    var a = this._auto(); var o = this._arrOp('wh'); o.idx.push(i); o.old.push(old); o.neu.push(v); this._tx.cost += 12;
+    this.wallH[i] = v; this._mark(i % this.w, (i / this.w) | 0);
+    if (a) this.commit(); return true;
+  };
+  World.prototype.wallHAt = function (x, y) { return (this.wallH[y * this.w + x] || 0) / 10; };
   World.prototype.setOwner = function (x, y, id) { return this.setOwnerI(y * this.w + x, id); };
   World.prototype.setOwnerI = function (i, id) {
     var old = this.owner[i]; if (old === id) return false;
@@ -160,16 +169,16 @@
 
   /* thay toàn bộ (random / nhập file / lấy từ GitHub) — 1 bước Undo duy nhất */
   World.prototype.snapshotState = function () {
-    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed };
+    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), wallH: this.wallH.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed };
   };
   World.prototype._loadState = function (S) {
-    this.w = S.w; this.h = S.h; this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos);
+    this.w = S.w; this.h = S.h; this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.wallH = S.wallH ? S.wallH.slice() : new Uint8Array(S.tiles.length); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos);
     this.spawn = { x: S.spawn.x, y: S.spawn.y }; this.countries = JSON.parse(JSON.stringify(S.countries)); this.seed = S.seed || 0;
     this.reindex(); this.markAll(); this.emit('reset');
   };
   World.prototype.replaceAll = function (m, name) {
     var a = this._auto(), before = this.snapshotState();
-    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, legacyZone: this.legacyZone });
+    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, wallH: m.wallH, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, legacyZone: this.legacyZone });
     var after = this.snapshotState();
     this._rec({ k: 'snap', a: before, b: after }, this.w * this.h * 4 + 4000); this._tx.name = name || this._tx.name; this.emit('reset'); this.emit('change', 'reset'); if (a) this.commit();
   };
@@ -188,6 +197,7 @@
     switch (o.k) {
       case 'tiles': for (i = 0; i < o.idx.length; i++) { this.tiles[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = 0; i < o.idx.length; i++) { this.owner[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'wh': for (i = 0; i < o.idx.length; i++) { this.wallH[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': this.decos.push(o.d); this._dIdx(o.d); break;
       case 'ddel': i = this.decos.indexOf(o.d); if (i >= 0) this.decos.splice(i, 1); this._dUn(o.d); break;
       case 'dmove': this._dUn(o.d); o.d.x = o.nx; o.d.y = o.ny; this._dIdx(o.d); break;
@@ -203,6 +213,7 @@
     switch (o.k) {
       case 'tiles': for (i = o.idx.length - 1; i >= 0; i--) { this.tiles[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = o.idx.length - 1; i >= 0; i--) { this.owner[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'wh': for (i = o.idx.length - 1; i >= 0; i--) { this.wallH[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': i = this.decos.indexOf(o.d); if (i >= 0) this.decos.splice(i, 1); this._dUn(o.d); break;
       case 'ddel': this.decos.push(o.d); this._dIdx(o.d); break;
       case 'dmove': this._dUn(o.d); o.d.x = o.ox; o.d.y = o.oy; this._dIdx(o.d); break;

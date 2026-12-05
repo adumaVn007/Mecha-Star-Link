@@ -148,8 +148,22 @@
     this._buildOverview(); this._colors(); this._buildLut(); this.requestRedraw();
   };
   P._fillCtrl = function (x0, y0, x1, y1) {
-    var w = this.world, T = g.WM.TERRAIN, W = w.w, c = this.ctrl, used = this.used || (this.used = new Uint8Array(64));
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) { var i = y * W + x, t = w.tiles[i], o = i * 4; used[Math.min(t, 15) * 4 + Math.min(w.owner[i], 3)] = 1; c[o] = t; c[o + 1] = w.owner[i]; c[o + 2] = (T[t] && T[t].block) ? 255 : 0; c[o + 3] = 255; }
+    var w = this.world, T = g.WM.TERRAIN, W = w.w, c = this.ctrl, used = this.used || (this.used = new Uint8Array(64)), WL = g.WM.tIndex.wall, own = !!(this.assets && this.assets.t_wall && this.assets.t_wall.src) || this.wallGround === 'own';
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var i = y * W + x, t = w.tiles[i], o = i * 4, te = (t === WL && !own) ? this._wallBase(x, y) : t;   /* dưới chân tường = đất xung quanh (không còn tấm nền đá xám) */
+      used[Math.min(te, 15) * 4 + Math.min(w.owner[i], 3)] = 1; c[o] = te; c[o + 1] = w.owner[i]; c[o + 2] = (T[t] && T[t].block) ? 255 : 0; c[o + 3] = 255;
+    }
+  };
+  /* địa hình nền dưới 1 ô tường: loại đất liền chiếm đa số trong bán kính 3 (gần có trọng số cao hơn); không có đất liền thì lấy nước; không có gì -> cỏ */
+  P._wallBase = function (x, y) {
+    var w = this.world, W = w.w, WL = g.WM.tIndex.wall, WT = g.WM.tIndex.water, land = {}, wat = 0, best = -1, bs = 0, k;
+    for (var dy = -3; dy <= 3; dy++) for (var dx = -3; dx <= 3; dx++) {
+      var xx = x + dx, yy = y + dy; if (!dx && !dy || xx < 0 || yy < 0 || xx >= W || yy >= w.h) continue;
+      var t = w.tiles[yy * W + xx]; if (t === WL) continue; var wt = 4 - Math.max(Math.abs(dx), Math.abs(dy)) + 0.01 * (Math.abs(dx) + Math.abs(dy) === 1);
+      if (t === WT) wat += wt; else land[t] = (land[t] || 0) + wt;
+    }
+    for (k in land) if (land[k] > bs) { bs = land[k]; best = +k; }
+    return best >= 0 ? best : (wat > 0 ? WT : g.WM.tIndex.grass);
   };
   /* gọi mỗi khung: lấy dirty từ world rồi đẩy lên GPU */
   P.sync = function (force) {
@@ -158,7 +172,7 @@
     if (force) d = { x0: 0, y0: 0, x1: w.w - 1, y1: w.h - 1 };
     if (this.ctrl.length !== w.w * w.h * 4) { this.setWorld(w); return; }
     if (!d) return;
-    d.x0 = Math.max(0, d.x0 - 1); d.y0 = Math.max(0, d.y0 - 1); d.x1 = Math.min(w.w - 1, d.x1 + 1); d.y1 = Math.min(w.h - 1, d.y1 + 1);
+    d.x0 = Math.max(0, d.x0 - 3); d.y0 = Math.max(0, d.y0 - 3); d.x1 = Math.min(w.w - 1, d.x1 + 3); d.y1 = Math.min(w.h - 1, d.y1 + 3);
     this._fillCtrl(d.x0, d.y0, d.x1, d.y1);
     if (this.gl && !this.lost && this.ctrlTex) {
       var gl = this.gl, W = w.w; gl.bindTexture(gl.TEXTURE_2D, this.ctrlTex);
@@ -185,7 +199,8 @@
   };
   /* assets: {'t_grass':{src},'t_grass@1':{src},'c_vach_da':{src}, ...}  — src đổi thì tải lại, bỏ thì quay về procedural */
   P.setAssets = function (assets) {
-    this.assets = assets || {}; var me = this;
+    var hadWA = !!(this.assets && this.assets.t_wall && this.assets.t_wall.src); this.assets = assets || {}; var me = this;
+    if (this.world && this.ctrl && hadWA !== !!(this.assets.t_wall && this.assets.t_wall.src)) { this._fillCtrl(0, 0, this.world.w - 1, this.world.h - 1); if (this.gl && !this.lost && this.ctrlTex) this.markDirty(0, 0, this.world.w - 1, this.world.h - 1); }
     this.layers.forEach(function (l) {
       var a = me.assets['t_' + l.key], src = a && a.src ? a.src : '';
       if (src) { if (me._srcs[l.key] !== src) { me._srcs[l.key] = src; me._loadImg(src, function (im) { if (me._srcs[l.key] !== src) return; me._setLayerImage(l, im); }); } }
@@ -346,9 +361,10 @@
   /* độ cao tường tại ô (x,y) so với mặc định: (wallH-1) + gập ghềnh nhẹ theo địa hình (nhiễu giá trị tần số thấp) — như Vạn Lý Trường Thành lượn theo sườn núi */
   function vnoise(x, y) { var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi; function r(a, b) { var h = (Math.imul(a + 17, 73856093) ^ Math.imul(b + 31, 19349663)) >>> 0; h ^= h >>> 13; h = Math.imul(h, 1274126177) >>> 0; return (h & 65535) / 65535; } fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return (r(xi, yi) * (1 - fx) + r(xi + 1, yi) * fx) * (1 - fy) + (r(xi, yi + 1) * (1 - fx) + r(xi + 1, yi + 1) * fx) * fy; }
   P.wallExtra = function (x, y) {
-    var m = this.wallH == null ? 1 : this.wallH, r = this.wallRough || 0;
-    if (r) m *= 1 + r * (vnoise(x / 5, y / 5) * 2 - 1);
-    m = Math.max(.5, Math.min(5, m)); return m - 1;
+    var w = this.world, hv = w && w.wallH ? w.wallH[y * w.w + x] : 0, m, r = this.wallRough || 0;
+    if (hv) m = hv / 10;      /* độ cao riêng của ô (vẽ trong Studio) — không cộng gập ghềnh */
+    else { m = this.wallH == null ? 1 : this.wallH; if (r) m *= 1 + r * (vnoise(x / 5, y / 5) * 2 - 1); }
+    m = Math.max(.5, Math.min(6, m)); return m - 1;
   };
   P.drawWall = function (c, px, py, z, x, y) {
     var k = this.wallKey(x, y), A = this.assets || {}, a = A[k.key] || (k.key !== k.base && A[k.base]) || WMR.kitAsset(k.key);

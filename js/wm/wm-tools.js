@@ -76,7 +76,9 @@
   function canTerrain(ctx, i, code) { var w = ctx.world; if (ctx.opt.protect && WM.isBlocked(code) && (w.placeMap.has(i) || i === spawnIdx(w))) return false; return true; }
   function setTerrain(ctx, i, code) {
     var w = ctx.world; if (!canTerrain(ctx, i, code)) return false;
-    var ch = w.setTileI(i, code);
+    var WL = WM.tIndex.wall, was = w.tiles[i] === WL, ch = w.setTileI(i, code);
+    /* độ cao tường theo ô: vẽ tường = ghi độ cao đang chọn (0 = mặc định chung); vẽ chồng lên tường cũ = đổi độ cao; phủ loại khác lên tường = xoá độ cao */
+    if (code === WL) { if (w.setWallHI(i, ctx.opt.wallH || 0)) ch = true; } else if (was && w.wallH[i]) w.setWallHI(i, 0);
     if (ch && ctx.opt.cleanDecos) { var d = w.decoMap.get(i); if (d && ((code === WM.tIndex.wall) || (code === WM.tIndex.water && d.t !== 'lotus' && d.t !== 'spring'))) w.removeDeco(d); }
     return ch;
   }
@@ -102,7 +104,7 @@
 
   var TOOLS = {};
   WMT.TOOLS = TOOLS;
-  WMT.ORDER = ['select', 'region', 'brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'place', 'deco', 'erase'];
+  WMT.ORDER = ['select', 'region', 'brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh', 'place', 'deco', 'erase'];
 
   /* ===== Chọn & dời (V) ===== */
   TOOLS.select = {
@@ -191,9 +193,42 @@
     name: 'Đường thẳng', key: 'L', icon: '╱', hint: 'Kéo từ điểm đầu tới điểm cuối rồi thả · dùng đúng cỡ cọ',
     down: function (ctx, c) { if (!cellOK(ctx.world, c) || locked(ctx, layerKey(ctx))) { this.st = null; return; } this.st = { a: c, b: c }; },
     move: function (ctx, c) { if (this.st && cellOK(ctx.world, c)) this.st.b = c; },
-    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Đường ' + layerName(ctx)); lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { applyIdx(ctx, brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape)); }); w.commit(); },
+    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Đường ' + layerName(ctx)); var pts = lineCells(st.a.x, st.a.y, st.b.x, st.b.y); pts.forEach(function (p) { applyIdx(ctx, brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape)); });
+      if (ctx.opt.layer !== 'owner' && ctx.opt.terrain === 'wall' && ctx.opt.wallRamp) rampWall(ctx, pts); w.commit(); },
     cancel: function () { this.st = null; },
     preview: function (ctx, c) { var w = ctx.world, st = this.st; if (!st) return cellOK(w, c) ? { cells: brushIdx(w, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null; var m = {}, out = []; lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (!m[i]) { m[i] = 1; out.push(i); } }); }); return { cells: out }; }
+  };
+
+  /* ----- Độ cao tường theo ô: Dốc (cao dần dọc đường) + công cụ Độ cao tường (H) ----- */
+  function rampWall(ctx, pts) {
+    var w = ctx.world, o = ctx.opt, h0 = o.wallH || 1, h1 = o.wallH2 || 1, n = pts.length, WL = WM.tIndex.wall;
+    pts.forEach(function (p, k) { var h = h0 + (h1 - h0) * (n > 1 ? k / (n - 1) : 0); brushIdx(w, p[0], p[1], o.size, o.shape).forEach(function (i) { if (w.tiles[i] === WL) w.setWallHI(i, h); }); });
+  }
+  function paintWallH(ctx, pt, reset) {
+    var w = ctx.world, WL = WM.tIndex.wall, n = 0, hv = reset ? 0 : (ctx.opt.wallH || 0);
+    brushIdx(w, pt[0], pt[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (w.tiles[i] === WL && w.setWallHI(i, hv)) n++; }); return n;
+  }
+  TOOLS.wallh = {
+    name: 'Độ cao tường', key: 'H', icon: '🧱', hint: 'Kéo lên ô tường để đặt độ cao riêng (thanh trượt ở bảng Palette) · bật "Dốc" = kéo 1 đường, cao dần từ đầu tới cuối · Shift = về cao mặc định · Alt+bấm = hút độ cao',
+    down: function (ctx, c, ev) {
+      var w = ctx.world; if (!cellOK(w, c) || locked(ctx, 'terrain')) { this.st = null; return; }
+      if (ev.altKey) { var v = w.wallH[c.y * w.w + c.x]; if (w.tiles[c.y * w.w + c.x] === WM.tIndex.wall) { ctx.opt.wallH = v / 10; ctx.toast(v ? 'Hút độ cao tường: ×' + (v / 10).toFixed(1) : 'Ô này dùng cao mặc định chung'); ctx.paletteChanged(); } this.st = null; return; }
+      this.st = { a: c, b: c, last: c, ramp: !!ctx.opt.wallRamp && !ev.shiftKey, reset: ev.shiftKey };
+      if (!this.st.ramp) { w.begin(ev.shiftKey ? 'Tường: về cao mặc định' : 'Chỉnh độ cao tường'); paintWallH(ctx, [c.x, c.y], this.st.reset); }
+    },
+    move: function (ctx, c) {
+      var st = this.st; if (!st || !cellOK(ctx.world, c)) return; if (st.ramp) { st.b = c; return; }
+      if (c.x === st.last.x && c.y === st.last.y) return; lineCells(st.last.x, st.last.y, c.x, c.y).forEach(function (p) { paintWallH(ctx, p, st.reset); }); st.last = c;
+    },
+    up: function (ctx) {
+      var st = this.st; this.st = null; if (!st) return;
+      if (st.ramp) { var w = ctx.world; w.begin('Tường: dốc độ cao'); rampWall(ctx, lineCells(st.a.x, st.a.y, st.b.x, st.b.y)); w.commit(); } else ctx.world.commit();
+    },
+    cancel: function (ctx) { if (this.st && !this.st.ramp) ctx.world.cancel(); this.st = null; },
+    preview: function (ctx, c) {
+      var w = ctx.world, st = this.st; if (!st || !st.ramp) return cellOK(w, c) ? { cells: brushIdx(w, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null;
+      var m = {}, out = []; lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (!m[i]) { m[i] = 1; out.push(i); } }); }); return { cells: out };
+    }
   };
 
   /* ===== Chữ nhật (R) ===== */
@@ -298,21 +333,21 @@
 
   /* ---------- Copy / Paste vùng ---------- */
   WMT.copyRegion = function (w, r) {
-    var cw = r.x1 - r.x0 + 1, chh = r.y1 - r.y0 + 1, c = { w: cw, h: chh, tiles: new Uint8Array(cw * chh), owner: new Uint8Array(cw * chh), decos: [] };
-    for (var y = 0; y < chh; y++) for (var x = 0; x < cw; x++) { var i = (r.y0 + y) * w.w + r.x0 + x; c.tiles[y * cw + x] = w.tiles[i]; c.owner[y * cw + x] = w.owner[i]; var d = w.decoMap.get(i); if (d) c.decos.push({ t: d.t, x: x, y: y }); }
+    var cw = r.x1 - r.x0 + 1, chh = r.y1 - r.y0 + 1, c = { w: cw, h: chh, tiles: new Uint8Array(cw * chh), owner: new Uint8Array(cw * chh), wh: new Uint8Array(cw * chh), decos: [] };
+    for (var y = 0; y < chh; y++) for (var x = 0; x < cw; x++) { var i = (r.y0 + y) * w.w + r.x0 + x; c.tiles[y * cw + x] = w.tiles[i]; c.owner[y * cw + x] = w.owner[i]; c.wh[y * cw + x] = w.wallH[i]; var d = w.decoMap.get(i); if (d) c.decos.push({ t: d.t, x: x, y: y }); }
     return c;
   };
   WMT.transformClip = function (c, how) {
-    var nw = how === 'rot' ? c.h : c.w, nh = how === 'rot' ? c.w : c.h, t = new Uint8Array(nw * nh), o = new Uint8Array(nw * nh), map;
+    var nw = how === 'rot' ? c.h : c.w, nh = how === 'rot' ? c.w : c.h, t = new Uint8Array(nw * nh), o = new Uint8Array(nw * nh), q = new Uint8Array(nw * nh), map;
     if (how === 'rot') map = function (x, y) { return [c.h - 1 - y, x]; }; else if (how === 'flipx') map = function (x, y) { return [c.w - 1 - x, y]; }; else map = function (x, y) { return [x, c.h - 1 - y]; };
-    for (var y = 0; y < c.h; y++) for (var x = 0; x < c.w; x++) { var m = map(x, y); t[m[1] * nw + m[0]] = c.tiles[y * c.w + x]; o[m[1] * nw + m[0]] = c.owner[y * c.w + x]; }
-    return { w: nw, h: nh, tiles: t, owner: o, decos: c.decos.map(function (d) { var m = map(d.x, d.y); return { t: d.t, x: m[0], y: m[1] }; }) };
+    for (var y = 0; y < c.h; y++) for (var x = 0; x < c.w; x++) { var m = map(x, y); t[m[1] * nw + m[0]] = c.tiles[y * c.w + x]; o[m[1] * nw + m[0]] = c.owner[y * c.w + x]; q[m[1] * nw + m[0]] = c.wh ? c.wh[y * c.w + x] : 0; }
+    return { w: nw, h: nh, tiles: t, owner: o, wh: q, decos: c.decos.map(function (d) { var m = map(d.x, d.y); return { t: d.t, x: m[0], y: m[1] }; }) };
   };
   WMT.paste = function (ctx, clip, ox, oy) {
     var w = ctx.world; w.begin('Dán vùng ' + clip.w + '×' + clip.h);
     for (var y = 0; y < clip.h; y++) for (var x = 0; x < clip.w; x++) {
       var gx = ox + x, gy = oy + y; if (!w.inb(gx, gy)) continue; var i = gy * w.w + gx;
-      if (!ctx.layers.terrain.locked) setTerrain(ctx, i, clip.tiles[y * clip.w + x]);
+      if (!ctx.layers.terrain.locked) { var o0 = ctx.opt.wallH; ctx.opt.wallH = clip.wh ? clip.wh[y * clip.w + x] / 10 : 0; setTerrain(ctx, i, clip.tiles[y * clip.w + x]); ctx.opt.wallH = o0; }
       if (!ctx.layers.owner.locked) w.setOwnerI(i, clip.owner[y * clip.w + x]);
       if (!ctx.layers.decos.locked) { var d = w.decoMap.get(i); if (d) w.removeDeco(d); }
     }
