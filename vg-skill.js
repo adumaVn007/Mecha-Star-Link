@@ -72,9 +72,9 @@
 
   /* Skill cơ bản: luôn có (chuyển từ 8 skill cũ của giao diện chiến đấu). Chỉ số giữ nguyên công thức cũ. */
   S.BASIC = [
-    { id: 'beam', name: 'Súng Beam', ic: '🔫', lv: 12, type: 7, en: 8, so: 3, eff: 'dmg', mul: 1, hits: 1 },
-    { id: 'saber', name: 'Chém Saber', ic: '⚔️', lv: 12, type: 7, en: 15, so: 5, eff: 'dmg', mul: 1.6, hits: 1 },
-    { id: 'burst', name: 'Core Burst', ic: '💥', lv: 12, type: 7, en: 35, so: 10, eff: 'dmg', mul: 2.8, hits: 1 },
+    { id: 'beam', name: 'Súng Beam', ic: '🔫', lv: 0, type: 7, en: 8, so: 3, eff: 'dmg', mul: 1, hits: 1 },
+    { id: 'saber', name: 'Chém Saber', ic: '⚔️', lv: 0, type: 7, en: 15, so: 5, eff: 'dmg', mul: 1.6, hits: 1 },
+    { id: 'burst', name: 'Core Burst', ic: '💥', lv: 0, type: 7, en: 35, so: 10, eff: 'dmg', mul: 2.8, hits: 1 },
     { id: 'rocket', name: 'Tên lửa chùm', ic: '🚀', lv: 13, type: 7, en: 25, so: 8, eff: 'dmg', mul: 0.8, hits: 3 },
     { id: 'guard', name: 'Thủ thế', ic: '🛡️', lv: 14, type: 7, en: 10, so: 2, eff: 'shield', val: 60 },
     { id: 'overdrive', name: 'Overdrive', ic: '⚡', lv: 14, type: 7, en: 20, so: 6, eff: 'buff', stat: 'atk', pct: 50, turns: 1 },

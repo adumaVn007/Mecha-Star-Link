@@ -104,3 +104,26 @@
  #cc .cc-stage-footer{left:auto;right:12px;bottom:auto;top:8px;text-align:right;max-width:34%}
  #cc .cc-stage-name{font-size:20px;margin:2px 0}#cc .cc-status{display:none}
 }
+
+
+/* ===== Dropdown tự vẽ (Xuất thân / Quốc gia): thay popup <select> gốc ===== */
+#cc .cc-dd{position:relative}
+#cc .cc-dd-native{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+#cc .cc-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:43px;text-align:left;cursor:pointer;
+ border:1px solid #61727d;background:#09131de8;color:#edf0ed;border-radius:3px;padding:9px 10px;font:inherit}
+#cc .cc-dd-btn:hover{border-color:#8d9aa3}
+#cc .cc-dd-btn:focus-visible,#cc .cc-dd.open .cc-dd-btn{outline:none;border-color:var(--cc-gold);box-shadow:0 0 0 1px #dec28c55}
+#cc .cc-dd[data-empty="1"] .cc-dd-label{color:#8d9ca6}
+#cc .cc-dd-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cc .cc-dd-arr{flex:none;width:8px;height:8px;border-right:2px solid var(--cc-gold);border-bottom:2px solid var(--cc-gold);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#cc .cc-dd.open .cc-dd-arr{transform:translateY(2px) rotate(225deg)}
+#cc .cc-dd-list{position:fixed;z-index:95;margin:0;padding:4px;list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8a7955 #111c26;
+ background:linear-gradient(160deg,#16293a,#0a141e);border:1px solid var(--cc-gold);border-radius:3px;box-shadow:0 12px 32px #000a,inset 0 0 0 1px #dec28c1f}
+#cc .cc-dd-list[hidden]{display:none}
+#cc .cc-dd-list li{position:relative;min-height:42px;display:flex;align-items:center;padding:8px 12px 8px 14px;border-radius:2px;cursor:pointer;color:#dbe3e8}
+#cc .cc-dd-list li+li{border-top:1px solid #ffffff0d}
+#cc .cc-dd-list li.ph{color:#8d9ca6}
+#cc .cc-dd-list li.act{background:#5c4c3040;color:#fff}
+#cc .cc-dd-list li[aria-selected="true"]{color:#f0d59f;background:#5c4c3033;box-shadow:inset 3px 0 var(--cc-gold)}
+#cc .cc-dd-list li[aria-selected="true"]::after{content:"✓";position:absolute;right:12px;color:var(--cc-gold);font-weight:700}
+@media(max-height:500px){#cc .cc-dd-btn{min-height:38px}#cc .cc-dd-list li{min-height:38px;padding-top:6px;padding-bottom:6px}}

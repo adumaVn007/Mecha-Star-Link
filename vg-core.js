@@ -11,17 +11,38 @@
   GM.RK.push('Thần Giai'); GM.RS.push('Thần Giai');
   GM.rankName = function (i) { return GM.RK[i] || ('Cảnh giới ' + i); };
   GM.rankShort = function (i) { return GM.RS[i] || ('Cảnh giới ' + i); };
-  GM.need = function (lv) { return Math.round(60 * Math.pow(3, Math.max(0, lv - 12))); }; /* mỗi bậc gấp 3 lần EXP bậc trước (bậc 12 = 60) */
+  /* ===== Công thức EXP (nguồn DUY NHẤT, chỉnh ở GM.EXP rồi gọi GM.buildExp()) =====
+     Cảnh giới 0 (Hoàng Giai Sơ kỳ) cần EXP.first. Hoàng/Huyền/Địa ×hdd mỗi cấp, Thiên ×thien mỗi cấp.
+     Từ Thánh Giai trở lên: MỘT hệ số chung cho mọi cấp (chia đều), tự tính sao cho cấp đột phá cuối cùng (47 → Thần Giai) cần ≈ EXP.top. */
+  GM.EXP = { first: 100, hdd: 1.5, thien: 2, top: 1e10 };
+  var NEEDT = [], RTHANH = 1;
+  GM.buildExp = function () {
+    var E = GM.EXP, v = +E.first || 100, i; NEEDT = [];
+    for (i = 0; i <= 11; i++) { if (i > 0) v *= i <= 8 ? E.hdd : E.thien; NEEDT[i] = Math.max(1, Math.round(v)); }
+    var steps = GM.MAXR - 1 - 11; RTHANH = steps > 0 && +E.top > v ? Math.pow(+E.top / v, 1 / steps) : 1.05;
+    for (i = 12; i <= GM.MAXR; i++) { v *= RTHANH; NEEDT[i] = Math.max(1, Math.round(v)); }
+    return NEEDT;
+  };
+  GM.expMult = function (i) { if (!NEEDT.length) GM.buildExp(); return i <= 0 ? 1 : i <= 8 ? GM.EXP.hdd : i <= 11 ? GM.EXP.thien : RTHANH; };
+  GM.need = function (lv) { if (!NEEDT.length) GM.buildExp(); lv = Math.max(0, Math.min(GM.MAXR, Math.floor(+lv) || 0)); return NEEDT[lv]; };
+  /* Hệ số EXP theo cảnh giới của quái: EXP gốc của quái/sự kiện (tính ở cảnh giới 0) × need(cảnh giới quái) / need(0) */
+  GM.xpScale = function (rank) { return GM.need(rank) / GM.need(0); };
+  /* Số lớn gọn cho thanh HUD: 12.3K, 4.5M, 6.7B, 8.9T, 1.2Qa… */
+  GM.abbr = function (n) {
+    n = +n || 0; if (Math.abs(n) < 10000) return String(Math.round(n));
+    var U = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'], k = Math.min(U.length - 1, Math.floor(Math.log10(Math.abs(n)) / 3)), v = n / Math.pow(1000, k);
+    return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + U[k];
+  };
   GM.rnd = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   GM.ri = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   GM.fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
   GM.defaults = function (zone) {
-    var D = GM.defaults0(zone); if (VG.stats) { VG.stats.initAttr(D.p); VG.stats.sync(D); } return D;
+    var D = GM.defaults0(zone); if (VG.stats) { VG.stats.initAttr(D.p); VG.stats.sync(D); D.p.hp = D.p.max; D.p.en = D.p.enMax; D.p.sh = D.p.shMax; } return D;
   };
   GM.defaults0 = function (zone) {
     var sp = (zone && zone.spawn) || { x: 8, y: 8 };
     return { v: 1,
-      p: { lv: 12, xp: 0, hp: 400, max: 400, atk: 40, en: 100, enMax: 100, reg: 8, soul: 100, soulMax: 100, sh: 120, shMax: 120, gear: true, spd: 600 },
+      p: { lv: 0, xp: 0, hp: 400, max: 400, atk: 40, en: 100, enMax: 100, reg: 8, soul: 100, soulMax: 100, sh: 120, shMax: 120, gear: true, spd: 600 },
       items: { cell: 3, tonic: 3, nano: 3, shcell: 2 },
       stones: { thuong: 0, trung: 0, cao: 0, sieu: 0 },
       auto: true, pos: { x: sp.x, y: sp.y }, zone: zone ? zone.id : '', events: [], day: 1, kills: 0, cleared: 0,
@@ -34,6 +55,8 @@
     try { var raw = s && s.getItem(KEY); if (raw) o = JSON.parse(raw); } catch (e) {}
     if (!o && mem) o = mem;
     if (!o || typeof o !== 'object') return d;
+    /* Save tạo trước khi đổi gốc cảnh giới (12 → 0) chưa có p.rb: đánh dấu 12 TRƯỚC khi trộn với mặc định để không bị cấp thêm điểm */
+    if (o.p && typeof o.p === 'object' && o.p.rb == null) o.p.rb = (VG.stats && VG.stats.LEGACY_RANK_BASE) || 12;
     ['p', 'items', 'stones', 'pos'].forEach(function (k) { o[k] = Object.assign({}, d[k], o[k] || {}); });
     var r = Object.assign(d, o);
     if (VG.stats) VG.stats.migrate(r);   /* save cũ chưa có Str/Agi/Int → quy đổi, giữ nguyên tiến trình */
@@ -158,10 +181,13 @@
       var list = j && Array.isArray(j.monsters) ? j.monsters : [];
       list.forEach(function (m) {
         if (!m || !m.id || !m.name) return;
-        if (!(+m.hp > 0) || !(+m.atk > 0) || !(+m.spd > 0)) return;           /* chưa nhập chỉ số cơ bản -> chưa vào game */
-        var o = { id: String(m.id), name: String(m.name), shape: m.shape || 'wolf', rank: GM.monRank(m), hp: +m.hp, atk: +m.atk, spd: +m.spd, sh: +m.sh || 0,
+        /* HP/ATK/SPD để trống -> tự tính theo công thức Player (10/10/10 + điểm theo cảnh giới) × hệ số quái 1.5→4 (VG.stats.monStats) */
+        var dst = VG.stats && VG.stats.monStats ? VG.stats.monStats(m, GM.monRank(m)) : null,
+          hp0 = +m.hp > 0 ? +m.hp : (dst ? dst.hp : 0), atk0 = +m.atk > 0 ? +m.atk : (dst ? dst.atk : 0), spd0 = +m.spd > 0 ? +m.spd : (dst ? dst.spd : 0);
+        if (!(hp0 > 0) || !(atk0 > 0) || !(spd0 > 0)) return;
+        var o = { id: String(m.id), name: String(m.name), shape: m.shape || 'wolf', rank: GM.monRank(m), hp: hp0, atk: atk0, spd: spd0, sh: +m.sh || 0, mul: +m.mul > 0 ? +m.mul : 0,
           boss: m.kind === 'boss', weight: +m.weight > 0 ? +m.weight : 1, terrain: Array.isArray(m.terrain) ? m.terrain : [], roam: m.roam !== false,
-          img: typeof m.img === 'string' && m.img.indexOf('data:image') === 0 ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null, rarity: Math.max(1, Math.min(5, Math.round(+m.rarity) || 1)), pdef: m.pdef === '' || m.pdef == null ? null : Math.max(0, +m.pdef || 0), acc: m.acc === '' || m.acc == null ? null : Math.max(0, +m.acc || 0), attr: m.attr && typeof m.attr === 'object' ? m.attr : null, st: m.st && typeof m.st === 'object' ? m.st : null };
+          img: typeof m.img === 'string' && /^(data:image|assets\/)/.test(m.img) ? m.img : '', desc: m.desc || '', xp: +m.xp || 0, angry: GM.monAngry(m), range: +m.range > 0 ? +m.range : 0, bossMap: m.bossMap || null, rarity: Math.max(1, Math.min(5, Math.round(+m.rarity) || 1)), pdef: m.pdef === '' || m.pdef == null ? null : Math.max(0, +m.pdef || 0), acc: m.acc === '' || m.acc == null ? null : Math.max(0, +m.acc || 0), attr: m.attr && typeof m.attr === 'object' ? m.attr : null, st: m.st && typeof m.st === 'object' ? m.st : null };
         var i = -1; w.monsters.forEach(function (v, k) { if (v.id === o.id) i = k; });
         if (i >= 0) w.monsters[i] = o; else w.monsters.push(o);
       });

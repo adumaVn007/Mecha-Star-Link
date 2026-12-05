@@ -54,10 +54,10 @@
 /* ---------- BOTTOM (sprite UI: khung thanh, orb rồng, vòng ngọc, minimap, 7 nút tròn) ----------
    Mọi kích thước quy theo --bh (chiều cao thân thanh). Ảnh khung gốc cao 289px => --A = 1.71*bh, --sc = A/289. */
 #bar{position:fixed;left:0;right:0;bottom:0;height:var(--B);z-index:6;display:flex;align-items:center;gap:calc(var(--bh)*.04);
- padding:0 calc(var(--sc)*300 + var(--sar)) var(--sab) 0;pointer-events:none}
+ padding:0 calc(var(--sc)*300) var(--sab) 0;pointer-events:none}
 #bar>*{pointer-events:auto}
-/* khung nằm trong vùng an toàn (tai thỏ/thanh cử chỉ): cap trái/phải bám theo --sal/--sar để ô chân dung + minimap luôn khớp khung; phần hở dưới tai thỏ tô nền đặc */
-#bar .barart{position:absolute;left:var(--sal);right:var(--sar);bottom:var(--sab);height:var(--A);display:flex;z-index:-1;pointer-events:none}
+/* khung thanh dưới là hình trang trí: luôn sát 2 mép màn hình (kể cả điện thoại có tai thỏ ở fullscreen), cùng bố cục với tablet; chỉ chừa vùng an toàn phía dưới (--sab) */
+#bar .barart{position:absolute;left:0;right:0;bottom:var(--sab);height:var(--A);display:flex;z-index:-1;pointer-events:none}
 #bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--A)*.56 + var(--sab));background:linear-gradient(#0c161b,#070e12);z-index:-2;pointer-events:none}
 /* chặn chạm xuyên xuống bản đồ ở đúng vùng thanh bar cũ (trước đây map kết thúc ở đây) */
 #bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--B);pointer-events:auto;z-index:-1}
@@ -69,7 +69,7 @@
 
 /* chân dung nằm trong ô tròn bên trái của khung + vòng HP (ngoài) / LL (trong) */
 #ring{position:absolute;z-index:2;--D:calc(var(--A)*.78);width:var(--D);height:var(--D);
- left:calc(var(--sc)*128 - var(--D)/2 + var(--sal));bottom:calc(var(--A)*.481 - var(--D)/2 + var(--sab));border-radius:50%;background:radial-gradient(circle,#1b2a2f,#0a1115 74%)}
+ left:calc(var(--sc)*128 - var(--D)/2);bottom:calc(var(--A)*.481 - var(--D)/2 + var(--sab));border-radius:50%;background:radial-gradient(circle,#1b2a2f,#0a1115 74%)}
 #ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 #ring circle{fill:none;stroke-width:5.5;stroke-linecap:round}
 #ring .t{stroke:#ffffff12}
@@ -88,10 +88,10 @@ body.has-pop #ring .pop{display:block}
 body.has-pop #ring svg{display:none}
 body.has-pop #ring .av{inset:7%;border-width:0;background:radial-gradient(circle at 50% 35%,#2b4a52,#0d181d 80%)}
 body.has-pop #ring .av img{visibility:hidden}
-body.has-pop #bl{left:calc(var(--A)*.9 + var(--sal))}
+body.has-pop #bl{left:calc(var(--A)*.9)}
 
 /* thông tin nhân vật (chỉ phần chữ + thanh) */
-#stat{position:static;flex:none;width:calc(var(--bh)*2.1);margin:0 0 0 calc(var(--sc)*300 + var(--sal));padding:0;background:none;border:0;box-shadow:none;min-width:0}
+#stat{position:static;flex:none;width:calc(var(--bh)*2.1);margin:0 0 0 calc(var(--sc)*300);padding:0;background:none;border:0;box-shadow:none;min-width:0}
 #stat::before,#stat::after{display:none}
 #stat .id{display:block;cursor:default;min-width:0}
 #stat .nm{display:flex;align-items:baseline;gap:5px;min-width:0}
@@ -135,7 +135,7 @@ body.has-pop #bl{left:calc(var(--A)*.9 + var(--sal))}
 
 /* minimap tròn bên phải (ruột là ảnh chụp bản đồ thật quanh nhân vật) */
 #mm{position:absolute;z-index:2;--Dm:calc(var(--sc)*302);width:var(--Dm);height:var(--Dm);
- right:calc(var(--sc)*128 - var(--Dm)/2 + var(--Dm)*.035 + var(--sar));bottom:calc(var(--A)*.481 - var(--Dm)/2 + var(--sab))}
+ right:calc(var(--sc)*128 - var(--Dm)/2 + var(--Dm)*.035);bottom:calc(var(--A)*.481 - var(--Dm)/2 + var(--sab))}
 #mm .pic{position:absolute;left:50%;top:50%;width:calc(var(--Dm)*.838);height:calc(var(--Dm)*.838);transform:translate(-50%,-50%);border-radius:50%;
  background:var(--area,url(../assets/ui/hud/area_default.webp)) center/cover no-repeat,#0a1117}
 #mm img{position:absolute;left:calc(var(--Dm)*-.083);top:calc(var(--Dm)*-.049);width:calc(var(--Dm)*1.0936);height:calc(var(--Dm)*1.0596);pointer-events:none;filter:drop-shadow(0 3px 6px #000a)}

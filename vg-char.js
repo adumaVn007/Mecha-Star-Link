@@ -38,7 +38,7 @@
     if (/[<>&"'\\\u0000-\u001f]/.test(s)) return { ok: false, msg: 'Tên không được chứa ký tự đặc biệt < > & " \' \\.' };
     return { ok: true, name: s };
   };
-  function isFresh(ST) { return ST.kills === 0 && ST.cleared === 0 && ST.p.lv === 12 && ST.p.xp === 0; }
+  function isFresh(ST) { return ST.kills === 0 && ST.cleared === 0 && ST.p.lv === (VG.stats ? VG.stats.CFG.rankBase : 0) && ST.p.xp === 0; }
   /* Chỉ xác nhận mới ghi lựa chọn; ngoại hình không tham gia tính chỉ số. */
   CH.apply = function (ST, c, origin, spawn, zoneId) {
     var fresh = !ST.char && isFresh(ST), model = CH.resolveModel(c);

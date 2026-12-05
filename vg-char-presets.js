@@ -5,7 +5,7 @@
   var VG = g.VG = g.VG || {};
   function P(id, gender, number, name, desc, color) {
     return { id: id, gender: gender, number: number, style: 'art', name: name, desc: desc,
-      img: 'assets/pilot/' + id + '.webp', av: 'assets/pilot/' + id + '_av.webp', colors: { primary: color, secondary: '#243549', accent: '#d6b778', hair: '#1c1a20', skin: '#e8d3c4' } };
+      img: 'assets/pilot/' + id + '.webp', av: 'assets/pilot/' + id + '_av.webp?v=2', colors: { primary: color, secondary: '#243549', accent: '#d6b778', hair: '#1c1a20', skin: '#e8d3c4' } };
   }
   var list = [
     P('nam_01', 'nam', 1, 'Bạch Y', 'Nam trưởng thành, trường bào trắng giản dị, búi tóc cài trâm. Mộc mạc, thuần hậu.', '#e6e6e6'),

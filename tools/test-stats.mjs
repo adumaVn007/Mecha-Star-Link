@@ -5,7 +5,7 @@ const S=globalThis.VG.stats;let fail=0;
 const eq=(n,a,b,t=0.011)=>{if(Math.abs(a-b)>t){fail++;console.log('FAIL',n,a,'!=',b)}else console.log('ok  ',n,a)};
 /* Str=40 Agi=40 Int=20 — tính tay theo đặc tả */
 let s=S.compute({str:40,agi:40,int:20},{});
-eq('hp',s.core.hp,400);eq('pAtk',s.core.pAtk,40);eq('pDef',s.core.pDef,20);eq('speed',s.core.speed,600);eq('acc',s.core.acc,20);eq('eva',s.core.eva,10);
+eq('hp',s.core.hp,400);eq('pAtk',s.core.pAtk,40);eq('pDef',s.core.pDef,20);eq('speed',s.core.speed,70);eq('acc',s.core.acc,20);eq('eva',s.core.eva,10);
 eq('mp',s.core.mp,100);eq('mAtk',s.core.mAtk,20);eq('mDef',s.core.mDef,10);
 eq('physPen',s.comb.physPen,16);eq('armorPen',s.comb.armorPenRate,10.8);eq('meleeAcc',s.comb.meleeAcc,101);eq('statusRes',s.comb.statusRes,12);
 eq('physCrit',s.comb.physCritRate,19);eq('physCritDmg',s.comb.physCritDmg,110);eq('combo',s.comb.comboDmg,8);eq('oh',s.comb.overheatLoad,320);

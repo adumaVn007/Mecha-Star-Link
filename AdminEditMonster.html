@@ -13,7 +13,7 @@
 <div class="row" style="margin-top:8px"><button class="btn g" id="bEx">Tải JSON xuống</button><button class="btn g" id="bIm">Dán JSON</button></div>
 <textarea id="io" rows="5" style="display:none;margin-top:8px" placeholder="Dán nội dung monsters.json rồi bấm Dán JSON lần nữa"></textarea>
 <div id="msg"></div>
-<div class="mu" style="margin-top:8px">Ghi vào <code>database/monsters.json</code>. Quái gốc trong <code>world-events.json</code> / <code>mecha-studio.json</code> không bị sửa; sửa quái gốc sẽ tạo bản ghi đè cùng id. Quái chưa có HP/Tấn công/Tốc độ thì chưa vào game.</div>
+<div class="mu" style="margin-top:8px">Ghi vào <code>database/monsters.json</code>. Quái gốc trong <code>world-events.json</code> / <code>mecha-studio.json</code> không bị sửa; sửa quái gốc sẽ tạo bản ghi đè cùng id. HP/Tấn công/Tốc độ để trống = tự tính theo công thức Player × hệ số quái 1.5→4 (dấu * trong danh sách là giá trị tự tính).</div>
 </div>
 <script src="vg-github.js"></script><script src="vg-stats.js"></script>
 <script>
@@ -23,7 +23,7 @@ var $=function(s){return document.querySelector(s)};
 var GR=['Hoàng Giai','Huyền Giai','Địa Giai','Thiên Giai'],PH=['Sơ kỳ','Trung kỳ','Hậu kỳ'],RK=[];
 GR.forEach(function(g){PH.forEach(function(p){RK.push(g+' '+p)})});
 for(var t=1;t<=12;t++)PH.forEach(function(p){RK.push('Thánh Giai Tầng '+t+' '+p)});RK.push('Thần Giai');
-var SHAPES=['wolf','turtle','tiger'],TER=[['grass','Cỏ'],['forest','Rừng'],['rock','Đá'],['sand','Cát'],['snow','Tuyết'],['swamp','Đầm lầy'],['road','Đường'],['ruin','Di tích'],['herb','Dược thảo'],['water','Nước']];
+var SHAPES=['wolf','turtle','tiger','serpent','eagle'],TER=[['grass','Cỏ'],['forest','Rừng'],['rock','Đá'],['sand','Cát'],['snow','Tuyết'],['swamp','Đầm lầy'],['road','Đường'],['ruin','Di tích'],['herb','Dược thảo'],['water','Nước']];
 var TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall'};
 var TCOL={grass:'#527e68',forest:'#315c4c',rock:'#777c78',ruin:'#9a825e',herb:'#6b9777',water:'#315f76',sand:'#a99a6a',snow:'#c9d8dc',swamp:'#46604a',road:'#9a8660',wall:'#8a7f62'};
 var MON=[],LEG=[],DBM=[],WM=null,cur=null,filt='all',srcTxt='',msgH='';
@@ -45,9 +45,10 @@ function draw(){
  var f=[['all','Tất cả'],['monster','Quái'],['boss','Boss']];
  $('#fl').innerHTML=f.map(function(x){return'<button data-f="'+x[0]+'" class="'+(filt==x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'<button data-n="1" class="g">＋ Thêm mới</button>';
  var q=($('#q').value||'').toLowerCase(),L=all().filter(function(m){return(filt=='all'||(m.kind||'monster')==filt)&&(!q||String(m.name).toLowerCase().indexOf(q)>=0)});
- $('#list').innerHTML=L.length?L.map(function(m){var r=+m.rank||0;return'<div class="li'+(cur&&cur.id==m.id?' sel':'')+'" data-id="'+esc(m.id)+'"><div><b>'+esc(m.name)+'</b>'+(m.kind=='boss'?'<span class="tag b">Boss</span>':'')+(m._legacy?'<span class="tag">gốc</span>':'')+'<div class="mu">'+esc(RK[r]||'?')+(r>=48?' · 3×3 ô':'')+' · HP '+esc(m.hp||'—')+' · ATK '+esc(m.atk||'—')+' · SPD '+esc(m.spd||'—')+'</div></div><span class="mu">✎</span></div>'}).join(''):'<div class="mu">Chưa có quái nào. Bấm “＋ Thêm mới”.</div>';
+ $('#list').innerHTML=L.length?L.map(function(m){var r=+m.rank||0;return'<div class="li'+(cur&&cur.id==m.id?' sel':'')+'" data-id="'+esc(m.id)+'"><div><b>'+esc(m.name)+'</b>'+(m.kind=='boss'?'<span class="tag b">Boss</span>':'')+(m._legacy?'<span class="tag">gốc</span>':'')+'<div class="mu">'+esc(RK[r]||'?')+(r>=48?' · 3×3 ô':'')+stv(m,r)+'</div></div><span class="mu">✎</span></div>'}).join(''):'<div class="mu">Chưa có quái nào. Bấm “＋ Thêm mới”.</div>';
  form()}
-function blank(){return{id:'mon_'+Date.now().toString(36),name:'',kind:'monster',shape:'wolf',rank:12,hp:'',atk:'',spd:'',sh:0,rarity:1,pdef:'',acc:'',attr:null,weight:1,terrain:[],roam:true,angry:0,range:0,img:'',desc:'',bossMap:null,_new:1}}
+function stv(m,r){var a=VG.stats&&VG.stats.monStats?VG.stats.monStats(m,r):{},f=function(k){return m[k]?esc(m[k]):(a[k]?esc(a[k])+'*':'—')};return' · HP '+f('hp')+' · ATK '+f('atk')+' · SPD '+f('spd')}
+function blank(){return{id:'mon_'+Date.now().toString(36),name:'',kind:'monster',shape:'wolf',rank:0,hp:'',atk:'',spd:'',mul:'',sh:0,rarity:1,pdef:'',acc:'',attr:null,weight:1,terrain:[],roam:true,angry:0,range:0,img:'',desc:'',bossMap:null,_new:1}}
 function form(){
  var m=cur;if(!m){$('#ed').innerHTML='<div class="mu">Chọn một quái để sửa hoặc bấm “＋ Thêm mới”.</div>';return}
  var r=+m.rank||0,b=m.bossMap||{x:'',y:'',roam:0,respawnDays:3,respawnKills:25,tier:'super'},boss=m.kind=='boss';
@@ -57,6 +58,7 @@ function form(){
  h+='<label>Cấp bậc (49 bậc, giống người chơi)</label><select id="f_rank">'+RK.map(function(n,i){return'<option value="'+i+'"'+(i==r?' selected':'')+'>'+i+' · '+n+'</option>'}).join('')+'</select><div class="mu" id="f_sz"></div>';
  h+='<label>Chỉ số cơ bản (lấy từ database, chỉnh sau)</label><select id="f_imp"><option value="">— Nhập chỉ số từ quái trong database —</option>'+LEG.concat(DBM).map(function(d,i){return'<option value="'+i+'">'+esc(d.name)+' ('+esc(d._src)+') HP '+esc(d.hp)+'</option>'}).join('')+'</select>';
  h+='<div class="row"><div><label>HP</label><input id="f_hp" type="number" min="0" value="'+esc(m.hp)+'"></div><div><label>Tấn công</label><input id="f_atk" type="number" min="0" value="'+esc(m.atk)+'"></div><div><label>Tốc độ</label><input id="f_spd" type="number" min="0" value="'+esc(m.spd)+'"></div><div><label>Lá chắn</label><input id="f_sh" type="number" min="0" value="'+esc(m.sh||0)+'"></div></div>';
+ h+='<div class="row"><div><label>Hệ số nhân so với Player (trống = tự tính 1.5→4 theo cảnh giới)</label><input id="f_mul" type="number" min="0" step="0.05" value="'+esc(m.mul||'')+'"></div></div>';
  h+='<h2 style="margin-top:14px">Phòng thủ &amp; chính xác (theo phẩm chất)</h2><div class="mu">Để trống PDef / ACC / Str / Agi / Int = tự tính. Phẩm chất đổi thì giá trị tự tính đổi theo (gợi ý ở ô mờ).</div>';
  h+='<div class="row"><div><label>Phẩm chất (1 Phổ thông … 5 Truyền thuyết)</label><select id="f_rar">'+[1,2,3,4,5].map(function(i){return'<option value="'+i+'"'+(i==(+m.rarity||1)?' selected':'')+'>'+i+' · '+RARN[i]+'</option>'}).join('')+'</select></div><div><label>PDef (thủ vật lý)</label><input id="f_pdef" type="number" min="0" step="0.1" value="'+esc(m.pdef==null?'':m.pdef)+'"></div><div><label>Accuracy (cộng vào tỷ lệ trúng, %)</label><input id="f_acc" type="number" min="0" step="0.5" value="'+esc(m.acc==null?'':m.acc)+'"></div></div>';
  h+='<div class="row"><div><label>Str</label><input id="f_str" type="number" min="0" value="'+esc(m.attr&&m.attr.str!=null?m.attr.str:'')+'"></div><div><label>Agi</label><input id="f_agi" type="number" min="0" value="'+esc(m.attr&&m.attr.agi!=null?m.attr.agi:'')+'"></div><div><label>Int</label><input id="f_int" type="number" min="0" value="'+esc(m.attr&&m.attr.int!=null?m.attr.int:'')+'"></div></div><div class="mu" id="f_auto"></div>';
@@ -71,13 +73,13 @@ function form(){
  h+='<div class="row"><div><label>Hồi sinh sau (ngày)</label><input id="b_d" type="number" min="1" value="'+esc(b.respawnDays||3)+'"></div><div><label>hoặc sau (trận hạ quái)</label><input id="b_k" type="number" min="1" value="'+esc(b.respawnKills||25)+'"></div><div><label>Cấp sự kiện thưởng</label><select id="b_t">'+['small','medium','large','super'].map(function(t){return'<option'+((b.tier||'super')==t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div></div>';
  h+='<div class="mu" id="b_info"></div><div class="mapbox"><canvas id="mm"></canvas></div></div>';
  h+='<div class="row" style="margin-top:12px"><button class="btn" id="f_save">'+(m._new?'＋ Thêm':'💾 Lưu thay đổi')+'</button>'+(m._new?'':'<button class="btn r" id="f_del">🗑 Xóa'+(m._legacy||isOver(m)?' bản ghi đè':'')+'</button>')+'<button class="btn g" id="f_x">Đóng</button></div>';
- $('#ed').innerHTML=h;sz();autoHint();['f_rar','f_rank','f_atk','f_str','f_agi','f_int'].forEach(function(i){var e=$('#'+i);if(e){e.oninput=autoHint;e.onchange=autoHint}});if(boss)mini();bind()}
+ $('#ed').innerHTML=h;sz();autoHint();['f_rar','f_rank','f_atk','f_hp','f_spd','f_mul','f_str','f_agi','f_int'].forEach(function(i){var e=$('#'+i);if(e){e.oninput=autoHint;e.onchange=autoHint}});if(boss)mini();bind()}
 function isOver(m){return LEG.some(function(l){return l.id==m.id})}
 var RARN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'];
-function autoHint(){var S=VG.stats;if(!S||!$('#f_rar'))return;var n=function(id){var v=$('#'+id).value;return v===''?'':+v},m={rank:+$('#f_rank').value,rarity:+$('#f_rar').value,atk:n('f_atk'),attr:{str:n('f_str'),agi:n('f_agi'),int:n('f_int')}};
- var a=S.unitAttr(m),d=S.monDefaults(m,m.atk||0);$('#f_pdef').placeholder='tự tính: '+d.pDef;$('#f_acc').placeholder='tự tính: '+d.acc;
+function autoHint(){var S=VG.stats;if(!S||!$('#f_rar'))return;var n=function(id){var v=$('#'+id).value;return v===''?'':+v},m={rank:+$('#f_rank').value,rarity:+$('#f_rar').value,atk:n('f_atk'),mul:n('f_mul'),attr:{str:n('f_str'),agi:n('f_agi'),int:n('f_int')}};
+ var a=S.unitAttr(m),ms=S.monStats(m),d=S.monDefaults(m,m.atk!==''?m.atk:ms.atk);$('#f_hp').placeholder='tự tính: '+ms.hp;$('#f_atk').placeholder='tự tính: '+ms.atk;$('#f_spd').placeholder='tự tính: '+ms.spd;$('#f_mul').placeholder='tự tính: ×'+ms.mul;$('#f_pdef').placeholder='tự tính: '+d.pDef;$('#f_acc').placeholder='tự tính: '+d.acc;
  ['str','agi','int'].forEach(function(k){$('#f_'+k).placeholder='tự tính: '+a[k]});
- $('#f_auto').textContent='Gốc 10/10/10 + 10 điểm mỗi cảnh giới trên bậc 12 (bậc '+m.rank+' = '+S.pointsAt(m.rank)+' điểm) · PDef tự tính = ATK × '+S.CFG.monQuality[m.rarity].pDefRatio+' theo phẩm chất.'}
+ $('#f_auto').textContent='Gốc 10/10/10 + 10 điểm mỗi cảnh giới (bậc '+m.rank+' = '+S.pointsAt(m.rank)+' điểm, máy tự chia) · HP/ATK/SPD trống = công thức Player × '+ms.mul+' · PDef tự tính = ATK × '+S.CFG.monQuality[m.rarity].pDefRatio+' theo phẩm chất.'}
 function sz(){var r=+$('#f_rank').value;$('#f_sz').textContent=r>=48?'Thần Giai: chiếm 3×3 ô trên bản đồ thế giới.':'Chiếm 1 ô · kích thước hiển thị ×'+scale(r).toFixed(2)+' (bậc càng cao càng to).'}
 function tile(x,y){if(!WM||x<0||y<0||x>=WM.w||y>=WM.h)return null;return TCODE[WM.tiles[y][x]]||'grass'}
 function binfo(){var x=+$('#b_x').value,y=+$('#b_y').value,t=tile(x,y);var pl=WM&&(WM.places||[]).some(function(p){return p.x==x&&p.y==y});
@@ -105,7 +107,7 @@ function read(){
  var m=Object.assign({},cur),n=function(id){var v=$('#'+id).value;return v===''?'':+v};
  m.name=$('#f_name').value.trim();m.id=$('#f_id').value.trim();m.kind=$('#f_kind').value;m.shape=$('#f_shape').value;m.rank=+$('#f_rank').value;
  var rr=+$('#f_rar').value;m.rarity=rr>=1&&rr<=5?rr:1;m.pdef=n('f_pdef');m.acc=n('f_acc');var at={str:n('f_str'),agi:n('f_agi'),int:n('f_int')};m.attr=(at.str===''&&at.agi===''&&at.int==='')?null:at;
- m.hp=n('f_hp');m.atk=n('f_atk');m.spd=n('f_spd');m.sh=n('f_sh')||0;m.weight=+$('#f_w').value||1;var xp=n('f_xp');m.xp=xp===''?0:xp;
+ m.hp=n('f_hp');m.atk=n('f_atk');m.spd=n('f_spd');m.mul=n('f_mul');m.sh=n('f_sh')||0;m.weight=+$('#f_w').value||1;var xp=n('f_xp');m.xp=xp===''?0:xp;
  m.terrain=[].slice.call(document.querySelectorAll('#f_ter input:checked')).map(function(i){return i.value});m.roam=$('#f_roam').checked;m.range=Math.max(0,Math.min(20,Math.round(+$('#f_range').value||0)));m.angry=Math.max(0,Math.min(100,Math.round(+$('#f_angry').value||0)));m.desc=$('#f_desc').value.trim();
  if(m.kind=='boss')m.bossMap={x:n('b_x'),y:n('b_y'),roam:n('b_roam')||0,respawnDays:n('b_d')||3,respawnKills:n('b_k')||25,tier:$('#b_t').value};else m.bossMap=null;
  return m}
@@ -116,7 +118,7 @@ function save(){
  ['hp','atk','spd'].forEach(function(k){if(m[k]!==''&&!(m[k]>0))e.push(k.toUpperCase()+' phải > 0')});
  if(m.kind=='boss'){var b=m.bossMap,t=tile(b.x,b.y);if(b.x===''||b.y==='')e.push('Boss cần ô trên bản đồ');else if(WM&&!t)e.push('Ô boss nằm ngoài bản đồ');else if(t=='water'||t=='rock'||t=='wall')e.push('Ô boss là địa hình không đi được')}
  if(e.length)return bad(e.join('; '));
- var miss=(m.hp===''||m.atk===''||m.spd==='')?' (chưa đủ HP/ATK/SPD → quái chưa vào game cho tới khi nhập)':'';
+ var miss='';
  if(!confirm((m._new?'Thêm':'Lưu')+' quái “'+m.name+'”'+miss+'?'))return;
  delete m._new;delete m._legacy;delete m._src;
  var i=-1;MON.forEach(function(x,k){if(x.id==m.id)i=k});
