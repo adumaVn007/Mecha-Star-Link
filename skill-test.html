@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Test Skill Item — Vân Giáp</title>
+<style>body{margin:0;background:#16212a;color:#f3e7c9;font:14px/1.5 system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 24px}h3{margin:0 0 8px}button,select{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #c9a25e;background:linear-gradient(#b78f50,#77552d);color:#fff;font:bold 14px system-ui;margin:4px 6px 4px 0}select{background:#1d3340;font-weight:600}.n{border:1px dashed #c9a25e;border-radius:8px;padding:10px;color:#e4c27b;font-size:13px;margin-bottom:10px}.g{max-width:520px;margin-top:12px}input[type=range]{width:min(100%,360px);height:34px}</style></head><body>
+<h3>Test Skill Item (kiểu TFT)</h3>
+<div class="n">Trang TEST: dùng database/skill-items.json + mecha-studio.json thật, chạy trên save tạm trong bộ nhớ — KHÔNG đọc/ghi save thật (vg_save_v1) và không ghi database. Mỗi skill được cấp 1 bản thể (Level 1–10 xoay vòng) để xem trong Túi đồ → tab Skill.</div>
+<p id="m">Đang đọc database…</p>
+<button id="b1">Mở Túi đồ (tab Skill)</button><button id="b2">Mở Trang bị</button>
+<h3 style="margin-top:14px">Xem nhanh tooltip</h3>
+<select id="sk"></select><div>Level <b id="lv">1</b> <input id="rg" type="range" min="1" max="10" value="1"></div><div class="g" id="tip"></div>
+<script src="vg-core.js"></script><script src="vg-stats.js"></script><script src="vg-skillitem.js"></script><script src="vg-bag.js"></script>
+<script>
+(function(){var GM=VG.game,BG=VG.bag,SK=VG.skillitem,ST=GM.defaults({id:'test',spawn:{x:1,y:1}}),IT={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','+40 hồn lực'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn (chỉ dùng khi chiến đấu)']};
+BG.setLegacy(IT);BG.init(ST);
+var ctx={get:function(){return ST},persist:function(){},toast:function(){},IT:IT,loadLib:function(){return GM.loadLib()},useLegacy:function(){},after:function(){},onClose:function(){}};
+function tip(){var d=SK.def(document.getElementById('sk').value),lv=+document.getElementById('rg').value;document.getElementById('lv').textContent=lv;document.getElementById('tip').innerHTML=SK.tipHtml(d,lv,{stats:SK.statsOf(ST)})}
+Promise.all([SK.load(),GM.loadLib()]).then(function(a){if(!SK.ready)throw 0;if(a[1])BG.setLib(a[1]);var n=0,fail=0;
+SK.list.forEach(function(s,i){var r=BG.add(ST,s.id,1,{lv:1+i%10});if(r.ok){n++}else fail++});
+document.getElementById('sk').innerHTML=SK.list.map(function(s){return '<option value="'+s.id+'">'+s.id+' · '+s.name+'</option>'}).join('');
+document.getElementById('m').textContent='Đã nạp '+SK.list.length+' skill, cấp vào túi '+n+' bản thể'+(fail?(' ('+fail+' không vừa túi '+BG.CAP+' ô)'):'')+'.';
+document.getElementById('sk').onchange=tip;document.getElementById('rg').oninput=tip;tip();BG.open(ctx,'skill')}).catch(function(){document.getElementById('m').textContent='Không đọc được database/skill-items.json.'});
+document.getElementById('b1').onclick=function(){BG.open(ctx,'skill')};document.getElementById('b2').onclick=function(){BG.open(ctx,'equip')};})();
+</script></body></html>

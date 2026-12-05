@@ -38,7 +38,8 @@ function norm(j){if(!j||!Array.isArray(j.blueprints))throw Error('Tệp không �
   ['cores','monmats','extra'].forEach(function(k){b[k]=Array.isArray(b[k])?b[k].filter(function(x){return x&&x.id}).map(function(x){return{id:String(x.id),q:ri(x.q||1,1,1e6)}}):[]})});return j}
 function draft(){try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}dirty=true}
 function ld(path){return fetch(path+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON(path)})}
-function eqName(id){return EQ[id]?EQ[id].name:(id||'—')}
+var SKN={};ld('database/skill-items.json').then(function(j){((j&&j.skills)||[]).forEach(function(s){SKN[s.id]=s.name});try{render()}catch(e){}}).catch(function(){});
+function eqName(id){return EQ[id]?EQ[id].name:(SKN[id]||id||'—')}
 function jobName(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id==id)return JOBS[i].name;return id||'—'}
 function itemName(id){return MT[id]?MT[id].name:id}
 /* ---- danh sách ---- */
@@ -62,7 +63,7 @@ function lrows(b,k,title,hint,kind){var x='<div class="card"><h2>'+title+'</h2><
 function render(){list();var b=D.blueprints[cur];if(!b){$('ed').innerHTML='<div class="card mu">Chọn một bản vẽ trong danh sách để chỉnh sửa, hoặc bấm “＋ Thêm bản vẽ”.</div>';return}
  var eo='<option value=""'+(b.target?'':' selected')+' disabled>— chọn trang bị —</option>',jo='',ro='',has=false;
  LIB.equips.forEach(function(e){if(e.id==b.target)has=true;eo+='<option value="'+esc(e.id)+'"'+(e.id==b.target?' selected':'')+'>'+esc(e.name)+' ('+esc(SLN[e.slot]||e.slot||'—')+')</option>'});
- if(b.target&&!has)eo+='<option value="'+esc(b.target)+'" selected>⚠ '+esc(b.target)+' (không có trong database)</option>';
+ if(b.target&&!has&&SKN[b.target])eo+='<option value="'+esc(b.target)+'" selected>✨ '+esc(SKN[b.target])+' (Skill Item)</option>';else if(b.target&&!has)eo+='<option value="'+esc(b.target)+'" selected>⚠ '+esc(b.target)+' (không có trong database)</option>';
  var hj=false;JOBS.forEach(function(j){if(j.id==b.job)hj=true;jo+='<option value="'+esc(j.id)+'"'+(j.id==b.job?' selected':'')+'>'+esc((j.icon||'')+' '+j.name)+'</option>'});
  if(!hj)jo='<option value="'+esc(b.job)+'" selected>⚠ '+esc(b.job||'(chưa chọn)')+' (không có trong jobs.json)</option>'+jo;
  for(var i=1;i<=5;i++)ro+='<option value="'+i+'"'+(i==b.rarity?' selected':'')+'>'+QN[i]+'</option>';

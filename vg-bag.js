@@ -6,6 +6,7 @@
   'use strict';
   var VG = g.VG = g.VG || {}, GM = VG.game, BG = VG.bag = {};
   BG.CAP = 200; BG.COLS = 10; BG.PETCAP = 20;
+  var SKST = null; /* save đang dùng — để phân giải Skill Item (ST.skI) trong findItem */
 
   var SL = [
     ['head', 'Giáp đầu', '⛑'], ['body', 'Giáp thân', '🛡'], ['shoulder', 'Giáp vai', '🦾'],
@@ -108,6 +109,7 @@
       if (C[alt]) c = C[alt];
     }
     if (c) return { id: c.d.id || sid, k: c.k, d: c.d, r: rar(c.d) };
+    if (g.VG.skillitem) { var sk = g.VG.skillitem.resolve(sid, SKST); if (sk) return sk; }
     if (LEG[sid]) return { id: sid, k: 'c', d: { id: sid, name: LEG[sid][0], desc: LEG[sid][1], rarity: 1 }, r: 1 };
     if (EXTRA[sid]) return { id: sid, k: EXTRA[sid].k, d: EXTRA[sid].d, r: rar(EXTRA[sid].d) };
     return null;
@@ -123,6 +125,8 @@
       if (!ST[k] || typeof ST[k] !== 'object' || Array.isArray(ST[k])) ST[k] = {};
     });
     if (!ST.items || typeof ST.items !== 'object') ST.items = {};
+    if (!ST.skI || typeof ST.skI !== 'object' || Array.isArray(ST.skI)) ST.skI = {};
+    SKST = ST;
     return ST;
   };
 
@@ -198,6 +202,20 @@
     o = o || {};
     BG.init(ST);
     q = Math.max(1, Math.floor(num(q) || 1));
+    /* Skill Item: mỗi cái là 1 bản thể riêng (Lv1) chiếm 1 ô; id skill gốc (vd từ bản vẽ/quest) → tạo bản thể */
+    var SKI = g.VG.skillitem;
+    if (SKI && SKI.def(id)) {
+      var made = [], msgs = [], where = 'bag';
+      for (var n = 0; n < q; n++) {
+        var iid = SKI.newInst(ST, id, o.lv || 1), r = BG.add(ST, iid, 1, o);
+        if (!r.ok) {
+          SKI.dropInst(ST, iid);
+          return { ok: false, where: 'none', msg: r.msg, added: made.length };
+        }
+        made.push(iid); if (r.where === 'pet') { where = 'pet'; if (r.msg) msgs = [r.msg]; }
+      }
+      var out = { ok: true, where: where, ids: made }; if (msgs.length) out.msg = msgs[0]; return out;
+    }
     var map = LEG[id] ? ST.items : ST.inv;
     if (num(map[id]) > 0) { map[id] = num(map[id]) + q; return { ok: true, where: 'bag' }; }
     if (BG.used(ST) < BG.CAP) { map[id] = q; return { ok: true, where: 'bag' }; }
@@ -259,7 +277,7 @@
       var q = num(map[id]);
       if (q <= 0) return;
       var it = BG.findItem(id);
-      if (it && (it.k === 'e' || it.k === 'i' || it.k === 'm')) {
+      if (it && (it.k === 'e' || it.k === 'i' || it.k === 'm' || it.k === 's')) {
         out.push({ id: id, k: it.k, d: it.d, q: q, r: it.r });
       } else {
         out.push({
@@ -274,7 +292,7 @@
     return out;
   }
 
-  var KORD = { e: 0, i: 1, c: 1, m: 2, x: 3 };
+  var KORD = { e: 0, i: 1, c: 1, s: 2, m: 3, x: 4 };
   function sortList(L, mode) {
     var a = L.slice();
     var cmp = {
@@ -998,6 +1016,7 @@
     var src = isImgSrc(d.img) ? d.img : (isImgSrc(d.layerImg) ? d.layerImg : '');
     if (src) return '<img alt="" draggable="false" src="' + esc(src) + '">';
     if (it.k === 'e') return SLM[d.slot] ? SLM[d.slot][2] : '⚙';
+    if (it.k === 's' && g.VG.skillitem) return esc(g.VG.skillitem.icon(d.skill));
     var kk = it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch);
     if (ITIMG[kk]) return '<img class="px" alt="" draggable="false" src="' + ITIMG[kk] + '">';
     return KIC[kk] || '📦';
@@ -1023,7 +1042,7 @@
     var q = LEG[s.id] && s.src === 'bag' ? num(ST.items[s.id]) : num(map[s.id]);
     if (q <= 0) return null;
     var resolved = BG.findItem(s.id);
-    if (resolved && (resolved.k === 'e' || resolved.k === 'i' || resolved.k === 'm' || resolved.k === 'c')) {
+    if (resolved && (resolved.k === 'e' || resolved.k === 'i' || resolved.k === 'm' || resolved.k === 'c' || resolved.k === 's')) {
       return { it: { id: s.id, k: resolved.k, d: resolved.d, q: q, r: resolved.r }, src: s.src };
     }
     return {
@@ -1108,6 +1127,7 @@
       if (S.bagTab === 'equip') ent = ent.filter(function (x) { return x.k === 'e' && x.d.slot !== 'pet' && x.d.slot !== 'drone'; });
       else if (S.bagTab === 'consumable') ent = ent.filter(function (x) { return x.k === 'i' || x.k === 'c'; });
       else if (S.bagTab === 'material') ent = ent.filter(function (x) { return x.k === 'm'; });
+      else if (S.bagTab === 'skill') ent = ent.filter(function (x) { return x.k === 's'; });
       else if (S.bagTab === 'companion') ent = ent.filter(function (x) { return x.k === 'e' && (x.d.slot === 'pet' || x.d.slot === 'drone'); });
     }
     if (S.fRar) ent = ent.filter(function (x) { return x.r === S.fRar; });
@@ -1172,10 +1192,16 @@
         '<div class="insp-foot"><button type="button" class="btn-act rm" data-b="purge" data-v="' + esc(sel.slot) + '">GỠ BỎ</button></div></div></div>';
     }
 
+    if (it.k === 's' && g.VG.skillitem && d.skill) {
+      var SKI = g.VG.skillitem, skTip = SKI.tipHtml(d.skill, d.lv, { stats: SKI.statsOf(ST) }), skFoot = '';
+      if (sel.src === 'pet') skFoot = '<button type="button" class="btn-act" data-b="frompet">CHUYỂN VỀ TÚI</button>';
+      else skFoot = '<button type="button" class="btn-act" disabled>KHẢM VÀO TRANG BỊ (sắp có)</button>';
+      return modal ? { body: skTip, foot: skFoot, rc: SKI.color(d.skill), prime: false } : skTip + '<div class="insp-foot">' + skFoot + '</div>';
+    }
     var isE = it.k === 'e';
     var isPD = isE && (d.slot === 'pet' || d.slot === 'drone');
     var sub = '';
-    if (isE) sub = (SLM[d.slot] ? SLM[d.slot][1] : d.slot) + ' · Bậc ' + it.r + ' - ' + RN[it.r] + (isPrime(d) ? ' · PRIME' : '');
+    if (isE) sub = (SLM[d.slot] ? SLM[d.slot][1] : d.slot) + ' · Bậc ' + it.r + ' - ' + RN[it.r] + (isPrime(d) ? ' · PRIME' : '') + (g.VG.skillitem ? ' · ' + g.VG.skillitem.tierText(d) : '');
     else if (it.k === 'i' || it.k === 'c') sub = 'Vật phẩm tiêu hao · Bậc ' + it.r + ' - ' + RN[it.r];
     else if (it.k === 'm') sub = 'Nguyên liệu (' + (BRANCH_NAMES[d.branch] || 'Khác') + ') · Bậc ' + it.r + ' - ' + RN[it.r];
     else sub = 'Vật phẩm · ID ' + it.id;
@@ -1356,7 +1382,7 @@
     }
     var tabs = [
       ['all', 'Tất cả'], ['equip', 'Trang bị'], ['consumable', 'Tiêu hao'],
-      ['material', 'Nguyên liệu'], ['companion', 'Pet & Drone']
+      ['material', 'Nguyên liệu'], ['skill', 'Skill'], ['companion', 'Pet & Drone']
     ];
     h += '<div class="tabs">' +
       tabs.map(function (t) {
@@ -1949,11 +1975,12 @@
     X = ctx;
     if (ctx.IT) BG.setLegacy(ctx.IT);
     if (BG.grantStarter(X.get())) try { X.persist(); } catch (e) {}
+    if (g.VG.skillitem) { BG.init(X.get()); g.VG.skillitem.gc(X.get()); if (!g.VG.skillitem.ready) g.VG.skillitem.load().then(function () { if (root) render(); }); }
     if (root) { render(); return; }
 
     var isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     S = {
-      bagTab: tab === 'equip' ? 'equip' : 'all',
+      bagTab: tab === 'equip' ? 'equip' : (tab === 'skill' ? 'skill' : 'all'),
       sub: 'main',
       fRar: 0,
       sort: 'def',
