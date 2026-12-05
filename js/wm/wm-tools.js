@@ -26,7 +26,7 @@
   function locked(ctx, layer) { if (ctx.layers && ctx.layers[layer] && ctx.layers[layer].locked) { ctx.toast('Layer đang khoá 🔒'); return true; } return false; }
   /* Tự động theo địa hình: ưu tiên deco có ảnh asset (núi lớn trong assets/worldmap/kit), icon code chỉ là phần đệm.
      Lặp lại một mục = tăng xác suất. SMALL = deco nhỏ thay thế khi chỗ đó không đủ khoảng cách cho núi lớn. */
-  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['reed', 'reed', 'lily', 'lily', 'deadtree', 'mangrove', 'reed'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
+  var AUTO = { forest: ['tree', 'pine'], rock: ['mount', 'mount', 'mount', 'mount', 'mount', 'mount_warm', 'mount_fire', 'boulder'], snow: ['mount_snow', 'mount_snow', 'mount_snow', 'pine', 'pine'], swamp: ['reed', 'reed', 'reed', 'lily', 'lily', 'mossrock', 'mossrock', 'deadtree', 'deadtree', 'mangrove', 'willow', 'glowlog', 'bones', 'pillar', 'grave', 'spiritpond'], herb: ['spring'], grass: ['tree', 'crystal'], ruin: ['ruinpil'], sand: ['mount_warm', 'boulder', 'boulder'] };
   var SMALL = { rock: 'boulder', snow: 'pine', sand: 'boulder' };
   WMT.autoDeco = function (w, i, R) { var t = WM.TERRAIN[w.tiles[i]]; var a = t && AUTO[t.k]; return a ? a[Math.floor(R() * a.length)] : null; };
   WMT.autoSmall = function (w, i) { var t = WM.TERRAIN[w.tiles[i]]; return t && SMALL[t.k] || null; };
@@ -66,8 +66,10 @@
     cells.forEach(function (i) {
       var x = i % W, y = (i / W) | 0, r = R(), nr = near(i), t = null;
       if (w.decoAt(x, y)) return;
-      if (nr) t = r < .42 ? 'reed' : r < .62 ? 'lily' : null; else t = r < .08 ? 'reed' : r < .13 ? 'lily' : r < .165 ? 'deadtree' : r < .185 ? 'mangrove' : null;
-      if ((t === 'deadtree' || t === 'mangrove')) { for (var k = -2; k <= 2 && t; k++) for (var m = -2; m <= 2; m++) { var q = w.decoAt(x + m, y + k); if (q && (q.t === 'deadtree' || q.t === 'mangrove')) { t = null; break; } } }
+      if (nr) t = r < .36 ? 'reed' : r < .58 ? 'lily' : r < .62 ? 'spiritpond' : null;
+      else t = r < .06 ? 'reed' : r < .085 ? 'lily' : r < .11 ? 'deadtree' : r < .13 ? 'mangrove' : r < .15 ? 'willow' : r < .17 ? 'mossrock' : r < .178 ? 'glowlog' : r < .185 ? 'bones' : r < .19 ? 'pillar' : r < .194 ? 'grave' : null;
+      var TREE = { deadtree: 1, mangrove: 1, willow: 1 };   /* cây lớn cách nhau ≥3 ô; đá/cột/bia cách nhau ≥2 ô */
+      if (t && (TREE[t] || t === 'mossrock' || t === 'pillar' || t === 'grave' || t === 'glowlog')) { var rr = TREE[t] ? 2 : 1; for (var k = -rr; k <= rr && t; k++) for (var m = -rr; m <= rr; m++) { var q = w.decoAt(x + m, y + k); if (q && q.t !== 'reed' && q.t !== 'lily' && (TREE[t] ? TREE[q.t] : !TREE[q.t])) { t = null; break; } } }
       if (t && w.addDeco(t, x, y)) nd++;
     });
     w.commit(); return { swamp: nS, water: nW, decos: nd };

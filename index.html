@@ -333,7 +333,11 @@ function block(px,py,hgt,col){const w=TW/2*zoom,h=TH/2*zoom,L=hgt*zoom;
  dia(px,py,L);g.fillStyle=col;g.fill();g.strokeStyle='#d6c18a66';g.lineWidth=1;g.stroke()}
 const imgs={};
 function getImg(src){let i=imgs[src];if(i)return i.ok?i.el:null;const el=new Image();imgs[src]=i={el,ok:false};el.onload=()=>{i.ok=true};el.onerror=()=>{i.bad=true};el.src=src;return null}
-function drawAsset(key,x,y,z,ov,cx0,cy0){const a=ov?{src:ov,s:1,dy:0}:((wmap&&wmap.assets[key])||(window.WMR&&((WMR.kitVar&&WMR.kitVar(key,cx0,cy0))||(WMR.kitAsset&&WMR.kitAsset(key)))));if(!a||!a.src)return false;const im=getImg(a.src);if(!im)return !(imgs[a.src]&&imgs[a.src].bad);const w=TW*(a.s||1)*z,h=w*im.naturalHeight/im.naturalWidth;const by=y-h+TH/2*z*.5+(a.dy||0)*z;g.drawImage(im,x-w/2,by,w,h);if(cx0!=null&&key.indexOf('d_mount')===0&&window.WMR&&WMR.FX&&WMR.FX.add)WMR.FX.add(cx0,cy0,x-w/2,by,w,h);return true}
+/* ảnh công trình của địa điểm: ưu tiên riêng theo quốc gia (k_<loại>_c<id>) rồi chung (k_<loại>); Kinh thành 6 ô · Thành 4 · Trấn 2 · Làng 1 */
+function drawPlaceArt(pl,cx,cy,zz){if(pl.img)return drawAsset('k_'+pl.kind,cx,cy,zz,pl.img);const ks=window.WMR&&WMR.placeKeys?WMR.placeKeys(pl):['k_'+pl.kind];for(const k of ks)if(drawAsset(k,cx,cy,zz))return true;return false}
+/* nhãn tên nổi cao thêm bao nhiêu px để nằm trên mái ảnh công trình lớn (0 nếu ảnh nhỏ/chưa tải) */
+function placeLift(pl,zz){if(pl.img||!window.WMR||!WMR.placeAsset)return 0;const pa=WMR.placeAsset(pl,wmap&&wmap.assets);if(!pa||!(pa.a.s>=2))return 0;const i=imgs[pa.a.src];if(!i||!i.ok)return 0;const w=TW*pa.a.s*zz,h=w*i.el.naturalHeight/i.el.naturalWidth;return Math.max(0,h-(pa.a.dy+8)*zz+4)}
+function drawAsset(key,x,y,z,ov,cx0,cy0){const a=ov?{src:ov,s:1,dy:0}:((wmap&&wmap.assets[key])||(window.WMR&&((WMR.kitVar&&WMR.kitVar(key,cx0,cy0))||(WMR.kitAsset&&WMR.kitAsset(key)))));if(!a||!a.src)return false;const im=getImg(a.src);if(!im)return !(imgs[a.src]&&imgs[a.src].bad);const w=TW*(a.s||1)*z,h=w*im.naturalHeight/im.naturalWidth;const by=y-h+TH/2*z*.5+(a.dy||0)*z;if(a.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(im,-w/2,by,w,h);g.restore()}else g.drawImage(im,x-w/2,by,w,h);if(cx0!=null&&key.indexOf('d_mount')===0&&window.WMR&&WMR.FX&&WMR.FX.add)WMR.FX.add(cx0,cy0,x-w/2,by,w,h);return true}
 /* ===== Nền bản đồ bằng engine dùng chung với Worldmap Studio (js/wm/*): splat-map + texture array + chuyển tiếp mềm giữa địa hình =====
    Game chỉ vẽ: nền (WebGL) -> vách rìa map -> công trình/icon/NPC/người chơi (Canvas2D). Nếu WebGL lỗi, Ground tự rơi về Canvas2D. */
 let GR=null;
@@ -367,7 +371,7 @@ function draw(now){
  const seg={};
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
   const px=toSX(wx(x,y)),py=toSY(wy(x,y));
-  const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&!!window.WMR&&WMR.isBigDeco(dc0),padX=big?130*z:0,padB=big?260*z:(tiles[x][y]==='wall'?360*z:0);
+  const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&!!window.WMR&&WMR.isBigDeco(dc0),padX=big?130*z:(tiles[x][y]==='city'?230*z:0),padB=big?260*z:(tiles[x][y]==='wall'?360*z:(tiles[x][y]==='city'?460*z:0));
   if(px<-mx-padX||px>cw+mx+padX||py<-my||py>ch+TH*z+10+padB)continue;
   const t=tiles[x][y];
   let tex=useGR;
@@ -405,7 +409,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   else if(t==='herb'){g.fillStyle='#f0d48c';g.beginPath();g.arc(cx,cy,3.2*z,0,7);g.fill()}
   else if(t==='city'||t==='portal'){
    const pl=WM?placeAt(o.x,o.y):null;
-   if(pl){const zz=Math.max(z,.28);if(!drawAsset('k_'+pl.kind,cx,cy,zz,pl.img)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
+   if(pl){const zz=Math.max(z,.28);if(!drawPlaceArt(pl,cx,cy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
    else if(t==='city'){block(px,py,5,COL.city);g.fillStyle='#7a5a34';g.fillRect(cx-9*z,cy-14*z,18*z,12*z);g.fillStyle='#2f7d6f';g.beginPath();g.moveTo(cx-14*z,cy-13*z);g.lineTo(cx,cy-24*z);g.lineTo(cx+14*z,cy-13*z);g.closePath();g.fill();g.fillStyle='#e4c27b';g.fillRect(cx-1.5*z,cy-27*z,3*z,5*z)}
    else{const r=(11+3*pulse)*z;g.strokeStyle='#8fe3cf';g.lineWidth=2.5*z;g.beginPath();g.ellipse(cx,cy-8*z,r*.7,r,0,0,7);g.stroke();g.fillStyle='#8fe3cf33';g.fill()}}
   if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
@@ -420,8 +424,8 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  if(window.WMR&&WMR.FX&&WMR.FX.on){WMR.FX.drawClouds(g,z,now);WMR.FX.drawBirds(g,{cw,ch,z,camx:cam.x,camy:cam.y},now)}
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
-  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130)continue;
-   L.push({p,px,py:py-(p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,col:p.country?wmap.cols[p.country]:'#77c5a6'})}
+  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
+   L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false)}}

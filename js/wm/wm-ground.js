@@ -327,16 +327,25 @@
   WMR.needCors = function (src) { if (/^(data|blob):/i.test(src)) return false; if (!/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(src)) return false; try { return new URL(src, g.location.href).origin !== g.location.origin; } catch (e) { return true; } };
   /* ảnh bộ mẫu ngoài thư mục wall/: vách đá (1 ảnh) và núi lớn (nhiều biến thể, engine chọn theo toạ độ ô).
      Cỡ = số ô chiều ngang chân ảnh, dy = 16*Cỡ-8 để đáy ảnh trùng đỉnh dưới hình thoi chân (căn giữa ô). */
-  WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.png', s: 1, dy: 0, kit: 1 } };
-  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 3, d_deadtree: 3, d_mangrove: 2, d_lily: 3 };
-  WMR.KIT_S = { d_reed: 1, d_deadtree: 1.4, d_mangrove: 1.8, d_lily: 1.1 };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
+  WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.png', s: 1, dy: 0, kit: 1 },
+    k_capital_c1: { src: 'assets/worldmap/kit/k_capital_c1.webp', s: 6, dy: 88, kit: 1 } };   /* Kinh thành Hi Thủ (QG 1): chân 6 ô, đáy ảnh = đỉnh dưới hình thoi chân */
+  WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 2, d_deadtree: 1, d_mangrove: 2, d_willow: 1, d_lily: 2, d_mossrock: 2, d_pillar: 2, d_grave: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1 };
+  WMR.KIT_S = { d_reed: 1.15, d_deadtree: 1.5, d_mangrove: 1.7, d_willow: 1.8, d_lily: 1.1, d_mossrock: 1.3, d_pillar: 1.1, d_grave: 1.1, d_glowlog: 1.2, d_spiritpond: 1.4, d_bones: 1.1 };
+  /* deco nhỏ được lật ngang ngẫu nhiên theo toạ độ ô (thêm đa dạng); núi KHÔNG lật vì ánh sáng cố định trên-trái */
+  WMR.KIT_FLIP = { d_reed: 1, d_deadtree: 1, d_mangrove: 1, d_willow: 1, d_lily: 1, d_mossrock: 1, d_pillar: 1, d_glowlog: 1, d_spiritpond: 1, d_bones: 1 };
+  /* Cỡ chân (số ô) khuyến nghị cho công trình theo loại địa điểm: Kinh thành 6, Thành 4, Trấn (thành trì) 2, Làng 1 */
+  WMR.PLACE_S = { capital: 6, city: 4, fortress: 2, village: 1 };
+  /* khoá ảnh của 1 địa điểm theo thứ tự ưu tiên: riêng theo quốc gia (k_<loại>_c<id>) rồi chung (k_<loại>) */
+  WMR.placeKeys = function (p) { return ['k_' + p.kind + '_c' + (p.country || 0), 'k_' + p.kind]; };
+  /* ảnh đang dùng cho địa điểm: {key, a} hoặc null (chưa có ảnh -> icon vẽ code) */
+  WMR.placeAsset = function (p, assets) { var ks = WMR.placeKeys(p); for (var i = 0; i < ks.length; i++) { var a = (assets && assets[ks[i]] && assets[ks[i]].src ? assets[ks[i]] : null) || WMR.kitAsset(ks[i]); if (a && a.src) return { key: ks[i], a: a }; } return null; };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
   WMR.KIT_FOOT = 3;
   WMR.kitFile = function (key, i) { return 'assets/worldmap/kit/' + key + '_' + i + '.webp'; };
   WMR.kitVar = function (key, x, y) {      // biến thể + lệch cỡ ±12% theo toạ độ ô (ổn định, không nhấp nháy)
     var n = WMR.KIT_VAR[key]; if (!n || x == null) return null;
     var h = (Math.imul(x | 0, 73856093) ^ Math.imul(y | 0, 19349663)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h = (h ^ (h >>> 13)) >>> 0;
     var sc = (WMR.KIT_S[key] || WMR.KIT_FOOT) * (0.88 + ((h >>> 8) & 255) / 255 * 0.24);
-    return { src: WMR.kitFile(key, 1 + h % n), s: sc, dy: Math.round(16 * sc - 8), kit: 1 };
+    return { src: WMR.kitFile(key, 1 + h % n), s: sc, dy: Math.round(16 * sc - 8), kit: 1, flip: WMR.KIT_FLIP[key] && ((h >>> 20) & 1) ? 1 : 0 };
   };
   WMR.kitAsset = function (key) {
     if (WMR.KIT_VAR[key]) return { src: WMR.kitFile(key, 1), s: WMR.KIT_S[key] || WMR.KIT_FOOT, dy: 16 * (WMR.KIT_S[key] || WMR.KIT_FOOT) - 8, kit: 1, variants: WMR.KIT_VAR[key] };

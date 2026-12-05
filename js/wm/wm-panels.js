@@ -245,7 +245,11 @@
     WMR_VARIANTS().forEach(function (v) { a.push({ key: 't_' + v, cat: 'terrain', name: T[WM.tIndex[v.split('@')[0]]].name + ' · QG ' + v.split('@')[1], kind: 't', k: v, variant: 1, hint: 'Biến thể theo quốc gia (tuỳ chọn): nếu thiếu sẽ dùng ảnh gốc' }); });
     for (var m = 0; m < 16; m++) [0, 1].forEach(function (b) { var D = ['ĐB', 'ĐN', 'TN', 'TB'], dn = D.filter(function (_, i) { return m & (1 << i); }).join('+') || 'trụ đơn', k = (m < 10 ? '0' : '') + m + (b ? '_b' : ''); a.push({ key: 'w_' + k, cat: 'wall', name: 'Tường ' + m + ' · ' + dn + (b ? ' (biến thể)' : ''), kind: 'w', k: k, hint: 'Mảnh tường 64×96, đáy ảnh trùng đỉnh dưới ô. Nối: ĐB=ô y-1, ĐN=ô x+1, TN=ô y+1, TB=ô x-1' }); });
     [['vach_da', 'Vách đá'], ['vach_thac', 'Vách thác nước'], ['vach_goc', 'Vách góc (chưa dùng)']].forEach(function (c) { a.push({ key: 'c_' + c[0], cat: 'cliff', name: c[1], kind: 'c', k: c[0], hint: 'Dải vách 512×384 tileable ngang, treo dưới rìa map' }); });
-    WM.KINDS.forEach(function (k) { a.push({ key: 'k_' + k.k, cat: 'build', name: k.name, kind: 'k', k: k.k, hint: 'Công trình nền trong suốt, đáy ảnh trùng tâm ô' }); });
+    var PS = g.WMR.PLACE_S || {};
+    WM.KINDS.forEach(function (k) {
+      a.push({ key: 'k_' + k.k, cat: 'build', name: k.name + (PS[k.k] ? ' · ' + PS[k.k] + ' ô' : ''), kind: 'k', k: k.k, hint: 'Công trình nền trong suốt, đáy ảnh = đỉnh dưới hình thoi chân' + (PS[k.k] ? ' · Cỡ khuyến nghị ' + PS[k.k] + ' ô' : '') });
+      if (k.k === 'capital' || k.k === 'city') (st.world ? st.world.countries : []).forEach(function (c) { a.push({ key: 'k_' + k.k + '_c' + c.id, cat: 'build', name: k.name + ' · ' + c.name, kind: 'k', k: k.k + '_c' + c.id, hint: 'Ảnh riêng cho ' + k.name + ' của quốc gia này (ưu tiên hơn ảnh chung)' }); });
+    });
     WM.DECOS.forEach(function (d) { a.push({ key: 'd_' + d.k, cat: 'deco', name: d.name, kind: 'd', k: d.k, hint: 'Icon nền trong suốt, đáy ảnh trùng tâm ô' }); });
     return a;
   }
