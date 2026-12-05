@@ -269,7 +269,7 @@
    "mech": [],
    "newMechanic": false,
    "runtime": "pending",
-   "desc": "Đòn chém vật lý trực diện qua VG.stats.attack(), tăng xuyên giáp vật lý.",
+   "desc": "Đòn chém vật lý trực diện, tăng xuyên giáp vật lý.",
    "effText": "+10% physPen",
    "dmgText": "mul: 1.35, hits: 1 (pAtk)",
    "blueprint": {
@@ -491,7 +491,7 @@
    "mech": [],
    "newMechanic": false,
    "runtime": "pending",
-   "desc": "Bắn luồng năng lượng tầm xa dựa trên mAtk.",
+   "desc": "Bắn luồng năng lượng tầm xa dựa trên M.ATK.",
    "effText": "+12% projAcc",
    "dmgText": "mul: 1.30, hits: 1 (mAtk)",
    "blueprint": {
@@ -803,7 +803,7 @@
    "mech": [],
    "newMechanic": false,
    "runtime": "pending",
-   "desc": "Vào thế thủ giảm sát thương nhận vào và phản đòn tính theo pDef.",
+   "desc": "Vào thế thủ giảm sát thương nhận vào và phản đòn tính theo P.DEF.",
    "effText": "+15% physDmgRed (1 lượt)",
    "dmgText": "mul: 1.25, hits: 1 (pAtk + 30% pDef)",
    "blueprint": {
@@ -3209,7 +3209,7 @@
    "mech": [],
    "newMechanic": false,
    "runtime": "pending",
-   "desc": "Phóng luồng kiếm khí tầm xa kết hợp cả pAtk và mAtk.",
+   "desc": "Phóng luồng kiếm khí tầm xa kết hợp cả P.ATK và M.ATK.",
    "effText": "+15% projAcc",
    "dmgText": "mul: 1.25, hits: 1 (pAtk + 30% mAtk)",
    "blueprint": {
@@ -4320,7 +4320,7 @@
    "mech": [],
    "newMechanic": false,
    "runtime": "pending",
-   "desc": "Điều khiển phi đội Drone xả hỏa lực dựa trên droneCtl.",
+   "desc": "Điều khiển phi đội Drone xả hỏa lực dựa trên Điều khiển Drone.",
    "effText": "Scale theo số lượng droneHangar",
    "dmgText": "mul: 0.40, hits: 4 (mAtk + 40% droneCtl)",
    "blueprint": {
