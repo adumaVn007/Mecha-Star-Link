@@ -16,7 +16,7 @@
     opt: { moveKids: true, layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {} },
     tool: 'select', sel: { items: [], tile: null, region: null },
     layers: { terrain: { visible: true, locked: false, name: 'Địa hình' }, owner: { visible: true, locked: false, name: 'Quốc gia' }, decos: { visible: true, locked: false, name: 'Icon' }, places: { visible: true, locked: false, name: 'Địa điểm' } },
-    flags: { grid: false, chunks: false, tint: false, borders: true, objects: true, labels: true, cliffs: true, minimap: true, stats: true, anim: false, fx: false, birds: 1, issues: true },
+    flags: { tile: true, grid: false, chunks: false, tint: false, borders: true, objects: true, labels: true, cliffs: true, minimap: true, stats: true, anim: false, fx: false, birds: 1, issues: true },
     mode: 0, clip: null, hover: null, check: null, logs: [], bookmarks: {}, space: false
   };
   var MODES = ['Lit', 'Flat (palette)', 'Ownership', 'Collision', 'Layer ID'];
@@ -159,7 +159,7 @@
   function draw(now) {
     var t0 = performance.now(), w = st.world; if (!w || !v.cw) return; v.time = now / 1000;
     var f = st.flags, gr = st.ground;
-    gr.set({ wallH: st.style.wallH, wallRough: st.style.wallRough, mode: st.mode, grid: f.grid && v.zoom >= .35, chunks: f.chunks, tint: f.tint, borders: f.borders, anim: f.anim, cliffs: f.cliffs });
+    gr.set({ tile: f.tile, wallH: st.style.wallH, wallRough: st.style.wallRough, mode: st.mode, grid: f.grid && v.zoom >= .35, chunks: f.chunks, tint: f.tint, borders: f.borders, anim: f.anim, cliffs: f.cliffs });
     gr.render(v);
     g2.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); g2.clearRect(0, 0, v.cw, v.ch);
     if (f.cliffs) gr.drawCliffs(g2, v);
@@ -406,7 +406,7 @@
   /* viewport bar buttons */
   function bindVpBar() {
     $('#bMode').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(); showPop(r.left, r.bottom + 2, MODES.map(function (m, i) { return { t: m, check: function () { return st.mode === i; }, f: function () { setMode(i); } }; })); };
-    $('#bFlags').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(), K = [['grid', 'Lưới ô'], ['chunks', 'Đường chunk'], ['tint', 'Phủ màu quốc gia'], ['borders', 'Viền quốc gia'], ['cliffs', 'Vách đá rìa map'], ['objects', 'Công trình & icon'], ['labels', 'Nhãn tên'], ['anim', 'Nước chuyển động'], ['fx', 'Mây & chim'], ['issues', 'Marker lỗi'], ['minimap', 'Minimap'], ['stats', 'Thống kê']]; showPop(r.left, r.bottom + 2, K.map(function (k) { return { t: k[1], check: function () { return st.flags[k[0]]; }, f: function () { toggleFlag(k[0]); setTimeout(function () { $('#bFlags').click(); }, 0); } }; })); };
+    $('#bFlags').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(), K = [['tile', 'Ô rời (kiểu Thái Ngô)'], ['grid', 'Lưới ô'], ['chunks', 'Đường chunk'], ['tint', 'Phủ màu quốc gia'], ['borders', 'Viền quốc gia'], ['cliffs', 'Vách đá rìa map'], ['objects', 'Công trình & icon'], ['labels', 'Nhãn tên'], ['anim', 'Nước chuyển động'], ['fx', 'Mây & chim'], ['issues', 'Marker lỗi'], ['minimap', 'Minimap'], ['stats', 'Thống kê']]; showPop(r.left, r.bottom + 2, K.map(function (k) { return { t: k[1], check: function () { return st.flags[k[0]]; }, f: function () { toggleFlag(k[0]); setTimeout(function () { $('#bFlags').click(); }, 0); } }; })); };
     $('#bLayers').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(), items = []; Object.keys(st.layers).forEach(function (k) { var L = st.layers[k]; items.push({ t: (L.visible ? '👁 ' : '🚫 ') + L.name, f: function () { L.visible = !L.visible; S.redraw(); S.refresh(['palette']); setTimeout(function () { $('#bLayers').click(); }, 0); } }, { t: '     ' + (L.locked ? '🔒 Khoá' : '🔓 Mở') + ' — ' + L.name, f: function () { L.locked = !L.locked; S.refresh(['palette']); setTimeout(function () { $('#bLayers').click(); }, 0); } }); }); showPop(r.left, r.bottom + 2, items); };
     $('#bGoto').onclick = gotoModal; $('#bCmd').onclick = openCmdk; $('#bSave').onclick = function () { saveAll(); };
     $('#bPanels').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(); showPop(r.left - 100, r.bottom + 2, [{ t: 'Palette', f: function () { $('#left').classList.toggle('open'); $('#right').classList.remove('open'); $('#bottom').classList.remove('open'); } }, { t: 'Outliner / Details', f: function () { $('#right').classList.toggle('open'); $('#left').classList.remove('open'); $('#bottom').classList.remove('open'); } }, { t: 'Content / History / Check', f: function () { $('#bottom').classList.toggle('open'); $('#left').classList.remove('open'); $('#right').classList.remove('open'); S.panels.renderTabs && S.panels.renderTabs(); } }]); };

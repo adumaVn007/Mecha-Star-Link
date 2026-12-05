@@ -56,11 +56,12 @@
     'int Lk[4];float Wk[4];Lk[0]=layerOf(c0);Lk[1]=layerOf(c1);Lk[2]=layerOf(c2);Lk[3]=layerOf(c3);',
     'Wk[0]=(1.-f.x)*(1.-f.y);Wk[1]=f.x*(1.-f.y);Wk[2]=(1.-f.x)*f.y;Wk[3]=f.x*f.y;',
     'for(int a=0;a<4;a++){if(Wk[a]<=0.)continue;for(int b=a+1;b<4;b++){if(Lk[b]==Lk[a]&&Wk[b]>0.){Wk[a]+=Wk[b];Wk[b]=0.;}}}',
+    'if((uFlags&16)!=0&&uMode==0){Lk[0]=layerOf(fetch(cell));Wk[0]=1.;Wk[1]=0.;Wk[2]=0.;Wk[3]=0.;}',
     'int dom=Lk[0];float dw=Wk[0];int nAct=0;for(int k=0;k<4;k++){if(Wk[k]>.0005){nAct++;if(Wk[k]>dw){dw=Wk[k];dom=Lk[k];}}}',
     'vec3 col;',
     'if(uMode==1||uMode==2){col=vec3(0.);for(int k=0;k<4;k++)col+=uFlat[Lk[k]]*Wk[k];}',
     'else if(uMode==4){col=vec3(hash(vec2(float(dom),1.)),hash(vec2(float(dom),2.)),hash(vec2(float(dom),3.)))*.8+.1;}',
-    'else if(nAct<=1){col=samp(dom,g,dX,dY);}',
+    'else if(nAct<=1){vec2 gT=g;if((uFlags&16)!=0&&dom!=uWater)gT+=vec2(hash(vec2(cell)+3.7),hash(vec2(cell)+9.1))*uTexCells*.9;col=samp(dom,gT,dX,dY);}',
     'else{vec3 cs[4];float s[4];float m=-9.;',
     'for(int k=0;k<4;k++){s[k]=-9.;if(Wk[k]>.0005){cs[k]=samp(Lk[k],g,dX,dY);float lum=dot(cs[k],vec3(.299,.587,.114));',
     's[k]=Wk[k]+uBias[Lk[k]]+(lum-.5)*uHeight+(vn(g*2.2+float(k)*13.7+float(Lk[k])*5.3)-.5)*uNoise;m=max(m,s[k]);}}',
@@ -74,6 +75,10 @@
     'if(own>0&&(uFlags&4)!=0&&uMode!=2)col=mix(col,uOwn[own],.15);',
     'if(own>0&&(uFlags&8)!=0){float d=1e3;if(nbOwn(cell+ivec2(-1,0),own)!=own)d=min(d,lf.x/sx);if(nbOwn(cell+ivec2(1,0),own)!=own)d=min(d,(1.-lf.x)/sx);if(nbOwn(cell+ivec2(0,-1),own)!=own)d=min(d,lf.y/sy);if(nbOwn(cell+ivec2(0,1),own)!=own)d=min(d,(1.-lf.y)/sy);',
     'float lw=max(uZoom,.6);float gl=(1.-smoothstep(0.,6.*lw,d))*.3;float co=1.-smoothstep(2.*lw-.7,2.*lw+.7,d);col=mix(col,uOwn[own],gl);col=mix(col,uOwn[own],co);}',
+    'if((uFlags&16)!=0&&uMode==0){float h=hash(vec2(cell)*1.31+5.7);bool wt=(dom==uWater);float wk=wt?.4:1.;float tf=smoothstep(3.,10.,1./max(sx,sy));',
+    'col*=1.+((h-.5)*.12+((((cell.x+cell.y)&1)==0)?.02:-.02))*wk;',
+    'float dg=min(min(lf.x/sx,(1.-lf.x)/sx),min(lf.y/sy,(1.-lf.y)/sy));float ln=1.-smoothstep(.5,1.6,dg);col=mix(col,col*.6,ln*.55*tf*wk);',
+    'float bu=min(lf.x/sx,lf.y/sy),bd=min((1.-lf.x)/sx,(1.-lf.y)/sy);col+=vec3(.05)*(1.-smoothstep(1.6,5.5,bu))*tf*wk;col-=vec3(.06)*(1.-smoothstep(1.6,5.5,bd))*tf*wk;}',
     'if((uFlags&1)!=0){float dg=min(min(lf.x/sx,(1.-lf.x)/sx),min(lf.y/sy,(1.-lf.y)/sy));col=mix(col,vec3(1.),(1.-smoothstep(.4,1.2,dg))*.15);}',
     'if((uFlags&2)!=0){vec2 q=abs(fract(g/16.+.5)-.5)*16.;float dc=min(q.x/sx,q.y/sy);col=mix(col,vec3(1.,.35,.85),(1.-smoothstep(.8,2.,dc))*.8);}',
     'oc=vec4(col*aM,aM);}'
@@ -256,7 +261,7 @@
     this.sync(); this._ensureProc(); this._flushTex();
     if (this._qDirty) { this._qDirty = false; }
     var pr; try { pr = this._prog(); } catch (e) { if (g.console) console.error(e); this.useGL = false; this.stats.backend = 'canvas2d(lỗi shader)'; return; }
-    var u = pr.u, fl = (this.grid ? 1 : 0) | (this.chunks ? 2 : 0) | (this.tint ? 4 : 0) | (this.borders ? 8 : 0);
+    var u = pr.u, fl = (this.grid ? 1 : 0) | (this.chunks ? 2 : 0) | (this.tint ? 4 : 0) | (this.borders ? 8 : 0) | (this.tile ? 16 : 0);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND);
     gl.useProgram(pr.p);
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height); gl.uniform2f(u.uView, view.cw, view.ch); gl.uniform2f(u.uCam, view.camx, view.camy);
