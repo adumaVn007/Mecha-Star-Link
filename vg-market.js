@@ -39,7 +39,7 @@
     var next = Object.create(null), list = [];
     (Array.isArray(items) ? items : []).forEach(function (item) {
       if (!record(item) || typeof item.id !== 'string' || !item.id || own(next, item.id)) return;
-      if (TYPES.indexOf(item.type) < 0 || !Number.isInteger(item.tier) || item.tier < 1 || item.tier > 3) return;
+      if (TYPES.indexOf(item.type) < 0 || !Number.isInteger(item.tier) || item.tier < 1 || item.tier > 6) return;
       if (typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price <= 0 || !resolve(item.id)) return;
       var clean = { id: item.id, name: typeof item.name === 'string' ? item.name : item.id,
         type: item.type, tier: item.tier, price: item.price,

@@ -11,7 +11,7 @@
     phu: ["📜", "Phù Chú"],
     khoang: ["💎", "Khoáng Liệu"],
   };
-  var RAR = ["", "Phổ thông", "Tốt", "Hiếm"];
+  var RAR = ["", "Hoàng Giai", "Huyền Giai", "Địa Giai", "Thiên Giai", "Thánh Giai", "Thần Giai"];
   var art = function (i) {
     return i.img && /^assets\/items\/\w+\.png$/.test(i.img) ? '<img class="px" alt="" src="' + i.img + '">' : CAT[i.type][0];
   };
@@ -378,7 +378,7 @@
         esc(ctx.cityName || "Thành Vân Giáp") +
         '</p><h1>Marketplace</h1><p class="mk-subtitle">Hành trang cho chuyến viễn chinh tiếp theo.</p></div></div><div class="mk-wallet-area">' +
         wallet() +
-        '</div></header><div class="mk-controls"><div class="mk-control-top"><div class="mk-side-tabs" role="group" aria-label="Mua hoặc bán"><button class="is-on" data-mk-action="side" data-mk-value="buy">Mua vật phẩm</button><button data-mk-action="side" data-mk-value="sell">Bán từ túi</button></div><label class="mk-search"><span>⌕</span><input type="search" data-mk-input="search" placeholder="Tìm vật phẩm…" aria-label="Tìm vật phẩm"><kbd>⌕</kbd></label></div><div class="mk-control-bottom"><label>Phẩm cấp <select data-mk-input="rarity" aria-label="Lọc phẩm cấp"><option value="0">Tất cả phẩm cấp</option><option value="1">Phổ thông</option><option value="2">Tốt</option><option value="3">Hiếm</option></select></label><label class="mk-afford"><input type="checkbox" data-mk-input="afford"> Chỉ hiện món đủ tiền</label><label class="mk-sort">Sắp xếp <select data-mk-input="sort" aria-label="Sắp xếp"><option value="name">Tên A–Z</option><option value="priceup">Giá tăng dần</option><option value="pricedown">Giá giảm dần</option><option value="rarity">Phẩm cấp cao trước</option></select></label></div></div><div class="mk-notice" role="status" aria-live="polite" hidden></div><div class="mk-mobile-categories">' +
+        '</div></header><div class="mk-controls"><div class="mk-control-top"><div class="mk-side-tabs" role="group" aria-label="Mua hoặc bán"><button class="is-on" data-mk-action="side" data-mk-value="buy">Mua vật phẩm</button><button data-mk-action="side" data-mk-value="sell">Bán từ túi</button></div><label class="mk-search"><span>⌕</span><input type="search" data-mk-input="search" placeholder="Tìm vật phẩm…" aria-label="Tìm vật phẩm"><kbd>⌕</kbd></label></div><div class="mk-control-bottom"><label>Phẩm cấp <select data-mk-input="rarity" aria-label="Lọc phẩm cấp"><option value="0">Tất cả phẩm cấp</option><option value="1">Hoàng Giai</option><option value="2">Huyền Giai</option><option value="3">Địa Giai</option><option value="4">Thiên Giai</option><option value="5">Thánh Giai</option><option value="6">Thần Giai</option></select></label><label class="mk-afford"><input type="checkbox" data-mk-input="afford"> Chỉ hiện món đủ tiền</label><label class="mk-sort">Sắp xếp <select data-mk-input="sort" aria-label="Sắp xếp"><option value="name">Tên A–Z</option><option value="priceup">Giá tăng dần</option><option value="pricedown">Giá giảm dần</option><option value="rarity">Phẩm cấp cao trước</option></select></label></div></div><div class="mk-notice" role="status" aria-live="polite" hidden></div><div class="mk-mobile-categories">' +
         nav() +
         '</div><div class="mk-workspace"><aside class="mk-nav"><p class="mk-section-label">DANH MỤC</p>' +
         nav() +

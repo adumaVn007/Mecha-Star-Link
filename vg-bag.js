@@ -22,8 +22,8 @@
   var COMP = ['pet', 'drone'];
   var NEEDBP = { wing: 1, pet: 1, drone: 1 };
 
-  var RN = ['', 'Phổ thông', 'Tốt', 'Hiếm', 'Sử thi', 'Truyền thuyết'];
-  var RC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d9a21b'];
+  var RN = ['', 'Hoàng Giai', 'Huyền Giai', 'Địa Giai', 'Thiên Giai', 'Thánh Giai', 'Thần Giai']; /* 6 phẩm chất Hoàng → Thần (thay hệ Phổ thông → Truyền thuyết cũ; số 1–5 cũ giữ nguyên ý nghĩa thứ bậc) */
+  var RC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d9a21b', '#ff6fb5'];
   var ITIMG = { cell: 'assets/items/cell.png', tonic: 'assets/items/tonic.png', nano: 'assets/items/nano.png', shcell: 'assets/items/shcell.png' };
   var KIC = {
     cell: '🔋', tonic: '💧', nano: '🧪', shcell: '🔰', exp: '💊', stat: '💊', bat: '💊', brk: '💊',
@@ -59,7 +59,7 @@
     });
   };
   var num = function (v) { v = +v; return isFinite(v) ? v : 0; };
-  var rar = function (d) { if (d && String(d.rarity).toLowerCase() === 'prime') return 5; var r = Math.round(num(d && d.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
+  var rar = function (d) { if (d && String(d.rarity).toLowerCase() === 'prime') return 5; var r = Math.round(num(d && d.rarity)); return r >= 1 ? Math.min(6, r) : 1; };
   /* Prime: nhận diện tại MỘT chỗ. Cờ d.prime (true/1/"1"/"true"), rarity = "prime", hoặc tên/ID chứa từ "prime".
      Nếu database dùng trường khác cho Prime, chỉ cần sửa hàm này. */
   var PRIME_C = '#e0453a';
@@ -132,6 +132,8 @@
     return ST;
   };
 
+  BG.state = function () { return SKST; };   /* save đang dùng (do BG.init gán) — vg-skillmarket.js dùng để mua/chế tạo */
+  BG.START_SKILLS = 5;
   BG.STARTER = SL.map(function (s) { return 'utopia_' + s[0]; });
   BG.grantStarter = function (ST) {
     BG.init(ST);
@@ -143,7 +145,23 @@
       if (r.ok) n++; else fail = true;
     });
     if (!fail) ST.starter = 1;
-    return n;
+    return n + BG.grantStartSkills(ST);
+  };
+  /* Nhân vật MỚI (vg-char đặt ST.skPending): nhận ngẫu nhiên START_SKILLS Skill Item từ database/skill-items.json, đúng 1 lần mỗi save.
+     Chưa nạp xong database → trả 0 và tự nạp, lần gọi sau (mở túi / sau khi nạp) sẽ cấp. Save cũ không có skPending → không bị đụng. */
+  BG.grantStartSkills = function (ST) {
+    var SKI = g.VG.skillitem, want = Math.floor(num(ST.skPending));
+    if (!SKI || !(want > 0) || !ST.char) return 0;
+    if (!SKI.ready) { if (SKI.load) SKI.load(); return 0; }
+    var pool = SKI.list.slice(), got = [], i, j, t;
+    for (i = pool.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    for (i = 0; i < pool.length && got.length < want; i++) {
+      var r = BG.add(ST, pool[i].id, 1, { noPet: true });
+      if (r.ok) got.push(pool[i].id); else break;
+    }
+    ST.skStart = (ST.skStart || []).concat(got);
+    if (got.length >= want) delete ST.skPending; else ST.skPending = want - got.length;
+    return got.length;
   };
 
   function cnt(m) {
@@ -1469,7 +1487,7 @@
 
     h += '<div class="flt">' +
       '<select data-b="frar" aria-label="Phẩm chất"><option value="0">Phẩm chất: Tất cả</option>' +
-      [1, 2, 3, 4, 5].map(function (i) { return '<option value="' + i + '"' + (S.fRar === i ? ' selected' : '') + '>' + RN[i] + '</option>'; }).join('') +
+      [1, 2, 3, 4, 5, 6].map(function (i) { return '<option value="' + i + '"' + (S.fRar === i ? ' selected' : '') + '>' + RN[i] + '</option>'; }).join('') +
       '</select>' +
       '<select data-b="sort" aria-label="Sắp xếp">' +
       [['def', 'Sắp xếp: Mặc định'], ['rar', 'Theo phẩm chất'], ['name', 'Theo tên'], ['type', 'Theo loại'], ['qty', 'Theo số lượng']].map(function (o) {

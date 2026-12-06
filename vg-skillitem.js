@@ -36,7 +36,7 @@
   var STAT_KIND = { pAtk: 'p', pDef: 'p', physPen: 'p', physCritRate: 'p', physCritDmg: 'p', physDmgRed: 'p', armorPenRate: 'p', meleeAcc: 'p', mAtk: 'm', mDef: 'm', magAcc: 'm', magCritRate: 'm', magCritDmg: 'm', magDmgRed: 'm' };
   var COND = { armorBroken: 'mục tiêu hết lá chắn hoặc đang bị giảm P.DEF', actsBeforeTarget: 'bạn hành động trước mục tiêu', targetHpBelow30: 'HP mục tiêu dưới 30%', 'distinctElements>=3': 'bạn mặc đồ có từ 3 hệ nguyên tố trở lên' };
 
-  SK.D = {}; SK.list = []; SK.meta = { statMode: {}, mechanics: {} }; SK.EL = {}; SK.ready = false;
+  SK.D = {}; SK.list = []; SK.BP = {}; SK.meta = { statMode: {}, mechanics: {} }; SK.EL = {}; SK.ready = false;
   var loading = null;
 
   /* ===== Nạp dữ liệu ===== */
@@ -46,7 +46,7 @@
       .catch(function () { return VG.fetchJSON ? VG.fetchJSON(p).catch(function () { return null; }) : null; });
   }
   SK.setData = function (j, el) {
-    SK.D = {}; SK.list = [];
+    SK.D = {}; SK.list = []; SK.BP = {};
     if (j && Array.isArray(j.skills)) {
       SK.meta = Object.assign({ statMode: {}, mechanics: {}, items: {} }, j.meta || {});
       var L = SK.meta.level || {};
@@ -58,7 +58,7 @@
       SK.CFG.removeItem = L.removeItem || 'sk_remover'; SK.CFG.removeCost = Math.max(1, Math.round(num(L.removeCost || 1)));
       SK.CFG.defaultTier = Math.max(1, Math.min(6, Math.round(num(L.defaultTier || 1))));
       SK.CFG.maxLv = 1 + SK.CFG.maxUp;
-      j.skills.forEach(function (s) { if (s && s.id) { SK.D[s.id] = s; SK.list.push(s); } });
+      j.skills.forEach(function (s) { if (s && s.id) { SK.D[s.id] = s; SK.list.push(s); if (s.blueprint && s.blueprint.id) SK.BP[s.blueprint.id] = { bp: s.blueprint, sid: s.id }; } });
     }
     if (el && Array.isArray(el.elements)) { SK.EL = {}; el.elements.forEach(function (e) { if (e && e.id) SK.EL[e.id] = e; }); }
     SK.ready = SK.list.length > 0;
@@ -100,8 +100,12 @@
       if (!df) return null;
       return { id: id, k: 's', r: SK.rarity(df), d: { id: id, sid: df.id, name: df.name, desc: df.desc, rarity: SK.rarity(df), lv: ins.lv, skill: df, itemType: 'SKILL' } };
     }
+    /* Bản vẽ Skill (id = skills[].blueprint.id): vật phẩm xếp chồng trong túi, dùng ở Chợ Skill › Chế tạo */
+    var bpx = SK.BP[id];
+    if (bpx) { var bd = SK.def(bpx.sid), br = Math.max(1, Math.min(6, Math.round(num(bpx.bp.rarity)) || 1));
+      return { id: id, k: 'm', r: br, d: { id: id, name: bpx.bp.name || ('Bản vẽ ' + (bd ? bd.name : id)), desc: 'Dùng để chế tạo Skill ' + (bd ? bd.name : '') + '. Cần nghề ' + (bpx.bp.job || '—') + ' cấp ' + (+bpx.bp.reqLv || 1) + '.', rarity: br, branch: 'skill', itemType: 'SKILLBP' } }; }
     var it = SK.meta.items && SK.meta.items[id];
-    if (it) return { id: id, k: 'm', r: Math.max(1, Math.min(5, Math.round(num(it.rarity)) || 2)), d: { id: id, name: it.name, desc: it.desc, rarity: Math.max(1, Math.min(5, Math.round(num(it.rarity)) || 2)), branch: 'skill', itemType: 'SKILLMAT' } };
+    if (it) return { id: id, k: 'm', r: Math.max(1, Math.min(6, Math.round(num(it.rarity)) || 2)), d: { id: id, name: it.name, desc: it.desc, rarity: Math.max(1, Math.min(6, Math.round(num(it.rarity)) || 2)), branch: 'skill', itemType: 'SKILLMAT' } };
     var d = SK.def(id);
     return d ? { id: id, k: 'sd', r: SK.rarity(d), d: { id: id, name: d.name, desc: d.desc, rarity: SK.rarity(d), skill: d, itemType: 'SKILL' } } : null;
   };

@@ -60,6 +60,13 @@
       Object.keys(b.items || {}).forEach(function (k) { ST.items[k] = (ST.items[k] || 0) + b.items[k]; });
     }
     ST.pos = { x: spawn.x, y: spawn.y }; ST.prev = null; ST.zone = zoneId; ST.events = []; ST.route = null;
+    /* Nhân vật mới: nhận ngẫu nhiên 5 Skill Item (lưu trong save; tạo lại nhân vật → save mới → random lại) */
+    ST.skStart = []; ST.skPending = (VG.bag && VG.bag.START_SKILLS) || 5;
+    var SKI = VG.skillitem;
+    if (SKI && SKI.load && VG.bag && VG.bag.grantStartSkills) {
+      var grant = function () { try { if (VG.bag.grantStartSkills(ST) && GM && GM.save) GM.save(ST); } catch (e) {} };
+      if (SKI.ready) grant(); else SKI.load().then(grant);
+    }
     return ST;
   };
   function portrait(p, full) {

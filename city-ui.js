@@ -5,8 +5,8 @@
 (function (global) {
 'use strict';
 const ST = [{k:'thuong',n:'Hạ',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
-const TIER = ['', 'Phàm phẩm', 'Hạ phẩm', 'Trung phẩm', 'Thượng phẩm', 'Cực phẩm'];
-const TCOL = ['', '#9aa', '#7bc47f', '#5aa9e6', '#b583e8', '#f0b24a'];
+const TIER = ['', 'Hoàng Giai', 'Huyền Giai', 'Địa Giai', 'Thiên Giai', 'Thánh Giai', 'Thần Giai']; /* 6 phẩm chất Hoàng → Thần (bỏ hệ Phàm phẩm → Cực phẩm cũ) */
+const TCOL = ['', '#9aa', '#7bc47f', '#5aa9e6', '#b583e8', '#f0b24a', '#ff6fb5'];
 const TYPE = {thao:'Linh Thảo', dan:'Đan Dược', khi:'Pháp Khí', phu:'Phù Chú', khoang:'Khoáng Liệu'};
 const ICON = {thao:'🌿', dan:'💊', khi:'⚔️', phu:'📜', khoang:'💎'};
 const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -302,6 +302,7 @@ const FEAT = {
   dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
   van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
   lo_dan:['⚗️','Lò luyện đan','Chế 130 loại đan dược từ bản vẽ · cấp Luyện đan càng cao càng dễ thành · thất bại vẫn nhận EXP nghề', () => { PF.g = PF.g || ''; go({title:'Lò luyện đan · '+cfg.name, html:pillHtml}); }],
+  cho_skill:['🧿','Chợ Skill','10 Skill + 5 bản vẽ Skill, làm mới định kỳ · chế tạo từ bản vẽ', () => go({title:'Chợ Skill · '+cfg.name, html:() => (global.VG && global.VG.skillmarket) ? global.VG.skillmarket.html(cfg, () => { if (root) render(true); }) : '<p class="cu-note">Chưa tải được Chợ Skill. Hãy tải lại trang.</p>'})],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
   thu_vien:['📚','Thư viện','Tra cứu Đan dược, Linh thảo, Vật phẩm...', () => go({title:'Thư viện', html:libHtml})]
 };
@@ -318,13 +319,13 @@ function pillRows(d) {
   let h = '';
   const q = PF.q.trim().toLowerCase(), L = d.rows.filter(r => (!PF.g || r.group === PF.g) && (!PF.can || r.can) && (!q || r.name.toLowerCase().indexOf(q) >= 0));
   h += '<p class="cu-note">' + L.length + '/' + d.rows.length + ' bản vẽ</p>';
-  h += L.map(r => '<div class="cu-card col"><b>' + (r.lock ? '🔒 ' : '') + esc(r.name) + '</b><small>' + esc(r.groupName) + ' · Phẩm ' + r.rarity + ' · yêu cầu cấp nghề ' + r.reqLv + ' · Thành công ' + Math.round(r.rate * 100) + '% · +' + r.exp + ' EXP</small><small>' +
+  h += L.map(r => '<div class="cu-card col"><b>' + (r.lock ? '🔒 ' : '') + esc(r.name) + '</b><small>' + esc(r.groupName) + ' · ' + (TIER[r.rarity] || 'Phẩm ' + r.rarity) + ' · yêu cầu cấp nghề ' + r.reqLv + ' · Thành công ' + Math.round(r.rate * 100) + '% · +' + r.exp + ' EXP</small><small>' +
     (r.stones.concat(r.mats).map(m => '<span class="' + (m.have >= m.need ? 'ok' : 'no') + '">' + esc(m.name) + ' ' + (m.have) + '/' + m.need + '</span>').join(' · ') || 'Không tốn nguyên liệu') + '</small>' +
     '<button class="cu-sm" data-a="pcraft" data-v="' + esc(r.id) + '"' + (r.lock || !d.learned ? ' disabled' : '') + '>⚗ Luyện</button></div>').join('') || '<p class="cu-note">Không có bản vẽ phù hợp.</p>';
   return h;
 }
 function menuHtml() {
-  const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
+  const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi','cho_skill'] : Object.keys(FEAT));
   return '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>' +
     f.map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
     ((A.transportEntry && A.transportEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'; }
@@ -377,6 +378,8 @@ const ACT = {
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
+  skbuy(d) { const r = global.VG.skillmarket.buy(cfg.name, d.v); (r.ok ? ok : no)(r.msg); render(true); },
+  skcraft(d) { const r = global.VG.skillmarket.craft(d.v); (r.ok ? ok : no)(r.msg); render(true); },
   pgrp(d) { PF.g = d.v; render(true); },
   pcan() { PF.can = !PF.can; render(true); },
   pcraft(d) { const r = A.pillCraft ? A.pillCraft(d.v) : {ok:false, msg:'Chưa nối hệ thống chế tạo.'}; (r.ok ? (r.win ? ok : no) : no)(r.msg); render(true); },
@@ -414,7 +417,7 @@ function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'ci
 
 function setItems(db) { // nạp từ database/city-items.json
   const toT = {herb:'thao', pill:'dan', artifact:'khi', talisman:'phu', ore:'khoang'}, L = [];
-  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(5, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
+  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(6, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
   if (L.length) { ITEMS.length = 0; L.forEach(x => ITEMS.push(x)); }
   if (Array.isArray(db.recipes) && db.recipes.length) { const R = db.recipes.slice(); RECIPES.length = 0; R.forEach(x => RECIPES.push(x)); } }
 function toDB() { // xuất ITEMS hiện có thành format database của game
