@@ -1,0 +1,122 @@
+/* wm-living.js — LOGIC THUẦN của "địa hình sống": ô đất có trạng thái + sự kiện theo mùa/tháng/ngày.
+   Không dính DOM/canvas → dùng chung demo, game, và port được sang backend (Node).
+   Tất định: kết quả chỉ phụ thuộc (seed ô, ngày) → mọi client/server ra cùng kết quả, replay được.
+   Thiết kế: claude/msl-worldmap-living-terrain-design.md (project). */
+(function (g) {
+  'use strict';
+  var WML = {};
+
+  /* ---------- lịch game: 12 tháng × 30 ngày; 3 tháng 1 mùa ---------- */
+  WML.DAYS_PER_MONTH = 30; WML.MONTHS = 12;
+  WML.SEASONS = ['xuân', 'hạ', 'thu', 'đông'];
+  WML.date = function (dayIdx) {
+    var d = Math.max(0, dayIdx | 0), dm = WML.DAYS_PER_MONTH, mo = Math.floor(d / dm), year = Math.floor(mo / WML.MONTHS), month = mo % WML.MONTHS;
+    return { idx: d, year: year + 1, month: month + 1, day: (d % dm) + 1, season: Math.floor(month / 3), seasonName: WML.SEASONS[Math.floor(month / 3)] };
+  };
+
+  /* ---------- random tất định ---------- */
+  function hash(a, b, c, d) {
+    var h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2147483647) ^ Math.imul(d | 0, 1274126177);
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296;
+  }
+  WML.rand = hash;
+
+  /* ---------- loại địa hình: tài nguyên mặc định + độ phì nền ---------- */
+  WML.TERRAIN = {
+    grass: { name: 'Đồng cỏ', res: 'herb', max: 40, fert: 55, veg: 'bush' },
+    forest: { name: 'Rừng', res: 'wood', max: 80, fert: 65, veg: 'tree' },
+    farm: { name: 'Ruộng', res: 'food', max: 60, fert: 70, veg: 'crop' },
+    rock: { name: 'Núi đá', res: 'ore', max: 30, fert: 50, veg: 'rockveg' },
+    swamp: { name: 'Đầm lầy', res: 'herb', max: 30, fert: 50, veg: 'reed' }
+  };
+  WML.RES_NAME = { herb: 'Dược liệu', wood: 'Gỗ', food: 'Thực phẩm', ore: 'Quặng' };
+  WML.STATE_NAME = { normal: 'Bình thường', barren: 'Cằn cỗi', ruined: 'Bị phá' };
+
+  /* ---------- bảng sự kiện (dữ liệu, không viết cứng) ----------
+     seasons: mùa 0..3 được phép · terrain: loại đất · weight: trọng số · cd: ngày nghỉ trước khi lặp lại
+     cond: điều kiện (fertMin/fertMax/state) · fx: tác động · obj/objDays: vật thể hiện trên ô */
+  WML.EVENTS = [
+    { id: 'spring_rain', name: 'Mưa xuân', seasons: [0], terrain: ['grass', 'forest', 'farm', 'swamp'], weight: 6, cd: 20, fx: { fert: +16 }, log: 'Mưa xuân thấm đất, đất phì nhiêu hơn.' },
+    { id: 'drought', name: 'Hạn hán', seasons: [1], terrain: ['grass', 'forest', 'farm'], weight: 5, cd: 40, fx: { fert: -16 }, log: 'Nắng hạn kéo dài, đất khô nứt.' },
+    { id: 'locusts', name: 'Châu chấu', seasons: [1, 2], terrain: ['farm'], weight: 3, cd: 60, cond: { fertMin: 30 }, fx: { fert: -25, res: -0.6 }, obj: 'locust', objDays: 4, log: 'Châu chấu tràn qua ruộng.' },
+    { id: 'wildfire', name: 'Cháy rừng', seasons: [1, 2], terrain: ['forest', 'grass'], weight: 1.4, cd: 120, cond: { fertMax: 45, notState: 'ruined' }, fx: { fert: -60, state: 'ruined', resSet: 0 }, obj: 'fire', objDays: 3, log: 'Lửa lan qua ô đất, cây cối cháy rụi.' },
+    { id: 'harvest', name: 'Mùa gặt', seasons: [2], terrain: ['farm'], weight: 7, cd: 80, cond: { fertMin: 40 }, fx: { res: +0.5, fert: -8 }, obj: 'sheaf', objDays: 6, log: 'Lúa chín vàng, thu hoạch dồi dào.' },
+    { id: 'ore_vein', name: 'Mỏ lộ thiên', seasons: [0, 1, 2, 3], terrain: ['rock'], weight: 4, cd: 90, cond: { notState: 'ruined' }, fx: { res: +0.7 }, obj: 'ore', objDays: 15, log: 'Mạch quặng lộ ra sau trận mưa đá lở.' },
+    { id: 'herb_bloom', name: 'Linh thảo nở', seasons: [0, 1], terrain: ['grass', 'forest', 'swamp'], weight: 4, cd: 45, cond: { fertMin: 50 }, fx: { res: +0.6 }, obj: 'herb', objDays: 10, log: 'Linh thảo nở rộ, dược liệu mọc lên.' },
+    { id: 'timber', name: 'Cây gỗ lớn', seasons: [0, 1], terrain: ['forest'], weight: 3, cd: 70, cond: { fertMin: 55 }, fx: { res: +0.4 }, log: 'Rừng sinh trưởng mạnh, nhiều gỗ quý.' },
+    { id: 'merchant', name: 'Thương nhân ghé qua', seasons: [0, 1, 2], terrain: ['grass', 'farm'], weight: 1.4, cd: 25, fx: {}, obj: 'merchant', objDays: 3, log: 'Một đoàn thương nhân dừng chân (gặp gỡ).' },
+    { id: 'relic', name: 'Phát hiện di tích', seasons: [0, 1, 2, 3], terrain: ['rock', 'grass', 'swamp'], weight: .6, cd: 150, fx: {}, obj: 'relic', objDays: 12, log: 'Một bia đá cổ lộ ra khỏi mặt đất (sự kiện gặp gỡ).' },
+    { id: 'flood', name: 'Lũ mùa', seasons: [0, 1], terrain: ['swamp', 'farm'], weight: 2, cd: 60, fx: { fert: +8, res: -0.3 }, obj: 'flood', objDays: 4, log: 'Nước lũ phủ ô đất rồi rút, bồi thêm phù sa.' },
+    { id: 'frost', name: 'Sương giá', seasons: [3], terrain: ['grass', 'forest', 'farm'], weight: 4, cd: 30, fx: { fert: -6 }, log: 'Sương giá làm đất cằn đi.' }
+  ];
+  var EVT = {}; WML.EVENTS.forEach(function (e) { EVT[e.id] = e; }); WML.EVENT = EVT;
+
+  /* ---------- ô ---------- */
+  WML.makeCell = function (x, y, terrain, seed) {
+    var T = WML.TERRAIN[terrain] || WML.TERRAIN.grass, s = (seed | 0) ^ Math.imul(x + 1, 73856093) ^ Math.imul(y + 1, 19349663);
+    return {
+      x: x, y: y, terrain: terrain, seed: s | 0, fertility: Math.round(T.fert + (hash(s, 1, 2, 3) - .5) * 20), state: 'normal',
+      res: { type: T.res, amount: Math.round(T.max * (.5 + hash(s, 4, 5, 6) * .4)), max: T.max }, obj: null, cd: {}, log: [], lastDay: 0, ruinedAt: -1
+    };
+  };
+  WML.level = function (c) { return c.state === 'ruined' ? 'ruined' : c.terrain === 'rock' ? 'normal' : c.fertility >= 72 ? 'lush' : c.fertility >= 32 ? 'normal' : 'barren'; };
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function push(c, day, text, id) { c.log.push({ day: day, text: text, id: id || null }); if (c.log.length > 60) c.log.shift(); }
+
+  /* một ngày trôi qua trên 1 ô: xu hướng mùa → hồi tài nguyên (đầu tháng) → hết hạn vật thể → tung sự kiện */
+  WML.stepCell = function (c, dayIdx, force) {
+    var D = WML.date(dayIdx), T = WML.TERRAIN[c.terrain] || WML.TERRAIN.grass, s = c.seed, evFired = null;
+    if (c.terrain !== 'rock') c.fertility = clamp(c.fertility + [+.28, -.12, +.1, -.1][D.season], 0, 100);   /* xu hướng theo mùa */
+    if (c.state === 'ruined') {
+      c.fertility = Math.min(c.fertility, 25);
+      if (c.ruinedAt >= 0 && dayIdx - c.ruinedAt >= 45) { c.state = 'normal'; c.ruinedAt = -1; c.fertility = 18; push(c, dayIdx, 'Cỏ non mọc lại trên đất cháy.', 'recover'); }
+    }
+    if (c.state === 'normal' && c.fertility < 20 && c.terrain !== 'rock') { c.state = 'barren'; push(c, dayIdx, 'Đất đã cằn cỗi.', 'barren'); }
+    else if (c.state === 'barren' && c.fertility >= 32) { c.state = 'normal'; push(c, dayIdx, 'Đất hồi phục, hết cằn cỗi.', 'heal'); }
+    if (D.day === 1 && c.state !== 'ruined') {                                                          /* hồi tài nguyên đầu tháng */
+      var rate = c.state === 'barren' ? .04 : .12 + c.fertility / 100 * .08; c.res.amount = Math.min(c.res.max, Math.round(c.res.amount + c.res.max * rate));
+    }
+    if (c.obj && dayIdx >= c.obj.until) c.obj = null;
+    /* sự kiện: mỗi ngày ~5% có thể xảy ra 1 sự kiện (trọng số + điều kiện) */
+    var roll = hash(s, dayIdx, 77, 0);
+    if (force || roll < .05) {
+      var pool = WML.EVENTS.filter(function (e) {
+        if (e.seasons.indexOf(D.season) < 0 || e.terrain.indexOf(c.terrain) < 0) return false;
+        if (c.cd[e.id] != null && dayIdx - c.cd[e.id] < e.cd) return false;
+        var q = e.cond; if (q) { if (q.fertMin != null && c.fertility < q.fertMin) return false; if (q.fertMax != null && c.fertility > q.fertMax) return false; if (q.notState && c.state === q.notState) return false; }
+        return true;
+      }), tot = 0, i; pool.forEach(function (e) { tot += e.weight; });
+      if (pool.length) {
+        var pick = hash(s, dayIdx, 88, 1) * tot; for (i = 0; i < pool.length; i++) { pick -= pool[i].weight; if (pick <= 0) break; } evFired = pool[Math.min(i, pool.length - 1)];
+        WML.applyEvent(c, evFired, dayIdx);
+      }
+    }
+    c.lastDay = dayIdx; return evFired;
+  };
+  WML.applyEvent = function (c, e, dayIdx) {
+    var fx = e.fx || {};
+    if (fx.fert) c.fertility = clamp(c.fertility + fx.fert, 0, 100);
+    if (fx.res) c.res.amount = clamp(Math.round(c.res.amount + c.res.max * fx.res), 0, c.res.max);
+    if (fx.resSet != null) c.res.amount = fx.resSet;
+    if (fx.state) { c.state = fx.state; if (fx.state === 'ruined') c.ruinedAt = dayIdx; }
+    if (e.obj) c.obj = { type: e.obj, until: dayIdx + (e.objDays || 5), ev: e.id };
+    c.cd[e.id] = dayIdx; push(c, dayIdx, e.name + ': ' + e.log, e.id);
+  };
+
+  /* ---------- thế giới nhỏ (demo / backend dùng chung) ---------- */
+  WML.makeWorld = function (w, h, terrainAt, seed) {
+    var cells = [], x, y; for (y = 0; y < h; y++) for (x = 0; x < w; x++) cells.push(WML.makeCell(x, y, terrainAt(x, y), seed));
+    return { w: w, h: h, seed: seed | 0, day: 0, cells: cells };
+  };
+  WML.advance = function (W, toDay, onEvent) {
+    while (W.day < toDay) { W.day++; for (var i = 0; i < W.cells.length; i++) { var e = WML.stepCell(W.cells[i], W.day); if (e && onEvent) onEvent(W.cells[i], e, W.day); } }
+  };
+  WML.signature = function (W) {   /* băm trạng thái để kiểm tra tính tất định */
+    var h = 2166136261 | 0, i, c, t; for (i = 0; i < W.cells.length; i++) {
+      c = W.cells[i]; t = c.terrain + c.fertility.toFixed(2) + c.state + c.res.amount + (c.obj ? c.obj.type : '') + c.log.length;
+      for (var k = 0; k < t.length; k++) h = Math.imul(h ^ t.charCodeAt(k), 16777619);
+    } return (h >>> 0).toString(16);
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = WML; else g.WML = WML;
+})(typeof window !== 'undefined' ? window : globalThis);
