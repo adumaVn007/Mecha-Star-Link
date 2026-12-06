@@ -22,7 +22,7 @@ BG.CAP = 5; r = BG.add(ST, 'CMB_002', 3); ok(!r.ok && r.added === 1 && Object.ke
 ok(SK.gc(ST) === 0, 'gc không xóa bản thể còn trong túi'); delete ST.inv[iid]; ok(SK.gc(ST) === 1 && !ST.skI[iid], 'gc dọn bản thể mồ côi'); BG.CAP = 200;
 // phẩm cấp 6 bậc
 ok(SK.tierOf({ tier: 6 }).sockets === 6 && SK.tierOf({ tier: 1 }).name === 'Hoàng Giai', 'tier 1/6');
-ok(SK.tierOf({ rarity: 5 }).t === 5 && SK.tierOf({ rarity: 5 }).auto, 'tier tạm theo phẩm chất');
+ok(SK.tierOf({ rarity: 5 }).t === 1 && SK.tierOf({ rarity: 5 }).auto, 'chưa gán bậc → Hoàng Giai (1 Socket), đánh dấu auto');
 ok(SK.tierOf({}).t === 1, 'tier mặc định');
 // tooltip cho cả 120 skill, mọi level
 const st = SK.statsOf(ST); ok(st && st.pAtk > 0, 'statsOf có pAtk');
@@ -32,7 +32,7 @@ ok(SK.tipHtml(null).includes('Không có dữ liệu'), 'tip null an toàn');
 // bản vẽ
 const sb = BP.filter(b => b.kind === 'skill'); ok(sb.length === 120 && new Set(BP.map(b => b.id)).size === BP.length, '120 bản vẽ skill, ID bản vẽ không trùng');
 ok(sb.every(b => SK.def(b.target) && b.craftLimit >= 1 && b.craftLimit <= b.craftMax), 'bản vẽ trỏ đúng skill');
-ok(BP.length === 375, 'tổng bản vẽ 375 (255 cũ + 120)');
+ok(BP.length === 377 && BP.filter(b => b.kind === 'skillmat').length === 2, 'tổng bản vẽ 377 (255 cũ + 120 skill + 2 vật phẩm hệ thống)');
 // save cũ không có skI vẫn chạy
 const old = GM.defaults({ id: 't', spawn: { x: 1, y: 1 } }); delete old.skI; BG.init(old); ok(old.skI && BG.used(old) === 0, 'save cũ tương thích');
 console.log(bad ? `\n${bad} lỗi` : 'OK: túi đồ + Skill Item + tooltip 120×3 + bản vẽ'); process.exit(bad ? 1 : 0);
