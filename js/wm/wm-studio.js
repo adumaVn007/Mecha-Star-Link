@@ -110,7 +110,7 @@
     if (st.layers.places.visible) w.queryPlaces(r.x0 - 5, r.y0 - 5, r.x1 + 12, r.y1 + 12, function (p) {
       var cc = WMR.placeCenter(p); objs.push({ k: cc[0] + cc[1] + .2, p: p });
       if (WMR.hasInterior(p) && z >= .12) { objs.push({ k: -1e6, gnd: 1, p: p }); var rg = WMR.hasRing(p) ? WMR.ringCells(p) : [], ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p });
-        if (WMR.interiorAlpha(z) > .02) { var II = WMR.interior(p); if (II) II.items.forEach(function (it) { objs.push({ k: it.k, ii: it, p: p }); }); } }
+        if (WMR.interiorAlpha(z) > .02) { if (S.liveFor) S.liveFor(p); var II = WMR.interior(p); if (II) II.items.forEach(function (it) { objs.push({ k: it.k, ii: it, p: p }); }); } }
     });
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
@@ -173,8 +173,8 @@
   }
   function draw(now) {
     var t0 = performance.now(), w = st.world; if (!w || !v.cw) return; v.time = now / 1000;
-    var f = st.flags, gr = st.ground;
-    gr.set({ tile: f.tile, wallH: st.style.wallH, wallRough: st.style.wallRough, mode: st.mode, grid: f.grid && v.zoom >= .35, chunks: f.chunks, tint: f.tint, borders: f.borders, anim: f.anim, cliffs: f.cliffs });
+    var f = st.flags, gr = st.ground, lv = S.liveBegin ? S.liveBegin(now) : null;
+    gr.set({ seaT: lv ? lv.seaT : null, snow: lv ? lv.snow : 0, tile: f.tile, wallH: st.style.wallH, wallRough: st.style.wallRough, mode: st.mode, grid: f.grid && v.zoom >= .35, chunks: f.chunks, tint: f.tint, borders: f.borders, anim: f.anim, cliffs: f.cliffs });
     gr.render(v);
     g2.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); g2.clearRect(0, 0, v.cw, v.ch);
     if (f.cliffs) gr.drawCliffs(g2, v);
@@ -196,7 +196,7 @@
   }
   function loop(now) {
     frames++; if (now - fpsT > 1000) { fps = frames; frames = 0; fpsT = now; }
-    if (dirty || ((st.flags.anim || st.flags.fx) && st.ground)) { dirty = false; try { draw(now); } catch (e) { console.error(e); S.log('Lỗi vẽ: ' + e.message, 'e'); } }
+    if (dirty || ((st.flags.anim || st.flags.fx || (S.live && S.live.on)) && st.ground)) { dirty = false; try { draw(now); } catch (e) { console.error(e); S.log('Lỗi vẽ: ' + e.message, 'e'); } }
     requestAnimationFrame(loop);
   }
   function resize() {

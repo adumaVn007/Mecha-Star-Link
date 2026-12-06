@@ -136,7 +136,7 @@
     cells.forEach(function (c) {
       if (c.fn === 'road' || c.fn === 'keep') return;
       var k = c.a + ',' + c.b, o = presets && presets[k];
-      city.plots[k] = { fn: o ? o.fn : c.fn, lock: o && o.lock ? 1 : 0, ruined: 0, ruinedAt: -1, obj: null, cd: {}, log: [] };
+      city.plots[k] = { fn: o ? o.fn : c.fn, lock: (o ? o.lock : c.lock) ? 1 : 0, ruined: 0, ruinedAt: -1, obj: null, cd: {}, log: [] };
     }); return city;
   };
   function keyHash(k) { var h = 0, i; for (i = 0; i < k.length; i++) h = (Math.imul(h, 31) + k.charCodeAt(i)) | 0; return h; }

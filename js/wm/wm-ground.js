@@ -17,7 +17,7 @@
     '#version 300 es', 'precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;',
     'uniform vec2 uRes,uView,uCam;uniform float uDpr,uZoom,uTime,uAnim,uTexCells,uSoft,uNoise,uHeight;uniform ivec2 uMap;',
     'uniform sampler2D uCtrl;uniform sampler2DArray uTex;uniform int uLut[64];uniform float uBias[24];uniform vec3 uFlat[24];uniform vec3 uOwn[4];',
-    'uniform int uWater,uWaterT,uSwamp,uMode,uFlags;out vec4 oc;',
+    'uniform int uWater,uWaterT,uSwamp,uMode,uFlags;uniform vec4 uSeaT;uniform float uSnow;out vec4 oc;',
     'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}',
     'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}',
     'vec4 fetch(ivec2 c){return texelFetch(uCtrl,clamp(c,ivec2(0),uMap-ivec2(1)),0);}',
@@ -75,6 +75,8 @@
     'if(own>0&&(uFlags&4)!=0&&uMode!=2)col=mix(col,uOwn[own],.15);',
     'if(own>0&&(uFlags&8)!=0){float d=1e3;if(nbOwn(cell+ivec2(-1,0),own)!=own)d=min(d,lf.x/sx);if(nbOwn(cell+ivec2(1,0),own)!=own)d=min(d,(1.-lf.x)/sx);if(nbOwn(cell+ivec2(0,-1),own)!=own)d=min(d,lf.y/sy);if(nbOwn(cell+ivec2(0,1),own)!=own)d=min(d,(1.-lf.y)/sy);',
     'float lw=max(uZoom,.6);float gl=(1.-smoothstep(0.,6.*lw,d))*.3;float co=1.-smoothstep(2.*lw-.7,2.*lw+.7,d);col=mix(col,uOwn[own],gl);col=mix(col,uOwn[own],co);}',
+    'if(uMode==0&&(uSeaT.a>0.||uSnow>0.)){bool lw=(dom==uWater);col=mix(col,uSeaT.rgb,uSeaT.a*(lw?.4:1.));',
+    'if(lw){col=mix(col,vec3(.62,.74,.82),uSnow*.2);}else if(uSnow>0.){float n1=vn(g*2.3)*.6+vn(g*7.1)*.4;float cov=smoothstep(.12,.5,uSnow*1.1-(1.-n1)*.5);col=mix(col,vec3(.92,.95,.99)*(.94+.06*vn(g*5.)),cov*.88);}}',
     'if((uFlags&16)!=0&&uMode==0){float h=hash(vec2(cell)*1.31+5.7);bool wt=(dom==uWater);float wk=wt?.4:1.;float tf=smoothstep(3.,10.,1./max(sx,sy));',
     'col*=1.+((h-.5)*.12+((((cell.x+cell.y)&1)==0)?.02:-.02))*wk;',
     'float dg=min(min(lf.x/sx,(1.-lf.x)/sx),min(lf.y/sy,(1.-lf.y)/sy));float ln=1.-smoothstep(.5,1.6,dg);col=mix(col,col*.6,ln*.55*tf*wk);',
@@ -132,7 +134,7 @@
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('GLSL: ' + gl.getShaderInfoLog(o)); return o; }
     var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('GL link: ' + gl.getProgramInfoLog(p));
-    var u = {}; ['uRes', 'uView', 'uCam', 'uDpr', 'uZoom', 'uTime', 'uAnim', 'uTexCells', 'uSoft', 'uNoise', 'uHeight', 'uMap', 'uCtrl', 'uTex', 'uWater', 'uWaterT', 'uSwamp', 'uMode', 'uFlags', 'uLut[0]', 'uBias[0]', 'uFlat[0]', 'uOwn[0]'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    var u = {}; ['uRes', 'uView', 'uCam', 'uDpr', 'uZoom', 'uTime', 'uAnim', 'uTexCells', 'uSoft', 'uNoise', 'uHeight', 'uMap', 'uCtrl', 'uTex', 'uWater', 'uWaterT', 'uSwamp', 'uMode', 'uFlags', 'uSeaT', 'uSnow', 'uLut[0]', 'uBias[0]', 'uFlat[0]', 'uOwn[0]'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
     return this._progs[key] = { p: p, u: u };
   };
 
@@ -269,6 +271,7 @@
     gl.uniform1f(u.uTexCells, WMR.TEX_CELLS); gl.uniform1f(u.uSoft, this.crisp ? .09 : this.soft); gl.uniform1f(u.uNoise, this.quality >= 1 ? (this.crisp ? .1 : this.noise) : 0); gl.uniform1f(u.uHeight, this.quality >= 1 ? this.height : 0);
     gl.uniform2i(u.uMap, this.world.w, this.world.h); gl.uniform1i(u.uWater, this.L.water.i); gl.uniform1i(u.uWaterT, g.WM.tIndex.water); gl.uniform1i(u.uSwamp, this.L.swamp ? this.L.swamp.i : -1); gl.uniform1i(u.uMode, this.mode | 0); gl.uniform1i(u.uFlags, fl);
     gl.uniform1iv(u['uLut[0]'], this.lut); gl.uniform1fv(u['uBias[0]'], this.bias); gl.uniform3fv(u['uFlat[0]'], this.flat); gl.uniform3fv(u['uOwn[0]'], this.ownCols);
+    gl.uniform4fv(u.uSeaT, this.seaT || [0, 0, 0, 0]); gl.uniform1f(u.uSnow, this.snow || 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.ctrlTex); gl.uniform1i(u.uCtrl, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.texArr); gl.uniform1i(u.uTex, 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

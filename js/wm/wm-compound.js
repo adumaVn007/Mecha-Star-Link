@@ -200,10 +200,10 @@
   };
   function strHash(t) { var h = 2166136261; t = String(t || ''); for (var i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }
   WMR.hasInterior = function (p) { return !!p && (WMR.hasRing(p) || ((p.kind === 'fortress' || p.kind === 'city') && !!WMR.footprint(p))); };
-  var ICACHE = {};
+  var ICACHE = {}, ICOUNT = 0;
   WMR.interior = function (p) {
     if (!WMR.hasInterior(p)) return null;
-    var f = WMR.footprint(p), ring = WMR.hasRing(p), sub = p.sub || null, ck = [p.id, p.kind, p.size || '', f.x0, f.y0, f.w, f.h, ring ? 1 : 0, sub ? JSON.stringify(sub) : ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
+    var f = WMR.footprint(p), ring = WMR.hasRing(p), sub = (WMR.live && WMR.live.sub[p.id]) || p.sub || null, ck = [p.id, p.kind, p.size || '', f.x0, f.y0, f.w, f.h, ring ? 1 : 0, sub ? JSON.stringify(sub) : ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
     var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = !ring, kw = fort ? 0 : cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
     var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], map = {}, lo = ring ? 1 : 0, a, b;
     function isRoad(a, b) {
@@ -228,7 +228,7 @@
       cells.push(c); map[key] = c;
     }
     if (kw) items.push({ t: cap ? 'palace' : 'keep', x: f.x0 + ka / 2, y: f.y0 + kb / 2, w: kw / 2, h: kw / 2, k: f.x0 + ka / 2 + f.y0 + kb / 2 + kw / 2 + .2 });
-    var I = { cells: cells, items: items, map: map, n: n, m: m, f: f }; ICACHE[ck] = I; return I;
+    var I = { cells: cells, items: items, map: map, n: n, m: m, f: f }; if (++ICOUNT > 600) { ICACHE = {}; ICOUNT = 0; } ICACHE[ck] = I; return I;
   };
   /* ô nhỏ chứa điểm (gx,gy) toạ độ lưới worldmap (thực): {a,b,x,y,fn,lock,auto,t} | null */
   WMR.subAt = function (p, gx, gy) {
@@ -248,7 +248,29 @@
     c.globalAlpha = A;
   };
   function subPoly(c, proj, x, y, q, fill, w) { var a = proj(x, y), b = proj(x + q, y), d = proj(x + q, y + q), e = proj(x, y + q); poly(c, [a, b, d, e], fill, w); }
+  /* ---- Nội thành SỐNG (xem thử): WMR.live = { sub:{placeId:{"a,b":{fn,lock}}}, plots:{placeId:{"a,b":plot}} } do Studio/demo gắn vào. Không ghi dữ liệu. ---- */
+  WMR.live = null;
+  function liveScaffold(c, proj, z, it) { var cx = it.x + .25, cy = it.y + .25, pts = [[-.15, -.15], [.15, -.15], [.15, .15], [-.15, .15]].map(function (q) { return proj(cx + q[0], cy + q[1]); });
+    c.strokeStyle = '#8a6a40'; c.lineWidth = Math.max(1.2, z * 1.3); pts.forEach(function (q) { c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q[0], q[1] - 16 * z); c.stroke(); });
+    [9, 16].forEach(function (h) { c.beginPath(); pts.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1] - h * z); }); c.closePath(); c.stroke(); }); }
+  function liveMerchant(c, proj, z, it) { var q = proj(it.x + .25, it.y + .32), k = z * .8; c.fillStyle = '#7a5a38'; c.fillRect(q[0] - 9 * k, q[1] - 9 * k, 16 * k, 8 * k); c.fillStyle = '#b89560'; c.fillRect(q[0] - 9 * k, q[1] - 12 * k, 16 * k, 3 * k);
+    c.fillStyle = '#222'; c.beginPath(); c.arc(q[0] - 6 * k, q[1] - k, 2.5 * k, 0, 7); c.arc(q[0] + 4 * k, q[1] - k, 2.5 * k, 0, 7); c.fill(); c.fillStyle = '#3d5a8a'; c.fillRect(q[0] + 9 * k, q[1] - 12 * k, 3 * k, 9 * k); c.fillStyle = '#e8c9a0'; c.beginPath(); c.arc(q[0] + 10.5 * k, q[1] - 14 * k, 2.3 * k, 0, 7); c.fill(); }
+  function liveLantern(c, proj, z, it, t) { var q = proj(it.x + .25, it.y + .25), k = z * .9, i; c.strokeStyle = '#6b4f32'; c.lineWidth = 1; c.beginPath(); c.moveTo(q[0] - 14 * k, q[1] - 26 * k); c.lineTo(q[0] + 14 * k, q[1] - 26 * k); c.stroke();
+    for (i = 0; i < 3; i++) { var x = q[0] + (i - 1) * 12 * k, y = q[1] - 24 * k + Math.sin(t / 400 + i) * 1.2; c.fillStyle = 'rgba(255,170,60,' + (.18 + .1 * Math.sin(t / 300 + i)).toFixed(2) + ')'; c.beginPath(); c.arc(x, y + 4 * k, 8 * k, 0, 7); c.fill(); c.fillStyle = ['#d9352a', '#e8a02a', '#d9352a'][i]; c.beginPath(); c.ellipse(x, y + 3 * k, 3.2 * k, 4 * k, 0, 0, 7); c.fill(); } }
+  function liveFire(c, proj, z, it, t) { var q = proj(it.x + .25, it.y + .25), k = z * .9, i; for (i = 0; i < 4; i++) { var fx = q[0] + (i - 1.5) * 5 * k, fh = (14 + 8 * Math.abs(Math.sin(t / 110 + i * 1.7))) * k; c.fillStyle = '#e8561e'; c.beginPath(); c.moveTo(fx - 4 * k, q[1] - 2 * k); c.quadraticCurveTo(fx, q[1] - fh, fx + 4 * k, q[1] - 2 * k); c.fill(); c.fillStyle = '#ffb43c'; c.beginPath(); c.moveTo(fx - 2 * k, q[1] - 2 * k); c.quadraticCurveTo(fx, q[1] - fh * .6, fx + 2 * k, q[1] - 2 * k); c.fill(); } }
+  function liveRuin(c, proj, z, it) { var a = proj(it.x, it.y), b = proj(it.x + .5, it.y), d = proj(it.x + .5, it.y + .5), e = proj(it.x, it.y + .5); c.fillStyle = 'rgba(28,22,20,.78)'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fill();
+    c.fillStyle = '#2b2420'; for (var i = 0; i < 4; i++) { var q = proj(it.x + .1 + .3 * H(it.a, it.b, i * 3 + 1), it.y + .1 + .3 * H(it.a, it.b, i * 3 + 2)), h = (3 + H(it.a, it.b, i * 3 + 3) * 5) * z; c.fillRect(q[0] - 1.2 * z, q[1] - h, 2.4 * z, h); } }
+  var drawInteriorItem0 = null;
   WMR.drawInteriorItem = function (c, proj, z, p, it, col, ia) {
+    var L = WMR.live, pl = L && L.plots[p.id] && L.plots[p.id][it.a + ',' + it.b];
+    if (!pl || ia <= .02) return drawInteriorItem0(c, proj, z, p, it, col, ia);
+    var A = c.globalAlpha, t = performance.now(); c.globalAlpha = A * ia;
+    if (pl.ruined) { liveRuin(c, proj, z, it); if (pl.obj && pl.obj.type === 'fire') liveFire(c, proj, z, it, t); c.globalAlpha = A; return; }
+    c.globalAlpha = A; drawInteriorItem0(c, proj, z, p, it, col, ia); c.globalAlpha = A * ia;
+    if (pl.obj) { var o = pl.obj.type; if (o === 'scaffold') liveScaffold(c, proj, z, it); else if (o === 'merchant') liveMerchant(c, proj, z, it); else if (o === 'lantern') liveLantern(c, proj, z, it, t); else if (o === 'fire') liveFire(c, proj, z, it, t); }
+    c.globalAlpha = A;
+  };
+  drawInteriorItem0 = function (c, proj, z, p, it, col, ia) {
     if (ia <= .02) return; col = col || '#9a8a6a'; var A = c.globalAlpha; c.globalAlpha = A * ia;
     var x = it.x, y = it.y, r = it.r;
     if (it.t === 'palace') {
