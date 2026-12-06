@@ -139,10 +139,13 @@
       pyramid(c, proj, z, tq[0] - .07, tq[1] - .07, tq[2] + .07, tq[3] + .07, TOWER_H, 24, col);
     }
     /* nhà ở nửa trong (tạm bằng hình hộp): lệch vào phía trong theo cạnh ngoài của ô */
-    if (z >= .3) {
+    var IAh = WMR.interiorAlpha(z);
+    if (z >= .3 && IAh < .98) {
+      var Ah = c.globalAlpha; c.globalAlpha = Ah * (1 - IAh);
       var hx0 = x + .5 + (r.nw ? .2 : 0) - (r.se ? .2 : 0), hy0 = y + .5 + (r.ne ? .2 : 0) - (r.sw ? .2 : 0), hv = H(x, y, 7), hh = 9 + hv * 5, bodies = ['#d9cdb0', '#cdbf9f', '#e2d6bb'];
       prism(c, proj, z, hx0 - .17, hy0 - .17, hx0 + .17, hy0 + .17, 0, hh, { top: '#e8dfc8', sw: bodies[(hv * 3) | 0] || bodies[0], se: shade(bodies[(hv * 3) | 0] || bodies[0], .78) }, 0);
       pyramid(c, proj, z, hx0 - .22, hy0 - .22, hx0 + .22, hy0 + .22, hh, 9, col);
+      c.globalAlpha = Ah;
     }
   };
 
@@ -167,59 +170,70 @@
     g.restore();
   };
   WMR.interiorAlpha = function (z) { var t = Math.max(0, Math.min(1, (z - WMR.LOD_Z[0]) / (WMR.LOD_Z[1] - WMR.LOD_Z[0]))); return t * t * (3 - 2 * t); };
-  /* bố cục lõi: Kinh đô (lõi ≥6×6) = cung điện 2×2 giữa + đường vòng + trục từ cổng; thành khác = 1 khối "thành chủ" phủ cả lõi (lõi nhỏ ≤2×2 / 1×2) */
+  /* Nội thành = lưới ô nhỏ: mỗi ô worldmap của thành chia 2×2 ô nhỏ (Kinh đô 8×8 → 16×16).
+     Vòng ngoài cùng của lưới nhỏ là TƯỜNG (đã vẽ bởi drawRingCell), bên trong là ô đất: đường, công trình nhỏ, cây, đất trống cho thuê. */
+  var ICACHE = {};
   WMR.interior = function (p) {
     if (!WMR.hasRing(p)) return null;
-    var f = WMR.footprint(p), cx0 = f.x0 + 1, cy0 = f.y0 + 1, cw = f.w - 2, ch = f.h - 2, roads = {}, items = [], u, v, big = p.kind === 'capital' && cw >= 6 && ch >= 6;
-    function key(x, y) { return x + ',' + y; }
-    if (big) {
-      var pu = cx0 + ((cw - 2) >> 1), pv = cy0 + ((ch - 2) >> 1);
-      for (v = pv - 1; v <= pv + 2; v++) for (u = pu - 1; u <= pu + 2; u++) if (u < pu || u > pu + 1 || v < pv || v > pv + 1) roads[key(u, v)] = 1;
-      var gs = p.gate || 'sw', dc = WMR.doorCell(p);
-      if (dc) { /* trục từ cổng vào tới đường vòng */
-        var x = dc.x, y = dc.y, dx = gs === 'se' ? -1 : gs === 'nw' ? 1 : 0, dy = gs === 'sw' ? -1 : gs === 'ne' ? 1 : 0, n = 0;
-        if (gs === 'sw' || gs === 'ne') x = Math.max(cx0, Math.min(cx0 + cw - 1, x)); else y = Math.max(cy0, Math.min(cy0 + ch - 1, y));
-        for (x += dx, y += dy; n < 12 && x >= cx0 && x < cx0 + cw && y >= cy0 && y < cy0 + ch && !roads[key(x, y)]; x += dx, y += dy, n++) { if (x >= pu && x <= pu + 1 && y >= pv && y <= pv + 1) break; roads[key(x, y)] = 1; }
+    var f = WMR.footprint(p), ck = [p.kind, p.size || '', p.x, p.y, f.w, f.h, p.gate || ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
+    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', kw = cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1;
+    var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], a, b;
+    function isRoad(a, b) {
+      if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) return false;
+      if ((a === ax0 || a === ax0 + 1) || (b === bx0 || b === bx0 + 1)) return true;           /* trục đường chữ thập */
+      if (cap) {
+        if (a === 2 || a === n - 3 || b === 2 || b === m - 3) return true;                       /* đường vòng trong tường */
+        if (a >= ka - 1 && a <= ka + kw && b >= kb - 1 && b <= kb + kw) return true;           /* đường vòng quanh cung điện */
       }
-      items.push({ t: 'palace', x: pu, y: pv, w: 2, h: 2, k: pu + pv + 2.2 });
-      for (v = cy0; v < cy0 + ch; v++) for (u = cx0; u < cx0 + cw; u++) {
-        if (roads[key(u, v)] || (u >= pu && u <= pu + 1 && v >= pv && v <= pv + 1)) continue;
-        items.push({ t: 'cell', x: u, y: v, k: u + v + 1 });
+      return false;
+    }
+    for (b = 1; b <= m - 2; b++) for (a = 1; a <= n - 2; a++) {
+      var wx = f.x0 + a / 2, wy = f.y0 + b / 2, c = { a: a, b: b, x: wx, y: wy, t: 'road' };
+      if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) { c.t = 'keep'; cells.push(c); continue; }
+      if (!isRoad(a, b)) {
+        var r = H(f.x0 * 2 + a, f.y0 * 2 + b, 41);
+        c.t = r < .40 ? 'house' : r < .52 ? 'shop' : r < .64 ? 'tree' : 'empty';
+        items.push({ t: c.t, x: wx, y: wy, a: a, b: b, k: wx + wy + .5, r: r });
       }
-    } else if (cw >= 1 && ch >= 1) items.push({ t: 'keep', x: cx0, y: cy0, w: cw, h: ch, k: cx0 + cy0 + (cw + ch) / 2 + .2 });
-    return { roads: roads, items: items, core: { x0: cx0, y0: cy0, w: cw, h: ch } };
+      cells.push(c);
+    }
+    items.push({ t: cap ? 'palace' : 'keep', x: f.x0 + ka / 2, y: f.y0 + kb / 2, w: kw / 2, h: kw / 2, k: f.x0 + ka / 2 + f.y0 + kb / 2 + kw / 2 + .2 });
+    var I = { cells: cells, items: items, n: n, m: m }; ICACHE[ck] = I; return I;
   };
   WMR.drawInteriorGround = function (c, proj, z, p, ia) {
-    var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha;
-    c.globalAlpha = A * ia * .9;
-    var c0 = I.core, u, v; for (v = c0.y0; v < c0.y0 + c0.h; v++) for (u = c0.x0; u < c0.x0 + c0.w; u++) cellPoly(c, proj, u, v, I.roads[u + ',' + v] ? '#b8a272' : '#8fa56a');
+    var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha, i, q = .5, S = { road: '#b8a272', house: '#a39a72', shop: '#b09a68', tree: '#7f9a5c', empty: '#8fa56a', keep: '#b8a272' };
+    c.globalAlpha = A * ia * .95;
+    for (i = 0; i < I.cells.length; i++) { var d = I.cells[i]; subPoly(c, proj, d.x, d.y, q, S[d.t] || S.empty); }
+    /* viền ô đất: cho thấy từng mảnh đất như ô worldmap */
+    if (z >= .6) {
+      c.strokeStyle = 'rgba(30,26,20,.22)'; c.lineWidth = Math.max(.6, z * .8); c.beginPath();
+      for (i = 0; i < I.cells.length; i++) { var e = I.cells[i], a0 = proj(e.x, e.y), a1 = proj(e.x + q, e.y), a2 = proj(e.x + q, e.y + q), a3 = proj(e.x, e.y + q); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.lineTo(a2[0], a2[1]); c.lineTo(a3[0], a3[1]); c.closePath(); }
+      c.stroke();
+    }
     c.globalAlpha = A;
   };
+  function subPoly(c, proj, x, y, q, fill) { var a = proj(x, y), b = proj(x + q, y), d = proj(x + q, y + q), e = proj(x, y + q); poly(c, [a, b, d, e], fill); }
   WMR.drawInteriorItem = function (c, proj, z, p, it, col, ia) {
     if (ia <= .02) return; col = col || '#9a8a6a'; var A = c.globalAlpha; c.globalAlpha = A * ia;
+    var x = it.x, y = it.y, r = it.r;
     if (it.t === 'palace') {
-      var x = it.x, y = it.y;
-      prism(c, proj, z, x + .08, y + .08, x + 1.92, y + 1.92, 0, 14, { top: '#cdc5b2', sw: '#a39b8a', se: '#7d776a' }, 2);
-      prism(c, proj, z, x + .3, y + .3, x + 1.7, y + 1.7, 14, 38, { top: '#d8d0bd', sw: '#b7ae9b', se: '#8a8374' }, 3);
-      prism(c, proj, z, x + .55, y + .55, x + 1.45, y + 1.45, 38, 58, { top: '#e0d8c5', sw: '#c2b8a3', se: '#948c7b' }, 2);
-      pyramid(c, proj, z, x + .4, y + .4, x + 1.6, y + 1.6, 58, 30, col);
+      prism(c, proj, z, x + .06, y + .06, x + it.w - .06, y + it.h - .06, 0, 14, { top: '#cdc5b2', sw: '#a39b8a', se: '#7d776a' }, 2);
+      prism(c, proj, z, x + .3 * it.w / 2, y + .3 * it.h / 2, x + it.w - .3 * it.w / 2, y + it.h - .3 * it.h / 2, 14, 38, { top: '#d8d0bd', sw: '#b7ae9b', se: '#8a8374' }, 3);
+      prism(c, proj, z, x + .55 * it.w / 2, y + .55 * it.h / 2, x + it.w - .55 * it.w / 2, y + it.h - .55 * it.h / 2, 38, 58, { top: '#e0d8c5', sw: '#c2b8a3', se: '#948c7b' }, 2);
+      pyramid(c, proj, z, x + .2 * it.w / 2, y + .2 * it.h / 2, x + it.w - .2 * it.w / 2, y + it.h - .2 * it.h / 2, 58, 30, col);
     } else if (it.t === 'keep') {
-      var kx = it.x, ky = it.y, kw = it.w, kh = it.h, hh = 26 + 5 * (kw + kh);
-      prism(c, proj, z, kx + .12, ky + .12, kx + kw - .12, ky + kh - .12, 0, hh, { top: '#d3cbb8', sw: '#aea592', se: '#827b6c' }, 3);
-      pyramid(c, proj, z, kx + .02, ky + .02, kx + kw - .02, ky + kh - .02, hh, 14 + 6 * (kw + kh), col);
-    } else {
-      var r = H(it.x, it.y, 5), x0 = it.x, y0 = it.y;
-      if (r < .14) { /* sân / cây nhỏ */
-        c.fillStyle = '#4f8a54'; var q = proj(x0 + .5, y0 + .5); c.beginPath(); c.arc(q[0], q[1] - 12 * z, 8 * z, 0, 7); c.fill(); c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.5 * z, q[1] - 6 * z, 3 * z, 6 * z);
-      } else {
-        var nh = r < .55 ? 2 : 3, i, bodies = ['#d9cdb0', '#cdbf9f', '#e2d6bb', '#c9b895'];
-        var P = nh === 2 ? [[.3, .3], [.7, .68]] : [[.26, .26], [.72, .3], [.5, .74]];
-        for (i = 0; i < nh; i++) {
-          var hv = H(it.x, it.y, 20 + i), hx = x0 + P[i][0] + (hv - .5) * .1, hy = y0 + P[i][1] + (H(it.x, it.y, 30 + i) - .5) * .1, hh2 = 10 + hv * 10, bc = bodies[(hv * 4) | 0] || bodies[0];
-          prism(c, proj, z, hx - .17, hy - .17, hx + .17, hy + .17, 0, hh2, { top: '#e8dfc8', sw: bc, se: shade(bc, .78) }, 0);
-          pyramid(c, proj, z, hx - .22, hy - .22, hx + .22, hy + .22, hh2, 8 + hv * 4, col);
-        }
-      }
+      prism(c, proj, z, x + .08, y + .08, x + it.w - .08, y + it.h - .08, 0, 22, { top: '#d3cbb8', sw: '#aea592', se: '#827b6c' }, 2);
+      pyramid(c, proj, z, x + .02, y + .02, x + it.w - .02, y + it.h - .02, 22, 16, col);
+    } else if (it.t === 'house' || it.t === 'shop') {
+      var cx = x + .25, cy = y + .25, hw = it.t === 'shop' ? .17 : .14, hh = (it.t === 'shop' ? 11 : 7) + r * 6, bc = ['#d9cdb0', '#cdbf9f', '#e2d6bb', '#c9b895'][(H(it.a, it.b, 7) * 4) | 0];
+      prism(c, proj, z, cx - hw, cy - hw, cx + hw, cy + hw, 0, hh, { top: '#e8dfc8', sw: bc, se: shade(bc, .78) }, 0);
+      pyramid(c, proj, z, cx - hw - .03, cy - hw - .03, cx + hw + .03, cy + hw + .03, hh, 5 + r * 3, it.t === 'shop' ? '#c9553d' : col);
+    } else if (it.t === 'tree') {
+      var q = proj(x + .25, y + .25); c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.2 * z, q[1] - 5 * z, 2.4 * z, 5 * z);
+      c.fillStyle = '#4f8a54'; c.beginPath(); c.arc(q[0], q[1] - 9 * z, 6 * z, 0, 7); c.fill(); c.fillStyle = '#62a068'; c.beginPath(); c.arc(q[0] - 1.5 * z, q[1] - 11 * z, 3 * z, 0, 7); c.fill();
+    } else if (it.t === 'empty') { /* đất trống cho thuê: cọc cắm cờ */
+      var s = proj(x + .25, y + .25); c.strokeStyle = '#6b4f32'; c.lineWidth = Math.max(1, 1.4 * z); c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[0], s[1] - 12 * z); c.stroke();
+      c.fillStyle = '#e4c27b'; c.beginPath(); c.moveTo(s[0], s[1] - 12 * z); c.lineTo(s[0] + 6 * z, s[1] - 10 * z); c.lineTo(s[0], s[1] - 8 * z); c.closePath(); c.fill();
     }
     c.globalAlpha = A;
   };
