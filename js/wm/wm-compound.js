@@ -148,6 +148,24 @@
 
   /* ---------- nội thành (LOD): zoom gần thì ảnh nguyên khối mờ đi, hiện từng ô lõi có đường + nhà + cung điện ---------- */
   WMR.LOD_Z = [.7, 1.05];
+  /* zoom xa hết cỡ: thành/trấn thu thành icon (huy hiệu + tên) */
+  WMR.ICON_Z = [.4, .58];
+  WMR.iconAlpha = function (z) { var t = Math.max(0, Math.min(1, (WMR.ICON_Z[1] - z) / (WMR.ICON_Z[1] - WMR.ICON_Z[0]))); return t * t * (3 - 2 * t); };
+  WMR.iconRadius = function (p) { return p.kind === 'capital' ? 19 : p.kind === 'city' ? (p.size === 'L' ? 15 : p.size === 'M' ? 13 : 11.5) : 9.5; };
+  WMR.hasIcon = function (p) { return p && (p.kind === 'capital' || p.kind === 'city' || p.kind === 'fortress'); };
+  WMR.drawPlaceIcon = function (g, x, y, p, col, a) {
+    var r = WMR.iconRadius(p), cy = y - r - 4;
+    g.save(); g.globalAlpha *= a;
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y - 1, r * .9, r * .35, 0, 0, 7); g.fill();
+    g.fillStyle = col || '#77c5a6'; g.beginPath(); g.arc(x, cy, r, 0, 7); g.fill();
+    g.lineWidth = p.kind === 'capital' ? 3 : 2; g.strokeStyle = '#e4c27b'; g.stroke();
+    g.fillStyle = '#10181e'; g.beginPath(); g.arc(x, cy, r - 3.5, 0, 7); g.fill();
+    var k = r / 15; g.fillStyle = '#f2e2b0';
+    function roof(w, h, oy) { g.beginPath(); g.moveTo(x - w * k, cy + oy * k); g.lineTo(x, cy + (oy - h) * k); g.lineTo(x + w * k, cy + oy * k); g.closePath(); g.fill(); }
+    if (p.kind === 'fortress') { g.fillRect(x - 5 * k, cy - 3 * k, 10 * k, 8 * k); g.fillStyle = '#10181e'; g.fillRect(x - 1.8 * k, cy + 1 * k, 3.6 * k, 4 * k); g.fillStyle = '#f2e2b0'; roof(7, 5, -3); }
+    else { g.fillRect(x - 4 * k, cy - 1 * k, 8 * k, 7 * k); roof(8, 5, -1); roof(5.5, 4, -5); if (p.kind === 'capital') { g.fillStyle = '#e4c27b'; roof(3.5, 3, -9); } }
+    g.restore();
+  };
   WMR.interiorAlpha = function (z) { var t = Math.max(0, Math.min(1, (z - WMR.LOD_Z[0]) / (WMR.LOD_Z[1] - WMR.LOD_Z[0]))); return t * t * (3 - 2 * t); };
   /* bố cục lõi: Kinh đô (lõi ≥6×6) = cung điện 2×2 giữa + đường vòng + trục từ cổng; thành khác = 1 khối "thành chủ" phủ cả lõi (lõi nhỏ ≤2×2 / 1×2) */
   WMR.interior = function (p) {
