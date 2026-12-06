@@ -583,9 +583,20 @@ function info(t){
  if(ev){const T=tierOf(ev),mm=monOf(ev);n+=' · Sự kiện '+T.name+(mm?' · '+mm.name+' ('+GM.rankShort(GM.monRank(mm))+(GM.monFoot(mm)?' · 3×3 ô':'')+' · tầm '+GM.monRange(mm)+' ô · Angry '+GM.monAngry(mm)+')':'');st+=' · ⚔ '+T.name}
  $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st+plot}
 function select(t){sel=t;info(t)}
+/* bấm vào chính ảnh thành/trấn/làng (không chỉ ô dưới chân): coi như bấm vào địa điểm đó */
+function placeArtHit(px,py){
+ if(!WM||!window.WMR)return null;let best=null,bk=-1;
+ for(const p of zone.places){if(!isTown(p))continue;
+  const f=WMR.footprint(p),pc=WMR.placeCenter(p),cx=toSX(wx(pc[0]-.5,pc[1]-.5)),cy=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*zoom;
+  let s,sa=1;if(f){s=(f.w+f.h)/2;if(WMR.hasRing(p))sa=1-(WMR.interiorAlpha?WMR.interiorAlpha(zoom):0)}else{const pa=WMR.placeAsset?WMR.placeAsset(p,wmap&&wmap.assets):null;s=pa&&pa.a?(pa.a.s||1):1}
+  if(sa<.5)continue;
+  const hw=32*s*zoom*.9,bot=cy+16*s*zoom,top=bot-64*s*zoom*1.05;
+  if(px>=cx-hw&&px<=cx+hw&&py>=top&&py<=bot&&cx+cy>bk){bk=cx+cy;best=p}}
+ return best}
 function onTap(px,py){
  if(modal||!zone)return;
- const t=hit(px,py);if(!t)return;
+ let t=hit(px,py);if(!t)return;
+ {const ap=placeArtHit(px,py);if(ap&&!evAt(t.x,t.y)&&!VG.quest.npcAt(t.x,t.y)&&!placeAt(t.x,t.y)){t={x:ap.x,y:ap.y}}}
  select(t);
  {const nn=VG.quest.npcAt(t.x,t.y);if(nn&&!mv&&Math.max(Math.abs(t.x-ST.pos.x),Math.abs(t.y-ST.pos.y))<=1){route=[];VG.quest.openNpc(nn);return}}
  if(blocked(tiles[t.x][t.y])){toast('Địa hình hiểm trở, không thể đi qua.');return}
