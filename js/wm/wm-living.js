@@ -118,5 +118,56 @@
     } return (h >>> 0).toString(16);
   };
 
+  /* ============ NỘI THÀNH SỐNG: ô nhỏ (plot) tự phát triển — clan xây, cháy nhà, thương nhân, lễ hội… ============
+     city = { seed, day, plots:{ "a,b": { fn, lock, ruined, ruinedAt, obj, cd, log } }, log:[] }
+     (a,b) = chỉ số ô nhỏ trong địa điểm (khớp WMR.interior). Tất định theo (seed, ngày, ô). */
+  var BUILD_FN = [['house', 40], ['shop', 20], ['storage', 10], ['forge', 8], ['alchemy', 6], ['tavern', 8], ['school', 4], ['barracks', 4]];
+  WML.CITY_EVENTS = [
+    { id: 'clan_build', name: 'Clan xây dựng', seasons: [0, 1, 2], fns: ['empty'], weight: 3.2, cd: 30, log: 'Chủ clan dựng công trình mới trên đất trống.' },
+    { id: 'garden_grow', name: 'Cây mọc', seasons: [0], fns: ['empty'], weight: 1.4, cd: 40, log: 'Đất trống mọc cây xanh.' },
+    { id: 'garden_clear', name: 'Dọn vườn', seasons: [0, 1, 2, 3], fns: ['garden'], weight: .7, cd: 60, log: 'Vườn cây bị chặt, trả lại đất trống.' },
+    { id: 'abandon', name: 'Bỏ hoang', seasons: [3], fns: ['house', 'shop'], weight: .5, cd: 90, log: 'Công trình bị bỏ hoang, dỡ thành đất trống.' },
+    { id: 'fire', name: 'Cháy nhà', seasons: [1, 2, 3], fns: ['house', 'shop', 'storage', 'tavern', 'forge', 'barracks', 'school', 'alchemy'], weight: .25, cd: 120, log: 'Hỏa hoạn thiêu rụi công trình.' },
+    { id: 'merchant', name: 'Thương nhân ghé', seasons: [0, 1, 2], fns: ['shop', 'market', 'tavern', 'vanbao'], weight: 2.4, cd: 10, obj: 'merchant', objDays: 3, log: 'Đoàn thương nhân tới giao dịch.' },
+    { id: 'festival', name: 'Lễ hội đèn lồng', seasons: [0, 2], fns: ['market', 'tavern', 'auction'], weight: 2.2, cd: 30, obj: 'lantern', objDays: 5, log: 'Treo đèn lồng mở hội.' }
+  ];
+  WML.makeCity = function (seed, cells, presets) {
+    var city = { seed: seed | 0, day: 0, plots: {}, log: [] };
+    cells.forEach(function (c) {
+      if (c.fn === 'road' || c.fn === 'keep') return;
+      var k = c.a + ',' + c.b, o = presets && presets[k];
+      city.plots[k] = { fn: o ? o.fn : c.fn, lock: o && o.lock ? 1 : 0, ruined: 0, ruinedAt: -1, obj: null, cd: {}, log: [] };
+    }); return city;
+  };
+  function keyHash(k) { var h = 0, i; for (i = 0; i < k.length; i++) h = (Math.imul(h, 31) + k.charCodeAt(i)) | 0; return h; }
+  WML.applyCityEvent = function (city, key, e, dayIdx) {
+    var pl = city.plots[key], D = WML.date(dayIdx), kh = keyHash(key);
+    if (e.id === 'clan_build') { var tot = 0, r, i; BUILD_FN.forEach(function (b) { tot += b[1]; }); r = hash(city.seed ^ kh, dayIdx, 5, 1) * tot; for (i = 0; i < BUILD_FN.length; i++) { r -= BUILD_FN[i][1]; if (r <= 0) break; } pl.fn = BUILD_FN[Math.min(i, BUILD_FN.length - 1)][0]; pl.obj = { type: 'scaffold', until: dayIdx + 6 }; }
+    else if (e.id === 'garden_grow') pl.fn = 'garden';
+    else if (e.id === 'garden_clear' || e.id === 'abandon') pl.fn = 'empty';
+    else if (e.id === 'fire') { pl.ruined = 1; pl.ruinedAt = dayIdx; pl.obj = { type: 'fire', until: dayIdx + 3 }; }
+    else if (e.obj) pl.obj = { type: e.obj, until: dayIdx + (e.objDays || 4) };
+    pl.cd[e.id] = dayIdx; var line = { day: dayIdx, text: e.name + ': ' + e.log, key: key, id: e.id }; pl.log.push(line); if (pl.log.length > 30) pl.log.shift(); city.log.push(line); if (city.log.length > 300) city.log.shift();
+  };
+  WML.stepCity = function (city, dayIdx, onEvent) {
+    var D = WML.date(dayIdx), keys = Object.keys(city.plots), i, j;
+    for (i = 0; i < keys.length; i++) {
+      var key = keys[i], pl = city.plots[key], kh = keyHash(key);
+      if (pl.obj && dayIdx >= pl.obj.until) pl.obj = null;
+      if (pl.ruined && dayIdx - pl.ruinedAt >= 25) { pl.ruined = 0; pl.ruinedAt = -1; pl.fn = 'empty'; pl.obj = null; var ln = { day: dayIdx, text: 'Dọn đất sau hỏa hoạn: thành đất trống.', key: key, id: 'cleared' }; pl.log.push(ln); city.log.push(ln); continue; }
+      if (pl.ruined) continue;
+      var pool = WML.CITY_EVENTS.filter(function (e) { return e.seasons.indexOf(D.season) >= 0 && e.fns.indexOf(pl.fn) >= 0 && !(pl.lock && e.id !== 'merchant' && e.id !== 'festival') && !(pl.cd[e.id] != null && dayIdx - pl.cd[e.id] < e.cd); });
+      if (!pool.length) continue;
+      var tot = 0, pick; pool.forEach(function (e) { tot += e.weight; });
+      if (hash(city.seed ^ kh, dayIdx, 33, 2) >= Math.min(.5, tot * .004)) continue;   /* xác suất/ngày/ô = tổng trọng số × 0.4% */
+      pick = hash(city.seed ^ kh, dayIdx, 44, 3) * tot;
+      for (j = 0; j < pool.length; j++) { pick -= pool[j].weight; if (pick <= 0) break; }
+      var ev = pool[Math.min(j, pool.length - 1)]; WML.applyCityEvent(city, key, ev, dayIdx); if (onEvent) onEvent(key, ev, dayIdx);
+    }
+    city.day = dayIdx;
+  };
+  WML.advanceCity = function (city, toDay, onEvent) { while (city.day < toDay) WML.stepCity(city, city.day + 1, onEvent); };
+  WML.citySignature = function (city) { var h = 2166136261 | 0, keys = Object.keys(city.plots).sort(), i, k, t, q; for (i = 0; i < keys.length; i++) { q = city.plots[keys[i]]; t = keys[i] + q.fn + q.ruined + (q.obj ? q.obj.type : '') + q.log.length; for (k = 0; k < t.length; k++) h = Math.imul(h ^ t.charCodeAt(k), 16777619); } return (h >>> 0).toString(16); };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = WML; else g.WML = WML;
 })(typeof window !== 'undefined' ? window : globalThis);

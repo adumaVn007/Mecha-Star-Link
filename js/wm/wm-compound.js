@@ -80,13 +80,25 @@
   }
   function H(x, y, k) { var h = (Math.imul(x | 0, 73856093) ^ Math.imul(y | 0, 19349663) ^ Math.imul(k | 0, 83492791)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967295; }
   WMR.hash3 = H;
-  function poly(c, pts, fill) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); c.fillStyle = fill; c.fill(); }
+  /* ---- mùa phủ lên công trình/tường/đất: đổi tông + tuyết đọng trên mặt trên (w = mức hứng tuyết của mặt: đỉnh 1, mái dốc ~.7, tường đứng 0) ---- */
+  var SEAS = null, SEAS_T = [[130, 210, 120, .06], [255, 214, 90, .07], [220, 130, 50, .16], [200, 220, 245, .14]], GRC = {};
+  WMR.setSeason = function (idx, snow) { SEAS = idx == null ? null : { idx: idx, t: SEAS_T[idx], snow: snow == null ? (idx === 3 ? 1 : 0) : snow }; GRC = {}; };
+  WMR.season = function () { return SEAS; };
+  function grade(fill, w) {
+    var key = fill + '|' + w, o = GRC[key]; if (o) return o;
+    var r, gg, b, m = /^rgb\((\d+),(\d+),(\d+)\)$/.exec(fill);
+    if (m) { r = +m[1]; gg = +m[2]; b = +m[3]; } else if (fill.charAt(0) === '#') { var n = hx(fill); r = n >> 16; gg = (n >> 8) & 255; b = n & 255; } else return fill;
+    var t = SEAS.t, a = t[3]; r += (t[0] - r) * a; gg += (t[1] - gg) * a; b += (t[2] - b) * a;
+    var sn = SEAS.snow * (w || 0) * .9; if (sn > 0) { r += (238 - r) * sn; gg += (245 - gg) * sn; b += (252 - b) * sn; }
+    return (GRC[key] = 'rgb(' + Math.round(r) + ',' + Math.round(gg) + ',' + Math.round(b) + ')');
+  }
+  function poly(c, pts, fill, w) { if (SEAS) fill = grade(fill, w); c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); c.fillStyle = fill; c.fill(); }
   /* khối hộp trục: nền [ax0,ay0]-[ax1,ay1] (toạ độ lưới), từ cao h0 tới h1 (px ở zoom 1) */
   function prism(c, proj, z, ax0, ay0, ax1, ay1, h0, h1, cols, courses) {
     var a = proj(ax0, ay1), b = proj(ax1, ay1), d = proj(ax1, ay0), p0 = proj(ax0, ay0), z0 = h0 * z, z1 = h1 * z;
     poly(c, [[a[0], a[1] - z0], [b[0], b[1] - z0], [b[0], b[1] - z1], [a[0], a[1] - z1]], cols.sw);
     poly(c, [[b[0], b[1] - z0], [d[0], d[1] - z0], [d[0], d[1] - z1], [b[0], b[1] - z1]], cols.se);
-    poly(c, [[p0[0], p0[1] - z1], [d[0], d[1] - z1], [b[0], b[1] - z1], [a[0], a[1] - z1]], cols.top);
+    poly(c, [[p0[0], p0[1] - z1], [d[0], d[1] - z1], [b[0], b[1] - z1], [a[0], a[1] - z1]], cols.top, 1);
     if (courses && z >= .45) {
       c.strokeStyle = COL.line; c.lineWidth = Math.max(.6, z * .8); c.beginPath();
       for (var k = 1; k <= courses; k++) { var t = h0 + (h1 - h0) * k / (courses + 1), q = t * z; c.moveTo(a[0], a[1] - q); c.lineTo(b[0], b[1] - q); c.lineTo(d[0], d[1] - q); }
@@ -95,13 +107,13 @@
   }
   function pyramid(c, proj, z, ax0, ay0, ax1, ay1, h0, rh, col) {
     var a = proj(ax0, ay1), b = proj(ax1, ay1), d = proj(ax1, ay0), m = proj((ax0 + ax1) / 2, (ay0 + ay1) / 2), z0 = h0 * z, ap = [m[0], m[1] - (h0 + rh) * z];
-    poly(c, [[a[0], a[1] - z0], [b[0], b[1] - z0], ap], shade(col, .82)); poly(c, [[b[0], b[1] - z0], [d[0], d[1] - z0], ap], shade(col, .6));
-    var p0 = proj(ax0, ay0); poly(c, [[p0[0], p0[1] - z0], [d[0], d[1] - z0], ap], shade(col, .98));
+    poly(c, [[a[0], a[1] - z0], [b[0], b[1] - z0], ap], shade(col, .82), .7); poly(c, [[b[0], b[1] - z0], [d[0], d[1] - z0], ap], shade(col, .6), .5);
+    var p0 = proj(ax0, ay0); poly(c, [[p0[0], p0[1] - z0], [d[0], d[1] - z0], ap], shade(col, .98), .85);
   }
   var STONE = { top: COL.top, sw: COL.sw, se: COL.se };
   var WALL_H = 26, TOWER_H = 54;
   function stripRect(side, x, y) { return side === 'ne' ? [x, y, x + 1, y + .5] : side === 'se' ? [x + .5, y, x + 1, y + 1] : side === 'sw' ? [x, y + .5, x + 1, y + 1] : [x, y, x + .5, y + 1]; }
-  function cellPoly(c, proj, x, y, fill) { var a = proj(x, y), b = proj(x + 1, y), d = proj(x + 1, y + 1), e = proj(x, y + 1); poly(c, [a, b, d, e], fill); }
+  function cellPoly(c, proj, x, y, fill, w) { var a = proj(x, y), b = proj(x + 1, y), d = proj(x + 1, y + 1), e = proj(x, y + 1); poly(c, [a, b, d, e], fill, w == null ? .55 : w); }
 
   /* lớp đất phẳng của các ô vành: đất ở (nửa trong) + đường qua cổng. Gọi TRƯỚC khi vẽ vật đứng. */
   WMR.drawRingGround = function (c, proj, z, p) {
@@ -187,15 +199,15 @@
     auction: { h: 13, hw: .19, body: '#d8cdb0', roof: '#8f5fb0' }, vanbao: { h: 15, hw: .19, body: '#e8dfc8', roof: '#c9a23d' }
   };
   function strHash(t) { var h = 2166136261; t = String(t || ''); for (var i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }
-  WMR.hasInterior = function (p) { return !!p && (WMR.hasRing(p) || (p.kind === 'fortress' && !!WMR.footprint(p))); };
+  WMR.hasInterior = function (p) { return !!p && (WMR.hasRing(p) || ((p.kind === 'fortress' || p.kind === 'city') && !!WMR.footprint(p))); };
   var ICACHE = {};
   WMR.interior = function (p) {
     if (!WMR.hasInterior(p)) return null;
     var f = WMR.footprint(p), ring = WMR.hasRing(p), sub = p.sub || null, ck = [p.id, p.kind, p.size || '', f.x0, f.y0, f.w, f.h, ring ? 1 : 0, sub ? JSON.stringify(sub) : ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
-    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = p.kind === 'fortress', kw = fort ? 0 : cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
+    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = !ring, kw = fort ? 0 : cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
     var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], map = {}, lo = ring ? 1 : 0, a, b;
     function isRoad(a, b) {
-      if (fort) return a === 1;
+      if (fort) return n <= 4 ? a === 1 : (a === ax0 || a === ax0 + 1);
       if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) return false;
       if ((a === ax0 || a === ax0 + 1) || (b === bx0 || b === bx0 + 1)) return true;
       if (cap) {
@@ -227,7 +239,7 @@
   WMR.drawInteriorGround = function (c, proj, z, p, ia) {
     var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha, i, q = .5, S = { road: '#b8a272', house: '#a39a72', garden: '#7f9a5c', empty: '#8fa56a', keep: '#b8a272' };
     c.globalAlpha = A * ia * .95;
-    for (i = 0; i < I.cells.length; i++) { var d = I.cells[i]; subPoly(c, proj, d.x, d.y, q, S[d.t] || '#a89a6a'); }
+    for (i = 0; i < I.cells.length; i++) { var d = I.cells[i]; subPoly(c, proj, d.x, d.y, q, S[d.t] || '#a89a6a', d.t === 'road' || d.t === 'keep' ? .3 : .6); }
     if (z >= .6) {
       c.strokeStyle = 'rgba(30,26,20,.22)'; c.lineWidth = Math.max(.6, z * .8); c.beginPath();
       for (i = 0; i < I.cells.length; i++) { var e = I.cells[i], a0 = proj(e.x, e.y), a1 = proj(e.x + q, e.y), a2 = proj(e.x + q, e.y + q), a3 = proj(e.x, e.y + q); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.lineTo(a2[0], a2[1]); c.lineTo(a3[0], a3[1]); c.closePath(); }
@@ -235,7 +247,7 @@
     }
     c.globalAlpha = A;
   };
-  function subPoly(c, proj, x, y, q, fill) { var a = proj(x, y), b = proj(x + q, y), d = proj(x + q, y + q), e = proj(x, y + q); poly(c, [a, b, d, e], fill); }
+  function subPoly(c, proj, x, y, q, fill, w) { var a = proj(x, y), b = proj(x + q, y), d = proj(x + q, y + q), e = proj(x, y + q); poly(c, [a, b, d, e], fill, w); }
   WMR.drawInteriorItem = function (c, proj, z, p, it, col, ia) {
     if (ia <= .02) return; col = col || '#9a8a6a'; var A = c.globalAlpha; c.globalAlpha = A * ia;
     var x = it.x, y = it.y, r = it.r;
@@ -253,8 +265,9 @@
       pyramid(c, proj, z, cx - hw - .03, cy - hw - .03, cx + hw + .03, cy + hw + .03, hh, 5 + r * 3, ST.roof || col);
       if (it.lock) { var fq = proj(cx, cy); c.strokeStyle = '#e4c27b'; c.lineWidth = Math.max(1, 1.3 * z); c.beginPath(); c.moveTo(fq[0], fq[1] - (hh + 9) * z); c.lineTo(fq[0], fq[1] - (hh + 22) * z); c.stroke(); c.fillStyle = '#e4c27b'; c.beginPath(); c.moveTo(fq[0], fq[1] - (hh + 22) * z); c.lineTo(fq[0] + 7 * z, fq[1] - (hh + 19) * z); c.lineTo(fq[0], fq[1] - (hh + 16) * z); c.closePath(); c.fill(); }
     } else if (it.t === 'garden' || it.t === 'tree') {
-      var q = proj(x + .25, y + .25); c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.2 * z, q[1] - 5 * z, 2.4 * z, 5 * z);
-      c.fillStyle = '#4f8a54'; c.beginPath(); c.arc(q[0], q[1] - 9 * z, 6 * z, 0, 7); c.fill(); c.fillStyle = '#62a068'; c.beginPath(); c.arc(q[0] - 1.5 * z, q[1] - 11 * z, 3 * z, 0, 7); c.fill();
+      var q = proj(x + .25, y + .25), si = SEAS ? SEAS.idx : 1, CC = [['#6ea860', '#88c377'], ['#4f8a54', '#62a068'], ['#c9792c', '#e0a040'], null][si]; c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.2 * z, q[1] - 5 * z, 2.4 * z, 5 * z);
+      if (CC) { c.fillStyle = CC[0]; c.beginPath(); c.arc(q[0], q[1] - 9 * z, 6 * z, 0, 7); c.fill(); c.fillStyle = CC[1]; c.beginPath(); c.arc(q[0] - 1.5 * z, q[1] - 11 * z, 3 * z, 0, 7); c.fill(); }
+      else { c.strokeStyle = '#4a3a2c'; c.lineWidth = Math.max(1, 1.2 * z); c.beginPath(); c.moveTo(q[0], q[1] - 6 * z); c.lineTo(q[0] - 4 * z, q[1] - 12 * z); c.moveTo(q[0], q[1] - 6 * z); c.lineTo(q[0] + 4 * z, q[1] - 12 * z); c.stroke(); c.fillStyle = 'rgba(245,250,255,.9)'; c.beginPath(); c.ellipse(q[0], q[1] - 6 * z, 4 * z, 1.6 * z, 0, 0, 7); c.fill(); }
     } else if (it.t === 'empty') { /* đất trống cho thuê: cọc cắm cờ */
       var s = proj(x + .25, y + .25); c.strokeStyle = '#6b4f32'; c.lineWidth = Math.max(1, 1.4 * z); c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[0], s[1] - 12 * z); c.stroke();
       c.fillStyle = '#e4c27b'; c.beginPath(); c.moveTo(s[0], s[1] - 12 * z); c.lineTo(s[0] + 6 * z, s[1] - 10 * z); c.lineTo(s[0], s[1] - 8 * z); c.closePath(); c.fill();

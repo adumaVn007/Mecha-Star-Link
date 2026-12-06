@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSL — Demo Nội thành sống (ô nhỏ + tường + mùa + sự kiện)</title>
+<style>
+  :root{--bg:#0f161c;--pn:#18232b;--ln:#2c3b46;--tx:#dfe7ea;--mu:#8fa3ad;--gd:#e4c27b;--ok:#79c79a;--bad:#d4796a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,"Segoe UI",sans-serif;display:flex;min-height:100vh}
+  #main{flex:1;min-width:0;display:flex;flex-direction:column}
+  #bar,#bar2{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}
+  #bar2{background:#141e25}
+  #date{font-weight:700;color:var(--gd);font-size:15px;min-width:290px}
+  button{background:#223039;color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
+  button:hover{background:#2c3f4b} button.on{background:#3b5a49;border-color:var(--ok)}
+  select,input[type=number]{background:#0e171d;color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:3px 6px} input[type=number]{width:80px}
+  input[type=range]{width:200px;vertical-align:middle}
+  label{cursor:pointer;user-select:none;margin-right:4px}
+  #wrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:10px}
+  canvas#cv{background:#10191f;border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+  #side{width:330px;background:var(--pn);border-left:1px solid var(--ln);padding:12px;overflow:auto}
+  h3{margin:12px 0 6px;font-size:13px;color:var(--gd)} h3:first-child{margin-top:0}
+  .row{display:flex;justify-content:space-between;gap:8px;margin:3px 0} .mu{color:var(--mu)} .note{color:var(--mu);font-size:12px}
+  .lg div{padding:2px 0;border-bottom:1px dotted var(--ln);font-size:12px} .lg b{color:var(--gd)} .lg{max-height:170px;overflow:auto}
+  .tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;border:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="bar">
+    <span id="date"></span>
+    <button id="play">▶ Chạy</button>
+    <select id="spd"><option value="1">1 ngày/giây</option><option value="5" selected>5 ngày/giây</option><option value="15">15 ngày/giây</option><option value="40">40 ngày/giây</option></select>
+    <span><button data-s="0">🌸 Xuân</button><button data-s="1">☀️ Hạ</button><button data-s="2">🍂 Thu</button><button data-s="3">❄️ Đông</button></span>
+    <input type="range" id="day" min="0" max="719" value="0"><span class="mu" id="dayN"></span>
+    <span class="mu">Seed</span><input type="number" id="seed" value="777"><button id="reseed">Đổi seed</button>
+  </div>
+  <div id="bar2">
+    <span class="mu">Địa điểm:</span>
+    <button data-k="capital" class="on">Kinh đô 8×8 (tường)</button><button data-k="cityL">Thành Lớn 4×4 (tường)</button><button data-k="cityM">Thành Vừa 3×4 (không tường)</button><button data-k="cityS">Thành Nhỏ 3×3 (không tường)</button><button data-k="fort">Thị trấn 2×2</button>
+    <label style="margin-left:12px"><input type="checkbox" id="seasonOn" checked> Mùa phủ lên tường &amp; công trình</label>
+  </div>
+  <div id="wrap"><canvas id="cv"></canvas></div>
+</div>
+<div id="side">
+  <h3>🔎 Ô nhỏ đang chọn</h3>
+  <div id="cell"><span class="note">Bấm vào một ô nhỏ trong nội thành để xem chức năng và nhật ký.</span></div>
+  <h3>🎲 Ép sự kiện lên ô đã chọn</h3>
+  <div><button data-e="clan_build">Clan xây</button> <button data-e="fire">Cháy nhà</button> <button data-e="merchant">Thương nhân</button> <button data-e="festival">Lễ hội</button> <button data-e="garden_grow">Cây mọc</button></div>
+  <h3>📊 Cơ cấu ô trong thành</h3>
+  <div id="stat" class="note"></div>
+  <h3>📜 Sự kiện gần đây (cả thành)</h3>
+  <div id="glog" class="lg"></div>
+  <h3>✅ Kiểm tra tất định</h3>
+  <div><button id="chk">Chạy lại từ ngày 0 cùng seed</button></div>
+  <div id="sig" class="note" style="margin-top:6px"></div>
+  <p class="note" style="margin-top:14px">Tường, tháp, cổng và nhà vẽ tạm bằng code (chưa phải art thật). Chỉ Kinh đô và Thành Lớn có tường; Thành Vừa/Nhỏ và Thị trấn là lưới ô nhỏ không tường. 🔒 cờ vàng = công trình đặc thù đặt sẵn, clan không đổi được.</p>
+</div>
+<script src="js/wm/wm-textures.js"></script>
+<script src="js/wm/wm-compound.js"></script>
+<script src="js/wm/wm-living.js"></script>
+<script>
+(function(){
+'use strict';
+var DEFS={
+  capital:{p:{id:'demo_cap',kind:'capital',x:3,y:3,w:8,h:8,ring:true,gate:'sw'},Z:1.15,spec:['market','auction','vanbao']},
+  cityL:{p:{id:'demo_cityL',kind:'city',size:'L',x:1,y:1,w:4,h:4,ring:true,gate:'sw'},Z:2.3,spec:['market','auction']},
+  cityM:{p:{id:'demo_cityM',kind:'city',size:'M',x:1,y:1,w:3,h:4,ring:false},Z:2.7,spec:['market']},
+  cityS:{p:{id:'demo_cityS',kind:'city',size:'S',x:1,y:1,w:3,h:3,ring:false},Z:3.1,spec:['market']},
+  fort:{p:{id:'demo_fort',kind:'fortress',x:0,y:0,w:2,h:2},Z:4.2,spec:[]}
+};
+var cv=document.getElementById('cv'),c=cv.getContext('2d'),COUNTRY='#3d6fb0',MARG=3;
+var kind='capital',p,city,I,Z,OX,OY,seed=777,sel=null,playing=false,acc=0,last=0,manual=false,seasonOn=true,F;
+var GROUND=['#7fae67','#5f9a52','#b9a14a','#dfe8ec'];
+var proj=function(x,y){return[OX+(x-y)*32*Z,OY+(x+y)*16*Z]};
+
+function setup(k){
+  kind=k;var d=DEFS[k];p=JSON.parse(JSON.stringify(d.p));p.country=1;Z=d.Z;F=WMR.footprint(p);
+  var w=F.w+2*MARG,h=F.h+2*MARG;Z=Math.min(3.2,1040/((w+h)*32));  /* tự fit khung */
+  cv.width=Math.ceil((w+h)*32*Z+40);cv.height=Math.ceil((w+h)*16*Z+75*Z+50);
+  OX=h*32*Z+20;OY=75*Z+20;
+  /* gốc toạ độ: dịch để ô (x0-MARG,y0-MARG) về (0,0) */
+  OX=OX-(F.x0-MARG-(F.y0-MARG))*32*Z; OY=OY-((F.x0-MARG)+(F.y0-MARG))*16*Z;
+  rebuild(0)
+}
+function presets(cells){
+  var spec=DEFS[kind].spec,cand=cells.filter(function(q){return q.fn!=='road'&&q.fn!=='keep'}),out={},i,used={};
+  spec.forEach(function(fn,j){var t=0,q;do{q=cand[Math.floor(WML.rand(seed,j,t++,91)*cand.length)]}while(used[q.a+','+q.b]&&t<50);used[q.a+','+q.b]=1;out[q.a+','+q.b]={fn:fn,lock:1}});return out}
+function syncSub(){var sub={},k,q;for(k in city.plots){q=city.plots[k];sub[k]={fn:q.fn,lock:q.lock?1:0}}p.sub=sub;I=WMR.interior(p)}
+function rebuild(day){
+  p.sub=null;I=WMR.interior(p);city=WML.makeCity(seed,I.cells,presets(I.cells));syncSub();manual=false;
+  WML.advanceCity(city,day||0,function(){});syncSub();sel=null;updateAll()
+}
+function setDay(d){d=Math.max(0,Math.min(719,d|0));if(d<city.day)rebuild(d);else{WML.advanceCity(city,d);syncSub()}updateAll()}
+
+/* ---- vẽ ---- */
+function quad(x,y,w,h,fill){var a=proj(x,y),b=proj(x+w,y),d=proj(x+w,y+h),e=proj(x,y+h);c.fillStyle=fill;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fill()}
+function scaffold(it,t){var cx=it.x+.25,cy=it.y+.25,pts=[[-.15,-.15],[.15,-.15],[.15,.15],[-.15,.15]].map(function(q){return proj(cx+q[0],cy+q[1])});
+  c.strokeStyle='#8a6a40';c.lineWidth=Math.max(1.2,Z*1.3);pts.forEach(function(q){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0],q[1]-16*Z);c.stroke()});
+  c.beginPath();pts.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1]-9*Z)});c.closePath();c.stroke();c.beginPath();pts.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1]-16*Z)});c.closePath();c.stroke()}
+function merchant(it,t){var q=proj(it.x+.25,it.y+.32),k=Z*.8;c.fillStyle='#7a5a38';c.fillRect(q[0]-9*k,q[1]-9*k,16*k,8*k);c.fillStyle='#b89560';c.fillRect(q[0]-9*k,q[1]-12*k,16*k,3*k);c.fillStyle='#222';c.beginPath();c.arc(q[0]-6*k,q[1]-1*k,2.5*k,0,7);c.arc(q[0]+4*k,q[1]-1*k,2.5*k,0,7);c.fill();c.fillStyle='#3d5a8a';c.fillRect(q[0]+9*k,q[1]-12*k,3*k,9*k);c.fillStyle='#e8c9a0';c.beginPath();c.arc(q[0]+10.5*k,q[1]-14*k,2.3*k,0,7);c.fill()}
+function lantern(it,t){var q=proj(it.x+.25,it.y+.25),k=Z*.9,i;c.strokeStyle='#6b4f32';c.lineWidth=1;c.beginPath();c.moveTo(q[0]-14*k,q[1]-26*k);c.lineTo(q[0]+14*k,q[1]-26*k);c.stroke();
+  for(i=0;i<3;i++){var x=q[0]+(i-1)*12*k,y=q[1]-24*k+Math.sin(t/400+i)*1.2;c.fillStyle='rgba(255,170,60,'+(.18+.1*Math.sin(t/300+i)).toFixed(2)+')';c.beginPath();c.arc(x,y+4*k,8*k,0,7);c.fill();c.fillStyle=['#d9352a','#e8a02a','#d9352a'][i];c.beginPath();c.ellipse(x,y+3*k,3.2*k,4*k,0,0,7);c.fill()}}
+function fire(it,t){var q=proj(it.x+.25,it.y+.25),k=Z*.9,i;for(i=0;i<4;i++){var fx=q[0]+(i-1.5)*5*k,fh=(14+8*Math.abs(Math.sin(t/110+i*1.7)))*k;c.fillStyle='#e8561e';c.beginPath();c.moveTo(fx-4*k,q[1]-2*k);c.quadraticCurveTo(fx,q[1]-fh,fx+4*k,q[1]-2*k);c.fill();c.fillStyle='#ffb43c';c.beginPath();c.moveTo(fx-2*k,q[1]-2*k);c.quadraticCurveTo(fx,q[1]-fh*.6,fx+2*k,q[1]-2*k);c.fill()}}
+function ruin(it){quad(it.x,it.y,.5,.5,'rgba(28,22,20,.78)');var q=proj(it.x+.25,it.y+.25),i;c.fillStyle='#2b2420';for(i=0;i<4;i++){var a=proj(it.x+.1+.3*WML.rand(it.a,it.b,i,1),it.y+.1+.3*WML.rand(it.a,it.b,i,2));c.fillRect(a[0]-1.2*Z,a[1]-(3+WML.rand(it.a,it.b,i,3)*5)*Z,2.4*Z,(3+WML.rand(it.a,it.b,i,3)*5)*Z)}}
+function render(t){
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+  var D=WML.date(city.day),x,y,x0=F.x0-MARG,y0=F.y0-MARG,W=F.w+2*MARG,H=F.h+2*MARG;
+  var snowAmt=D.season===3?(D.month===10?.6:D.month===11?1:.85):0;
+  if(seasonOn)WMR.setSeason(D.season,snowAmt);else WMR.setSeason(null);
+  /* đất xung quanh thành */
+  for(y=0;y<H;y++)for(x=0;x<W;x++){var gx=x0+x,gy=y0+y;if(gx>=F.x0&&gy>=F.y0&&gx<F.x0+F.w&&gy<F.y0+F.h)continue;var sh=(WML.rand(gx,gy,seed,7)-.5)*14;var col=seasonOn?GROUND[D.season]:GROUND[1];quad(gx,gy,1,1,col);c.fillStyle='rgba('+(sh>0?'255,255,255':'0,0,0')+','+Math.abs(sh/160).toFixed(3)+')';var a=proj(gx,gy),b=proj(gx+1,gy),d=proj(gx+1,gy+1),e=proj(gx,gy+1);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.fill()}
+  if(WMR.hasRing(p))WMR.drawRingGround(c,proj,Z,p);
+  WMR.drawInteriorGround(c,proj,Z,p,1);
+  if(sel){var s0=I.map[sel];if(s0){c.strokeStyle='#ffe9a8';c.lineWidth=2;var a1=proj(s0.x,s0.y),b1=proj(s0.x+.5,s0.y),d1=proj(s0.x+.5,s0.y+.5),e1=proj(s0.x,s0.y+.5);c.beginPath();c.moveTo(a1[0],a1[1]);c.lineTo(b1[0],b1[1]);c.lineTo(d1[0],d1[1]);c.lineTo(e1[0],e1[1]);c.closePath();c.stroke()}}
+  var list=[];
+  if(WMR.hasRing(p))WMR.ringCells(p).forEach(function(r){list.push({k:r.x+r.y+1,f:function(){WMR.drawRingCell(c,proj,Z,p,r,COUNTRY)}})});
+  I.items.forEach(function(it){
+    var key=it.a+','+it.b,pl=city.plots[key];
+    list.push({k:it.k,f:function(){
+      if(pl&&pl.ruined){ruin(it);if(pl.obj&&pl.obj.type==='fire')fire(it,t);return}
+      WMR.drawInteriorItem(c,proj,Z,p,it,COUNTRY,1);
+      if(pl&&pl.obj){var o=pl.obj.type;if(o==='scaffold')scaffold(it,t);else if(o==='merchant')merchant(it,t);else if(o==='lantern')lantern(it,t);else if(o==='fire')fire(it,t)}
+    }})});
+  list.sort(function(a,b){return a.k-b.k});list.forEach(function(o){o.f()})
+}
+
+/* ---- UI ---- */
+function fmtDate(){var D=WML.date(city.day);return 'Năm '+D.year+' · Tháng '+D.month+' · Ngày '+D.day+' · Mùa '+D.seasonName}
+function updateCell(){
+  var el=document.getElementById('cell');
+  if(!sel||!city.plots[sel]){el.innerHTML='<span class="note">Bấm vào một ô nhỏ (nhà, đất trống, vườn…) trong nội thành.</span>';return}
+  var q=city.plots[sel],cl=I.map[sel],h='<div class="row"><b>Ô nhỏ ('+cl.a+','+cl.b+')</b><span class="tag">'+(q.lock?'🔒 đặc thù':'clan xây được')+'</span></div>';
+  h+='<div class="row"><span class="mu">Chức năng</span><span>'+WMR.SUB_NAME[q.fn]+'</span></div><div class="row"><span class="mu">Trạng thái</span><span>'+(q.ruined?'Bị cháy (dọn sau 25 ngày)':'Bình thường')+'</span></div><div class="row"><span class="mu">Đang có</span><span>'+(q.obj?q.obj.type+' (đến ngày '+q.obj.until+')':'—')+'</span></div>';
+  h+='<div class="mu" style="margin-top:6px">Nhật ký ô:</div><div class="lg">'+(q.log.slice(-6).reverse().map(function(e){var D=WML.date(e.day);return '<div><b>N'+D.year+' T'+D.month+'/'+D.day+'</b> '+e.text+'</div>'}).join('')||'<div class="mu">(chưa có sự kiện)</div>')+'</div>';
+  el.innerHTML=h
+}
+function updateStat(){var cnt={},k;for(k in city.plots){var q=city.plots[k],n=q.ruined?'(cháy)':WMR.SUB_NAME[q.fn];cnt[n]=(cnt[n]||0)+1}document.getElementById('stat').innerHTML=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(n){return n+': <b>'+cnt[n]+'</b>'}).join(' · ')}
+function updateGlog(){document.getElementById('glog').innerHTML=city.log.slice(-14).reverse().map(function(e){var D=WML.date(e.day);return '<div><b>T'+D.month+'/'+D.day+'</b> ('+e.key+') '+e.text+'</div>'}).join('')||'<span class="mu">(chưa có)</span>'}
+function updateAll(){document.getElementById('date').textContent=fmtDate();document.getElementById('day').value=city.day;document.getElementById('dayN').textContent='ngày '+city.day;updateCell();updateStat();updateGlog()}
+
+cv.addEventListener('click',function(ev){
+  var r=cv.getBoundingClientRect(),mx=(ev.clientX-r.left)*cv.width/r.width,my=(ev.clientY-r.top)*cv.height/r.height;
+  /* thử chọn ô nhỏ từ trên xuống: dò điểm nền của từng ô nhỏ (hơi dịch lên theo chiều cao công trình) */
+  var best=null,bd=1e9;I.cells.forEach(function(q){if(!city.plots[q.a+','+q.b])return;var cc=proj(q.x+.25,q.y+.25),dx=mx-cc[0],dy=my-(cc[1]-8*Z),dd=dx*dx*.5+dy*dy;if(Math.abs(dx)<16*Z&&dd<bd&&dd<(22*Z)*(22*Z)){bd=dd;best=q}});
+  sel=best?best.a+','+best.b:null;updateCell()
+});
+document.getElementById('play').onclick=function(){playing=!playing;this.textContent=playing?'⏸ Dừng':'▶ Chạy';this.classList.toggle('on',playing)};
+document.getElementById('day').oninput=function(){setDay(+this.value)};
+Array.prototype.forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){var s=+b.dataset.s,d=s*90+45,cur=city.day%360,base=city.day-cur;setDay(base+d<city.day?base+360+d:base+d)}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(x){x.classList.remove('on')});b.classList.add('on');var d=city?city.day:0;setup(b.dataset.k);setDay(d)}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-e]'),function(b){b.onclick=function(){if(!sel||!city.plots[sel])return;var e=WML.CITY_EVENTS.filter(function(x){return x.id===b.dataset.e})[0],pl=city.plots[sel];if(e.id==='clan_build'&&pl.fn!=='empty'){pl.fn='empty';pl.ruined=0}if(e.id==='garden_grow'&&pl.fn!=='empty')pl.fn='empty';if(e.id==='fire'&&(pl.fn==='empty'||pl.fn==='garden'))pl.fn='house';if((e.id==='merchant'||e.id==='festival')&&['shop','market','tavern','auction','vanbao'].indexOf(pl.fn)<0)pl.fn='shop';WML.applyCityEvent(city,sel,e,city.day);manual=true;syncSub();updateAll()}});
+document.getElementById('seasonOn').onchange=function(){seasonOn=this.checked};
+document.getElementById('reseed').onclick=function(){seed=+document.getElementById('seed').value||1;rebuild(city.day)};
+document.getElementById('chk').onclick=function(){
+  var s1=WML.citySignature(city),B=WML.makeCity(seed,WMR.interior(Object.assign({},p,{sub:null})).cells,presets(WMR.interior(Object.assign({},p,{sub:null})).cells));WML.advanceCity(B,city.day);var s2=WML.citySignature(B);
+  document.getElementById('sig').innerHTML='Ngày '+city.day+': đang chạy <b>'+s1+'</b> · chạy lại từ 0 <b>'+s2+'</b> → '+(s1===s2?'<span style="color:var(--ok)">GIỐNG ✓ (tất định)</span>':(manual?'<span style="color:var(--gd)">khác vì đã ép sự kiện tay</span>':'<span style="color:var(--bad)">KHÁC ✗</span>'))
+};
+function loop(t){
+  if(playing){acc+=(t-last)/1000*(+document.getElementById('spd').value);var n=Math.floor(acc);if(n>0){acc-=n;if(city.day+n>719){playing=false;document.getElementById('play').textContent='▶ Chạy';document.getElementById('play').classList.remove('on')}else{WML.advanceCity(city,city.day+n);syncSub();updateAll()}}}
+  last=t;render(t);requestAnimationFrame(loop)
+}
+window.__city={get city(){return city},get I(){return I},get p(){return p},setDay:setDay,setup:setup,select:function(k){sel=k;updateCell()},seed:function(s){seed=s;rebuild(0)}};
+setup('capital');last=performance.now();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
