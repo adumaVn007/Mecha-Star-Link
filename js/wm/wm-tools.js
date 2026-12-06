@@ -295,7 +295,7 @@
   /* cỡ mới (wm-compound.js): footprint w×h, vành tường 50/50 — chỉ áp cho loại có trong bảng cỡ */
   WMT.compoundFields = function (ctx, kind) {
     var R = g.WMR, o = ctx.opt, d = R && R.defaultDim ? R.defaultDim(kind, o.citySize || 'L') : null; if (!d || o.compound === false) return null;
-    var f = { w: d[0], h: d[1] }; if (kind === 'city') f.size = o.citySize || 'L'; if (o.ring !== false && R.RING_KINDS[kind] && d[0] >= 3 && d[1] >= 3) { f.ring = 1; f.gate = o.gate || 'sw'; } return f;
+    var f = { w: d[0], h: d[1] }; if (kind === 'city') f.size = o.citySize || 'L'; if ((o.ring == null ? R.defaultRing(kind, o.citySize || 'L') : o.ring) && R.RING_KINDS[kind] && d[0] >= 3 && d[1] >= 3) { f.ring = 1; f.gate = o.gate || 'sw'; } return f;
   };
   WMT.footprintFree = function (w, p) {
     var R = g.WMR, f = R.footprint(p); if (!f) return w.inb(p.x, p.y) ? '' : 'Ngoài bản đồ';

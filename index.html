@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-flags-data.js?v=20261205b"></script>
-<script src="js/wm/wm-compound.js?v=20261206d"></script>
+<script src="js/wm/wm-compound.js?v=20261206f"></script>
 <script src="js/wm/wm-ground.js?v=20261205d"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261205b"></script>
@@ -146,7 +146,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-market.js?v=202611302"></script>
 <script src="vg-market-ui.js?v=202611302"></script>
 <script src="vg-farm.js?v=202612011"></script>
-<script src="city-ui.js?v=3"></script>
+<script src="city-ui.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -411,7 +411,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  for(const o of objs){
   if(o.rc){const ga=g.globalAlpha;g.globalAlpha=ga*(1-ICA);if(ICA<.98)WMR.drawRingCell(g,projG,z,o.pl,o.rc,o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null);g.globalAlpha=ga;continue}
   if(o.ii){const cl=o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null;WMR.drawInteriorItem(g,projG,z,o.pl,o.ii,cl,IA);continue}
-  if(o.fp){const pl=o.fp,zz=Math.max(z,.28),sa=(WMR.hasInterior(pl)?1-IA:1)*(1-ICA);if(sa>=.02){const ga=g.globalAlpha;g.globalAlpha=ga*sa;if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);g.globalAlpha=ga}continue}
+  if(o.fp){const pl=o.fp,zz=Math.max(z,.28),sa=(WMR.hasInterior(pl)?0:1)*(1-ICA);if(sa>=.02){const ga=g.globalAlpha;g.globalAlpha=ga*sa;if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);g.globalAlpha=ga}continue}
   if(o.me){drawMe(now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
@@ -446,7 +446,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const pc=window.WMR&&WMR.placeCenter?WMR.placeCenter(p):[p.x+.5,p.y+.5],px=toSX(wx(pc[0]-.5,pc[1]-.5)),py=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
-   L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)*(window.WMR&&WMR.hasInterior&&WMR.hasInterior(p)?1-IA:1),window.WMR&&WMR.hasInterior&&WMR.hasInterior(p)?(p.kind==='capital'?100:p.kind==='fortress'?30:72)*zz*IA:0),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
+   L.push({p,px,py:py-Math.max((p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz,placeLift(p,zz)*(window.WMR&&WMR.hasInterior&&WMR.hasInterior(p)?0:1),window.WMR&&WMR.hasInterior&&WMR.hasInterior(p)?(p.kind==='capital'?100:p.kind==='fortress'?30:72)*zz*IA:0),col:p.country?wmap.cols[p.country]:'#77c5a6'})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
   for(const l of L){if(z<minZ[l.p.kind])continue;if(ICA>.02&&WMR.hasIcon(l.p))continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false);const fi=l.p.country&&window.WMR&&WMR.FLAG_ICONS&&WMR.FLAG_ICONS[l.p.country]?getImg(WMR.FLAG_ICONS[l.p.country]):null;if(fi){const fh=30*s,fw=fh*fi.naturalWidth/fi.naturalHeight;WMR.FX.drawIconFlag(g,fi,l.px-tw/2-fw-2*s,l.py-fh,fw,fh,performance.now(),!!WMR.FX.on)}}}
@@ -593,6 +593,7 @@ function placeArtHit(px,py){
  if(!WM||!window.WMR)return null;let best=null,bk=-1;
  for(const p of zone.places){if(!isTown(p))continue;
   const f=WMR.footprint(p),pc=WMR.placeCenter(p),cx=toSX(wx(pc[0]-.5,pc[1]-.5)),cy=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*zoom;
+  if(f&&WMR.hasInterior(p)&&!(window.WMR.hasIcon(p)&&WMR.iconAlpha(zoom)>.5)){const tt=hit(px,py);if(tt&&WMR.inFootprint(p,tt.x,tt.y)&&cx+cy>bk){bk=cx+cy;best=p}continue}
   let s,sa=1;if(f){s=(f.w+f.h)/2;if(WMR.hasInterior(p))sa=1-(WMR.interiorAlpha?WMR.interiorAlpha(zoom):0)}else{const pa=WMR.placeAsset?WMR.placeAsset(p,wmap&&wmap.assets):null;s=pa&&pa.a?(pa.a.s||1):1}
   if(window.WMR.hasIcon(p)&&WMR.iconAlpha(zoom)>.5){const r=WMR.iconRadius(p)+4;if(Math.hypot(px-cx,py-(cy-r))<=r&&cx+cy>bk){bk=cx+cy;best=p}continue}
   if(sa<.5)continue;
@@ -648,7 +649,7 @@ function rest(full){
 function openCity(pl){
  if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}
  modal=true;$('#ov').classList.remove('show');
- CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city'})}
+ CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city',img:'assets/worldmap/kit/k_'+(pl.kind==='capital'||pl.kind==='fortress'||pl.kind==='village'?pl.kind:'city')+'_c'+(pl.country||1)+'.webp'})}
 /* ===== Bí cảnh: mini world map riêng (20×20 ở mức nguy hiểm thấp nhất, lớn dần theo mức nguy hiểm). Chỉ rời khi THẮNG (hạ hết dị thú), có bảng thông báo trước khi truyền tống; THUA thì hồi sinh tại điểm vào. ===== */
 const RLM={names:['','Thấp','Trung bình','Cao','Rất cao','Cực hiểm'],tiers:[null,['small'],['small','medium'],['medium','large'],['large'],['large','super']],size:[0,20,26,32,38,44],count:[0,10,24,46,79,126]};
 let RCFG=null;

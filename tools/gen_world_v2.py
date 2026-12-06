@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sinh database/worldmap-v2.json — map mới theo thiết kế "ô đất" (sếp Ẩn, 2026-12-05).
 3 quốc gia, mỗi quốc gia vùng 20×20 = 400 ô từ điểm mốc (nghiêng theo hàng), bên trong:
-Kinh đô 8×8 (vành tường), Thành trì L4×4 / M3×4 / S3×3 (vành tường), 2 Thị trấn 2×2, 3 Làng 1×1, 1 bí cảnh, 1 hang.
+Kinh đô 8×8 (vành tường), Thành trì L4×4 (vành tường) / M3×4 / S3×3 (không tường), 2 Thị trấn 2×2, 3 Làng 2×2, 1 bí cảnh, 1 hang.
 Map cũ database/worldmap.json KHÔNG bị đụng tới. Chạy: python3 tools/gen_world_v2.py
 """
 import json, math, random, os
@@ -100,12 +100,12 @@ for cn in COUNTRIES:
             p.update(name=nm['cap'], w=8, h=8, ring=1, gate=GATE_CAP[cid], desc='Kinh đô của ' + cn['name'] + ' (8×8 = 64 ô).')
             cap_id = p['id']; cap_c = ((x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2)
         elif kind == 'city':
-            p.update(name=nm[key], w=w_, h=h_, size=key, ring=1, desc='Thành trì %s %d×%d (%d ô) — clan thuê cả thành.' % ({'L': 'lớn', 'M': 'vừa', 'S': 'nhỏ'}[key], w_, h_, w_ * h_))
+            p.update(name=nm[key], w=w_, h=h_, size=key, ring=(1 if key == 'L' else 0), desc='Thành trì %s %d×%d (%d ô) — clan thuê cả thành.' % ({'L': 'lớn', 'M': 'vừa', 'S': 'nhỏ'}[key], w_, h_, w_ * h_))
             p['gate'] = side_toward(((x0 + x1 + 1) / 2, (y0 + y1 + 1) / 2), cap_c); p['parent'] = cap_id
         elif kind == 'fortress':
             i = int(key[1]); p.update(name=nm['towns'][i], w=2, h=2, desc='Thị trấn 2×2 (4 ô).')
         elif kind == 'village':
-            i = int(key[1]); p.update(name=nm['vills'][i], w=1, h=1, desc='Làng 1×1.')
+            i = int(key[1]); p.update(name=nm['vills'][i], w=2, h=2, desc='Làng 2×2 (4 ô).')
         elif kind == 'realm':
             p.update(name=nm['realm'], desc='Bí cảnh.')
         else:
@@ -228,7 +228,7 @@ for y in range(4, H - 4):
 doorc = door(caps[1])
 j = {
     'v': 1,
-    'note': 'Bản đồ v2 (ô đất): 3 quốc gia 20×20 = 400 ô từ điểm mốc, Kinh đô 8×8, Thành trì lớn 4×4 / vừa 3×4 / nhỏ 3×3, Thị trấn 2×2, Làng 1×1. Sinh bởi tools/gen_world_v2.py; sửa bằng worldmap-editor.html?map=v2. Bản cũ database/worldmap.json giữ nguyên.',
+    'note': 'Bản đồ v2 (ô đất): 3 quốc gia 20×20 = 400 ô từ điểm mốc, Kinh đô 8×8, Thành trì lớn 4×4 / vừa 3×4 / nhỏ 3×3, Thị trấn 2×2, Làng 2×2. Sinh bởi tools/gen_world_v2.py; sửa bằng worldmap-editor.html?map=v2. Bản cũ database/worldmap.json giữ nguyên.',
     'w': W, 'h': H, 'seed': SEED, 'spawn': {'x': doorc[0], 'y': doorc[1]},
     'terrainLegend': {'.': 'grass', 'f': 'forest', 'w': 'water', 'r': 'rock', 's': 'sand', 'n': 'snow', 'm': 'swamp', 'd': 'road', 'u': 'ruin', 'h': 'herb', 'x': 'wall'},
     'countries': COUNTRIES,

@@ -5,12 +5,14 @@
 (function (g) {
   'use strict';
   var WMR = g.WMR = g.WMR || {};
-  WMR.PLACE_DIM = { capital: [8, 8], fortress: [2, 2], village: [1, 1] };
+  WMR.PLACE_DIM = { capital: [8, 8], fortress: [2, 2], village: [2, 2] };
   WMR.CITY_DIM = { L: [4, 4], M: [3, 4], S: [3, 3] };
   WMR.CITY_SIZE_NAME = { L: 'Lớn 4×4 (16 ô)', M: 'Vừa 3×4 (12 ô)', S: 'Nhỏ 3×3 (9 ô)' };
   WMR.GATE_SIDES = { ne: 'Đông Bắc (trên-phải)', se: 'Đông Nam (dưới-phải)', sw: 'Tây Nam (dưới-trái)', nw: 'Tây Bắc (trên-trái)' };
   /* loại có vành tường mặc định khi đặt mới */
   WMR.RING_KINDS = { capital: 1, city: 1 };
+  /* tường thành chỉ bao Kinh đô và Thành Lớn; Thành Vừa/Nhỏ, Thị trấn, Làng là lưới ô nhỏ không tường */
+  WMR.defaultRing = function (kind, size) { return kind === 'capital' || (kind === 'city' && (size || 'L') === 'L'); };
 
   WMR.defaultDim = function (kind, size) {
     if (kind === 'city') return (WMR.CITY_DIM[size] || WMR.CITY_DIM.L).slice();
@@ -162,12 +164,12 @@
   };
 
   /* ---------- nội thành (LOD): zoom gần thì ảnh nguyên khối mờ đi, hiện từng ô lõi có đường + nhà + cung điện ---------- */
-  WMR.LOD_Z = [.7, 1.05];
+  WMR.LOD_Z = [.4, .64];
   /* zoom xa hết cỡ: thành/trấn thu thành icon (huy hiệu + tên) */
   WMR.ICON_Z = [.4, .58];
   WMR.iconAlpha = function (z) { var t = Math.max(0, Math.min(1, (WMR.ICON_Z[1] - z) / (WMR.ICON_Z[1] - WMR.ICON_Z[0]))); return t * t * (3 - 2 * t); };
-  WMR.iconRadius = function (p) { return p.kind === 'capital' ? 19 : p.kind === 'city' ? (p.size === 'L' ? 15 : p.size === 'M' ? 13 : 11.5) : 9.5; };
-  WMR.hasIcon = function (p) { return p && (p.kind === 'capital' || p.kind === 'city' || p.kind === 'fortress'); };
+  WMR.iconRadius = function (p) { return p.kind === 'capital' ? 19 : p.kind === 'city' ? (p.size === 'L' ? 15 : p.size === 'M' ? 13 : 11.5) : p.kind === 'village' ? 8 : 9.5; };
+  WMR.hasIcon = function (p) { return p && (p.kind === 'capital' || p.kind === 'city' || p.kind === 'fortress' || (p.kind === 'village' && WMR.hasInterior(p))); };
   WMR.drawPlaceIcon = function (g, x, y, p, col, a) {
     var r = WMR.iconRadius(p), cy = y - r - 4;
     g.save(); g.globalAlpha *= a;
@@ -177,7 +179,7 @@
     g.fillStyle = '#10181e'; g.beginPath(); g.arc(x, cy, r - 3.5, 0, 7); g.fill();
     var k = r / 15; g.fillStyle = '#f2e2b0';
     function roof(w, h, oy) { g.beginPath(); g.moveTo(x - w * k, cy + oy * k); g.lineTo(x, cy + (oy - h) * k); g.lineTo(x + w * k, cy + oy * k); g.closePath(); g.fill(); }
-    if (p.kind === 'fortress') { g.fillRect(x - 5 * k, cy - 3 * k, 10 * k, 8 * k); g.fillStyle = '#10181e'; g.fillRect(x - 1.8 * k, cy + 1 * k, 3.6 * k, 4 * k); g.fillStyle = '#f2e2b0'; roof(7, 5, -3); }
+    if (p.kind === 'fortress' || p.kind === 'village') { g.fillRect(x - 5 * k, cy - 3 * k, 10 * k, 8 * k); g.fillStyle = '#10181e'; g.fillRect(x - 1.8 * k, cy + 1 * k, 3.6 * k, 4 * k); g.fillStyle = '#f2e2b0'; roof(7, 5, -3); }
     else { g.fillRect(x - 4 * k, cy - 1 * k, 8 * k, 7 * k); roof(8, 5, -1); roof(5.5, 4, -5); if (p.kind === 'capital') { g.fillStyle = '#e4c27b'; roof(3.5, 3, -9); } }
     g.restore();
   };
@@ -199,15 +201,24 @@
     auction: { h: 13, hw: .19, body: '#d8cdb0', roof: '#8f5fb0' }, vanbao: { h: 15, hw: .19, body: '#e8dfc8', roof: '#c9a23d' }
   };
   function strHash(t) { var h = 2166136261; t = String(t || ''); for (var i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }
-  WMR.hasInterior = function (p) { return !!p && (WMR.hasRing(p) || ((p.kind === 'fortress' || p.kind === 'city') && !!WMR.footprint(p))); };
+  WMR.hasInterior = function (p) { if (!p) return false; if (WMR.hasRing(p)) return true; if (p.kind !== 'fortress' && p.kind !== 'city' && p.kind !== 'village') return false; var d = WMR.placeDim(p); return !!d && d[0] >= 2 && d[1] >= 2 && !!WMR.footprint(p); };
+  /* công trình đặc thù đặt sẵn (khóa) theo loại địa điểm — thứ tự = ưu tiên chọn ô; chỉnh ở đây hoặc đè tay bằng tool J */
+  var AUTO_SPECIAL = {
+    capital: ['market', 'auction', 'vanbao', 'school', 'barracks', 'temple', 'tavern'],
+    cityL: ['market', 'auction', 'barracks', 'temple'], cityM: ['market', 'barracks', 'temple'], cityS: ['market', 'temple'],
+    fortress: ['market', 'barracks'], village: ['market']
+  };
+  WMR.AUTO_SPECIAL = AUTO_SPECIAL;
+  WMR.KEEP_NAME = function (p) { return p && p.kind === 'capital' ? 'Cung điện' : p && p.kind === 'city' ? 'Thành Phủ Chủ' : 'Nhà Trung Tâm'; };
   var ICACHE = {}, ICOUNT = 0;
   WMR.interior = function (p) {
     if (!WMR.hasInterior(p)) return null;
     var f = WMR.footprint(p), ring = WMR.hasRing(p), sub = (WMR.live && WMR.live.sub[p.id]) || p.sub || null, ck = [p.id, p.kind, p.size || '', f.x0, f.y0, f.w, f.h, ring ? 1 : 0, sub ? JSON.stringify(sub) : ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
-    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = !ring, kw = fort ? 0 : cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
+    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = !ring, kw = cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
     var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], map = {}, lo = ring ? 1 : 0, a, b;
     function isRoad(a, b) {
-      if (fort) return n <= 4 ? a === 1 : (a === ax0 || a === ax0 + 1);
+      if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) return false;
+      if (fort && n <= 4) return false;                                  /* lưới 4×4 (Trấn/Làng): vòng ô đất quanh nhà trung tâm, không đường */
       if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) return false;
       if ((a === ax0 || a === ax0 + 1) || (b === bx0 || b === bx0 + 1)) return true;
       if (cap) {
@@ -216,13 +227,20 @@
       }
       return false;
     }
+    /* công trình ĐẶC THÙ khóa (clan không xoá được): chọn ô theo thứ hạng băm cố định → bố cục ổn định, dời địa điểm thì đi theo */
+    var spf = AUTO_SPECIAL[cap ? 'capital' : p.kind === 'city' ? 'city' + (p.size || 'L') : p.kind] || [], spAssign = {};
+    if (spf.length) {
+      var rk = [], aa, bb; for (bb = lo; bb <= m - 1 - lo; bb++) for (aa = lo; aa <= n - 1 - lo; aa++) { var k0 = aa + ',' + bb, ov0 = sub && sub[k0]; if (isRoad(aa, bb) || (aa >= ka && aa < ka + kw && bb >= kb && bb < kb + kw) || (ov0 && ov0.fn)) continue; rk.push({ k: k0, h: H(sid & 0xffffff, aa * 64 + bb, 77) }); }
+      rk.sort(function (u, v) { return u.h - v.h; }); spf.forEach(function (fn, i) { if (rk[i]) spAssign[rk[i].k] = fn; });
+    }
+    var EMP = cap ? [.40, .52, .64] : [.46, .66, .84];                       /* ngưỡng nhà / cửa hàng / vườn; phần còn lại = đất trống (Kinh đô nhiều ô trống hơn) */
     for (b = lo; b <= m - 1 - lo; b++) for (a = lo; a <= n - 1 - lo; a++) {
       var wx = f.x0 + a / 2, wy = f.y0 + b / 2, c = { a: a, b: b, x: wx, y: wy, t: 'road', fn: 'road' }, key = a + ',' + b;
       if (kw && a >= ka && a < ka + kw && b >= kb && b < kb + kw) { c.t = 'keep'; c.fn = 'keep'; c.lock = 1; cells.push(c); map[key] = c; continue; }
       var ov = sub && sub[key], road = isRoad(a, b) && !(ov && ov.fn);
       if (!road) {
-        var r = H(sid & 0xffffff, a * 64 + b, 41), fn = ov && ov.fn ? ov.fn : (r < .40 ? 'house' : r < .52 ? 'shop' : r < .64 ? 'garden' : 'empty');
-        c.t = fn; c.fn = fn; c.lock = ov && ov.lock ? 1 : 0; c.auto = ov ? 0 : 1;
+        var r = H(sid & 0xffffff, a * 64 + b, 41), sp = !(ov && ov.fn) && spAssign[key], fn = ov && ov.fn ? ov.fn : sp ? sp : (r < EMP[0] ? 'house' : r < EMP[1] ? 'shop' : r < EMP[2] ? 'garden' : 'empty');
+        c.t = fn; c.fn = fn; c.lock = ov && ov.fn ? (ov.lock ? 1 : 0) : sp ? 1 : 0; c.auto = ov ? 0 : 1; if (sp) c.special = 1;
         items.push({ t: fn, x: wx, y: wy, a: a, b: b, k: wx + wy + .5, r: r, lock: c.lock });
       }
       cells.push(c); map[key] = c;

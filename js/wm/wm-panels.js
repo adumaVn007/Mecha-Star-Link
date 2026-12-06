@@ -55,7 +55,7 @@
         h += '<div class="sec">🧱 Cỡ ô đất</div>';
         if (o.kind === 'city') h += '<div class="chips">' + ['L', 'M', 'S'].map(function (k) { return '<div class="chip' + ((o.citySize || 'L') === k ? ' on' : '') + '" data-csize="' + k + '">' + WMR.CITY_SIZE_NAME[k] + '</div>'; }).join('') + '</div>';
         h += '<div class="hint">Cỡ ' + cdim[0] + '×' + cdim[1] + ' = ' + (cdim[0] * cdim[1]) + ' ô — ô bấm là tâm.</div>';
-        if (WMR.RING_KINDS[o.kind]) h += '<label class="f"><input type="checkbox" id="pRingOpt"' + (o.ring !== false ? ' checked' : '') + '> Có vành tường 50/50</label><label class="f">Hướng cổng</label><select id="pGateOpt">' + Object.keys(WMR.GATE_SIDES).map(function (k) { return '<option value="' + k + '"' + ((o.gate || 'sw') === k ? ' selected' : '') + '>' + WMR.GATE_SIDES[k] + '</option>'; }).join('') + '</select>';
+        if (WMR.RING_KINDS[o.kind]) h += '<label class="f"><input type="checkbox" id="pRingOpt"' + ((o.ring == null ? WMR.defaultRing(o.kind, o.citySize || 'L') : o.ring) ? ' checked' : '') + '> Có vành tường 50/50</label><label class="f">Hướng cổng</label><select id="pGateOpt">' + Object.keys(WMR.GATE_SIDES).map(function (k) { return '<option value="' + k + '"' + ((o.gate || 'sw') === k ? ' selected' : '') + '>' + WMR.GATE_SIDES[k] + '</option>'; }).join('') + '</select>';
       }
       h += '<label class="f">Tên hiển thị (nổi trên bản đồ)</label><input type="text" id="pName" value="' + esc(o.placeName) + '" placeholder="VD: Thanh Lam Thành"><div class="hint">Nhập tên rồi bấm đúng ô cần đặt. Không đặt được trên nước/núi/tường.</div>' + (o.kind === 'realm' ? realmForm(o.realmCfg) : '');
     }
@@ -209,7 +209,7 @@
       else if (f === 'w' || f === 'h') { patch[f] = Math.max(1, Math.min(16, Math.round(+v) || 1)); if (patch.w == null && patch.h == null) return; var tp = Object.assign({}, p, patch), bad = WMT.footprintFree(w, tp); if (bad) { S.toast('Không đổi được: ' + bad); P.details(); return; } if (WMR.hasRing(tp) === false && p.ring && (tp.w < 3 || tp.h < 3)) patch.ring = undefined; }
       else if (f === 'ring') { patch.ring = t.checked ? 1 : undefined; if (t.checked) patch.gate = p.gate || 'sw'; }
       else if (f === 'size') { var dd = WMR.defaultDim('city', v); patch.size = v; patch.w = dd[0]; patch.h = dd[1]; var tq = Object.assign({}, p, patch), bd = WMT.footprintFree(w, tq); if (bd) { S.toast('Không đổi được: ' + bd); P.details(); return; } }
-      else if (f === 'kind') { patch.kind = v; var nd = WMR.defaultDim(v, p.size || 'L'); if (nd) { patch.w = nd[0]; patch.h = nd[1]; if (WMR.RING_KINDS[v] && nd[0] >= 3) { patch.ring = 1; patch.gate = p.gate || 'sw'; } else patch.ring = undefined; var tk = Object.assign({}, p, patch), bk = WMT.footprintFree(w, tk); if (bk) { S.toast('Đổi loại bị đè: ' + bk + ' — giữ nguyên cỡ cũ'); delete patch.w; delete patch.h; delete patch.ring; delete patch.gate; } } else if (p.w) { patch.w = undefined; patch.h = undefined; patch.ring = undefined; patch.gate = undefined; } }
+      else if (f === 'kind') { patch.kind = v; var nd = WMR.defaultDim(v, p.size || 'L'); if (nd) { patch.w = nd[0]; patch.h = nd[1]; if (WMR.defaultRing(v, p.size || 'L') && nd[0] >= 3) { patch.ring = 1; patch.gate = p.gate || 'sw'; } else patch.ring = undefined; var tk = Object.assign({}, p, patch), bk = WMT.footprintFree(w, tk); if (bk) { S.toast('Đổi loại bị đè: ' + bk + ' — giữ nguyên cỡ cũ'); delete patch.w; delete patch.h; delete patch.ring; delete patch.gate; } } else if (p.w) { patch.w = undefined; patch.h = undefined; patch.ring = undefined; patch.gate = undefined; } }
       else patch[f] = v;
       w.begin('Sửa ' + p.name); w.editPlace(p, patch); w.commit(); S.selChangedAll(); return;
     }
@@ -229,7 +229,7 @@
     else if (act === 'spawn') { var o2 = it ? it.o : st.sel.tile; if (o2) S.setSpawn(o2.x, o2.y); }
     else if (act === 'del') { if (st.sel.items.length === 1 && it.t === 'place') S.confirm('Xoá địa điểm <b>' + esc(it.o.name) + '</b>?', function () { S.runCmd('edit.delete'); }, 'Xoá'); else S.runCmd('edit.delete'); }
     else if (act === 'img') $('#fPlaceImg').click(); else if (act === 'imgx') { w.begin('Gỡ ảnh riêng'); w.editPlace(it.o, { img: undefined }); w.commit(); S.selChangedAll(); }
-    else if (act === 'stdsize') { var dp = it.o, sd = WMR.defaultDim(dp.kind, dp.size || 'L'); if (sd) { var pt = { w: sd[0], h: sd[1] }; if (WMR.RING_KINDS[dp.kind] && sd[0] >= 3) { pt.ring = 1; pt.gate = dp.gate || 'sw'; } var bd2 = WMT.footprintFree(w, Object.assign({}, dp, pt)); if (bd2) { S.toast('Không áp được: ' + bd2); return; } w.begin('Áp cỡ chuẩn ' + dp.name); w.editPlace(dp, pt); w.commit(); S.selChangedAll(); } }
+    else if (act === 'stdsize') { var dp = it.o, sd = WMR.defaultDim(dp.kind, dp.size || 'L'); if (sd) { var pt = { w: sd[0], h: sd[1] }; if (WMR.defaultRing(dp.kind, dp.size || 'L') && sd[0] >= 3) { pt.ring = 1; pt.gate = dp.gate || 'sw'; } var bd2 = WMT.footprintFree(w, Object.assign({}, dp, pt)); if (bd2) { S.toast('Không áp được: ' + bd2); return; } w.begin('Áp cỡ chuẩn ' + dp.name); w.editPlace(dp, pt); w.commit(); S.selChangedAll(); } }
     else if (act === 'copy') S.runCmd('edit.copy'); else if (act === 'paste') S.runCmd('edit.paste');
   });
 

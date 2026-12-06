@@ -115,28 +115,34 @@
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
     var labels = [], selSet = new Set(st.sel.items.map(function (s) { return s.o; })), seenRing = new Set();
-    var IA = WMR.interiorAlpha(z); objs.forEach(function (o) { if ((o.rc || o.gnd) && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
+    var IA = WMR.interiorAlpha(z), ICA0 = WMR.iconAlpha(z); objs.forEach(function (o) { if ((o.rc || o.gnd) && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
     objs.forEach(function (o) {
       if (o.gnd) return;
       if (o.ii) { var pc1 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawInteriorItem(c, g2s, z, o.p, o.ii, pc1 ? shade(pc1, .85) : null, IA); return; }
-      if (o.rc) { var pc0 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawRingCell(c, g2s, z, o.p, o.rc, pc0 ? shade(pc0, .85) : null); return; }
+      if (o.rc) { var pc0 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null, ga0 = c.globalAlpha; c.globalAlpha = ga0 * (1 - ICA0); if (ICA0 < .98) WMR.drawRingCell(c, g2s, z, o.p, o.rc, pc0 ? shade(pc0, .85) : null); c.globalAlpha = ga0; return; }
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
       if (o.d && WMR.isGrove(o.d.t)) { var dg = o.d, qg = g2s(dg.x + .5, dg.y + .5); if (qg[0] < -60 || qg[0] > v.cw + 60 || qg[1] < -40 || qg[1] > v.ch + 90) return; WMR.drawGrove(c, dg, qg[0], qg[1], z, function (k, x, y, zz, gx, gy) { return S.drawAsset(c, k, x, y, zz, null, gx, gy); }); return; }
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, pcn = WMR.placeCenter(p), q3 = g2s(pcn[0], pcn[1]); var bigP = p.kind === 'capital' ? 1 : p.kind === 'city' ? .7 : 0; if (p.w) bigP = Math.max(bigP, p.w / 6); if (q3[0] < -90 - 230 * z * bigP || q3[0] > v.cw + 90 + 230 * z * bigP || q3[1] < -50 || q3[1] > v.ch + 130 + 460 * z * bigP) return;
         var col = p.country ? (st.world.countries.filter(function (cc) { return cc.id === p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6', zz = Math.max(z, .28);
-        var sa = WMR.hasInterior(p) ? 1 - IA : 1, ga = c.globalAlpha; c.globalAlpha = ga * sa;
+        var sa = WMR.hasInterior(p) ? 0 : 1, ga = c.globalAlpha; c.globalAlpha = ga * sa;
         if (sa < .02) { } else if (!S.drawPlaceArt(c, p, q3[0], q3[1], zz) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
         c.globalAlpha = ga;
         labels.push({ p: p, px: q3[0], py: q3[1] - Math.max((p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, S.placeLift(p, zz) * sa, WMR.hasInterior(p) ? (p.kind === 'capital' ? 100 : p.kind === 'fortress' ? 30 : 72) * zz * IA : 0), col: col }); return; }
       if (o.sp) { var q4 = g2s(w.spawn.x + .5, w.spawn.y + .5), zz2 = Math.max(z, .5); c.fillStyle = '#8fe3cf'; c.beginPath(); c.moveTo(q4[0], q4[1] - 22 * zz2); c.lineTo(q4[0] + 7 * zz2, q4[1] - 18 * zz2); c.lineTo(q4[0] - 7 * zz2, q4[1] - 18 * zz2); c.fill(); c.strokeStyle = '#8fe3cf'; c.lineWidth = 2; c.beginPath(); c.ellipse(q4[0], q4[1], 10 * zz2, 5 * zz2, 0, 0, 7); c.stroke(); }
     });
+    if (ICA0 > .02) {   /* zoom xa: thành/trấn/làng thu thành icon huy hiệu + tên (không dùng sprite thành trên map) */
+      var ics = []; w.places.forEach(function (p) { if (!WMR.hasIcon(p)) return; var pcn = WMR.placeCenter(p), q = g2s(pcn[0], pcn[1]); if (q[0] < -60 || q[0] > v.cw + 60 || q[1] < -20 || q[1] > v.ch + 80) return; ics.push({ p: p, q: q }); });
+      ics.sort(function (a, b) { return a.q[1] - b.q[1]; }); var tk = [];
+      ics.forEach(function (o) { var col = o.p.country ? (w.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6'; WMR.drawPlaceIcon(c, o.q[0], o.q[1], o.p, col, ICA0);
+        if (ICA0 > .5 && o.p.kind !== 'fortress' && o.p.kind !== 'village') { c.save(); c.globalAlpha *= ICA0; c.font = 'bold 12px Georgia'; c.textAlign = 'center'; var tw = c.measureText(o.p.name).width, rr = [o.q[0] - tw / 2, o.q[1] + 3, tw, 13]; if (!tk.some(function (q) { return rr[0] < q[0] + q[2] && rr[0] + rr[2] > q[0] && rr[1] < q[1] + q[3] && rr[1] + rr[3] > q[1]; })) { tk.push(rr); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = '#0a1117'; c.strokeText(o.p.name, o.q[0], o.q[1] + 14); c.fillStyle = '#e4c27b'; c.fillText(o.p.name, o.q[0], o.q[1] + 14); } c.restore(); } });
+    }
     WMR.FX.drawSwamp(c, { w: w, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z: z, proj: g2s }, performance.now());
     WMR.FX.drawClouds(c, z, performance.now());
     if (st.flags.labels && A) {
       var pr = { capital: 0, city: 1, fortress: 2, sect: 3, realm: 4, cave: 5, village: 6, farm: 6, other: 7 }, minZ = { capital: .12, city: .2, fortress: .28, sect: .22, realm: .22, cave: .28, village: .5, farm: .5, other: .5 }, taken = [], s = Math.max(.75, Math.min(1.25, z + .3));
       labels.sort(function (a, b) { return (selSet.has(b.p) ? 1 : 0) - (selSet.has(a.p) ? 1 : 0) || (pr[a.p.kind] || 7) - (pr[b.p.kind] || 7); });
-      labels.forEach(function (L) { var on = selSet.has(L.p); if (!on && z < (minZ[L.p.kind] || .5)) return; c.font = 'bold ' + (12 * s) + 'px Georgia'; var tw = c.measureText(L.p.name).width + 14 * s, rr = [L.px - tw / 2, L.py - 22 * s, tw, 22 * s];
+      labels.forEach(function (L) { var on = selSet.has(L.p); if (!on && z < (minZ[L.p.kind] || .5)) return; if (!on && ICA0 > .02 && WMR.hasIcon(L.p)) return; c.font = 'bold ' + (12 * s) + 'px Georgia'; var tw = c.measureText(L.p.name).width + 14 * s, rr = [L.px - tw / 2, L.py - 22 * s, tw, 22 * s];
         if (!on && taken.some(function (q) { return rr[0] < q[0] + q[2] && rr[0] + rr[2] > q[0] && rr[1] < q[1] + q[3] && rr[1] + rr[3] > q[1]; })) return; taken.push(rr); A.banner(c, L.px, L.py, L.p.name, L.col, s, on);
         var fi = L.p.country && WMR.FLAG_ICONS && WMR.FLAG_ICONS[L.p.country] ? S.getImg(WMR.FLAG_ICONS[L.p.country]) : null; if (fi) { var fh = 30 * s, fw = fh * fi.naturalWidth / fi.naturalHeight; WMR.FX.drawIconFlag(c, fi, L.px - tw / 2 - fw - 2 * s, L.py - fh, fw, fh, performance.now(), !!(st.flags.anim || st.flags.fx)); } });
     }
