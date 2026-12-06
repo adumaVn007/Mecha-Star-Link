@@ -7,6 +7,7 @@
   var VG = g.VG = g.VG || {}, GM = VG.game, BG = VG.bag = {};
   BG.CAP = 200; BG.COLS = 10; BG.PETCAP = 20;
   var SKST = null; /* save đang dùng — để phân giải Skill Item (ST.skI) trong findItem */
+  function skEq(id) { var c = C[id]; return c && c.k === 'e' ? c.d : null; }
 
   var SL = [
     ['head', 'Giáp đầu', '⛑'], ['body', 'Giáp thân', '🛡'], ['shoulder', 'Giáp vai', '🦾'],
@@ -127,6 +128,7 @@
     if (!ST.items || typeof ST.items !== 'object') ST.items = {};
     if (!ST.skI || typeof ST.skI !== 'object' || Array.isArray(ST.skI)) ST.skI = {};
     SKST = ST;
+    if (g.VG.skillitem) g.VG.skillitem.setEquipLookup(skEq);
     return ST;
   };
 
@@ -1038,6 +1040,13 @@
         it: { id: id, k: 'x', d: { id: id, name: '(Dữ liệu không tồn tại)', desc: 'ID "' + id + '" không có trong database hiện tại.' }, q: 1, r: 1 }
       };
     }
+    if (s.src === 'pick') return { pick: { eq: s.eq, i: s.i } };
+    if (s.src === 'pickeq') return { pickeq: { id: s.id } };
+    if (s.src === 'sock') {
+      var rs = BG.findItem(s.id), arr = ST.sock && ST.sock[s.eq];
+      if (!rs || rs.k !== 's' || !arr || arr[s.i] !== s.id) return null;
+      return { it: { id: s.id, k: 's', d: rs.d, q: 1, r: rs.r }, src: 'sock', sock: { eq: s.eq, i: s.i } };
+    }
     var map = s.src === 'pet' ? ST.petBag : ST.inv;
     var q = LEG[s.id] && s.src === 'bag' ? num(ST.items[s.id]) : num(map[s.id]);
     if (q <= 0) return null;
@@ -1170,11 +1179,69 @@
     return '<span class="eq0">(0)</span>';
   }
 
+  /* ===== Socket Skill: giao diện + hành động ===== */
+  function sockHtml(ST, d) {
+    var SKI = g.VG.skillitem; if (!SKI || !SKI.ready || !d || !d.id) return '';
+    SKI.injectCSS();
+    var so = SKI.socketsOf(ST, d), h = '<div class="sk-sock"><div class="sk-sock-h">Socket Skill · ' + esc(so.tier.name) + ' (' + so.open + '/' + so.max + ')</div><div class="sk-sock-g">';
+    so.list.forEach(function (x, i) {
+      if (x === 'locked') h += '<div class="ss lk" title="Chưa mở">🔒</div>';
+      else if (!x) h += '<button type="button" class="ss em" data-b="skpick" data-eq="' + esc(d.id) + '" data-i="' + i + '" aria-label="Socket trống ' + (i + 1) + '">＋</button>';
+      else {
+        var ins = SKI.inst(ST, x), df = ins && SKI.def(ins.sid);
+        h += '<button type="button" class="ss on" style="--bc:' + SKI.color(df) + '" data-b="sksock" data-eq="' + esc(d.id) + '" data-i="' + i + '" data-id="' + esc(x) + '" aria-label="' + esc(df ? df.name : 'Skill') + '">' + esc(SKI.icon(df)) + '<i>' + (ins ? ins.lv : 1) + '</i></button>';
+      }
+    });
+    return h + '</div>' + (so.tier.auto ? '<div class="sk-note">Trang bị chưa gán bậc Giai: tạm tính ' + esc(so.tier.name) + ' (' + so.max + ' Socket). Gán bậc trong admin.html.</div>' : '') + '</div>';
+  }
+  function skPickHtml(ST, sel, modal) {
+    var SKI = g.VG.skillitem, rows = '', title = '', rc = '#c9a24a';
+    if (sel.pick) {
+      var ed = BG.findItem(sel.pick.eq); ed = ed && ed.d; title = 'Chọn Skill khảm vào ' + (ed ? ed.name : '') + ' · Socket ' + (sel.pick.i + 1);
+      Object.keys(ST.inv).forEach(function (id) {
+        if (!SKI.isInst(id) || num(ST.inv[id]) < 1) return; var ins = SKI.inst(ST, id), df = ins && SKI.def(ins.sid); if (!df || !ed) return;
+        var c = SKI.compat(df, ed); if (!c.ok) return;
+        rows += '<button type="button" class="sk-row" data-b="skput" data-eq="' + esc(sel.pick.eq) + '" data-id="' + esc(id) + '" data-i="' + sel.pick.i + '"><span class="sk-ri" style="--bc:' + SKI.color(df) + '">' + esc(SKI.icon(df)) + '</span><span><b>' + esc(df.name) + '</b> · Lv ' + ins.lv + '<small>' + esc(SKI.typeText(df)) + '</small></span></button>';
+      });
+      if (!rows) rows = '<div class="nil">Không có Skill nào trong túi phù hợp với trang bị này.</div>';
+    } else {
+      var it = BG.findItem(sel.pickeq.id), df2 = it && it.d.skill; title = 'Chọn trang bị để khảm ' + (df2 ? df2.name : '');
+      var seen = {}, ids = Object.keys(ST.eq || {}).map(function (k) { return ST.eq[k]; }).concat(Object.keys(ST.inv));
+      ids.forEach(function (eid) {
+        if (seen[eid]) return; seen[eid] = 1; var e = BG.findItem(eid); if (!e || e.k !== 'e' || !df2) return;
+        if (!SKI.ownsEquip(ST, eid) || !SKI.compat(df2, e.d).ok) return;
+        var so = SKI.socketsOf(ST, e.d), free = so.list.filter(function (x) { return x === null; }).length, worn = ST.eq[e.d.slot] === eid;
+        rows += '<button type="button" class="sk-row"' + (free ? ' data-b="skput" data-eq="' + esc(eid) + '" data-id="' + esc(sel.pickeq.id) + '"' : ' disabled') + '><span class="sk-ri">' + iconHtml(e) + '</span><span><b>' + esc(e.d.name) + '</b>' + (worn ? ' · đang mặc' : '') + '<small>' + esc(so.tier.name) + ' · Socket trống ' + free + '/' + so.open + '</small></span></button>';
+      });
+      if (!rows) rows = '<div class="nil">Chưa có trang bị nào phù hợp với skill này (kiểm tra vị trí / loại vũ khí).</div>';
+    }
+    var body = '<div class="sk-pick"><h4>' + esc(title) + '</h4>' + rows + '</div>', foot = '<button type="button" class="btn-act" data-b="ovclose">HỦY</button>';
+    return modal ? { body: body, foot: foot, rc: rc, prime: false } : body;
+  }
+  function skAfter(r, ST, nextSel) {
+    say(r.msg);
+    if (r.ok) { if (nextSel !== undefined) S.sel = nextSel; if (LIB) sync(ST); done(); } else render();
+  }
+  function selForEq(ST, eqId) { var e = BG.findItem(eqId); if (!e || e.k !== 'e') return null; return ST.eq[e.d.slot] === eqId ? { src: 'eq', slot: e.d.slot } : { src: 'bag', id: eqId }; }
+  function doSkPut(eqId, iid, idx) {
+    var ST = BG.init(X.get()), SKI = g.VG.skillitem; if (!SKI) return;
+    skAfter(SKI.install(ST, eqId, iid, idx != null && idx !== '' ? +idx : undefined), ST, selForEq(ST, eqId));
+  }
+  function doSkRm(eqId, idx) {
+    var ST = BG.init(X.get()), SKI = g.VG.skillitem; if (!SKI) return;
+    skAfter(SKI.uninstall(ST, eqId, +idx, BG), ST, selForEq(ST, eqId));
+  }
+  function doSkUp(iid) {
+    var ST = BG.init(X.get()), SKI = g.VG.skillitem; if (!SKI) return;
+    skAfter(SKI.upgrade(ST, iid), ST);
+  }
+
   function inspectorHtml(ST, modal) {
     var sel = selItem(ST);
     if (!sel) {
       return '<div class="insp-empty">Chọn một ô trang bị bên trái hoặc vật phẩm trong túi để xem chi tiết &amp; so sánh chỉ số.</div>';
     }
+    if ((sel.pick || sel.pickeq) && g.VG.skillitem) return skPickHtml(ST, sel, modal);
     if (sel.empty) {
       var sd = SLM[sel.slot] || [sel.slot, sel.slot, '⚙'];
       var needBp = NEEDBP[sel.slot] && !ST.eq.backpack;
@@ -1193,9 +1260,15 @@
     }
 
     if (it.k === 's' && g.VG.skillitem && d.skill) {
-      var SKI = g.VG.skillitem, skTip = SKI.tipHtml(d.skill, d.lv, { stats: SKI.statsOf(ST) }), skFoot = '';
+      var SKI = g.VG.skillitem, skTip = SKI.tipHtml(d.skill, d.lv, { stats: SKI.statsOf(ST) }), skFoot = '', uc = SKI.upgradeCost(ST, it.id);
       if (sel.src === 'pet') skFoot = '<button type="button" class="btn-act" data-b="frompet">CHUYỂN VỀ TÚI</button>';
-      else skFoot = '<button type="button" class="btn-act" disabled>KHẢM VÀO TRANG BỊ (sắp có)</button>';
+      else {
+        var upLbl = !uc ? '' : uc.passive ? '<span class="sk-note">Nội tại: không nâng cấp</span>' : uc.max ? '<span class="sk-note">Đã đạt cấp tối đa</span>' :
+          '<button type="button" class="btn-act s" data-b="skup" data-id="' + esc(it.id) + '">NÂNG CẤP · ' + uc.n + '× ' + esc(nm(uc.item)) + ' (có ' + num(ST.inv[uc.item]) + ')</button>';
+        if (sel.src === 'sock') skFoot = '<button type="button" class="btn-act rm" data-b="skrm" data-eq="' + esc(sel.sock.eq) + '" data-i="' + sel.sock.i + '">THÁO KHẢM · ' + SKI.CFG.removeCost + '× ' + esc(nm(SKI.CFG.removeItem)) + ' (có ' + num(ST.inv[SKI.CFG.removeItem]) + ')</button>' + upLbl;
+        else skFoot = '<button type="button" class="btn-act" data-b="skto" data-id="' + esc(it.id) + '">KHẢM VÀO TRANG BỊ</button>' + upLbl;
+      }
+      if (sel.src === 'sock') skTip = '<div class="sk-note" style="margin-bottom:6px">Đang khảm trên: ' + esc(nm(sel.sock.eq)) + ' · Socket ' + (sel.sock.i + 1) + '</div>' + skTip;
       return modal ? { body: skTip, foot: skFoot, rc: SKI.color(d.skill), prime: false } : skTip + '<div class="insp-foot">' + skFoot + '</div>';
     }
     var isE = it.k === 'e';
@@ -1235,6 +1308,7 @@
         }).join('') + '</div>';
       }
 
+      bodyHtml += sockHtml(ST, d);
       if (sel.eqd) {
         footHtml = '<button type="button" class="btn-act rm" data-b="unequip" data-v="' + esc(sel.slot) + '">THÁO RA</button>';
       } else if (sel.src === 'pet') {
@@ -1277,6 +1351,7 @@
           return '<div class="sk-box"><div>' + esc(sk.ic) + ' <b>' + esc(sk.name) + '</b><span class="sk-tp">' + esc(tp.n) + '</span></div><div>' + esc(VG.skill.effText(sk)) + '</div></div>';
         }).join('') + '</div>';
       }
+      bodyHtml += sockHtml(ST, d);
       if (sel.eqd) {
         footHtml = '<button type="button" class="btn-act rm" data-b="unequip" data-v="' + esc(sel.slot) + '">THÁO RA</button>';
       } else if (sel.src === 'pet') {
@@ -1895,6 +1970,12 @@
     if (a === 'unequipall') return doUnequipAll();
     if (a === 'purge') return doPurge(b.dataset.v);
     if (a === 'frompet') return doFromPet();
+    if (a === 'skto') { S.sel = { src: 'pickeq', id: b.dataset.id }; render(); return; }
+    if (a === 'skpick') { S.sel = { src: 'pick', eq: b.dataset.eq, i: +b.dataset.i }; render(); return; }
+    if (a === 'sksock') { S.sel = { src: 'sock', eq: b.dataset.eq, i: +b.dataset.i, id: b.dataset.id }; render(); return; }
+    if (a === 'skput') return doSkPut(b.dataset.eq, b.dataset.id, b.dataset.i);
+    if (a === 'skrm') return doSkRm(b.dataset.eq, b.dataset.i);
+    if (a === 'skup') return doSkUp(b.dataset.id);
     if (a === 'use') return doUse(S.qty);
     if (a === 'qminus') return setQty(S.qty - 1);
     if (a === 'qplus') return setQty(S.qty + 1);

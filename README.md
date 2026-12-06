@@ -97,3 +97,7 @@ https://adumavn007.github.io/Mecha-Star-Link/editSecretReam.html Edit bí cảnh
 https://adumavn007.github.io/Mecha-Star-Link/AdminEditHerb.html Xem/sửa danh sách 100 linh dược (database/linh-duoc.json)
 
 https://adumavn007.github.io/Mecha-Star-Link/AdminEditPill.html Edit 130 đan dược (database/pills.json); bản vẽ đan: AdminEditBlueprint.html (bp_pill_001…130); trong game: thành trì → ⚗ Lò luyện đan
+
+https://adumavn007.github.io/Mecha-Star-Link/EditSkillItem.html Edit Skill Item (nâng cấp, chi phí, hiệu ứng 120 skill)
+
+https://adumavn007.github.io/Mecha-Star-Link/skill-test.html Test Skill Item / khảm / tooltip (save tạm, không ghi save thật)

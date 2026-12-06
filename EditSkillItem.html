@@ -1,0 +1,71 @@
+<!doctype html><html lang="vi"><head><title>Vân Giáp – Skill Item</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="vg-admin.css?v=202611261">
+<script src="vg-admin.js?v=20261205" defer></script>
+<style>.sk-i{width:100%;box-sizing:border-box;min-height:40px;padding:6px 8px;border-radius:7px;border:1px solid #8d754b;background:#14242d;color:#f3e7c9;font:inherit}.sk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.sk-g label{display:block;font-size:12px;color:#aab8b7}.sk-op{border:1px dashed #6d5b3d;border-radius:8px;padding:8px;margin:6px 0}.sk-op b{color:#e4c27b}.sk-h{cursor:pointer}</style>
+</head><body class="ed">
+<h1>✨ Skill Item (120 skill)</h1>
+<div class="card mu">Chỉnh cấu hình nâng cấp, vật phẩm hệ thống và từng skill (chi phí, hồi chiêu, số liệu hiệu ứng). Số trong tệp là <b>bản nháp</b>. Nâng cấp: tối đa <i>N</i> lần, mỗi lần <i>+X%</i> tổng hiệu ứng skill; nội tại không tăng (trừ khi bật). Ô "Ghi đè" của từng skill để trống = dùng cấu hình chung.</div>
+<div id="app"></div>
+<div class="card"><div class="row"><button class="btn" id="save">Lưu trên máy</button><button class="btn g" id="exp">Xuất JSON</button><button class="btn g" id="imp">Nhập JSON</button><button class="btn g" id="gl">Tải từ GitHub</button></div>
+<div class="row" style="margin-top:8px"><button class="btn g" id="gp">Đẩy lên GitHub</button><button class="btn g" id="gt">Xóa token</button></div>
+<textarea id="io" rows="5" style="margin-top:8px;display:none;width:100%"></textarea><div id="msg" class="mu" style="margin-top:6px"></div></div>
+<script src="vg-github.js?v=20261205"></script>
+<script>
+(function(){
+var P='database/skill-items.json',LS='vg_skillitem_draft',J=null,fb='ALL',q='',$=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var msg=function(t,bad){$('msg').textContent=t;$('msg').style.color=bad?'#ff9b8a':''};
+var SKIPK={op:1,who:1,stat:1,id:1,mode:1,res:1,unit:1,what:1,frm:1,to:1,element:1,'if':1,scaleStat:1};
+function get(path){return fetch(path+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON?VG.fetchJSON(path):null})}
+function load(j){J=j;if(!J||!Array.isArray(J.skills))throw new Error('File không phải skill-items.json hợp lệ');J.meta=J.meta||{};J.meta.level=J.meta.level||{};J.meta.items=J.meta.items||{};render()}
+/* ô số: data-p = đường dẫn "a.b.0.c" tính từ gốc J */
+function num(p,v,step){return '<input class="sk-i" type="number" step="'+(step||'any')+'" data-p="'+esc(p)+'" value="'+(v==null?'':esc(v))+'">'}
+function txt(p,v){return '<input class="sk-i" type="text" data-p="'+esc(p)+'" value="'+esc(v==null?'':v)+'">'}
+function setp(p,val,isnum){var a=p.split('.'),o=J;for(var i=0;i<a.length-1;i++){if(o[a[i]]==null)o[a[i]]={};o=o[a[i]]}var k=a[a.length-1];
+  if(isnum){if(val===''||val==null){if(a[0]==='skills'&&a.indexOf('level')>=0)delete o[k];else o[k]=0}else o[k]=+val}else o[k]=val}
+function opHtml(o,base,depth){
+  var h='<div class="sk-op"><b>'+esc(o.op)+(o.id?' · '+esc(o.id):'')+(o.stat?' · '+esc(o.stat):'')+(o.who?' ('+esc(o.who)+')':'')+'</b><div class="sk-g">';
+  Object.keys(o).forEach(function(k){var v=o[k];if(SKIPK[k])return;
+    if(typeof v==='number')h+='<div><label>'+esc(k)+'</label>'+num(base+'.'+k,v)+'</div>';
+    else if(k==='then'&&Array.isArray(v))h+='</div>'+v.map(function(x,i){return opHtml(x,base+'.then.'+i,depth+1)}).join('')+'<div class="sk-g">';
+    else if(k==='mods'&&Array.isArray(v))h+='</div>'+v.map(function(x,i){return opHtml(x,base+'.mods.'+i,depth+1)}).join('')+'<div class="sk-g">';
+    else if(k==='ofStat'&&Array.isArray(v))v.forEach(function(x,i){h+='<div><label>% '+esc(x.stat)+'</label>'+num(base+'.ofStat.'+i+'.pct',x.pct)+'</div>'});
+    else if(k==='ofStat'&&v&&typeof v==='object')h+='<div><label>% '+esc(v.stat)+'</label>'+num(base+'.ofStat.pct',v.pct)+'</div>'});
+  return h+'</div></div>'}
+function skillHtml(s,i){
+  var b='skills.'+i,L=s.level||{};
+  return '<details class="card"><summary class="sk-h"><b>'+esc(s.ic)+' '+esc(s.name)+'</b> <span class="mu">'+esc(s.id)+' · '+esc(s.branch)+(s.passive?' · nội tại':'')+'</span></summary>'+
+   '<div class="sk-g" style="margin-top:8px"><div><label>Tên</label>'+txt(b+'.name',s.name)+'</div><div><label>Biểu tượng</label>'+txt(b+'.ic',s.ic)+'</div>'+
+   (s.passive?'':'<div><label>Tiêu hao năng lượng (NL)</label>'+num(b+'.cost.en',s.cost.en)+'</div><div><label>Tiêu hao nhiệt (HL)</label>'+num(b+'.cost.so',s.cost.so)+'</div><div><label>Hồi chiêu (lượt)</label>'+num(b+'.cd',s.cd)+'</div>')+
+   (s.dmg?'<div><label>Hệ số sát thương (×)</label>'+num(b+'.dmg.mul',s.dmg.mul)+'</div><div><label>Số đòn</label>'+num(b+'.dmg.hits',s.dmg.hits,1)+'</div>':'')+
+   '<div><label>Ghi đè: số lần nâng cấp tối đa</label>'+num(b+'.level.maxUp',L.maxUp,1)+'</div><div><label>Ghi đè: % mỗi lần nâng</label>'+num(b+'.level.pct',L.pct)+'</div></div>'+
+   '<div class="mu" style="margin:8px 0 0">Mô tả</div><textarea class="sk-i" rows="2" data-p="'+b+'.desc">'+esc(s.desc)+'</textarea>'+
+   '<div class="mu" style="margin:8px 0 0">Hiệu ứng (số liệu gốc ở Lv1)</div>'+((s.ops||[]).map(function(o,k){return opHtml(o,b+'.ops.'+k,0)}).join('')||'<div class="mu">Không có.</div>')+'</details>'}
+function render(){
+  var L=J.meta.level,items=J.meta.items,ik=Object.keys(items),br=['ALL'].concat(J.meta.branches||[]);
+  var h='<div class="card"><h2 style="margin:0 0 8px">Nâng cấp &amp; tháo khảm</h2><div class="sk-g">'+
+   '<div><label>Số lần nâng cấp tối đa</label>'+num('meta.level.maxUpgrades',L.maxUpgrades,1)+'</div><div><label>% tổng hiệu ứng mỗi lần nâng</label>'+num('meta.level.pctPerUpgrade',L.pctPerUpgrade)+'</div>'+
+   '<div><label>Nội tại có tăng theo cấp?</label><select class="sk-i" data-p="meta.level.passiveScales" data-b="1"><option value="0"'+(L.passiveScales?'':' selected')+'>Không (mặc định)</option><option value="1"'+(L.passiveScales?' selected':'')+'>Có</option></select></div>'+
+   '<div><label>Vật phẩm nâng cấp</label><select class="sk-i" data-p="meta.level.upgradeItem">'+ik.map(function(k){return '<option value="'+esc(k)+'"'+(L.upgradeItem===k?' selected':'')+'>'+esc(items[k].name)+'</option>'}).join('')+'</select></div>'+
+   '<div><label>Số vật phẩm mỗi lần nâng (cách nhau dấu phẩy)</label><input class="sk-i" data-p="meta.level.upgradeCost" data-l="1" value="'+esc((L.upgradeCost||[]).join(', '))+'"></div>'+
+   '<div><label>Vật phẩm tháo khảm</label><select class="sk-i" data-p="meta.level.removeItem">'+ik.map(function(k){return '<option value="'+esc(k)+'"'+(L.removeItem===k?' selected':'')+'>'+esc(items[k].name)+'</option>'}).join('')+'</select></div>'+
+   '<div><label>Số vật phẩm mỗi lần tháo</label>'+num('meta.level.removeCost',L.removeCost,1)+'</div><div><label>Bậc Giai mặc định khi trang bị chưa gán (1–6)</label>'+num('meta.level.defaultTier',L.defaultTier,1)+'</div></div></div>'+
+   '<div class="card"><h2 style="margin:0 0 8px">Vật phẩm hệ thống</h2>'+ik.map(function(k){var it=items[k];return '<div class="sk-op"><b>'+esc(k)+'</b><div class="sk-g"><div><label>Tên</label>'+txt('meta.items.'+k+'.name',it.name)+'</div><div><label>Phẩm chất (1–5)</label>'+num('meta.items.'+k+'.rarity',it.rarity,1)+'</div></div><label class="mu">Mô tả</label>'+txt('meta.items.'+k+'.desc',it.desc)+'</div>'}).join('')+'</div>'+
+   '<div class="card"><div class="sk-g"><div><label>Nhánh</label><select class="sk-i" id="fb">'+br.map(function(b){return '<option'+(b===fb?' selected':'')+'>'+b+'</option>'}).join('')+'</select></div><div><label>Tìm</label><input class="sk-i" id="fq" value="'+esc(q)+'" placeholder="tên hoặc ID"></div></div></div>';
+  var n=0;J.skills.forEach(function(s,i){if(fb!=='ALL'&&s.branch!==fb)return;if(q&&(s.name+' '+s.id+' '+s.nameEn).toLowerCase().indexOf(q.toLowerCase())<0)return;n++;h+=skillHtml(s,i)});
+  $('app').innerHTML=h+'<div class="mu">Hiển thị '+n+'/'+J.skills.length+' skill.</div>';
+  $('fb').onchange=function(){fb=this.value;render()};$('fq').onchange=function(){q=this.value;render()}}
+$('app').addEventListener('change',function(e){var t=e.target,p=t.dataset&&t.dataset.p;if(!p)return;
+  if(t.dataset.l){setp(p,t.value.split(/[,;\s]+/).filter(Boolean).map(Number).filter(isFinite).map(function(x){return Math.max(0,Math.round(x))}));return}
+  if(t.dataset.b){setp(p,t.value==='1');return}
+  if(t.type==='number')setp(p,t.value,true);else setp(p,t.value)});
+$('save').onclick=function(){try{localStorage.setItem(LS,JSON.stringify(J));msg('Đã lưu bản nháp trên máy.')}catch(e){msg('Không lưu được: '+e.message,1)}};
+$('exp').onclick=function(){var b=new Blob([JSON.stringify(J,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skill-items.json';a.click()};
+$('imp').onclick=function(){var io=$('io');if(io.style.display==='none'){io.style.display='block';io.placeholder='Dán JSON rồi bấm Nhập JSON lần nữa';return}try{load(JSON.parse(io.value));io.style.display='none';msg('Đã nhập.')}catch(e){msg(e.message,1)}};
+$('gl').onclick=function(){get(P).then(function(j){load(j);msg('Đã tải từ GitHub.')}).catch(function(e){msg('Không tải được: '+(e&&e.message||e),1)})};
+$('gt').onclick=function(){VG.clearToken();msg('Đã xóa token.')};
+$('gp').onclick=function(){if(!J)return;if(!VG.getToken()){var t=prompt('Dán GitHub token (chỉ lưu trong phiên này):');if(!t)return;VG.setToken(t.trim())}
+  msg('Đang đẩy lên GitHub…');VG.save(P,J,'Cập nhật skill-items.json (EditSkillItem)').then(function(){msg('Đã đẩy lên GitHub.')}).catch(function(e){msg('Lỗi: '+e.message,1)})};
+var d=null;try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+get(P).then(function(j){try{load(d&&d.skills&&confirm('Có bản nháp lưu trên máy. Dùng bản nháp (OK) hay bản trên GitHub (Hủy)?')?d:j)}catch(e){msg(e.message,1)}}).catch(function(){msg('Không đọc được '+P,1)});
+})();
+</script></body></html>

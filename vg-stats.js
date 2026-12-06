@@ -150,6 +150,7 @@
   S.flatOf = function (ST, withEquip) {
     var p = (ST && ST.p) || {}, f = {}, add = function (o) { if (o) S.FLAT_KEYS.forEach(function (k) { if (o[k]) f[k] = (f[k] || 0) + num(o[k]); }); };
     add(p.bonus);
+    if (ST && ST.skF) add(ST.skF);   /* cộng phẳng từ Skill Item đang hoạt động (chỉ trong trận, không lưu) */
     if (withEquip !== false) {
       var b = (ST && ST.eqB) || {};
       f.hp = (f.hp || 0) + num(b.max); f.pAtk = (f.pAtk || 0) + num(b.atk); f.speed = (f.speed || 0) + num(b.spd); f.shield = (f.shield || 0) + num(b.sh);
