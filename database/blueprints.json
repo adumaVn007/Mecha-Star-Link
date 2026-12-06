@@ -9067,6 +9067,46 @@
    "craftMax": 3,
    "kind": "skill",
    "desc": "Bản vẽ chế tạo Skill Item Tối Ưu Hóa Năng Lượng. Giới hạn chế tạo: 1 lần (tối đa 3)."
+  },
+  {
+   "id": "bp_sk_essence",
+   "name": "Bản vẽ Tinh Hoa Skill",
+   "target": "sk_essence",
+   "job": "luyenkhi",
+   "reqLv": 1,
+   "exp": 10,
+   "rarity": 1,
+   "stones": {
+    "thuong": 30,
+    "trung": 0,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "kind": "skillmat",
+   "desc": "Chế tạo Tinh Hoa Skill (hệ thống Skill Item). Nguyên liệu là bản nháp, cân bằng bằng AdminEditBlueprint.html."
+  },
+  {
+   "id": "bp_sk_remover",
+   "name": "Bản vẽ Phù Tháo Khảm",
+   "target": "sk_remover",
+   "job": "luyenkhi",
+   "reqLv": 1,
+   "exp": 10,
+   "rarity": 1,
+   "stones": {
+    "thuong": 100,
+    "trung": 0,
+    "cao": 0,
+    "sieu": 0
+   },
+   "cores": [],
+   "monmats": [],
+   "extra": [],
+   "kind": "skillmat",
+   "desc": "Chế tạo Phù Tháo Khảm (hệ thống Skill Item). Nguyên liệu là bản nháp, cân bằng bằng AdminEditBlueprint.html."
   }
  ]
 }

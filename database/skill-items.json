@@ -213,7 +213,37 @@
    "base": 60,
    "note": "Tỉ lệ gây trạng thái = base + chanceBonus + statusChance(người dùng) − statusRes(mục tiêu), kẹp 5–95. (draft)"
   },
-  "costFormula": "en=round(8+15*(mul*hits-1)), so=round(3+4.3*(mul*hits-1)) (khớp đường cong skill cơ bản hiện có); skill không sát thương: en 20, so 5; passive: 0. (draft)"
+  "costFormula": "en=round(8+15*(mul*hits-1)), so=round(3+4.3*(mul*hits-1)) (khớp đường cong skill cơ bản hiện có); skill không sát thương: en 20, so 5; passive: 0. (draft)",
+  "level": {
+   "maxUpgrades": 5,
+   "pctPerUpgrade": 5,
+   "passiveScales": false,
+   "upgradeItem": "sk_essence",
+   "upgradeCost": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "removeItem": "sk_remover",
+   "removeCost": 1,
+   "defaultTier": 1,
+   "draft": true,
+   "note": "Nâng cấp tối đa maxUpgrades lần, mỗi lần +pctPerUpgrade% tổng hiệu ứng skill (nội tại không tăng nếu passiveScales=false). upgradeCost[i] = số upgradeItem cho lần nâng thứ i+1. Chỉnh trong EditSkillItem.html."
+  },
+  "items": {
+   "sk_essence": {
+    "name": "Tinh Hoa Skill",
+    "desc": "Nguyên liệu nâng cấp Skill Item (không dùng EXP).",
+    "rarity": 3
+   },
+   "sk_remover": {
+    "name": "Phù Tháo Khảm",
+    "desc": "Tiêu hao để tháo một Skill khỏi trang bị. Skill giữ nguyên Level.",
+    "rarity": 3
+   }
+  }
  },
  "skills": [
   {

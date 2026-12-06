@@ -82,24 +82,7 @@
       "id": "utopia_head",
       "name": "Utopia – Đầu",
       "slot": "head",
-      "skills": [
-        {
-          "id": "sk_ut_radar",
-          "name": "Radar Prime",
-          "type": 3,
-          "ic": "📡",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "stat",
-          "stat": "spd",
-          "pct": 5,
-          "val": 0,
-          "turns": 1,
-          "desc": "Cảm biến Prime tăng phản xạ."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 20,
@@ -117,24 +100,7 @@
       "id": "utopia_body",
       "name": "Utopia – Thân",
       "slot": "body",
-      "skills": [
-        {
-          "id": "sk_ut_core",
-          "name": "Lõi Phục Hồi",
-          "type": 6,
-          "ic": "💠",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "heal",
-          "stat": "atk",
-          "pct": 2,
-          "val": 0,
-          "turns": 1,
-          "desc": "Lõi Prime tự sửa chữa mỗi lượt."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 16,
@@ -152,24 +118,7 @@
       "id": "utopia_shoulder",
       "name": "Utopia – Vai",
       "slot": "shoulder",
-      "skills": [
-        {
-          "id": "sk_ut_lock",
-          "name": "Khóa Giáp",
-          "type": 4,
-          "ic": "🛡️",
-          "en": 14,
-          "so": 3,
-          "mul": 1,
-          "hits": 1,
-          "eff": "buff",
-          "stat": "dmgRed",
-          "pct": 20,
-          "val": 0,
-          "turns": 3,
-          "desc": "Khóa khớp giáp vai, giảm sát thương nhận."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 4,
@@ -187,24 +136,7 @@
       "id": "utopia_arm",
       "name": "Utopia – Tay",
       "slot": "arm",
-      "skills": [
-        {
-          "id": "sk_ut_impact",
-          "name": "Trường Kích Xung Lực",
-          "type": 1,
-          "ic": "🥊",
-          "en": 18,
-          "so": 5,
-          "mul": 1.4,
-          "hits": 2,
-          "eff": "dmg",
-          "stat": "atk",
-          "pct": 0,
-          "val": 0,
-          "turns": 1,
-          "desc": "Hai đòn liên hoàn bằng cánh tay Prime."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 0,
@@ -222,24 +154,7 @@
       "id": "utopia_glove",
       "name": "Utopia – Găng",
       "slot": "glove",
-      "skills": [
-        {
-          "id": "sk_ut_grip",
-          "name": "Thuần Thục Cầm Nắm",
-          "type": 3,
-          "ic": "🧤",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "stat",
-          "stat": "atk",
-          "pct": 6,
-          "val": 0,
-          "turns": 1,
-          "desc": "Găng Prime tăng lực cầm vũ khí."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 6,
@@ -257,24 +172,7 @@
       "id": "utopia_leg",
       "name": "Utopia – Chân",
       "slot": "leg",
-      "skills": [
-        {
-          "id": "sk_ut_boost",
-          "name": "Tăng Tốc Prime",
-          "type": 4,
-          "ic": "💨",
-          "en": 12,
-          "so": 3,
-          "mul": 1,
-          "hits": 1,
-          "eff": "buff",
-          "stat": "spd",
-          "pct": 30,
-          "val": 0,
-          "turns": 3,
-          "desc": "Kích hoạt động cơ chân, tăng tốc độ."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 4,
@@ -292,24 +190,7 @@
       "id": "utopia_boot",
       "name": "Utopia – Giày",
       "slot": "boot",
-      "skills": [
-        {
-          "id": "sk_ut_kick",
-          "name": "Đá Quét",
-          "type": 7,
-          "ic": "🦶",
-          "en": 6,
-          "so": 1,
-          "mul": 1.2,
-          "hits": 1,
-          "eff": "dmg",
-          "stat": "atk",
-          "pct": 0,
-          "val": 0,
-          "turns": 1,
-          "desc": "Đòn đá cơ bản của Mecha Prime."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 0,
@@ -327,24 +208,7 @@
       "id": "utopia_weapon",
       "name": "Utopia – Vũ khí",
       "slot": "weapon",
-      "skills": [
-        {
-          "id": "sk_ut_slash",
-          "name": "Chém Prime",
-          "type": 1,
-          "ic": "🗡️",
-          "en": 22,
-          "so": 6,
-          "mul": 2.2,
-          "hits": 1,
-          "eff": "dmg",
-          "stat": "atk",
-          "pct": 0,
-          "val": 0,
-          "turns": 1,
-          "desc": "Nhát chém năng lượng Prime."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 8,
@@ -362,24 +226,7 @@
       "id": "utopia_backpack",
       "name": "Utopia – Ba lô",
       "slot": "backpack",
-      "skills": [
-        {
-          "id": "sk_ut_nano",
-          "name": "Nano Prime",
-          "type": 5,
-          "ic": "🧪",
-          "en": 24,
-          "so": 6,
-          "mul": 1,
-          "hits": 1,
-          "eff": "heal",
-          "stat": "atk",
-          "pct": 22,
-          "val": 0,
-          "turns": 1,
-          "desc": "Phun nano chữa lành thân Mecha."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 0,
@@ -397,24 +244,7 @@
       "id": "utopia_wing",
       "name": "Utopia – Cánh",
       "slot": "wing",
-      "skills": [
-        {
-          "id": "sk_ut_flow",
-          "name": "Luồng Khí Hồi Năng",
-          "type": 6,
-          "ic": "🕊️",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "en",
-          "stat": "atk",
-          "pct": 0,
-          "val": 4,
-          "turns": 1,
-          "desc": "Cánh Prime hấp thu năng lượng mỗi lượt."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 0,
@@ -439,24 +269,7 @@
       "dmgShape": "single",
       "dur": 3,
       "recipe": [],
-      "skills": [
-        {
-          "id": "sk_ut_mend",
-          "name": "Pet Chữa Lành",
-          "type": 6,
-          "ic": "🐾",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "heal",
-          "stat": "atk",
-          "pct": 4,
-          "val": 0,
-          "turns": 1,
-          "desc": "Pet liếm vết thương cho chủ nhân mỗi nhịp."
-        }
-      ]
+      "skills": []
     },
     {
       "shield": 0,
@@ -481,24 +294,7 @@
       "dmgShape": "single",
       "dur": 3,
       "recipe": [],
-      "skills": [
-        {
-          "id": "sk_ut_auto",
-          "name": "Xạ Kích Tự Động",
-          "type": 2,
-          "ic": "🛸",
-          "en": 0,
-          "so": 0,
-          "mul": 1,
-          "hits": 1,
-          "eff": "dmg",
-          "stat": "atk",
-          "pct": 0,
-          "val": 0,
-          "turns": 1,
-          "desc": "Drone tự bắn địch mỗi nhịp, theo Chính xác."
-        }
-      ]
+      "skills": []
     }
   ],
   "items": [],
