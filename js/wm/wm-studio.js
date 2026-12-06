@@ -15,7 +15,7 @@
   var S = g.WMS = { PATHS: PATHS, ASSET_DIR: ASSET_DIR, esc: esc, $: $, $$: $$, panels: {} };
   var st = S.st = {
     world: null, ground: null, assets: {}, style: { wallH: 1, wallRough: 0 }, view: { cw: 0, ch: 0, dpr: 1, zoom: .6, camx: 0, camy: 0, time: 0 },
-    opt: { moveKids: true, layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {}, citySize: 'L', ring: true, gate: 'sw', compound: true, cW: 20, cH: 20, cSkew: 0 },
+    opt: { moveKids: true, subFn: 'house', subLock: false, layer: 'terrain', terrain: 'grass', country: 1, landOnly: true, protect: true, cleanDecos: true, size: 3, shape: 'circle', rectFill: true, wallH: 0, wallH2: 3, wallRamp: false, density: .35, spacing: 2, mountRock: true, deco: 'tree', decoAuto: false, kind: 'city', placeName: '', realmCfg: {}, citySize: 'L', ring: true, gate: 'sw', compound: true, cW: 20, cH: 20, cSkew: 0 },
     tool: 'select', sel: { items: [], tile: null, region: null },
     layers: { terrain: { visible: true, locked: false, name: 'Địa hình' }, owner: { visible: true, locked: false, name: 'Quốc gia' }, decos: { visible: true, locked: false, name: 'Icon' }, places: { visible: true, locked: false, name: 'Địa điểm' } },
     flags: { tile: true, grid: false, chunks: false, tint: false, borders: true, objects: true, labels: true, cliffs: true, minimap: true, stats: true, anim: false, fx: false, birds: 1, issues: true },
@@ -28,6 +28,7 @@
     selChanged: function (soft) { S.redraw(); S.refresh(soft ? ['details'] : ['details', 'outliner']); }, paletteChanged: function () { S.refresh(['palette']); },
     setTool: function (t) { S.setTool(t); } };
   ctx.artHit = function (px, py) { return S.artHit(px, py); };
+  ctx.s2g = function (px, py) { return S.s2g(px, py); };
   Object.defineProperty(ctx, 'world', { get: function () { return st.world; } });
 
   /* ---------------- Toast / Log / Modal ---------------- */
@@ -108,14 +109,15 @@
     if (z >= .12) { var WL = WM.tIndex.wall, nwl = 0; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10) && nwl < 12000; y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) { objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); nwl++; } }   /* zoom xa vẫn vẽ tường 3D (trước đây <0.4 chỉ còn mảng xám phẳng) */
     if (st.layers.places.visible) w.queryPlaces(r.x0 - 5, r.y0 - 5, r.x1 + 12, r.y1 + 12, function (p) {
       var cc = WMR.placeCenter(p); objs.push({ k: cc[0] + cc[1] + .2, p: p });
-      if (WMR.hasRing(p) && z >= .12) { var rg = WMR.ringCells(p), ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p });
+      if (WMR.hasInterior(p) && z >= .12) { objs.push({ k: -1e6, gnd: 1, p: p }); var rg = WMR.hasRing(p) ? WMR.ringCells(p) : [], ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p });
         if (WMR.interiorAlpha(z) > .02) { var II = WMR.interior(p); if (II) II.items.forEach(function (it) { objs.push({ k: it.k, ii: it, p: p }); }); } }
     });
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
     var labels = [], selSet = new Set(st.sel.items.map(function (s) { return s.o; })), seenRing = new Set();
-    var IA = WMR.interiorAlpha(z); objs.forEach(function (o) { if (o.rc && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
+    var IA = WMR.interiorAlpha(z); objs.forEach(function (o) { if ((o.rc || o.gnd) && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
     objs.forEach(function (o) {
+      if (o.gnd) return;
       if (o.ii) { var pc1 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawInteriorItem(c, g2s, z, o.p, o.ii, pc1 ? shade(pc1, .85) : null, IA); return; }
       if (o.rc) { var pc0 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawRingCell(c, g2s, z, o.p, o.rc, pc0 ? shade(pc0, .85) : null); return; }
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
@@ -123,10 +125,10 @@
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, pcn = WMR.placeCenter(p), q3 = g2s(pcn[0], pcn[1]); var bigP = p.kind === 'capital' ? 1 : p.kind === 'city' ? .7 : 0; if (p.w) bigP = Math.max(bigP, p.w / 6); if (q3[0] < -90 - 230 * z * bigP || q3[0] > v.cw + 90 + 230 * z * bigP || q3[1] < -50 || q3[1] > v.ch + 130 + 460 * z * bigP) return;
         var col = p.country ? (st.world.countries.filter(function (cc) { return cc.id === p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6', zz = Math.max(z, .28);
-        var sa = WMR.hasRing(p) ? 1 - IA : 1, ga = c.globalAlpha; c.globalAlpha = ga * sa;
+        var sa = WMR.hasInterior(p) ? 1 - IA : 1, ga = c.globalAlpha; c.globalAlpha = ga * sa;
         if (sa < .02) { } else if (!S.drawPlaceArt(c, p, q3[0], q3[1], zz) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
         c.globalAlpha = ga;
-        labels.push({ p: p, px: q3[0], py: q3[1] - Math.max((p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, S.placeLift(p, zz) * sa, WMR.hasRing(p) ? (p.kind === 'capital' ? 100 : 72) * zz * IA : 0), col: col }); return; }
+        labels.push({ p: p, px: q3[0], py: q3[1] - Math.max((p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, S.placeLift(p, zz) * sa, WMR.hasInterior(p) ? (p.kind === 'capital' ? 100 : p.kind === 'fortress' ? 30 : 72) * zz * IA : 0), col: col }); return; }
       if (o.sp) { var q4 = g2s(w.spawn.x + .5, w.spawn.y + .5), zz2 = Math.max(z, .5); c.fillStyle = '#8fe3cf'; c.beginPath(); c.moveTo(q4[0], q4[1] - 22 * zz2); c.lineTo(q4[0] + 7 * zz2, q4[1] - 18 * zz2); c.lineTo(q4[0] - 7 * zz2, q4[1] - 18 * zz2); c.fill(); c.strokeStyle = '#8fe3cf'; c.lineWidth = 2; c.beginPath(); c.ellipse(q4[0], q4[1], 10 * zz2, 5 * zz2, 0, 0, 7); c.stroke(); }
     });
     WMR.FX.drawSwamp(c, { w: w, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z: z, proj: g2s }, performance.now());
@@ -208,13 +210,13 @@
     var cur = WMT.TOOLS[st.tool]; if (cur && cur.cancel) cur.cancel(ctx);
     if (!WMT.TOOLS[id]) return; if (id !== 'paste') st.prevTool = id; st.tool = id;
     if (id === 'brush' || id === 'line' || id === 'rect' || id === 'fill' || id === 'smooth') { if (st.opt.layer !== 'owner') st.opt.layer = 'terrain'; }
-    if (id === 'deco') st.opt.layer = 'deco'; if (id === 'place') st.opt.layer = 'place'; if (id === 'country') st.opt.layer = 'owner';
+    if (id === 'deco') st.opt.layer = 'deco'; if (id === 'place' || id === 'sub') st.opt.layer = 'place'; if (id === 'country') st.opt.layer = 'owner';
     $$('#toolbar button[data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === id); });
     $('#hint').textContent = WMT.TOOLS[id].name + ' — ' + WMT.TOOLS[id].hint; S.refresh(['palette']); S.redraw();
   };
   S.setLayer = function (l) { st.opt.layer = l; if (l === 'terrain' || l === 'owner') { if (['brush', 'line', 'rect', 'fill', 'smooth'].concat(l === 'owner' ? ['country'] : []).indexOf(st.tool) < 0) S.setTool('brush'); } else if (l === 'deco') S.setTool('deco'); else if (l === 'place') S.setTool('place'); S.refresh(['palette']); };
   function buildToolbar() {
-    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh'], ['place', 'country', 'deco', 'erase']];
+    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh'], ['place', 'country', 'sub', 'deco', 'erase']];
     groups.forEach(function (gp, i) { if (i) h += '<hr>'; gp.forEach(function (id) { h += '<button data-t="' + id + '" title="' + esc(T[id].name + ' (' + T[id].key + ')\n' + T[id].hint) + '"><em>' + T[id].icon + '</em><small>' + T[id].key + '</small></button>'; }); });
     h += '<hr><button data-a="undo" title="Hoàn tác (Ctrl+Z)"><em>↩</em><small>Undo</small></button><button data-a="redo" title="Làm lại (Ctrl+Y)"><em>↪</em><small>Redo</small></button>';
     $('#toolbar').innerHTML = h;
@@ -229,7 +231,7 @@
   /* dời 1 địa điểm tới ô (x,y) tự do: ô chặn (nước/núi/tường) thì mở thành đường; kèm địa điểm phụ thuộc nếu bật */
   S.movePlaceTo = function (p, x, y) {
     var w = st.world; if (!w.inb(x, y)) { S.toast('Ô ngoài bản đồ'); return false; } var q = w.placeAt(x, y); if (q && q !== p) { S.toast('Ô đó đã có địa điểm “' + q.name + '”'); return false; }
-    var dx = x - p.x, dy = y - p.y, kids = st.opt.moveKids ? w.places.filter(function (k) { return k.parent === p.id && k !== p; }) : [];
+    var dx = x - p.x, dy = y - p.y, kids = st.opt.moveKids && p.kind !== 'capital' ? w.places.filter(function (k) { return k.parent === p.id && k !== p; }) : [];
     for (var i = 0; i < kids.length; i++) { var kx = kids[i].x + dx, ky = kids[i].y + dy; if (!w.inb(kx, ky)) { S.toast('“' + kids[i].name + '” (phụ thuộc) sẽ rơi ra ngoài bản đồ — tắt “Dời kèm địa điểm phụ thuộc” nếu muốn dời riêng'); return false; } var kq = w.placeAt(kx, ky); if (kq && kq !== kids[i] && kq !== p && kids.indexOf(kq) < 0) { S.toast('Chỗ mới của “' + kids[i].name + '” (phụ thuộc) đã có “' + kq.name + '” — tắt “Dời kèm…” để dời riêng'); return false; } }
     w.begin('Dời ' + p.name); var all = [p].concat(kids); all.sort(function (a, b) { return (dx + dy > 0 ? -1 : 1) * ((a.x + a.y) - (b.x + b.y)); });
     all.forEach(function (o) { var nx = o.x + dx, ny = o.y + dy; w.editPlace(o, { x: nx, y: ny }); WMT.openCell(w, nx, ny); }); w.commit(); S.refresh(['details', 'outliner']); S.redraw(); return true;

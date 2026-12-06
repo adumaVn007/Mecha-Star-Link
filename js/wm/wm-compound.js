@@ -171,40 +171,63 @@
   };
   WMR.interiorAlpha = function (z) { var t = Math.max(0, Math.min(1, (z - WMR.LOD_Z[0]) / (WMR.LOD_Z[1] - WMR.LOD_Z[0]))); return t * t * (3 - 2 * t); };
   /* Nội thành = lưới ô nhỏ: mỗi ô worldmap của thành chia 2×2 ô nhỏ (Kinh đô 8×8 → 16×16).
-     Vòng ngoài cùng của lưới nhỏ là TƯỜNG (đã vẽ bởi drawRingCell), bên trong là ô đất: đường, công trình nhỏ, cây, đất trống cho thuê. */
+     Vòng ngoài cùng của lưới nhỏ là TƯỜNG (đã vẽ bởi drawRingCell), bên trong là ô đất: mỗi ô nhỏ có 1 chức năng (đất trống, nhà, cửa hàng, lò…).
+     Dữ liệu lưu theo địa điểm: p.sub = { "a,b": { fn, lock } } (a,b = chỉ số ô nhỏ TRONG địa điểm → dời địa điểm thì nội thành dời theo).
+     Ô không có trong p.sub = bố cục tự sinh (seed theo id địa điểm). lock = công trình đặc thù, clan không đổi được. */
+  var SUBS = [
+    ['empty', 'Đất trống'], ['house', 'Nhà ở'], ['shop', 'Cửa hàng'], ['garden', 'Vườn cây'], ['storage', 'Kho hàng'], ['forge', 'Lò rèn / luyện khí'],
+    ['alchemy', 'Lò luyện đan'], ['tavern', 'Tửu lâu'], ['school', 'Học đường'], ['barracks', 'Doanh trại'], ['temple', 'Miếu thờ'],
+    ['market', 'Phường thị'], ['auction', 'Đại hội đấu giá'], ['vanbao', 'Phân hội Vạn Bảo']
+  ];
+  WMR.SUB_FN = SUBS; WMR.SUB_NAME = {}; SUBS.forEach(function (q) { WMR.SUB_NAME[q[0]] = q[1]; });
+  var SUB_STYLE = {
+    house: { h: 7, hw: .14 }, shop: { h: 11, hw: .17, roof: '#c9553d' }, storage: { h: 9, hw: .18, body: '#a8977a', roof: '#6f6454' }, forge: { h: 12, hw: .17, body: '#8c8c92', roof: '#4a4a52' },
+    alchemy: { h: 13, hw: .16, body: '#cfd8cf', roof: '#3f8f6f' }, tavern: { h: 12, hw: .18, body: '#d9b98a', roof: '#a8472f' }, school: { h: 11, hw: .18, body: '#e2d6bb', roof: '#3d6f9c' },
+    barracks: { h: 9, hw: .19, body: '#9c8a7a', roof: '#7a3434' }, temple: { h: 15, hw: .15, body: '#e8dfc8', roof: '#c9a23d' }, market: { h: 11, hw: .19, body: '#e0c88a', roof: '#c9553d' },
+    auction: { h: 13, hw: .19, body: '#d8cdb0', roof: '#8f5fb0' }, vanbao: { h: 15, hw: .19, body: '#e8dfc8', roof: '#c9a23d' }
+  };
+  function strHash(t) { var h = 2166136261; t = String(t || ''); for (var i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }
+  WMR.hasInterior = function (p) { return !!p && (WMR.hasRing(p) || (p.kind === 'fortress' && !!WMR.footprint(p))); };
   var ICACHE = {};
   WMR.interior = function (p) {
-    if (!WMR.hasRing(p)) return null;
-    var f = WMR.footprint(p), ck = [p.kind, p.size || '', p.x, p.y, f.w, f.h, p.gate || ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
-    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', kw = cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1;
-    var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], a, b;
+    if (!WMR.hasInterior(p)) return null;
+    var f = WMR.footprint(p), ring = WMR.hasRing(p), sub = p.sub || null, ck = [p.id, p.kind, p.size || '', f.x0, f.y0, f.w, f.h, ring ? 1 : 0, sub ? JSON.stringify(sub) : ''].join('|'); if (ICACHE[ck]) return ICACHE[ck];
+    var n = f.w * 2, m = f.h * 2, cap = p.kind === 'capital', fort = p.kind === 'fortress', kw = fort ? 0 : cap ? 4 : 2, ka = (n - kw) >> 1, kb = (m - kw) >> 1, sid = strHash(p.id || (p.kind + p.x + ',' + p.y));
+    var ax0 = (n >> 1) - 1, bx0 = (m >> 1) - 1, cells = [], items = [], map = {}, lo = ring ? 1 : 0, a, b;
     function isRoad(a, b) {
+      if (fort) return a === 1;
       if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) return false;
-      if ((a === ax0 || a === ax0 + 1) || (b === bx0 || b === bx0 + 1)) return true;           /* trục đường chữ thập */
+      if ((a === ax0 || a === ax0 + 1) || (b === bx0 || b === bx0 + 1)) return true;
       if (cap) {
-        if (a === 2 || a === n - 3 || b === 2 || b === m - 3) return true;                       /* đường vòng trong tường */
-        if (a >= ka - 1 && a <= ka + kw && b >= kb - 1 && b <= kb + kw) return true;           /* đường vòng quanh cung điện */
+        if (a === 2 || a === n - 3 || b === 2 || b === m - 3) return true;
+        if (a >= ka - 1 && a <= ka + kw && b >= kb - 1 && b <= kb + kw) return true;
       }
       return false;
     }
-    for (b = 1; b <= m - 2; b++) for (a = 1; a <= n - 2; a++) {
-      var wx = f.x0 + a / 2, wy = f.y0 + b / 2, c = { a: a, b: b, x: wx, y: wy, t: 'road' };
-      if (a >= ka && a < ka + kw && b >= kb && b < kb + kw) { c.t = 'keep'; cells.push(c); continue; }
-      if (!isRoad(a, b)) {
-        var r = H(f.x0 * 2 + a, f.y0 * 2 + b, 41);
-        c.t = r < .40 ? 'house' : r < .52 ? 'shop' : r < .64 ? 'tree' : 'empty';
-        items.push({ t: c.t, x: wx, y: wy, a: a, b: b, k: wx + wy + .5, r: r });
+    for (b = lo; b <= m - 1 - lo; b++) for (a = lo; a <= n - 1 - lo; a++) {
+      var wx = f.x0 + a / 2, wy = f.y0 + b / 2, c = { a: a, b: b, x: wx, y: wy, t: 'road', fn: 'road' }, key = a + ',' + b;
+      if (kw && a >= ka && a < ka + kw && b >= kb && b < kb + kw) { c.t = 'keep'; c.fn = 'keep'; c.lock = 1; cells.push(c); map[key] = c; continue; }
+      var ov = sub && sub[key], road = isRoad(a, b) && !(ov && ov.fn);
+      if (!road) {
+        var r = H(sid & 0xffffff, a * 64 + b, 41), fn = ov && ov.fn ? ov.fn : (r < .40 ? 'house' : r < .52 ? 'shop' : r < .64 ? 'garden' : 'empty');
+        c.t = fn; c.fn = fn; c.lock = ov && ov.lock ? 1 : 0; c.auto = ov ? 0 : 1;
+        items.push({ t: fn, x: wx, y: wy, a: a, b: b, k: wx + wy + .5, r: r, lock: c.lock });
       }
-      cells.push(c);
+      cells.push(c); map[key] = c;
     }
-    items.push({ t: cap ? 'palace' : 'keep', x: f.x0 + ka / 2, y: f.y0 + kb / 2, w: kw / 2, h: kw / 2, k: f.x0 + ka / 2 + f.y0 + kb / 2 + kw / 2 + .2 });
-    var I = { cells: cells, items: items, n: n, m: m }; ICACHE[ck] = I; return I;
+    if (kw) items.push({ t: cap ? 'palace' : 'keep', x: f.x0 + ka / 2, y: f.y0 + kb / 2, w: kw / 2, h: kw / 2, k: f.x0 + ka / 2 + f.y0 + kb / 2 + kw / 2 + .2 });
+    var I = { cells: cells, items: items, map: map, n: n, m: m, f: f }; ICACHE[ck] = I; return I;
   };
+  /* ô nhỏ chứa điểm (gx,gy) toạ độ lưới worldmap (thực): {a,b,x,y,fn,lock,auto,t} | null */
+  WMR.subAt = function (p, gx, gy) {
+    var I = WMR.interior(p); if (!I) return null; var a = Math.floor((gx - I.f.x0) * 2), b = Math.floor((gy - I.f.y0) * 2);
+    return I.map[a + ',' + b] || null;
+  };
+  WMR.subKey = function (a, b) { return a + ',' + b; };
   WMR.drawInteriorGround = function (c, proj, z, p, ia) {
-    var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha, i, q = .5, S = { road: '#b8a272', house: '#a39a72', shop: '#b09a68', tree: '#7f9a5c', empty: '#8fa56a', keep: '#b8a272' };
+    var I = WMR.interior(p); if (!I || ia <= .02) return; var A = c.globalAlpha, i, q = .5, S = { road: '#b8a272', house: '#a39a72', garden: '#7f9a5c', empty: '#8fa56a', keep: '#b8a272' };
     c.globalAlpha = A * ia * .95;
-    for (i = 0; i < I.cells.length; i++) { var d = I.cells[i]; subPoly(c, proj, d.x, d.y, q, S[d.t] || S.empty); }
-    /* viền ô đất: cho thấy từng mảnh đất như ô worldmap */
+    for (i = 0; i < I.cells.length; i++) { var d = I.cells[i]; subPoly(c, proj, d.x, d.y, q, S[d.t] || '#a89a6a'); }
     if (z >= .6) {
       c.strokeStyle = 'rgba(30,26,20,.22)'; c.lineWidth = Math.max(.6, z * .8); c.beginPath();
       for (i = 0; i < I.cells.length; i++) { var e = I.cells[i], a0 = proj(e.x, e.y), a1 = proj(e.x + q, e.y), a2 = proj(e.x + q, e.y + q), a3 = proj(e.x, e.y + q); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.lineTo(a2[0], a2[1]); c.lineTo(a3[0], a3[1]); c.closePath(); }
@@ -224,11 +247,12 @@
     } else if (it.t === 'keep') {
       prism(c, proj, z, x + .08, y + .08, x + it.w - .08, y + it.h - .08, 0, 22, { top: '#d3cbb8', sw: '#aea592', se: '#827b6c' }, 2);
       pyramid(c, proj, z, x + .02, y + .02, x + it.w - .02, y + it.h - .02, 22, 16, col);
-    } else if (it.t === 'house' || it.t === 'shop') {
-      var cx = x + .25, cy = y + .25, hw = it.t === 'shop' ? .17 : .14, hh = (it.t === 'shop' ? 11 : 7) + r * 6, bc = ['#d9cdb0', '#cdbf9f', '#e2d6bb', '#c9b895'][(H(it.a, it.b, 7) * 4) | 0];
+    } else if (SUB_STYLE[it.t]) {
+      var ST = SUB_STYLE[it.t], cx = x + .25, cy = y + .25, hw = ST.hw, hh = ST.h + r * 5, bc = ST.body || ['#d9cdb0', '#cdbf9f', '#e2d6bb', '#c9b895'][(H(it.a, it.b, 7) * 4) | 0];
       prism(c, proj, z, cx - hw, cy - hw, cx + hw, cy + hw, 0, hh, { top: '#e8dfc8', sw: bc, se: shade(bc, .78) }, 0);
-      pyramid(c, proj, z, cx - hw - .03, cy - hw - .03, cx + hw + .03, cy + hw + .03, hh, 5 + r * 3, it.t === 'shop' ? '#c9553d' : col);
-    } else if (it.t === 'tree') {
+      pyramid(c, proj, z, cx - hw - .03, cy - hw - .03, cx + hw + .03, cy + hw + .03, hh, 5 + r * 3, ST.roof || col);
+      if (it.lock) { var fq = proj(cx, cy); c.strokeStyle = '#e4c27b'; c.lineWidth = Math.max(1, 1.3 * z); c.beginPath(); c.moveTo(fq[0], fq[1] - (hh + 9) * z); c.lineTo(fq[0], fq[1] - (hh + 22) * z); c.stroke(); c.fillStyle = '#e4c27b'; c.beginPath(); c.moveTo(fq[0], fq[1] - (hh + 22) * z); c.lineTo(fq[0] + 7 * z, fq[1] - (hh + 19) * z); c.lineTo(fq[0], fq[1] - (hh + 16) * z); c.closePath(); c.fill(); }
+    } else if (it.t === 'garden' || it.t === 'tree') {
       var q = proj(x + .25, y + .25); c.fillStyle = '#6b4f32'; c.fillRect(q[0] - 1.2 * z, q[1] - 5 * z, 2.4 * z, 5 * z);
       c.fillStyle = '#4f8a54'; c.beginPath(); c.arc(q[0], q[1] - 9 * z, 6 * z, 0, 7); c.fill(); c.fillStyle = '#62a068'; c.beginPath(); c.arc(q[0] - 1.5 * z, q[1] - 11 * z, 3 * z, 0, 7); c.fill();
     } else if (it.t === 'empty') { /* đất trống cho thuê: cọc cắm cờ */

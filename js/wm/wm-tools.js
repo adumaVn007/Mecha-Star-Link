@@ -100,7 +100,7 @@
   /* địa điểm phụ thuộc (parent = id) của các địa điểm đang kéo, khi bật 'dời kèm' */
   function kidsOf(ctx, items) {
     if (!ctx.opt.moveKids) return []; var w = ctx.world, ids = {}, out = [];
-    items.forEach(function (it) { if (it.t === 'place') ids[it.o.id] = 1; });
+    items.forEach(function (it) { if (it.t === 'place' && it.o.kind !== 'capital') ids[it.o.id] = 1; }); /* dời Kinh đô: KHÔNG kéo thành/trấn/làng theo */
     w.places.forEach(function (p) { if (p.parent && ids[p.parent] && !items.some(function (z) { return z.o === p; })) out.push(p); });
     return out;
   }
@@ -115,7 +115,7 @@
 
   var TOOLS = {};
   WMT.TOOLS = TOOLS;
-  WMT.ORDER = ['select', 'region', 'brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh', 'place', 'deco', 'erase'];
+  WMT.ORDER = ['select', 'region', 'brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh', 'place', 'sub', 'deco', 'erase'];
 
   /* ===== Chọn & dời (V) ===== */
   TOOLS.select = {
@@ -329,6 +329,28 @@
     var out = []; g.WMR.countryCells(anchor, shape).forEach(function (q) { if (w.inb(q.x, q.y)) out.push(q.y * w.w + q.x); }); return out;
   };
   WMT.countryShapeOpt = function (o) { var h = o.cH || 20; return { w: o.cW || 20, h: h, skew: h > 1 ? (o.cSkew || 0) / (h - 1) : 0 }; };
+  /* ===== Ô nhỏ nội thành (B): đặt chức năng cho từng ô nhỏ 2×2 trong ô worldmap của thành ===== */
+  function subApply(ctx, ev, key) {
+    var w = ctx.world, q = ctx.s2g && ev && ev.px != null ? ctx.s2g(ev.px, ev.py) : null; if (!q) return;
+    var gx = q.gx, gy = q.gy, p = g.WMR.placeCover(w.places, Math.floor(gx), Math.floor(gy));
+    if (!p || !g.WMR.hasInterior(p)) { if (key == null) ctx.toast('Bấm vào ô trong Kinh đô / Thành trì / Thị trấn'); return; }
+    var c = g.WMR.subAt(p, gx, gy); if (!c) return; var k = g.WMR.subKey(c.a, c.b), tag = p.id + '|' + k;
+    if (key === tag) return; this.st.key = tag;
+    if (c.fn === 'road' || c.fn === 'keep') { if (key == null) ctx.toast(c.fn === 'road' ? 'Ô đường — không xây được' : 'Lõi cung điện/thành chủ — không đổi được'); return; }
+    var sub = JSON.parse(JSON.stringify(p.sub || {}));
+    if (ev.alt) { ctx.opt.subFn = c.fn; ctx.opt.subLock = !!c.lock; ctx.paletteChanged(); ctx.toast('Hút: ' + (g.WMR.SUB_NAME[c.fn] || c.fn) + (c.lock ? ' 🔒' : '')); return; }
+    if (ev.shift) delete sub[k]; else sub[k] = { fn: ctx.opt.subFn || 'house' }, ctx.opt.subLock && (sub[k].lock = 1);
+    var any = false, kk; for (kk in sub) { any = true; break; }
+    w.editPlace(p, { sub: any ? sub : undefined }); ctx.selChanged(true);
+  }
+  TOOLS.sub = {
+    name: 'Ô nhỏ nội thành', key: 'J', icon: '🏘️', hint: 'Chọn chức năng ở bảng bên rồi bấm/kéo lên ô nhỏ trong nội thành (zoom gần) · Shift = trả về tự sinh · Alt = hút · bật 🔒 = công trình đặc thù khoá sẵn',
+    down: function (ctx, c, ev) { this.st = { key: null }; ctx.world.begin('Sửa ô nhỏ nội thành'); subApply.call(this, ctx, ev, null); },
+    move: function (ctx, c, ev) { if (this.st) subApply.call(this, ctx, ev, this.st.key || 'x'); },
+    up: function (ctx) { if (this.st) { ctx.world.commit(); } this.st = null; },
+    cancel: function (ctx) { if (this.st) ctx.world.cancel(); this.st = null; },
+    preview: function () { return null; }
+  };
   TOOLS.country = {
     name: 'Quốc gia (vùng 20×20)', key: 'K', icon: '🏴', hint: 'Bấm = đặt điểm mốc quốc gia đang chọn (góc trên của vùng 20×20 = 400 ô) · vùng nghiêng trái/phải chỉnh ở bảng bên · đặt lại sẽ dời vùng',
     down: function (ctx, c) {

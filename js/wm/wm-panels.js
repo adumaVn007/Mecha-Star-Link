@@ -45,6 +45,9 @@
       var DK = WM.DECOS;
       h += '<label class="f"><input type="checkbox" id="dAuto"' + (o.decoAuto ? ' checked' : '') + '> Tự động theo địa hình (rừng→cây/tùng, núi→đỉnh/đá…)</label><div class="grid" style="' + (o.decoAuto ? 'opacity:.4;pointer-events:none' : '') + '">' + DK.map(function (d) { return '<div class="card' + (o.deco === d.k ? ' on' : '') + '" data-deco="' + d.k + '"><canvas width="64" height="48" data-dk="' + d.k + '"></canvas><span>' + esc(d.name) + '</span></div>'; }).join('') + '</div>';
       h += '<label class="f">Mật độ: <b>' + Math.round(o.density * 100) + '%</b></label><input type="range" id="dDen" min="2" max="100" value="' + Math.round(o.density * 100) + '"><label class="f">Khoảng cách tối thiểu giữa icon: <b>' + o.spacing + ' ô</b></label><input type="range" id="dSp" min="1" max="5" value="' + o.spacing + '"><div class="hint">Kéo = rải · <kbd>Shift</kbd>+kéo = xoá icon (kiểu Unreal Foliage).</div>' + (!o.decoAuto && g.WMR.isBigDeco(o.deco) ? '<label class="f"><input type="checkbox" id="dMR"' + (o.mountRock ? ' checked' : '') + '> Tự tô 3×3 ô Núi đá + dọn icon nhỏ dưới chân núi (để núi chặn đường)</label><div class="hint">Núi lớn rộng 3 ô: tự giãn cách tối thiểu 3 ô. Dãy núi: chọn Núi lớn, mật độ 30–50%, kéo dọc theo sống núi; mỗi ngọn tự chọn dáng + cỡ khác nhau.</div>' : '');
+    } else if (st.tool === 'sub') {
+      h += '<div class="sec">🏘️ Ô nhỏ nội thành</div><div class="hint">Mỗi ô worldmap của Kinh đô/Thành trì/Thị trấn chia 2×2 ô nhỏ. Chọn chức năng rồi bấm (hoặc kéo) lên ô nhỏ trong nội thành. Shift = trả về tự sinh · Alt = hút chức năng. Đường và lõi cung điện không đổi được.</div><div class="chips">' + WMR.SUB_FN.map(function (q) { return '<div class="chip' + ((o.subFn || 'house') === q[0] ? ' on' : '') + '" data-subfn="' + q[0] + '">' + esc(q[1]) + '</div>'; }).join('') + '</div>';
+      h += '<label class="f"><input type="checkbox" id="subLock"' + (o.subLock ? ' checked' : '') + '> 🔒 Công trình đặc thù (khoá — clan không xây/đổi được)</label>';
     } else {
       h += '<div class="chips">' + WM.KINDS.map(function (k) { return '<div class="chip' + (o.kind === k.k ? ' on' : '') + '" data-kind="' + k.k + '">' + k.glyph + ' ' + esc(k.name) + '</div>'; }).join('') + '</div>';
       var cdim = WMR.defaultDim(o.kind, o.citySize || 'L');
@@ -80,6 +83,8 @@
     if ((q = t.closest('[data-seg]'))) { S.setLayer(q.dataset.seg); return; }
     if ((q = t.closest('[data-terr]'))) { o.terrain = q.dataset.terr; o.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
     if ((q = t.closest('[data-own]'))) { o.country = +q.dataset.own; o.layer = 'owner'; if (['brush', 'line', 'rect', 'fill', 'smooth', 'country'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
+    if ((q = t.closest('[data-subfn]'))) { o.subFn = q.dataset.subfn; P.palette(); return; }
+    if (t.id === 'subLock') { o.subLock = t.checked; return; }
     if ((q = t.closest('[data-deco]'))) { o.deco = q.dataset.deco; S.setTool('deco'); P.palette(); return; }
     if ((q = t.closest('[data-kind]'))) { var n = $('#pName', el); if (n) o.placeName = n.value; o.kind = q.dataset.kind; S.setTool('place'); P.palette(); return; }
     if ((q = t.closest('[data-csize]'))) { o.citySize = q.dataset.csize; P.palette(); S.redraw(); return; }
