@@ -76,13 +76,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_head",
       "name": "Utopia – Đầu",
       "slot": "head",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_radar",
+          "name": "Radar Prime",
+          "type": 3,
+          "ic": "📡",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "stat",
+          "stat": "spd",
+          "pct": 5,
+          "val": 0,
+          "turns": 1,
+          "desc": "Cảm biến Prime tăng phản xạ."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 20,
@@ -94,13 +112,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_body",
       "name": "Utopia – Thân",
       "slot": "body",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_core",
+          "name": "Lõi Phục Hồi",
+          "type": 6,
+          "ic": "💠",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "heal",
+          "stat": "atk",
+          "pct": 2,
+          "val": 0,
+          "turns": 1,
+          "desc": "Lõi Prime tự sửa chữa mỗi lượt."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 16,
@@ -112,13 +148,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_shoulder",
       "name": "Utopia – Vai",
       "slot": "shoulder",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_lock",
+          "name": "Khóa Giáp",
+          "type": 4,
+          "ic": "🛡️",
+          "en": 14,
+          "so": 3,
+          "mul": 1,
+          "hits": 1,
+          "eff": "buff",
+          "stat": "dmgRed",
+          "pct": 20,
+          "val": 0,
+          "turns": 3,
+          "desc": "Khóa khớp giáp vai, giảm sát thương nhận."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 4,
@@ -130,13 +184,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_arm",
       "name": "Utopia – Tay",
       "slot": "arm",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_impact",
+          "name": "Trường Kích Xung Lực",
+          "type": 1,
+          "ic": "🥊",
+          "en": 18,
+          "so": 5,
+          "mul": 1.4,
+          "hits": 2,
+          "eff": "dmg",
+          "stat": "atk",
+          "pct": 0,
+          "val": 0,
+          "turns": 1,
+          "desc": "Hai đòn liên hoàn bằng cánh tay Prime."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 0,
@@ -148,13 +220,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_glove",
       "name": "Utopia – Găng",
       "slot": "glove",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_grip",
+          "name": "Thuần Thục Cầm Nắm",
+          "type": 3,
+          "ic": "🧤",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "stat",
+          "stat": "atk",
+          "pct": 6,
+          "val": 0,
+          "turns": 1,
+          "desc": "Găng Prime tăng lực cầm vũ khí."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 6,
@@ -166,13 +256,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_leg",
       "name": "Utopia – Chân",
       "slot": "leg",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_boost",
+          "name": "Tăng Tốc Prime",
+          "type": 4,
+          "ic": "💨",
+          "en": 12,
+          "so": 3,
+          "mul": 1,
+          "hits": 1,
+          "eff": "buff",
+          "stat": "spd",
+          "pct": 30,
+          "val": 0,
+          "turns": 3,
+          "desc": "Kích hoạt động cơ chân, tăng tốc độ."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 4,
@@ -184,13 +292,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_boot",
       "name": "Utopia – Giày",
       "slot": "boot",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_kick",
+          "name": "Mega Kick Utopia",
+          "type": 7,
+          "ic": "🦶",
+          "en": 6,
+          "so": 1,
+          "mul": 1.2,
+          "hits": 1,
+          "eff": "dmg",
+          "stat": "atk",
+          "pct": 0,
+          "val": 0,
+          "turns": 1,
+          "desc": "Đòn đá cơ bản của Mecha Prime."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 0,
@@ -202,13 +328,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "sword",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_weapon",
       "name": "Utopia – Vũ khí",
       "slot": "weapon",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_slash",
+          "name": "Chém Prime",
+          "type": 1,
+          "ic": "🗡️",
+          "en": 22,
+          "so": 6,
+          "mul": 2.2,
+          "hits": 1,
+          "eff": "dmg",
+          "stat": "atk",
+          "pct": 0,
+          "val": 0,
+          "turns": 1,
+          "desc": "Nhát chém năng lượng Prime."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 8,
@@ -220,13 +364,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_backpack",
       "name": "Utopia – Ba lô",
       "slot": "backpack",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_nano",
+          "name": "Nano Prime",
+          "type": 5,
+          "ic": "🧪",
+          "en": 24,
+          "so": 6,
+          "mul": 1,
+          "hits": 1,
+          "eff": "heal",
+          "stat": "atk",
+          "pct": 22,
+          "val": 0,
+          "turns": 1,
+          "desc": "Phun nano chữa lành thân Mecha."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 0,
@@ -238,13 +400,31 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_wing",
       "name": "Utopia – Cánh",
       "slot": "wing",
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_flow",
+          "name": "Luồng Khí Hồi Năng",
+          "type": 6,
+          "ic": "🕊️",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "en",
+          "stat": "atk",
+          "pct": 0,
+          "val": 4,
+          "turns": 1,
+          "desc": "Cánh Prime hấp thu năng lượng mỗi lượt."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 0,
@@ -256,7 +436,7 @@
       "move": 0,
       "dtype": "",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_pet",
@@ -269,7 +449,25 @@
       "dmgShape": "single",
       "dur": 3,
       "recipe": [],
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_mend",
+          "name": "Pet Chữa Lành",
+          "type": 6,
+          "ic": "🐾",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "heal",
+          "stat": "atk",
+          "pct": 4,
+          "val": 0,
+          "turns": 1,
+          "desc": "Pet liếm vết thương cho chủ nhân mỗi nhịp."
+        }
+      ],
+      "tier": 3
     },
     {
       "shield": 0,
@@ -281,7 +479,7 @@
       "move": 0,
       "dtype": "Sentry",
       "weaponKind": "",
-      "rarity": 5,
+      "rarity": 3,
       "set": "Utopia",
       "img": "",
       "id": "utopia_drone",
@@ -294,7 +492,25 @@
       "dmgShape": "single",
       "dur": 3,
       "recipe": [],
-      "skills": []
+      "skills": [
+        {
+          "id": "sk_ut_auto",
+          "name": "Xạ Kích Tự Động",
+          "type": 2,
+          "ic": "🛸",
+          "en": 0,
+          "so": 0,
+          "mul": 1,
+          "hits": 1,
+          "eff": "dmg",
+          "stat": "atk",
+          "pct": 0,
+          "val": 0,
+          "turns": 1,
+          "desc": "Drone tự bắn địch mỗi nhịp, theo Chính xác."
+        }
+      ],
+      "tier": 3
     }
   ],
   "items": [],

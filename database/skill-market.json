@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "note": "Cấu hình Chợ Skill (vg-skillmarket.js). resetHours = số giờ thật giữa hai lần làm mới kho (mặc định 3). Mọi giá là BẢN NHÁP, tính bằng linh thạch Hạ.",
+ "resetHours": 3,
+ "skillCount": 10,
+ "blueprintCount": 5,
+ "stock": 1,
+ "skillPrice": { "COMBAT": 400, "ELEMENTAL": 600, "WEAPON": 600, "MECHA": 600, "SUPPORT": 600, "PASSIVE": 400, "SPECIAL": 2000 },
+ "skillPriceDefault": 600,
+ "blueprintPrice": 150
+}
