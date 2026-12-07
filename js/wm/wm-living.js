@@ -9,9 +9,22 @@
   /* ---------- lịch game: 12 tháng × 30 ngày; 3 tháng 1 mùa ---------- */
   WML.DAYS_PER_MONTH = 30; WML.MONTHS = 12;
   WML.SEASONS = ['xuân', 'hạ', 'thu', 'đông'];
+  /* LỊCH THẬT (giờ thật): bật bằng WML.useRealCalendar(true). dayIdx = số ngày kể từ WML.REAL_EPOCH (theo múi giờ cố định REAL_TZ để mọi client/server ra cùng kết quả).
+     Mùa theo tháng dương lịch bán cầu Bắc: Xuân T3–5, Hạ T6–8, Thu T9–11, Đông T12–2. `month` vẫn là tháng 1..12 CỦA MÙA (T3 = 1 … T2 = 12) nên mọi logic cũ (mùa, snowAmt) chạy y nguyên;
+     tháng/ngày/năm dương lịch nằm ở rmonth/day/year. Lịch game 12×30 vẫn là mặc định (demo, xem thử kéo ngày). */
+  WML.REAL_EPOCH = Date.UTC(2026, 0, 1); WML.REAL_TZ = 7; WML.REAL = false;
+  WML.useRealCalendar = function (on) { WML.REAL = !!on; };
+  WML.nowMs = function () { return Date.now(); };               /* test/ép giờ: gán lại hàm này */
+  WML.realDay = function (ms) { if (ms == null) ms = WML.nowMs(); return Math.max(0, Math.floor((ms + WML.REAL_TZ * 3600000 - WML.REAL_EPOCH) / 86400000)); };
+  WML.realClock = function (ms) { if (ms == null) ms = WML.nowMs(); var t = new Date(ms + WML.REAL_TZ * 3600000); return { h: t.getUTCHours(), m: t.getUTCMinutes(), s: t.getUTCSeconds() }; };
   WML.date = function (dayIdx) {
-    var d = Math.max(0, dayIdx | 0), dm = WML.DAYS_PER_MONTH, mo = Math.floor(d / dm), year = Math.floor(mo / WML.MONTHS), month = mo % WML.MONTHS;
-    return { idx: d, year: year + 1, month: month + 1, day: (d % dm) + 1, season: Math.floor(month / 3), seasonName: WML.SEASONS[Math.floor(month / 3)] };
+    var d = Math.max(0, dayIdx | 0), dm = WML.DAYS_PER_MONTH, mo, year, month;
+    if (WML.REAL) {
+      var t = new Date(WML.REAL_EPOCH + d * 86400000), rm = t.getUTCMonth() + 1; month = ((rm - 3 + 12) % 12);
+      return { idx: d, year: t.getUTCFullYear(), month: month + 1, rmonth: rm, day: t.getUTCDate(), season: Math.floor(month / 3), seasonName: WML.SEASONS[Math.floor(month / 3)], real: true };
+    }
+    mo = Math.floor(d / dm); year = Math.floor(mo / WML.MONTHS); month = mo % WML.MONTHS;
+    return { idx: d, year: year + 1, month: month + 1, rmonth: month + 1, day: (d % dm) + 1, season: Math.floor(month / 3), seasonName: WML.SEASONS[Math.floor(month / 3)] };
   };
 
   /* ---------- random tất định ---------- */
