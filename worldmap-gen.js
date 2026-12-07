@@ -16,7 +16,8 @@
     { k: 'road',   c: 'd', name: 'Đường',      col: '#9a8660', block: 0 },
     { k: 'ruin',   c: 'u', name: 'Phế tích',   col: '#9a825e', block: 0 },
     { k: 'herb',   c: 'h', name: 'Linh thảo',  col: '#6b9777', block: 0 },
-    { k: 'wall',   c: 'x', name: 'Tường thành', col: '#8a7f62', block: 1 }
+    { k: 'wall',   c: 'x', name: 'Tường thành', col: '#8a7f62', block: 1 },
+    { k: 'farm',   c: 'g', name: 'Ruộng',      col: '#8a8a4a', block: 0 }    /* patch-6: ô ruộng lúa (thêm CUỐI bảng để không đổi chỉ số các loại cũ) */
   ];
   WM.COUNTRIES = [
     { id: 1, k: 'hi_thu',   name: 'Hi Thủ Quốc',   color: '#3a8dff', cn: 'Blue' },
@@ -281,6 +282,8 @@
     if (m.wallH) for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var q = m.wallH[y * W + x]; if (q && WM.TERRAIN[m.tiles[y * W + x]] && WM.TERRAIN[m.tiles[y * W + x]].k === 'wall') wh.push([x, y, q / 10]); }
     return { v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
       w: W, h: H, seed: m.seed || 0, spawn: m.spawn,
+      lots: m.lots && m.lots.length ? m.lots : undefined,   /* patch-6: Ô đất (công trình + mức chiếm + trang trí) */
+      model: m.model || undefined,     /* patch-6: 'cell' = mỗi địa điểm đúng 1 ô + vùng sở hữu (place.cells); không có = mô hình cũ (v1/v2) */
       terrainLegend: WM.TERRAIN.reduce(function (o, t) { o[t.c] = t.k; return o; }, {}),
       countries: m.countries, kinds: WM.KINDS.map(function (k) { return k.k; }),
       places: m.places, decos: m.decos.map(function (d) { return [d.t, d.x, d.y]; }),
@@ -295,7 +298,8 @@
     m.wallH = new Uint8Array(W * H); (j.wallH || []).forEach(function (e) { if (e && e[0] >= 0 && e[1] >= 0 && e[0] < W && e[1] < H) m.wallH[e[1] * W + e[0]] = Math.max(5, Math.min(60, Math.round(e[2] * 10))); });
     m.places = (j.places || []).map(function (p) { return Object.assign({ parent: '', country: 0, desc: '' }, p); });
     m.decos = (j.decos || []).map(function (d) { return Array.isArray(d) ? { t: d[0], x: d[1], y: d[2] } : d; });
-    m.countries = j.countries || m.countries; m.spawn = j.spawn || m.spawn; m.seed = j.seed || 0;
+    m.countries = j.countries || m.countries; m.spawn = j.spawn || m.spawn; m.seed = j.seed || 0; m.model = j.model || '';
+    m.lots = Array.isArray(j.lots) ? j.lots.filter(function (l) { return l && l.x >= 0 && l.y >= 0 && l.x < W && l.y < H; }) : [];
     return m;
   };
 })(typeof window != 'undefined' ? window : globalThis);

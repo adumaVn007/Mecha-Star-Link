@@ -259,10 +259,10 @@
   });
 
   /* ================= TABS / bottom ================= */
-  var TABS = [['content', '🗂 Content Browser'], ['history', '↺ Undo History'], ['check', '⚠ Map Check'], ['log', '☰ Log']];
+  var TABS = [['content', '🗂 Content Browser'], ['history', '↺ Undo History'], ['check', '⚠ Map Check'], ['log', '☰ Log'], ['cell', '🌱 Địa hình sống'], ['lot', '🏠 Ô đất']];
   P.renderTabs = function () {
     var chk = st.check, bd = chk ? (chk.errors ? '<span class="badge">' + chk.errors + '</span>' : chk.warns ? '<span class="badge w">' + chk.warns + '</span>' : '') : '';
-    $('#btabs').innerHTML = TABS.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (st.btab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'check' ? bd : '') + '</button>'; }).join('') + '<span class="grow"></span><button class="x" data-tab="_close" title="Đóng khay">▾</button>';
+    $('#btabs').innerHTML = TABS.filter(function (t) { return (t[0] !== 'cell' && t[0] !== 'lot') || (st.world && st.world.model === 'cell'); }).map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (st.btab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'check' ? bd : '') + '</button>'; }).join('') + '<span class="grow"></span><button class="x" data-tab="_close" title="Đóng khay">▾</button>';
     P[st.btab] && P[st.btab]();
   };
   document.addEventListener('click', function (e) { var b = e.target.closest('#btabs [data-tab]'); if (!b) return; if (b.dataset.tab === '_close') { S.runCmd('ui.bottom'); $('#bottom').classList.remove('open'); return; } st.btab = b.dataset.tab; P.renderTabs(); });

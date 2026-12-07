@@ -134,15 +134,23 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-char.js?v=20261205a"></script>
 <script src="vg-bag.js?v=202612011"></script>
 <script src="vg-pill.js?v=202612011"></script>
-<script src="worldmap-gen.js?v=20261205b"></script>
+<script src="worldmap-gen.js?v=p7c"></script>
 <script src="vg-mapart.js?v=202611254"></script>
-<script src="js/wm/wm-textures.js?v=20261204"></script>
-<script src="js/wm/wm-flags-data.js?v=20261205b"></script>
-<script src="js/wm/wm-compound.js?v=20261206f"></script>
-<script src="js/wm/wm-citydata.js?v=1"></script>
-<script src="js/wm/wm-ground.js?v=20261205d"></script>
+<script src="js/wm/wm-textures.js?v=p7c"></script>
+<script src="js/wm/wm-zone.js?v=p7c"></script>
+<script src="js/wm/wm-sizes.js?v=p7c"></script>
+<script src="js/wm/wm-lotdata.js?v=p7c"></script>
+<script src="js/wm/wm-lots.js?v=p7c"></script>
+<script src="js/wm/wm-flags-data.js?v=p7c"></script>
+<script src="js/wm/wm-compound.js?v=p7c"></script>
+<script src="js/wm/wm-citydata.js?v=p7c"></script>
+<script src="js/wm/wm-ground.js?v=p7c"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
-<script src="js/wm/wm-fx.js?v=20261205b"></script>
+<script src="js/wm/wm-fx.js?v=p7c"></script>
+<script src="js/wm/wm-living.js?v=p7c"></script>
+<script src="js/wm/wm-livemap.js?v=p7c"></script>
+<script src="js/wm/wm-livelayers.js?v=p7c"></script>
+<script src="js/wm/wm-gamelive.js?v=p7c"></script>
 <script src="vg-quest.js?v=202611301"></script>
 <script src="vg-market.js?v=202611302"></script>
 <script src="vg-market-ui.js?v=202611302"></script>
@@ -153,8 +161,8 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 "use strict";
 const $=s=>document.querySelector(s),GM=VG.game;
 const TW=64,TH=32;
-const COL={grass:'#527e68',forest:'#315c4c',rock:'#777c78',ruin:'#9a825e',herb:'#6b9777',water:'#315f76',city:'#a08a62',portal:'#3d8f86',sand:'#a99a6a',snow:'#c9d8dc',swamp:'#46604a',road:'#9a8660',wall:'#8a7f62'};
-const TN={grass:['Bãi cỏ linh khí','Linh khí lưu chuyển nhẹ.'],forest:['Rừng tùng cổ','Có dấu vết yêu thú và dược liệu.'],rock:['Vách đá linh thạch','Vách đá dựng đứng, không thể đi qua.'],ruin:['Di tích cổ','Tàn tích cổ đang tỏa ánh sáng.'],herb:['Ô linh điền','Ruộng linh khí riêng của ô này: đứng vào để thuê, trồng và thu hoạch linh dược.'],water:['Vực nước sâu','Địa hình hiểm trở, không thể đi qua.'],city:['Thành trì','Có thể vào thành.'],portal:['Cổng bí cảnh','Ánh sáng xanh ngọc lưu chuyển.'],sand:['Bãi cát','Cát vàng, đi lại bình thường.'],snow:['Tuyết sơn','Tuyết phủ lạnh giá, vẫn đi được.'],swamp:['Đầm lầy','Bùn lầy ẩm ướt, vẫn đi được.'],road:['Đường mòn','Đường của lữ khách và thương nhân.'],wall:['Tường thành','Vòng tường biên giới quốc gia, chỉ đi qua được ở cổng thành trì.']};
+const COL={grass:'#527e68',forest:'#315c4c',rock:'#777c78',ruin:'#9a825e',herb:'#6b9777',water:'#315f76',city:'#a08a62',portal:'#3d8f86',sand:'#a99a6a',snow:'#c9d8dc',swamp:'#46604a',road:'#9a8660',wall:'#8a7f62',farm:'#8a8a4a'};
+const TN={farm:['Ruộng','Ô ruộng lúa của làng — đất thuê được, trồng trọt.'],grass:['Bãi cỏ linh khí','Linh khí lưu chuyển nhẹ.'],forest:['Rừng tùng cổ','Có dấu vết yêu thú và dược liệu.'],rock:['Vách đá linh thạch','Vách đá dựng đứng, không thể đi qua.'],ruin:['Di tích cổ','Tàn tích cổ đang tỏa ánh sáng.'],herb:['Ô linh điền','Ruộng linh khí riêng của ô này: đứng vào để thuê, trồng và thu hoạch linh dược.'],water:['Vực nước sâu','Địa hình hiểm trở, không thể đi qua.'],city:['Thành trì','Có thể vào thành.'],portal:['Cổng bí cảnh','Ánh sáng xanh ngọc lưu chuyển.'],sand:['Bãi cát','Cát vàng, đi lại bình thường.'],snow:['Tuyết sơn','Tuyết phủ lạnh giá, vẫn đi được.'],swamp:['Đầm lầy','Bùn lầy ẩm ướt, vẫn đi được.'],road:['Đường mòn','Đường của lữ khách và thương nhân.'],wall:['Tường thành','Vòng tường biên giới quốc gia, chỉ đi qua được ở cổng thành trì.']};
 const TIERS_ORDER=['small','medium','large','super'];
 const IT={cell:['Pin năng lượng','+60 năng lượng'],tonic:['Tinh dịch hồn lực','Làm mát: -40 nhiệt (chỉ dùng khi chiến đấu)'],nano:['Gói nano','+30% HP'],shcell:['Pin lá chắn','+80 lá chắn (chỉ dùng khi chiến đấu)']};
 const SKILLS=[
@@ -166,7 +174,8 @@ const SKILLS=[
  {id:'ult',ic:'✦',n:'Tuyệt kỹ',d:'Pháo Hư Không',lv:16}];
 const FUNCS=[['tinhchu','🌟','Tinh Chủ'],['char','🧙','Nhân vật'],['bag','🎒','Túi đồ'],['sect','🏯','Tông môn'],['craft','⚒','Nghề'],['quest','📜','Nhiệm vụ'],['ach','🏆','Thành tựu'],['map','🧭','Bản đồ'],['setting','⚙','Cấu hình']];
 
-let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null;
+let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null,zmap={},zoneHov=null;
+const zoneOf=(x,y)=>wmap&&wmap.model?zmap[x*1000+y]||null:null;
 if(window.WMR&&WMR.CB){WMR.CB.assetSrc=k=>wmap&&wmap.assets?wmap.assets[k]||null:null;WMR.CB.load('database/city-buildings.json')}
 const isTown=p=>p&&(p.kind==='city'||p.kind==='capital'||p.kind==='fortress'||p.kind==='village');
 const cv=$('#map'),g=cv.getContext('2d');
@@ -209,8 +218,10 @@ function addEv(e){const m=monOf(e),r=m?GM.monFoot(m):0;for(let dx=-r;dx<=r;dx++)
 function rebuildEv(){evMap=new Map();if(ST)ST.events.forEach(addEv)}
 const evAt=(x,y)=>evMap.get(x*1000+y);
 /* khóa nền chiến đấu (battle.html + database/combat-ui.json): địa hình tại ô người chơi, gần thành trì (≤4 ô) thì dùng 'city' */
-const sceneKey=(x,y)=>{const k=typ(x,y);return nearTown(x,y,4)?'city':(!k||k==='portal'?'grass':k)};
+const sceneKey=(x,y)=>{const k=typ(x,y);return nearTown(x,y,4)?'city':(!k||k==='portal'||k==='farm'?'grass':k)};
 function nearTown(x,y,r){for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++)if(pmap&&pmap[(x+dx)*1000+(y+dy)])return true;return false}
+/* patch-6: nối module 'địa hình sống' (wm-gamelive.js) với game */
+if(window.WMG)WMG.init({on:()=>!!(wmap&&wmap.model),wmap:()=>wmap,w:()=>zone.w,h:()=>zone.h,proj:(x,y)=>[toSX(wx(x,y)),toSY(wy(x,y))],getImg:s=>getImg(s),lotAt:(x,y)=>wmap&&wmap.lots?wmap.lots.get(x*1000+y):null,lots:()=>wmap&&wmap.lots?Array.from(wmap.lots.values()):[],get assets(){return wmap&&wmap.assets||{}},placeAt:(x,y)=>placeAt(x,y),nearCastle:(x,y)=>{for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const p=pmap&&pmap[(x+dx)*1000+(y+dy)];if(p&&((!dx&&!dy)||p.kind==='capital'||p.kind==='city'))return true}return false}});
 function footOK(x,y,r,self){
  for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){const a=x+dx,b=y+dy;
   if(a<2||b<2||a>zone.w-3||b>zone.h-3)return false;
@@ -340,12 +351,12 @@ function block(px,py,hgt,col){const w=TW/2*zoom,h=TH/2*zoom,L=hgt*zoom;
 const imgs={};
 function getImg(src){let i=imgs[src];if(i)return i.ok?i.el:null;const el=new Image();imgs[src]=i={el,ok:false};el.onload=()=>{i.ok=true};el.onerror=()=>{i.bad=true};el.src=src;return null}
 /* ảnh công trình của địa điểm: ưu tiên riêng theo quốc gia (k_<loại>_c<id>) rồi chung (k_<loại>); Kinh thành 6 ô · Thành 4 · Trấn 2 · Làng 1 */
-function drawPlaceArt(pl,cx,cy,zz){if(pl.img)return drawAsset('k_'+pl.kind,cx,cy,zz,pl.img);const ks=window.WMR&&WMR.placeKeys?WMR.placeKeys(pl):['k_'+pl.kind];for(const k of ks)if(drawAsset(k,cx,cy,zz)){drawPlaceFlags(pl,cx,cy,zz);return true}return false}
+function drawPlaceArt(pl,cx,cy,zz){const ov=window.WMR&&WMR.cellModel&&!pl.w&&!pl.h&&WMR.CELL_S&&WMR.CELL_S[pl.kind]?{s:WMR.CELL_S[pl.kind],dy:WMR.CELL_DY}:null;/* patch-6: thành = 1 ô → ảnh cỡ CELL_S, đáy chạm đỉnh dưới ô */if(pl.img)return drawAsset('k_'+pl.kind,cx,cy,zz,pl.img,null,null,ov);const ks=window.WMR&&WMR.placeKeys?WMR.placeKeys(pl):['k_'+pl.kind];for(const k of ks)if(drawAsset(k,cx,cy,zz,null,null,null,ov)){drawPlaceFlags(pl,cx,cy,zz);return true}return false}
 /* lớp cờ bay của công trình (ảnh riêng _fl.webp; vị trí cờ ở WMR.PLACE_FLAGS) */
 function drawPlaceFlags(pl,cx,cy,zz){if(!window.WMR||!WMR.PLACE_FLAGS||!WMR.placeAsset||!WMR.FX)return;const pa=WMR.placeAsset(pl,wmap&&wmap.assets);if(!pa||!pa.a.kit)return;const pf=WMR.PLACE_FLAGS[pa.key];if(!pf)return;const im=getImg(pa.a.src),fl=getImg(pf.fl);if(!im||!fl)return;const w=TW*(pa.a.s||1)*zz,h=w*im.naturalHeight/im.naturalWidth;WMR.FX.drawPlaceFlags(g,pf,fl,cx-w/2,cy-h+TH/2*zz*.5+(pa.a.dy||0)*zz,w,performance.now(),!!WMR.FX.on)}
 /* nhãn tên nổi cao thêm bao nhiêu px để nằm trên mái ảnh công trình lớn (0 nếu ảnh nhỏ/chưa tải) */
-function placeLift(pl,zz){if(pl.img||!window.WMR||!WMR.placeAsset)return 0;const pa=WMR.placeAsset(pl,wmap&&wmap.assets);if(!pa||!(pa.a.s>=2))return 0;const i=imgs[pa.a.src];if(!i||!i.ok)return 0;const w=TW*pa.a.s*zz,h=w*i.el.naturalHeight/i.el.naturalWidth;return Math.max(0,h-(pa.a.dy+8)*zz+4)}
-function drawAsset(key,x,y,z,ov,cx0,cy0){const a=ov?{src:ov,s:1,dy:0}:((wmap&&wmap.assets[key])||(window.WMR&&((WMR.kitVar&&WMR.kitVar(key,cx0,cy0))||(WMR.kitAsset&&WMR.kitAsset(key)))));if(!a||!a.src)return false;const im=getImg(a.src);if(!im)return !(imgs[a.src]&&imgs[a.src].bad);const w=TW*(a.s||1)*z,h=w*im.naturalHeight/im.naturalWidth;const by=y-h+TH/2*z*.5+(a.dy||0)*z;if(a.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(im,-w/2,by,w,h);g.restore()}else g.drawImage(im,x-w/2,by,w,h);if(cx0!=null&&key.indexOf('d_mount')===0&&window.WMR&&WMR.FX&&WMR.FX.add)WMR.FX.add(cx0,cy0,x-w/2,by,w,h);return true}
+function placeLift(pl,zz){if(pl.img||!window.WMR||!WMR.placeAsset)return 0;const pa=WMR.placeAsset(pl,wmap&&wmap.assets);if(!pa||!(pa.a.s>=(WMR.cellModel?.5:2)))return 0;const i=imgs[pa.a.src];if(!i||!i.ok)return 0;const w=TW*pa.a.s*zz,h=w*i.el.naturalHeight/i.el.naturalWidth;return Math.max(0,h-(pa.a.dy+8)*zz+4)}
+function drawAsset(key,x,y,z,ov,cx0,cy0,ovr){let a=ov?{src:ov,s:1,dy:0}:((wmap&&wmap.assets[key])||(window.WMR&&((WMR.kitVar&&WMR.kitVar(key,cx0,cy0))||(WMR.kitAsset&&WMR.kitAsset(key)))));if(!a||!a.src)return false;if(ovr)a=Object.assign({},a,ovr);const im=getImg(a.src);if(!im)return !(imgs[a.src]&&imgs[a.src].bad);let sE=a.s||1,dE=a.dy||0;const th=a.kit&&window.WMR&&WMR.SZ?WMR.SZ.th(key):0;/* patch-6: chuẩn kích thước (map Ô) */if(th){sE=th*(WMR.KIT_S[key]?sE/WMR.KIT_S[key]:1)*im.naturalWidth/im.naturalHeight/64;dE=16*sE-8}const w=TW*sE*z,h=w*im.naturalHeight/im.naturalWidth;const by=y-h+TH/2*z*.5+dE*z;if(a.flip){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(im,-w/2,by,w,h);g.restore()}else g.drawImage(im,x-w/2,by,w,h);if(cx0!=null&&key.indexOf('d_mount')===0&&window.WMR&&WMR.FX&&WMR.FX.add)WMR.FX.add(cx0,cy0,x-w/2,by,w,h);return true}
 /* ===== Nền bản đồ bằng engine dùng chung với Worldmap Studio (js/wm/*): splat-map + texture array + chuyển tiếp mềm giữa địa hình =====
    Game chỉ vẽ: nền (WebGL) -> vách rìa map -> công trình/icon/NPC/người chơi (Canvas2D). Nếu WebGL lỗi, Ground tự rơi về Canvas2D. */
 let GR=null;
@@ -371,11 +382,13 @@ function draw(now){
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
  const r2=new Set(route.map(t=>t.x+','+t.y));let ringG=null;const projG=(x,y)=>[toSX(wx(x,y)),toSY(wy(x,y))];
  const useGR=WM&&!!GR;
- if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0,tile:CFG.tile!==0});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
+ if(useGR){const SE=window.WMG&&WMG.active()?WMG.season():(window.WMG&&WMG.off(),{seaT:[0,0,0,0],snow:0});/* patch-6: mùa theo giờ thật (chỉ map model:cell) */
+ GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0,tile:CFG.tile!==0,seaT:SE.seaT,snow:SE.snow});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
  let x0=0,x1=zone.w-1,y0=0,y1=zone.h-1;
  if(WM){const cs=[[0,0],[cw,0],[0,ch],[cw,ch]].map(p=>{const a=((p[0]-cw/2)/z+cam.x)/(TW/2),b=((p[1]-ch/2)/z+cam.y-TH/2)/(TH/2);return[(a+b)/2,(b-a)/2]});
   x0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[0]))-3));x1=Math.min(zone.w-1,Math.ceil(Math.max(...cs.map(c=>c[0]))+3+9));
   y0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[1]))-3));y1=Math.min(zone.h-1,Math.ceil(Math.max(...cs.map(c=>c[1]))+3+9))}
+ if(WM&&window.WMG&&WMG.active())WMG.frame({g,z,cw,ch,x0,y0,x1,y1,objs});/* patch-6: tầng 2 độ phì + đẩy cây/vật thể (tầng 3,4) vào objs */
  const seg={};
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
   const px=toSX(wx(x,y)),py=toSY(wy(x,y));
@@ -400,7 +413,7 @@ function draw(now){
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
  if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
- if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
+  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  objs.push({k:pv.x+pv.y+.5,me:true});
  const IA=window.WMR&&WMR.interiorAlpha?WMR.interiorAlpha(z):0,ICA=window.WMR&&WMR.iconAlpha?WMR.iconAlpha(z):0;
@@ -411,6 +424,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
+  if(o.lc){WMG.draw(g,o,z);continue}
   if(o.rc){const ga=g.globalAlpha;g.globalAlpha=ga*(1-ICA);if(ICA<.98)WMR.drawRingCell(g,projG,z,o.pl,o.rc,o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null);g.globalAlpha=ga;continue}
   if(o.ii){const cl=o.pl.country&&wmap.cols[o.pl.country]?shade(wmap.cols[o.pl.country],.85):null;WMR.drawInteriorItem(g,projG,z,o.pl,o.ii,cl,IA);continue}
   if(o.fp){const pl=o.fp,zz=Math.max(z,.28),sa=(WMR.hasInterior(pl)?0:1)*(1-ICA);if(sa>=.02){const ga=g.globalAlpha;g.globalAlpha=ga*sa;if(!drawPlaceArt(pl,o.sx,o.sy,zz)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,o.sx,o.sy,zz,pl.country?wmap.cols[pl.country]:null);g.globalAlpha=ga}continue}
@@ -432,10 +446,10 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
    else{const r=(11+3*pulse)*z;g.strokeStyle='#8fe3cf';g.lineWidth=2.5*z;g.beginPath();g.ellipse(cx,cy-8*z,r*.7,r,0,0,7);g.stroke();g.fillStyle='#8fe3cf33';g.fill()}}
   if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
    for(let dx=-fr;dx<=fr;dx++)for(let dy=-fr;dy<=fr;dy++){const qx=px+(dx-dy)*TW/2*z,qy=py+(dx+dy)*TH/2*z;dia(qx,qy,0);g.lineWidth=2*z;g.strokeStyle=col;g.globalAlpha=.55+.45*pulse;g.stroke();g.globalAlpha=1;g.fillStyle=col+'33';g.fill()}
-   const rad=7.5*z*sc,by=cy-(9*z+rad)+bob;
+   const stdM=!!(window.WMR&&WMR.cellModel&&WMR.SZ&&m),stdBox=stdM?(boss?WMR.SZ.BOSS_BOX:WMR.SZ.MON_BOX):null,rad=(stdM?stdBox[1]/2+(boss?0:2):7.5*sc)*z,by=cy-(9*z+rad)+bob;
    g.fillStyle=col+'55';g.beginPath();g.arc(cx,by,rad+3*pulse*z,0,7);g.fill();
    const im=m&&m.img?getImg(m.img):null;
-   if(im){const w=Math.max(rad*2.2,12*z),h=w*im.naturalHeight/im.naturalWidth;g.drawImage(im,cx-w/2,cy-h+bob*.5,w,h)}
+   if(im){let w=Math.max(rad*2.2,12*z),h=w*im.naturalHeight/im.naturalWidth;if(stdM){const f=WMR.SZ.fitBox(stdBox,im.naturalWidth,im.naturalHeight,z);w=f.w;h=f.h}g.drawImage(im,cx-w/2,cy-h+bob*.5,w,h)}
    else{g.fillStyle=col;g.beginPath();g.arc(cx,by,rad,0,7);g.fill();g.fillStyle='#10181e';g.font='bold '+(Math.max(10,rad*1.3))+'px Georgia';g.textAlign='center';g.textBaseline='middle';const GL={wolf:'🐺',turtle:'🐢',tiger:'🐯',serpent:'🐍',eagle:'🦅'}[m&&m.shape];g.fillText(boss?'☠':(GL||'!'),cx,by+.5*z)}
    if(m&&z>=.55){const fs=Math.max(10,11*Math.min(z,1.2)),ty=by-rad-5*z;g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(m.name,cx,ty);g.fillStyle=boss?'#ff9a8f':'#f2e2b0';g.fillText(m.name,cx,ty)}}}
  if(window.WMR&&WMR.FX&&WMR.FX.on&&GR&&GR.world){WMR.FX.drawSwamp(g,{w:GR.world,x0,y0,x1,y1,z,proj:(x,y)=>[toSX(wx(x,y)),toSY(wy(x,y))]},now)}
@@ -445,6 +459,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   ic.sort((a,b)=>a.py-b.py);const tk=[];
   for(const o of ic){const col=o.p.country&&wmap.cols[o.p.country]?wmap.cols[o.p.country]:'#77c5a6';WMR.drawPlaceIcon(g,o.px,o.py,o.p,col,ICA);
    if(ICA>.5&&o.p.kind!=='fortress'){g.save();g.globalAlpha*=ICA;g.font='bold 12px Georgia';g.textAlign='center';g.textBaseline='alphabetic';const tw=g.measureText(o.p.name).width,r=[o.px-tw/2,o.py+3,tw,13];if(!tk.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])){tk.push(r);g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(o.p.name,o.px,o.py+14);g.fillStyle='#e4c27b';g.fillText(o.p.name,o.px,o.py+14)}g.restore()}}}
+ {const zp=wmap&&wmap.model?(zoneHov||(sel&&(zoneOf(sel.x,sel.y)||placeAt(sel.x,sel.y)))):null;if(zp&&zp.kind&&(zp.cells||[]).length)drawZoneOutline(zp)}/* viền vùng sở hữu: vẽ SAU cây cối để luôn thấy */
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const pc=window.WMR&&WMR.placeCenter?WMR.placeCenter(p):[p.x+.5,p.y+.5],px=toSX(wx(pc[0]-.5,pc[1]-.5)),py=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130+(p.kind==='capital'?320:p.kind==='city'?220:0)*z)continue;
@@ -455,7 +470,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  else if(z>=.75){g.font='bold '+(11*z)+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
   for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}}
 /* ===== Nạp bản đồ thế giới (database/worldmap.json). Không có file -> dùng khu 22×22 cũ trong world-events.json ===== */
-const TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall'};
+const TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall',g:'farm'};
 /* ?map=v2 → bản đồ ô đất mới; không có tham số = bản cũ */
 const MAPFILE=(()=>{try{const q=(new URLSearchParams(location.search).get('map')||'').replace(/[^a-z0-9_-]/gi,'');return q?'database/worldmap-'+q+'.json':'database/worldmap.json'}catch(e){return'database/worldmap.json'}})();
 function loadMap(){
@@ -469,7 +484,10 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
-  wmap={ter,owner,cols,names,dec,wh,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  /* patch-6: map model:"cell" — mỗi thành/trấn/làng = 1 ô; ô quanh nó thuộc về nó (place.cells) → zmap để tra 'Thuộc <tên>' */
+  const model=j.model==='cell'?'cell':'';if(window.WMR&&WMR.setCellModel)WMR.setCellModel(!!model);zmap={};if(model)places.forEach(p=>(p.cells||[]).forEach(c=>{if(c[0]>=0&&c[1]>=0&&c[0]<W&&c[1]<H&&!zmap[c[0]*1000+c[1]])zmap[c[0]*1000+c[1]]=p}));
+  const lots=new Map();if(model&&Array.isArray(j.lots))j.lots.forEach(l=>{if(l&&l.x>=0&&l.y>=0&&l.x<W&&l.y<H)lots.set(l.x*1000+l.y,l)});/* patch-6: Ô đất (công trình + mức chiếm + trang trí) */
+  wmap={model,lots,ter,owner,cols,names,dec,wh,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawNpc(o,now){
  const n=o.npc,z=zoom,cx=o.px,cy=o.py+TH/2*z,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
@@ -554,7 +572,8 @@ function drawMe(now){
  let gr=g.createRadialGradient(px,fy,0,px,fy,12*z*fl+2*z);gr.addColorStop(0,'rgba(170,250,255,.85)');gr.addColorStop(.4,'rgba(60,200,255,.45)');gr.addColorStop(1,'rgba(30,120,255,0)');
  g.fillStyle=gr;g.beginPath();g.ellipse(px,fy+3*z,12*z*fl+2*z,(6+8*F.form)*z*fl,0,0,7);g.fill();g.restore();
  const prevSm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
- const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const w=im.width*SP.k*z,h=im.height*SP.k*z;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
+ const stdOn=!!(window.WMR&&WMR.cellModel&&WMR.SZ);/* chuẩn kích thước: người chơi cao 44, rộng ≤ 64 */
+ const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const kk=stdOn?WMR.SZ.fitBox(WMR.SZ.PLAYER_BOX,im.width,im.height,1).k:SP.k,w=im.width*kk*z,h=im.height*kk*z;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
  /* afterimage: tông lam, cộng sáng */
  if(F.trail.length>1){g.save();g.globalCompositeOperation='lighter';
   F.trail.forEach(t=>{const a=(1-(now-t.t)/200)*.16*F.form;blit(imI,toSX(t.x),toSY(t.y)+TH/2*z-lift,a,F.tilt)});g.restore()}
@@ -583,6 +602,8 @@ function info(t){
  if(pl){n=pl.name;d=pl.desc||d}
  let plot='';
  if(pl&&pl.w&&window.WMR&&WMR.cellRole){const role=WMR.cellRole(pl,t.x,t.y);plot=' · 🏷 '+(WMR.ROLE_NAME[role]||'Ô đất');n+=' · '+({wall:'Ô tường',gate:'Cổng',core:'Ô lõi',plain:'Ô trong'}[role]||'')}
+ else if(!pl&&wmap&&wmap.lots&&wmap.lots.get(t.x*1000+t.y)&&window.WMR&&WMR.LOT){const lt=wmap.lots.get(t.x*1000+t.y);plot=' · 🏠 '+WMR.LOT.label(lt)+(zoneOf(t.x,t.y)?' · thuộc '+zoneOf(t.x,t.y).name:'')}
+ else if(!pl&&zoneOf(t.x,t.y))plot=' · 🏷 Ô đất thuộc '+zoneOf(t.x,t.y).name
  else if(!pl&&wmap&&!blocked(ty))plot=' · 🏷 Ô đất chưa có người thuê'
  if(np){n=np.name+' · NPC';d=(np.title||'')+(np.faction?' · '+np.faction:'')}
  let st=blocked(ty)?'⛔ Bị chặn':'✔ Có thể di chuyển';
@@ -591,15 +612,21 @@ function info(t){
  $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st+plot}
 function select(t){sel=t;info(t)}
 /* bấm vào chính ảnh thành/trấn/làng (không chỉ ô dưới chân): coi như bấm vào địa điểm đó */
+/* vùng sở hữu của 1 địa điểm (map model:"cell"): viền ngoài của {ô thành + place.cells} */
+function drawZoneOutline(pl){
+ if(!window.WMR||!WMR.zoneEdges)return;const W=zone.w,set=new Set([pl.y*W+pl.x]);for(const c of pl.cells||[])set.add(c[1]*W+c[0]);
+ g.save();g.lineJoin='round';g.lineWidth=2.4;g.strokeStyle='#ffe08b';g.globalAlpha=.95;g.fillStyle='#ffe08b';g.beginPath();
+ for(const s of WMR.zoneEdges(set,W)){const a=[toSX(wx(s[0],s[1])),toSY(wy(s[0],s[1]))],b=[toSX(wx(s[2],s[3])),toSY(wy(s[2],s[3]))];g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}
+ g.stroke();g.restore()}
 function placeArtHit(px,py){
  if(!WM||!window.WMR)return null;let best=null,bk=-1;
  for(const p of zone.places){if(!isTown(p))continue;
   const f=WMR.footprint(p),pc=WMR.placeCenter(p),cx=toSX(wx(pc[0]-.5,pc[1]-.5)),cy=toSY(wy(pc[0]-.5,pc[1]-.5))+TH/2*zoom;
   if(f&&WMR.hasInterior(p)&&!(window.WMR.hasIcon(p)&&WMR.iconAlpha(zoom)>.5)){const tt=hit(px,py);if(tt&&WMR.inFootprint(p,tt.x,tt.y)&&cx+cy>bk){bk=cx+cy;best=p}continue}
-  let s,sa=1;if(f){s=(f.w+f.h)/2;if(WMR.hasInterior(p))sa=1-(WMR.interiorAlpha?WMR.interiorAlpha(zoom):0)}else{const pa=WMR.placeAsset?WMR.placeAsset(p,wmap&&wmap.assets):null;s=pa&&pa.a?(pa.a.s||1):1}
+  let s,sa=1,bb=null;if(f){s=(f.w+f.h)/2;if(WMR.hasInterior(p))sa=1-(WMR.interiorAlpha?WMR.interiorAlpha(zoom):0)}else{const pa=WMR.placeAsset?WMR.placeAsset(p,wmap&&wmap.assets):null;s=pa&&pa.a?(pa.a.s||1):1;if(pa&&pa.a&&WMR.cellModel)bb=(8+(pa.a.dy||0))/16}
   if(window.WMR.hasIcon(p)&&WMR.iconAlpha(zoom)>.5){const r=WMR.iconRadius(p)+4;if(Math.hypot(px-cx,py-(cy-r))<=r&&cx+cy>bk){bk=cx+cy;best=p}continue}
   if(sa<.5)continue;
-  const hw=32*s*zoom*.9,bot=cy+16*s*zoom,top=bot-64*s*zoom*1.05;
+  const hw=32*s*zoom*.9,bot=cy+16*(bb!=null?bb:s)*zoom,top=bot-64*s*zoom*1.05;
   if(px>=cx-hw&&px<=cx+hw&&py>=top&&py<=bot&&cx+cy>bk){bk=cx+cy;best=p}}
  return best}
 function onTap(px,py){
@@ -672,7 +699,7 @@ const RT=()=>Object.assign({},RT_DEF,RTC||{});
 function rtLoad(){return fetch('database/realm-timed.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON('database/realm-timed.json'):null).then(j=>{RTC=j&&typeof j==='object'?j:null}).catch(()=>{RTC=null})}
 function rtSlot(c){const iv=Math.max(5,Math.round(+c.intervalMin)||120)*60000,n=Math.floor(Date.now()/iv),st=n*iv;return{n,iv,st,end:st+Math.min(iv,Math.max(1,Math.round(+c.durationMin)||120)*60000)}}
 function rtRng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const RT_OK={grass:1,forest:1,sand:1,herb:1,ruin:1,swamp:1,snow:1,road:1};
+const RT_OK={farm:1,grass:1,forest:1,sand:1,herb:1,ruin:1,swamp:1,snow:1,road:1};
 function rtPick(sl){
  const R=rtRng(Math.imul(sl.n,2654435761)^sl.iv),W=zone.w,H=zone.h;
  for(let i=0;i<800;i++){
@@ -1127,8 +1154,9 @@ function renderHUD(){
  $('#bHp').style.width=Math.min(100,p.hp/EM()*100)+'%';$('#tHp').textContent=Math.round(p.hp)+'/'+EM();
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
  const S=ST.stones;$('#cur').innerHTML=[['thuong','Hạ'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']].map(c=>`<div data-k="${c[0]}" class="${c[0]==='sieu'&&!S.sieu?'off':''}" title="Linh Thạch ${c[1]}"><i class="lt"></i><span class="fr"><small>${c[1]}</small><b>${nf(S[c[0]])}</b></span></div>`).join('');
- const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
- $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
+ if(wmap&&wmap.model&&window.WML){/* patch-6: map Ô → HUD theo GIỜ THẬT (UTC+7), mọi người chơi thấy cùng ngày/mùa */WML.useRealCalendar(true);const D=WML.date(WML.realDay());$('#pDay').textContent=String(D.day).padStart(2,'0')+'/'+String(D.rmonth).padStart(2,'0')+' · Mùa '+['Xuân','Hạ','Thu','Đông'][D.season]}
+ else{const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
+ $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn}
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}
  const rl=realmLabel();$('#pZone').textContent=rl||zone.name;const rq=$('#rQuit');if(rq)rq.style.display=ST.realm&&!ST.realm.paid?'inline-block':'none'}
@@ -1157,6 +1185,14 @@ cv.addEventListener('pointerdown',e=>{
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===1)tap={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,moved:false};
  else{tap=null;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+/* di chuột lên ô: nếu thuộc 1 địa điểm → viền vùng + tooltip 'Thuộc <tên>' (map model:"cell") */
+cv.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||!wmap||!wmap.model||!zone||modal){if(zoneHov){zoneHov=null;zoneTip(null)}return}
+ const r=cv.getBoundingClientRect(),t=hit(e.clientX-r.left,e.clientY-r.top),o=t?(zoneOf(t.x,t.y)||placeAt(t.x,t.y)):null,zp=o&&o.kind&&(o.cells||[]).length?o:null;
+ if(zp!==zoneHov)zoneHov=zp;zoneTip(t&&zoneOf(t.x,t.y)&&!placeAt(t.x,t.y)?'Thuộc '+zoneOf(t.x,t.y).name:null,e.clientX,e.clientY)});
+cv.addEventListener('pointerleave',()=>{zoneHov=null;zoneTip(null)});
+function zoneTip(txt,x,y){let el=document.getElementById('zoneTip');if(!el){el=document.createElement('div');el.id='zoneTip';el.style.cssText='position:fixed;z-index:20;pointer-events:none;background:#101c23f2;border:1px solid #ffe08b;color:#ffe9a8;border-radius:5px;padding:2px 8px;font:12px Georgia,serif;display:none';document.body.appendChild(el)}
+ if(!txt){el.style.display='none';return}el.textContent=txt;el.style.left=x+14+'px';el.style.top=y+12+'px';el.style.display='block'}
 cv.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size>=2&&pinch){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.d>0&&d>0)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pinch.d);pinch.d=d;return}
@@ -1248,7 +1284,7 @@ VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().c
 loadJobs();loadBps();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
-window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
+window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal},focus(x,y,z){if(z)zoom=z;follow=false;cam.x=wx(x,y);cam.y=wy(x,y)+TH/2},get wmap(){return wmap},get zoneHov(){return zoneHov},get sel(){return sel},zoneOf};
 })();
 </script>
 <script src="js/hud.js?v=5"></script>

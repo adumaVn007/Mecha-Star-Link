@@ -1,0 +1,287 @@
+{
+ "v": 1,
+ "note": "Danh mục công trình của Ô đất (patch-6). o = mức chiếm ô 0.05..1 do người thiết kế chọn trong Studio. art[i] = {src, w, h, pw: bề rộng bệ đất (px ảnh), cx: tâm bệ theo x, cb: khoảng từ đáy ảnh tới tâm bệ}.",
+ "buildings": [
+  {
+   "id": "house",
+   "name": "Nhà dân",
+   "group": "nha",
+   "hint": "Nhà đất mái ngói, 4 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/house_1.webp",
+     "w": 237,
+     "h": 226,
+     "pw": 227.0,
+     "cx": 118.5,
+     "cb": 56.8
+    },
+    {
+     "src": "assets/worldmap/lots/house_2.webp",
+     "w": 238,
+     "h": 225,
+     "pw": 224.0,
+     "cx": 119.0,
+     "cb": 56.0
+    },
+    {
+     "src": "assets/worldmap/lots/house_3.webp",
+     "w": 237,
+     "h": 225,
+     "pw": 224.0,
+     "cx": 118.0,
+     "cb": 56.0
+    },
+    {
+     "src": "assets/worldmap/lots/house_4.webp",
+     "w": 237,
+     "h": 224,
+     "pw": 223.0,
+     "cx": 118.5,
+     "cb": 55.8
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Cửa hàng / Quán",
+   "group": "nha",
+   "hint": "Quán nhỏ có hàng bày trước nhà, 4 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/shop_1.webp",
+     "w": 236,
+     "h": 223,
+     "pw": 221.0,
+     "cx": 117.5,
+     "cb": 55.2
+    },
+    {
+     "src": "assets/worldmap/lots/shop_2.webp",
+     "w": 237,
+     "h": 223,
+     "pw": 221.0,
+     "cx": 118.5,
+     "cb": 55.2
+    },
+    {
+     "src": "assets/worldmap/lots/shop_3.webp",
+     "w": 236,
+     "h": 223,
+     "pw": 221.0,
+     "cx": 117.5,
+     "cb": 55.2
+    },
+    {
+     "src": "assets/worldmap/lots/shop_4.webp",
+     "w": 237,
+     "h": 223,
+     "pw": 222.0,
+     "cx": 118.0,
+     "cb": 55.5
+    }
+   ]
+  },
+  {
+   "id": "lau",
+   "name": "Nhà lầu",
+   "group": "nha",
+   "hint": "Nhà 2 tầng mái cong, 3 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/lau_1.webp",
+     "w": 232,
+     "h": 258,
+     "pw": 231.0,
+     "cx": 115.5,
+     "cb": 57.8
+    },
+    {
+     "src": "assets/worldmap/lots/lau_2.webp",
+     "w": 232,
+     "h": 258,
+     "pw": 231.0,
+     "cx": 115.5,
+     "cb": 57.8
+    },
+    {
+     "src": "assets/worldmap/lots/lau_3.webp",
+     "w": 231,
+     "h": 258,
+     "pw": 230.0,
+     "cx": 115.0,
+     "cb": 57.5
+    }
+   ]
+  },
+  {
+   "id": "luyen_dan",
+   "name": "Nhà Luyện Đan",
+   "group": "congnang",
+   "hint": "Tiệm thuốc / luyện đan (thảo dược treo, chum vại), 4 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/luyen_dan_1.webp",
+     "w": 235,
+     "h": 226,
+     "pw": 228.0,
+     "cx": 118.0,
+     "cb": 57.0
+    },
+    {
+     "src": "assets/worldmap/lots/luyen_dan_2.webp",
+     "w": 237,
+     "h": 225,
+     "pw": 225.0,
+     "cx": 119.5,
+     "cb": 56.2
+    },
+    {
+     "src": "assets/worldmap/lots/luyen_dan_3.webp",
+     "w": 235,
+     "h": 225,
+     "pw": 224.0,
+     "cx": 118.0,
+     "cb": 56.0
+    },
+    {
+     "src": "assets/worldmap/lots/luyen_dan_4.webp",
+     "w": 236,
+     "h": 224,
+     "pw": 223.0,
+     "cx": 118.5,
+     "cb": 55.8
+    }
+   ]
+  },
+  {
+   "id": "lo_ren",
+   "name": "Lò Rèn",
+   "group": "congnang",
+   "hint": "Lò rèn có ống khói và đe, 4 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/lo_ren_1.webp",
+     "w": 235,
+     "h": 222,
+     "pw": 225.0,
+     "cx": 117.5,
+     "cb": 56.2
+    },
+    {
+     "src": "assets/worldmap/lots/lo_ren_2.webp",
+     "w": 236,
+     "h": 223,
+     "pw": 222.0,
+     "cx": 119.0,
+     "cb": 55.5
+    },
+    {
+     "src": "assets/worldmap/lots/lo_ren_3.webp",
+     "w": 235,
+     "h": 223,
+     "pw": 221.0,
+     "cx": 117.5,
+     "cb": 55.2
+    },
+    {
+     "src": "assets/worldmap/lots/lo_ren_4.webp",
+     "w": 236,
+     "h": 223,
+     "pw": 222.0,
+     "cx": 119.0,
+     "cb": 55.5
+    }
+   ]
+  },
+  {
+   "id": "chuong",
+   "name": "Lầu Chuông",
+   "group": "congnang",
+   "hint": "Lầu 2 tầng có chuông, 3 hướng",
+   "variantName": "Hướng",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/chuong_1.webp",
+     "w": 231,
+     "h": 256,
+     "pw": 230.0,
+     "cx": 115.0,
+     "cb": 57.5
+    },
+    {
+     "src": "assets/worldmap/lots/chuong_2.webp",
+     "w": 231,
+     "h": 257,
+     "pw": 230.0,
+     "cx": 115.0,
+     "cb": 57.5
+    },
+    {
+     "src": "assets/worldmap/lots/chuong_3.webp",
+     "w": 231,
+     "h": 256,
+     "pw": 230.0,
+     "cx": 115.0,
+     "cb": 57.5
+    }
+   ]
+  },
+  {
+   "id": "linh_dien",
+   "name": "Linh Điền",
+   "group": "congnang",
+   "hint": "Ruộng linh điền cấp 1-4 (ảnh dùng tạm, có tuyết vẽ sẵn)",
+   "variantName": "Cấp",
+   "art": [
+    {
+     "src": "assets/worldmap/lots/linh_dien_1.webp",
+     "w": 560,
+     "h": 329,
+     "pw": 543.2,
+     "cx": 280.0,
+     "cb": 152.6
+    },
+    {
+     "src": "assets/worldmap/lots/linh_dien_2.webp",
+     "w": 560,
+     "h": 366,
+     "pw": 543.2,
+     "cx": 280.0,
+     "cb": 152.6
+    },
+    {
+     "src": "assets/worldmap/lots/linh_dien_3.webp",
+     "w": 560,
+     "h": 339,
+     "pw": 543.2,
+     "cx": 280.0,
+     "cb": 152.6
+    },
+    {
+     "src": "assets/worldmap/lots/linh_dien_4.webp",
+     "w": 560,
+     "h": 373,
+     "pw": 543.2,
+     "cx": 280.0,
+     "cb": 152.6
+    }
+   ]
+  },
+  {
+   "id": "mo_khoang",
+   "name": "Mỏ Khoáng",
+   "group": "congnang",
+   "hint": "Mỏ quặng — vẽ bằng code (chưa có ảnh)",
+   "variantName": "Mức quặng",
+   "draw": "mine",
+   "variants": 4,
+   "art": []
+  }
+ ]
+}

@@ -294,7 +294,8 @@
   /* ===== Đặt địa điểm (P) ===== */
   /* cỡ mới (wm-compound.js): footprint w×h, vành tường 50/50 — chỉ áp cho loại có trong bảng cỡ */
   WMT.compoundFields = function (ctx, kind) {
-    var R = g.WMR, o = ctx.opt, d = R && R.defaultDim ? R.defaultDim(kind, o.citySize || 'L') : null; if (!d || o.compound === false) return null;
+    var R = g.WMR, o = ctx.opt; if (R && R.cellModel) return null;   /* patch-6: map model:"cell" — mọi địa điểm = 1 ô, không footprint/vành tường */
+    var d = R && R.defaultDim ? R.defaultDim(kind, o.citySize || 'L') : null; if (!d || o.compound === false) return null;
     var f = { w: d[0], h: d[1] }; if (kind === 'city') f.size = o.citySize || 'L'; if ((o.ring == null ? R.defaultRing(kind, o.citySize || 'L') : o.ring) && R.RING_KINDS[kind] && d[0] >= 3 && d[1] >= 3) { f.ring = 1; f.gate = o.gate || 'sw'; } return f;
   };
   WMT.footprintFree = function (w, p) {
@@ -314,7 +315,7 @@
       var cf = WMT.compoundFields(ctx, o.kind); if (cf) Object.keys(cf).forEach(function (k) { p[k] = cf[k]; });
       var bad = WMT.footprintFree(w, p); if (bad) { ctx.toast('Không đặt được: ' + bad); return; }
       if (o.kind === 'realm' && o.realmCfg) Object.keys(o.realmCfg).forEach(function (k) { p[k] = JSON.parse(JSON.stringify(o.realmCfg[k])); });
-      w.begin('Đặt ' + p.name); w.addPlace(p); w.commit(); ctx.sel.items = [{ t: 'place', o: p }]; ctx.sel.tile = null; ctx.selChanged(); ctx.toast('Đã đặt ' + p.name); ctx.setTool('select');
+      w.begin('Đặt ' + p.name); w.addPlace(p); var zn = g.WMR && g.WMR.cellModel && g.WMR.zoneN ? g.WMR.zoneN(p.kind) : 0; if (zn) { var zc = g.WMR.zoneFill(w, p, zn); w.editPlace(p, { cells: zc }); if (zc.length < zn) ctx.toast('Chỉ tìm được ' + zc.length + '/' + zn + ' ô sở hữu quanh đây (hết đất đi được cùng quốc gia)'); } w.commit(); ctx.sel.items = [{ t: 'place', o: p }]; ctx.sel.tile = null; ctx.selChanged(); ctx.toast('Đã đặt ' + p.name); ctx.setTool('select');
     },
     move: function () { }, up: function () { }, cancel: function () { },
     preview: function (ctx, c) {

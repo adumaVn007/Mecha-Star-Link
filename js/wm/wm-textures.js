@@ -13,12 +13,13 @@
     swamp: ['#2D3A30', '#4F5E46', '#7C8660', '#A8A070'], road: ['#5E4E38', '#8E7A58', '#BCA77E', '#DCCBA2'],
     ruin: ['#4A4238', '#7E7262', '#B0A48A', '#8A9A6A'], herb: ['#2F5048', '#4E806A', '#88C4A8', '#E8D27A'],
     wall: ['#2E3440', '#56606E', '#8A94A0', '#B07A5A'],
+    farm: ['#5C5A30', '#9A9448', '#D0C46A', '#8FB058'],     /* patch-6: ruộng lúa (luống vàng-xanh) */
     'grass@1': ['#3E5650', '#5E7E74', '#93AFA6', '#C9D6DC'], 'rock@1': ['#3E4650', '#6C7A86', '#A3B0BA', '#D8E0E6'],
     'grass@2': ['#5C5A38', '#8A8A5A', '#BDB984', '#E0CC7A'], 'rock@2': ['#6A5A40', '#A08A62', '#CDB990', '#EADBB4'],
     'grass@3': ['#54442E', '#7E6A4A', '#AE9670', '#C8805A'], 'rock@3': ['#4A2C24', '#7A4A3A', '#A8705A', '#D89A6A']
   };
   /* ưu tiên khi hai địa hình giáp nhau: số lớn thắng (đá, tường lấn ra; nước lùi vào) */
-  WMR.BIAS = { water: -.10, swamp: -.04, sand: -.02, grass: 0, herb: .02, forest: .04, snow: .05, ruin: .06, road: .08, rock: .10, wall: .10 };
+  WMR.BIAS = { water: -.10, swamp: -.04, sand: -.02, grass: 0, herb: .02, forest: .04, snow: .05, ruin: .06, road: .08, rock: .10, wall: .10, farm: .01 };
   /* biến thể theo quốc gia */
   WMR.VARIANT_BASES = ['grass', 'rock'];
 
@@ -57,7 +58,8 @@
     road: function (u, v, s) { var w = worley(u, v, 9, s), mor = sm(.0, .09, w[1] - w[0]), t = .35 + w[2] * .45; return [t * mor + .08 * (1 - mor), sm(.9, .98, w[2]) * .5]; },
     ruin: function (u, v, s) { var row = Math.floor(v * 5), off = (row % 2) * .5, uu = (u * 4 + off) % 1, vv = (v * 5) % 1, ed = Math.min(uu, 1 - uu, vv, 1 - vv), mor = sm(.0, .06, ed), id = h2(Math.floor(u * 4 + off) & 3, row, s), cr = 1 - Math.abs(2 * fbm(u, v, 7, 3, s + 7) - 1); return [(.3 + id * .5 + cr * .15) * mor + .05, sm(.7, .85, fbm(u, v, 9, 3, s + 5)) * .8]; },
     herb: function (u, v, s) { var t = fbm(u, v, 6, 4, s) * .8 + .1, w = worley(u, v, 11, s + 3); return [t, sm(.16, .1, w[0]) * .95]; },
-    wall: function (u, v, s) { var row = Math.floor(v * 8), off = (row % 2) * .5, uu = (u * 5 + off) % 1, vv = (v * 8) % 1, ed = Math.min(uu, 1 - uu, vv, 1 - vv), mor = sm(.0, .07, ed), id = h2(Math.floor(u * 5 + off) % 5, row, s); return [(.35 + id * .4 + fbm(u, v, 8, 2, s + 1) * .15) * mor + .04, sm(.9, .98, id) * .5]; }
+    wall: function (u, v, s) { var row = Math.floor(v * 8), off = (row % 2) * .5, uu = (u * 5 + off) % 1, vv = (v * 8) % 1, ed = Math.min(uu, 1 - uu, vv, 1 - vv), mor = sm(.0, .07, ed), id = h2(Math.floor(u * 5 + off) % 5, row, s); return [(.35 + id * .4 + fbm(u, v, 8, 2, s + 1) * .15) * mor + .04, sm(.9, .98, id) * .5]; },
+    farm: function (u, v, s) { var n = fbm(u, v, 5, 3, s), f = Math.sin((v * 16 + n * .5) * Math.PI * 2) * .5 + .5, f2 = Math.sin((u * 16 + n * .4) * Math.PI * 2) * .5 + .5, g = fbm(u, v, 12, 2, s + 31); return [.3 + f * .3 + n * .28 + (f2 - .5) * .06, sm(.7, .9, g) * .55]; }
   };
 
   /* sinh canvas size×size tileable từ bảng màu; key kiểu 'grass' hoặc 'grass@1' */

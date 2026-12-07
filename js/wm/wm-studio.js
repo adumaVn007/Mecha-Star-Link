@@ -25,7 +25,7 @@
   S.MODES = MODES;
   var ctx = S.ctx = { opt: st.opt, sel: st.sel, layers: st.layers, marquee: null, clip: null, rng: Math.random,
     toast: function (m) { S.toast(m); }, confirm: function (m, y) { S.confirm(m, y); },
-    selChanged: function (soft) { S.redraw(); S.refresh(soft ? ['details'] : ['details', 'outliner']); }, paletteChanged: function () { S.refresh(['palette']); },
+    selChanged: function (soft) { S.redraw(); S.refresh(soft ? ['details', 'cell'] : ['details', 'outliner', 'cell']); }, paletteChanged: function () { S.refresh(['palette']); },
     setTool: function (t) { S.setTool(t); } };
   ctx.artHit = function (px, py) { return S.artHit(px, py); };
   ctx.s2g = function (px, py) { return S.s2g(px, py); };
@@ -52,8 +52,9 @@
   S.retryImgs = function () { var n = 0; for (var k in imgs) if (imgs[k].bad) { delete imgs[k]; n++; } S.redraw(); S.refresh(['content']); return n; };
   /* ảnh công trình của địa điểm (xem WMR.placeKeys): riêng theo quốc gia rồi chung; trả về true nếu đã vẽ/đang tải */
   S.drawPlaceArt = function (c, p, x, y, z) {
-    if (p.img) return S.drawAsset(c, 'k_' + p.kind, x, y, z, p.img); var ks = WMR.placeKeys(p);
-    for (var i = 0; i < ks.length; i++) if (S.drawAsset(c, ks[i], x, y, z)) { S.drawPlaceFlags(c, p, x, y, z); return true; }
+    var ov = WMR.cellModel && !p.w && !p.h && WMR.CELL_S && WMR.CELL_S[p.kind] ? { s: WMR.CELL_S[p.kind], dy: WMR.CELL_DY } : null;   /* patch-6: thành = 1 ô → cỡ CELL_S, đáy ảnh chạm đỉnh dưới ô */
+    if (p.img) return S.drawAsset(c, 'k_' + p.kind, x, y, z, p.img, null, null, ov); var ks = WMR.placeKeys(p);
+    for (var i = 0; i < ks.length; i++) if (S.drawAsset(c, ks[i], x, y, z, null, null, null, ov)) { S.drawPlaceFlags(c, p, x, y, z); return true; }
     return false; };
   /* lớp cờ bay của công trình (ảnh riêng, vẽ đè lên ảnh chính) */
   S.drawPlaceFlags = function (c, p, x, y, z) {
@@ -61,7 +62,7 @@
     var im = S.getImg(pa.a.src), fl = S.getImg(pf.fl); if (!im || !fl) return; var w = 64 * (pa.a.s || 1) * z, h = w * im.naturalHeight / im.naturalWidth;
     WMR.FX.drawPlaceFlags(c, pf, fl, x - w / 2, y - h + 8 * z + (pa.a.dy || 0) * z, w, performance.now(), !!(st.flags.anim || st.flags.fx)); };
   /* nhãn nổi cao thêm bao nhiêu px để nằm trên mái ảnh lớn */
-  S.placeLift = function (p, z) { if (p.img) return 0; var pa = WMR.placeAsset(p, st.assets); if (!pa || !(pa.a.s >= 2)) return 0; var im = S.getImg(pa.a.src); if (!im) return 0; var w = 64 * pa.a.s * z, h = w * im.naturalHeight / im.naturalWidth; return Math.max(0, h - (pa.a.dy + 8) * z + 4); };
+  S.placeLift = function (p, z) { if (p.img) return 0; var pa = WMR.placeAsset(p, st.assets); if (!pa || !(pa.a.s >= (WMR.cellModel ? .5 : 2))) return 0; var im = S.getImg(pa.a.src); if (!im) return 0; var w = 64 * pa.a.s * z, h = w * im.naturalHeight / im.naturalWidth; return Math.max(0, h - (pa.a.dy + 8) * z + 4); };
   /* ---- bấm trúng ảnh công trình (không chỉ ô neo): hộp ảnh + kiểm alpha ---- */
   var alphaCache = {};
   function alphaMask(im) { var k = im.src, m = alphaCache[k]; if (m) return m; var W = 96, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth)), cvm = document.createElement('canvas'); cvm.width = W; cvm.height = H; var cc = cvm.getContext('2d', { willReadFrequently: true }); cc.drawImage(im, 0, 0, W, H); var d; try { d = cc.getImageData(0, 0, W, H).data; } catch (e) { return alphaCache[k] = { W: W, H: H, none: 1 }; } var a = new Uint8Array(W * H); for (var i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] > 40 ? 1 : 0; return alphaCache[k] = { W: W, H: H, a: a }; }
@@ -74,14 +75,16 @@
   S.artHit = function (px, py) {
     var w = st.world, z = v.zoom, best = null, bk = -1e9; if (!st.layers.places.visible || st.layers.places.locked) return null;
     var r = visRect(); w.queryPlaces(r.x0 - 8, r.y0 - 8, r.x1 + 14, r.y1 + 14, function (p) {
-      var b = S.placeBox(p, z); if (!b || b.s < 1.5) return; if (px < b.x || px > b.x + b.w || py < b.y || py > b.y + b.h) return;
+      var b = S.placeBox(p, z); if (!b || b.s < (WMR.cellModel ? .5 : 1.5)) return; if (px < b.x || px > b.x + b.w || py < b.y || py > b.y + b.h) return;
       var m = alphaMask(b.im); if (!m.none) { var u = (px - b.x) / b.w; if (b.flip) u = 1 - u; var ix = Math.min(m.W - 1, Math.max(0, (u * m.W) | 0)), iy = Math.min(m.H - 1, Math.max(0, (((py - b.y) / b.h) * m.H) | 0)); if (!m.a[iy * m.W + ix]) return; }
       var k = p.x + p.y; if (k > bk) { bk = k; best = p; } });
     return best;
   };
-  S.drawAsset = function (c, key, x, y, z, override, cx, cy) {
-    var a = override ? { src: override, s: 1, dy: 0 } : (st.assets[key] || WMR.kitVar(key, cx, cy) || WMR.kitAsset(key)); if (!a || !a.src) return false; var im = S.getImg(a.src); if (!im) return !S.imgBad(a.src);
-    var w = 64 * (a.s || 1) * z, h = w * im.naturalHeight / im.naturalWidth; var by = y - h + 8 * z + (a.dy || 0) * z; if (a.flip) { c.save(); c.translate(x, 0); c.scale(-1, 1); c.drawImage(im, -w / 2, by, w, h); c.restore(); } else c.drawImage(im, x - w / 2, by, w, h); if (cx != null && key.indexOf('d_mount') === 0 && WMR.FX && WMR.FX.add) WMR.FX.add(cx, cy, x - w / 2, by, w, h); return true;
+  S.drawAsset = function (c, key, x, y, z, override, cx, cy, ov) {
+    var a = override ? { src: override, s: 1, dy: 0 } : (st.assets[key] || WMR.kitVar(key, cx, cy) || WMR.kitAsset(key)); if (!a || !a.src) return false; if (ov) a = Object.assign({}, a, ov); var im = S.getImg(a.src); if (!im) return !S.imgBad(a.src);
+    var sE = a.s || 1, dE = a.dy || 0, th = a.kit && WMR.SZ ? WMR.SZ.th(key) : 0;   /* patch-6: chuẩn kích thước (map Ô) — cao theo bảng WMR.SZ, giữ biến thể ±12% */
+    if (th) { sE = th * (WMR.KIT_S[key] ? sE / WMR.KIT_S[key] : 1) * im.naturalWidth / im.naturalHeight / 64; dE = 16 * sE - 8; }
+    var w = 64 * sE * z, h = w * im.naturalHeight / im.naturalWidth; var by = y - h + 8 * z + dE * z; if (a.flip) { c.save(); c.translate(x, 0); c.scale(-1, 1); c.drawImage(im, -w / 2, by, w, h); c.restore(); } else c.drawImage(im, x - w / 2, by, w, h); if (cx != null && key.indexOf('d_mount') === 0 && WMR.FX && WMR.FX.add) WMR.FX.add(cx, cy, x - w / 2, by, w, h); return true;
   };
 
   /* ---------------- Toạ độ viewport ---------------- */
@@ -107,6 +110,8 @@
     var w = st.world, z = v.zoom, r = visRect(), objs = [], A = VG.art, i, x, y, c = g2, sh = 16 * z;
     if (st.layers.decos.visible && z >= .3) w.queryDecos(r.x0, r.y0, r.x1 + 9, r.y1 + 9, function (d) { objs.push({ k: d.x + d.y, d: d }); });
     if (z >= .12) { var WL = WM.tIndex.wall, nwl = 0; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10) && nwl < 12000; y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) { objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); nwl++; } }   /* zoom xa vẫn vẽ tường 3D (trước đây <0.4 chỉ còn mảng xám phẳng) */
+    if (S.cellGround) S.cellGround(c, r, z);   /* patch-6: tầng 2 độ phì (chỉ bản đồ model:cell) */
+    if (S.cellObjs) S.cellObjs(objs, r, z);   /* patch-6: tầng 3 cây / tầng 4 vật thể */
     if (st.layers.places.visible) w.queryPlaces(r.x0 - 5, r.y0 - 5, r.x1 + 12, r.y1 + 12, function (p) {
       var cc = WMR.placeCenter(p); objs.push({ k: cc[0] + cc[1] + .2, p: p });
       if (WMR.hasInterior(p) && z >= .12) { objs.push({ k: -1e6, gnd: 1, p: p }); var rg = WMR.hasRing(p) ? WMR.ringCells(p) : [], ri; for (ri = 0; ri < rg.length; ri++) objs.push({ k: rg[ri].x + rg[ri].y + 1, rc: rg[ri], p: p });
@@ -118,6 +123,7 @@
     var IA = WMR.interiorAlpha(z), ICA0 = WMR.iconAlpha(z); objs.forEach(function (o) { if ((o.rc || o.gnd) && !seenRing.has(o.p)) { seenRing.add(o.p); WMR.drawRingGround(c, g2s, z, o.p); WMR.drawInteriorGround(c, g2s, z, o.p, IA); } });
     objs.forEach(function (o) {
       if (o.gnd) return;
+      if (o.lc) { S.cellDraw(c, o, z); return; }
       if (o.ii) { var pc1 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null; WMR.drawInteriorItem(c, g2s, z, o.p, o.ii, pc1 ? shade(pc1, .85) : null, IA); return; }
       if (o.rc) { var pc0 = o.p.country ? (st.world.countries.filter(function (cc) { return cc.id === o.p.country; })[0] || {}).color : null, ga0 = c.globalAlpha; c.globalAlpha = ga0 * (1 - ICA0); if (ICA0 < .98) WMR.drawRingCell(c, g2s, z, o.p, o.rc, pc0 ? shade(pc0, .85) : null); c.globalAlpha = ga0; return; }
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
@@ -155,6 +161,7 @@
     if (st.flags.chunks && z >= .3) { c.font = 'bold 11px Segoe UI,sans-serif'; c.textAlign = 'center'; c.fillStyle = '#ffa6e6'; for (var cy = 0; cy * 16 < w.h; cy++) for (var cx = 0; cx * 16 < w.w; cx++) { var q = g2s(cx * 16 + 8, cy * 16 + 8); if (q[0] < -30 || q[0] > v.cw + 30 || q[1] < -10 || q[1] > v.ch + 10) continue; c.fillText(cx + ',' + cy, q[0], q[1]); } }
     /* vùng chọn */
     c.lineJoin = 'round';
+    if (S.cellOverlay) S.cellOverlay(c, z);   /* patch-6: viền vùng sở hữu */
     st.sel.items.forEach(function (s) { var o = s.o; if (o.x < 0) return; c.beginPath(); cellPath(c, o.x, o.y); c.strokeStyle = '#ffe08b'; c.lineWidth = 2.2; c.stroke(); if (s.t === 'place') { c.fillStyle = '#ffe08b22'; c.fill();
       var fpr = s.t === 'place' ? WMR.footprint(o) : null; if (fpr) { var q1 = g2s(fpr.x0, fpr.y0), q2 = g2s(fpr.x1 + 1, fpr.y0), q3b = g2s(fpr.x1 + 1, fpr.y1 + 1), q4b = g2s(fpr.x0, fpr.y1 + 1); c.save(); c.beginPath(); c.moveTo(q1[0], q1[1]); c.lineTo(q2[0], q2[1]); c.lineTo(q3b[0], q3b[1]); c.lineTo(q4b[0], q4b[1]); c.closePath(); c.fillStyle = '#ffe08b18'; c.fill(); c.strokeStyle = '#ffe08b'; c.lineWidth = 2; c.stroke(); c.restore(); }
       var pa = WMR.placeAsset(o, st.assets), fs = pa && pa.a && !fpr ? (pa.a.s || 1) : 0; if (fs >= 1.5) { var h2 = fs / 2, A1 = g2s(o.x + .5 - h2, o.y + .5 - h2), B1 = g2s(o.x + .5 + h2, o.y + .5 - h2), C1 = g2s(o.x + .5 + h2, o.y + .5 + h2), D1 = g2s(o.x + .5 - h2, o.y + .5 + h2), bl = WM.isBlocked(w.tiles[o.y * w.w + o.x]); c.save(); c.setLineDash([7, 5]); c.beginPath(); c.moveTo(A1[0], A1[1]); c.lineTo(B1[0], B1[1]); c.lineTo(C1[0], C1[1]); c.lineTo(D1[0], D1[1]); c.closePath(); c.strokeStyle = bl ? '#ff8a7a' : '#ffe08b'; c.lineWidth = 1.6; c.stroke(); c.restore(); } } });
@@ -196,7 +203,7 @@
     var n = performance.now(); if (n - hudT < 150) return; hudT = n; var w = st.world, h = st.hover, el = $('#hud');
     el.style.display = st.flags.stats ? 'block' : 'none';
     el.innerHTML = 'Zoom ' + Math.round(v.zoom * 100) + '% · ' + st.ground.stats.backend + (st.ground.stats.art ? ' · ' + st.ground.stats.art + ' ảnh thật' : ' · procedural') + ' · ' + frameMs.toFixed(1) + 'ms CPU' + (fps ? ' · ' + fps + 'fps' : '');
-    $('#status').innerHTML = '<span><b>' + MODES[st.mode] + '</b></span><span>' + (h ? 'Ô <b>' + h.x + ', ' + h.y + '</b> · ' + WM.TERRAIN[w.tiles[h.y * w.w + h.x]].name + ' · ' + (w.owner[h.y * w.w + h.x] ? w.countries[w.owner[h.y * w.w + h.x] - 1].name : 'Vô chủ') + ' · chunk ' + ((h.x / 16) | 0) + ',' + ((h.y / 16) | 0) : '—') + '</span><span class="opt">' + w.w + '×' + w.h + ' · ' + w.places.length + ' địa điểm · ' + w.decos.length + ' icon</span><span class="opt">Undo ' + w.hcur + '/' + w.hist.length + '</span><span class="grow"></span><span>' + (w.isDirty() ? '<b style="color:var(--warn)">● chưa lưu</b>' : 'đã lưu') + '</span>';
+    $('#status').innerHTML = '<span><b>' + MODES[st.mode] + '</b></span><span>' + (h ? 'Ô <b>' + h.x + ', ' + h.y + '</b> · ' + WM.TERRAIN[w.tiles[h.y * w.w + h.x]].name + ' · ' + (w.owner[h.y * w.w + h.x] ? w.countries[w.owner[h.y * w.w + h.x] - 1].name : 'Vô chủ') + ' · chunk ' + ((h.x / 16) | 0) + ',' + ((h.y / 16) | 0) + (S.cellTag ? S.cellTag(h) : '') : '—') + '</span><span class="opt">' + w.w + '×' + w.h + ' · ' + w.places.length + ' địa điểm · ' + w.decos.length + ' icon</span><span class="opt">Undo ' + w.hcur + '/' + w.hist.length + '</span><span class="grow"></span><span>' + (w.isDirty() ? '<b style="color:var(--warn)">● chưa lưu</b>' : 'đã lưu') + '</span>';
     $('#dirtyTag').textContent = w.isDirty() ? '● Chưa lưu' : '';
     document.title = (w.isDirty() ? '* ' : '') + 'MSL · Worldmap Studio';
   }
@@ -222,8 +229,8 @@
   };
   S.setLayer = function (l) { st.opt.layer = l; if (l === 'terrain' || l === 'owner') { if (['brush', 'line', 'rect', 'fill', 'smooth'].concat(l === 'owner' ? ['country'] : []).indexOf(st.tool) < 0) S.setTool('brush'); } else if (l === 'deco') S.setTool('deco'); else if (l === 'place') S.setTool('place'); S.refresh(['palette']); };
   function buildToolbar() {
-    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh'], ['place', 'country', 'sub', 'deco', 'erase']];
-    groups.forEach(function (gp, i) { if (i) h += '<hr>'; gp.forEach(function (id) { h += '<button data-t="' + id + '" title="' + esc(T[id].name + ' (' + T[id].key + ')\n' + T[id].hint) + '"><em>' + T[id].icon + '</em><small>' + T[id].key + '</small></button>'; }); });
+    var h = '', T = WMT.TOOLS, groups = [['select', 'region'], ['brush', 'line', 'rect', 'fill', 'smooth', 'picker', 'wallh'], ['place', 'country', 'zone', 'sub', 'deco', 'erase']];
+    groups.forEach(function (gp, i) { if (i) h += '<hr>'; gp.forEach(function (id) { if (!T[id]) return; h += '<button data-t="' + id + '" title="' + esc(T[id].name + ' (' + T[id].key + ')\n' + T[id].hint) + '"><em>' + T[id].icon + '</em><small>' + T[id].key + '</small></button>'; }); });
     h += '<hr><button data-a="undo" title="Hoàn tác (Ctrl+Z)"><em>↩</em><small>Undo</small></button><button data-a="redo" title="Làm lại (Ctrl+Y)"><em>↪</em><small>Redo</small></button>';
     $('#toolbar').innerHTML = h;
     $$('#toolbar button').forEach(function (b) { b.onclick = function () { if (b.dataset.t) S.setTool(b.dataset.t); else runCmd(b.dataset.a); }; });

@@ -82,6 +82,15 @@
     var used = {}; for (i = 0; i < W * w.h; i++) used[w.tiles[i]] = 1;
     var miss = Object.keys(used).map(function (c) { return T[c] && T[c].k; }).filter(function (k) { return k && !(assets && assets['t_' + k] && assets['t_' + k].src); });
     if (miss.length) add('info', 'asset-proc', miss.length + ' loại đất đang dùng texture procedural (chưa có ảnh thật): ' + miss.join(', '));
+    /* patch-6: bản đồ model:"cell" — kiểm tra vùng sở hữu (số ô 16/8/6/4, trùng, đứt khúc, ngoài quốc gia…) */
+    if (w.model === 'cell' && g.WMR && g.WMR.zoneIssues) g.WMR.zoneIssues(w).forEach(function (zi) { add(zi.sev, zi.code, zi.msg, zi.x, zi.y, null, zi.ref); });
+    /* patch-6: Ô đất (công trình + mức chiếm + trang trí) */
+    if (w.lots && w.lots.size && g.WMR && g.WMR.LOT) w.lots.forEach(function (l) {
+      var li = l.y * W + l.x, tc = T[w.tiles[li]], nm = (g.WMR.LOT.by[l.b] || { name: l.b }).name;
+      if (tc && tc.block) add('error', 'lot-blocked', 'Ô đất “' + nm + '” nằm trên ô ' + tc.name + ' (không đi được)', l.x, l.y, null, l);
+      if (w.placeMap.has(li)) add('error', 'lot-place', 'Ô đất “' + nm + '” trùng ô của một địa điểm (Kinh đô / Thành / Trấn / Làng)', l.x, l.y, null, l);
+      g.WMR.LOT.issues(l).forEach(function (q) { add(q[0], q[1], '“' + nm + '”: ' + q[2], l.x, l.y, null, l); });
+    });
     var errs = out.filter(function (o) { return o.sev === 'error'; }).length, warns = out.filter(function (o) { return o.sev === 'warn'; }).length;
     return { issues: out, errors: errs, warns: warns, ms: Date.now() - t0, kinds: kinds };
   };

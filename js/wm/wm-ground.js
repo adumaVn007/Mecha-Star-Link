@@ -365,6 +365,8 @@
     for (var i = 0; i < ks.length; i++) { var a = (assets && assets[ks[i]] && assets[ks[i]].src ? assets[ks[i]] : null) || WMR.kitAsset(ks[i]); if (a && a.src) { r = { key: ks[i], a: a }; break; } }
     /* địa điểm có footprint w×h (wm-compound.js): cỡ + đáy ảnh theo footprint, không theo cỡ ghi trong slot */
     if (r && WMR.artDim) { var d = WMR.artDim(p); if (d) { var se = (d[0] + d[1]) / 2; r.a = Object.assign({}, r.a, { s: se, dy: Math.round(16 * se - 8), fp: 1 }); } }
+    /* patch-6 (map model:"cell"): thành/trấn/làng = 1 ô → ảnh cỡ CELL_S, đáy ảnh chạm đỉnh dưới của ô (dy 8). Không đụng map cũ (cờ tắt) */
+    if (r && WMR.cellModel && !p.w && !p.h && WMR.CELL_S && WMR.CELL_S[p.kind]) r.a = Object.assign({}, r.a, { s: WMR.CELL_S[p.kind], dy: WMR.CELL_DY, fp: 1 });
     return r;
   };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
   WMR.KIT_FOOT = 3;

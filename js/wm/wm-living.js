@@ -40,8 +40,16 @@
     forest: { name: 'Rừng', res: 'wood', max: 80, fert: 65, veg: 'tree' },
     farm: { name: 'Ruộng', res: 'food', max: 60, fert: 70, veg: 'crop' },
     rock: { name: 'Núi đá', res: 'ore', max: 30, fert: 50, veg: 'rockveg' },
-    swamp: { name: 'Đầm lầy', res: 'herb', max: 30, fert: 50, veg: 'reed' }
+    swamp: { name: 'Đầm lầy', res: 'herb', max: 30, fert: 50, veg: 'reed' },
+    /* patch-6: các loại đất còn lại của bản đồ — "tĩnh" (fixed): không xu hướng mùa, không sự kiện (không loại nào nằm trong EVENTS[].terrain), để MỌI ô trên map đều có dữ liệu ô hợp lệ */
+    herb: { name: 'Linh thảo', res: 'herb', max: 30, fert: 60, veg: 'bush' },
+    sand: { name: 'Cát', res: null, max: 0, fert: 12, veg: 'none', fixed: true },
+    snow: { name: 'Tuyết', res: null, max: 0, fert: 10, veg: 'none', fixed: true },
+    road: { name: 'Đường', res: null, max: 0, fert: 0, veg: 'none', fixed: true },
+    ruin: { name: 'Phế tích', res: null, max: 0, fert: 20, veg: 'none', fixed: true }
   };
+  /* khoá loại đất của TILE worldmap (WM.TERRAIN[].k) → khoá WML.TERRAIN; null = ô không mô phỏng (nước, tường) */
+  WML.simKey = function (tileKey) { return tileKey === 'water' || tileKey === 'wall' ? null : (WML.TERRAIN[tileKey] ? tileKey : 'grass'); };
   WML.RES_NAME = { herb: 'Dược liệu', wood: 'Gỗ', food: 'Thực phẩm', ore: 'Quặng' };
   WML.STATE_NAME = { normal: 'Bình thường', barren: 'Cằn cỗi', ruined: 'Bị phá' };
 
@@ -72,19 +80,20 @@
       res: { type: T.res, amount: Math.round(T.max * (.5 + hash(s, 4, 5, 6) * .4)), max: T.max }, obj: null, cd: {}, log: [], lastDay: 0, ruinedAt: -1
     };
   };
-  WML.level = function (c) { return c.state === 'ruined' ? 'ruined' : c.terrain === 'rock' ? 'normal' : c.fertility >= 72 ? 'lush' : c.fertility >= 32 ? 'normal' : 'barren'; };
+  WML.level = function (c) { return c.state === 'ruined' ? 'ruined' : (c.terrain === 'rock' || (WML.TERRAIN[c.terrain] || {}).fixed) ? 'normal' : c.fertility >= 72 ? 'lush' : c.fertility >= 32 ? 'normal' : 'barren'; };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function push(c, day, text, id) { c.log.push({ day: day, text: text, id: id || null }); if (c.log.length > 60) c.log.shift(); }
 
   /* một ngày trôi qua trên 1 ô: xu hướng mùa → hồi tài nguyên (đầu tháng) → hết hạn vật thể → tung sự kiện */
   WML.stepCell = function (c, dayIdx, force) {
     var D = WML.date(dayIdx), T = WML.TERRAIN[c.terrain] || WML.TERRAIN.grass, s = c.seed, evFired = null;
-    if (c.terrain !== 'rock') c.fertility = clamp(c.fertility + [+.28, -.12, +.1, -.1][D.season], 0, 100);   /* xu hướng theo mùa */
+    var fixed = !!T.fixed;
+    if (c.terrain !== 'rock' && !fixed) c.fertility = clamp(c.fertility + [+.28, -.12, +.1, -.1][D.season], 0, 100);   /* xu hướng theo mùa */
     if (c.state === 'ruined') {
       c.fertility = Math.min(c.fertility, 25);
       if (c.ruinedAt >= 0 && dayIdx - c.ruinedAt >= 45) { c.state = 'normal'; c.ruinedAt = -1; c.fertility = 18; push(c, dayIdx, 'Cỏ non mọc lại trên đất cháy.', 'recover'); }
     }
-    if (c.state === 'normal' && c.fertility < 20 && c.terrain !== 'rock') { c.state = 'barren'; push(c, dayIdx, 'Đất đã cằn cỗi.', 'barren'); }
+    if (c.state === 'normal' && c.fertility < 20 && c.terrain !== 'rock' && !fixed) { c.state = 'barren'; push(c, dayIdx, 'Đất đã cằn cỗi.', 'barren'); }
     else if (c.state === 'barren' && c.fertility >= 32) { c.state = 'normal'; push(c, dayIdx, 'Đất hồi phục, hết cằn cỗi.', 'heal'); }
     if (D.day === 1 && c.state !== 'ruined') {                                                          /* hồi tài nguyên đầu tháng */
       var rate = c.state === 'barren' ? .04 : .12 + c.fertility / 100 * .08; c.res.amount = Math.min(c.res.max, Math.round(c.res.amount + c.res.max * rate));

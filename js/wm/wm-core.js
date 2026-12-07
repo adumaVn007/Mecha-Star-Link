@@ -40,27 +40,47 @@
     this.spawn = m.spawn || { x: m.w >> 1, y: m.h >> 1 };
     this.countries = m.countries || g.WM.COUNTRIES.map(function (c) { return { id: c.id, name: c.name, color: c.color }; });
     this.seed = m.seed || 0; this.legacyZone = m.legacyZone || null;
+    this._setLots(m.lots);
+    this.model = m.model || '';   /* patch-6: 'cell' = mô hình mỗi địa điểm 1 ô + vùng sở hữu (place.cells); '' = mô hình cũ */
     this.reindex(); this.markAll();
   };
 
   /* chỉ mục: deco/place theo ô + theo chunk */
   World.prototype.reindex = function () {
     var i, W = this.w;
-    this.decoMap = new Map(); this.placeMap = new Map(); this.dBuckets = new Map(); this.pBuckets = new Map();
+    this.decoMap = new Map(); this.placeMap = new Map(); this.dBuckets = new Map(); this.pBuckets = new Map(); this.zoneMap = new Map();
     for (i = 0; i < this.decos.length; i++) this._dIdx(this.decos[i]);
     for (i = 0; i < this.places.length; i++) this._pIdx(this.places[i]);
   };
   World.prototype._bk = function (x, y) { return ((y / CH) | 0) * 4096 + ((x / CH) | 0); };
   World.prototype._dIdx = function (d) { this.decoMap.set(d.y * this.w + d.x, d); var k = this._bk(d.x, d.y), a = this.dBuckets.get(k); if (!a) this.dBuckets.set(k, a = []); a.push(d); };
   World.prototype._dUn = function (d) { var i = d.y * this.w + d.x; if (this.decoMap.get(i) === d) this.decoMap.delete(i); var a = this.dBuckets.get(this._bk(d.x, d.y)); if (a) { var j = a.indexOf(d); if (j >= 0) a.splice(j, 1); } };
-  World.prototype._pIdx = function (p) { this.placeMap.set(p.y * this.w + p.x, p); var k = this._bk(p.x, p.y), a = this.pBuckets.get(k); if (!a) this.pBuckets.set(k, a = []); a.push(p); };
-  World.prototype._pUn = function (p) { var i = p.y * this.w + p.x; if (this.placeMap.get(i) === p) this.placeMap.delete(i); var a = this.pBuckets.get(this._bk(p.x, p.y)); if (a) { var j = a.indexOf(p); if (j >= 0) a.splice(j, 1); } };
+  World.prototype._zIdx = function (p) { if (p.cells) for (var i = 0; i < p.cells.length; i++) this.zoneMap.set(p.cells[i][1] * this.w + p.cells[i][0], p); };
+  World.prototype._zUn = function (p) { if (p.cells) for (var i = 0; i < p.cells.length; i++) { var k = p.cells[i][1] * this.w + p.cells[i][0]; if (this.zoneMap.get(k) === p) this.zoneMap.delete(k); } };
+  World.prototype._pIdx = function (p) { this._zIdx(p); this.placeMap.set(p.y * this.w + p.x, p); var k = this._bk(p.x, p.y), a = this.pBuckets.get(k); if (!a) this.pBuckets.set(k, a = []); a.push(p); };
+  World.prototype._pUn = function (p) { this._zUn(p); var i = p.y * this.w + p.x; if (this.placeMap.get(i) === p) this.placeMap.delete(i); var a = this.pBuckets.get(this._bk(p.x, p.y)); if (a) { var j = a.indexOf(p); if (j >= 0) a.splice(j, 1); } };
 
   World.prototype.inb = function (x, y) { return x >= 0 && y >= 0 && x < this.w && y < this.h; };
   World.prototype.idx = function (x, y) { return y * this.w + x; };
   World.prototype.decoAt = function (x, y) { return this.decoMap.get(y * this.w + x) || null; };
   World.prototype.placeAt = function (x, y) { return this.placeMap.get(y * this.w + x) || null; };
   World.prototype.terrainAt = function (x, y) { return this.tiles[y * this.w + x]; };
+  /* patch-6: địa điểm sở hữu ô (x,y) — chính ô thành hoặc ô trong vùng sở hữu; null nếu ô thường chưa thuộc ai */
+  World.prototype.zoneAt = function (x, y) { var i = y * this.w + x; return this.placeMap.get(i) || this.zoneMap.get(i) || null; };
+  World.prototype.isCell = function () { return this.model === 'cell'; };
+  /* patch-6: Ô ĐẤT — lots: Map(chỉ số ô → {x,y,b,v,o,p,s,d}). Có Undo/Redo qua op 'lot'. */
+  World.prototype._setLots = function (arr) { this.lots = new Map(); var W = this.w; (arr || []).forEach(function (l) { if (l && l.x >= 0 && l.y >= 0 && l.x < this.w && l.y < this.h) this.lots.set(l.y * W + l.x, JSON.parse(JSON.stringify(l))); }, this); };
+  World.prototype.lotList = function () { var a = []; this.lots.forEach(function (l) { a.push(JSON.parse(JSON.stringify(l))); }); a.sort(function (p, q) { return p.y - q.y || p.x - q.x; }); return a; };
+  World.prototype.lotAt = function (x, y) { return this.lots.get(y * this.w + x) || null; };
+  /* đặt / thay / xoá (lot = null) Ô đất tại (x,y) — 1 bước Undo */
+  World.prototype.setLot = function (x, y, lot) {
+    if (!this.inb(x, y)) return false; var i = y * this.w + x, old = this.lots.get(i) || null, neu = lot ? JSON.parse(JSON.stringify(lot)) : null;
+    if (neu) { neu.x = x; neu.y = y; }
+    if (JSON.stringify(old) === JSON.stringify(neu)) return false;
+    var a = this._auto(); this._lotSet(i, neu); this._rec({ k: 'lot', i: i, old: old ? JSON.parse(JSON.stringify(old)) : null, neu: neu ? JSON.parse(JSON.stringify(neu)) : null }, 260); this.emit('change', 'lots'); if (a) this.commit(); return true;
+  };
+  World.prototype.editLot = function (x, y, patch) { var l = this.lotAt(x, y); if (!l) return false; var n = JSON.parse(JSON.stringify(l)), k; for (k in patch) { if (patch[k] === undefined) delete n[k]; else n[k] = patch[k]; } return this.setLot(x, y, n); };
+  World.prototype._lotSet = function (i, v) { if (v) this.lots.set(i, JSON.parse(JSON.stringify(v))); else this.lots.delete(i); this._mark(i % this.w, (i / this.w) | 0); };
   World.prototype.isBlockedCode = function (c) { return g.WM.isBlocked(c); };
   /* duyệt deco/place trong hình chữ nhật ô [x0..x1]×[y0..y1] */
   World.prototype.queryDecos = function (x0, y0, x1, y1, cb) { this._q(this.dBuckets, x0, y0, x1, y1, cb); };
@@ -158,7 +178,7 @@
     var a = this._auto(); this._applyPlaceFields(p, after); this._rec({ k: 'pedit', p: p, before: before, after: after }, 300); this.emit('change', 'places'); if (a) this.commit(); return true;
   };
   World.prototype._applyPlaceFields = function (p, f) {
-    var mv = ('x' in f) || ('y' in f); if (mv) this._pUn(p);
+    var mv = ('x' in f) || ('y' in f) || ('cells' in f); if (mv) this._pUn(p);
     for (var k in f) { if (f[k] === undefined) delete p[k]; else p[k] = JSON.parse(JSON.stringify(f[k])); }
     if (mv) this._pIdx(p);
   };
@@ -178,16 +198,16 @@
 
   /* thay toàn bộ (random / nhập file / lấy từ GitHub) — 1 bước Undo duy nhất */
   World.prototype.snapshotState = function () {
-    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), wallH: this.wallH.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed };
+    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), wallH: this.wallH.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), lots: this.lotList(), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed, model: this.model };
   };
   World.prototype._loadState = function (S) {
-    this.w = S.w; this.h = S.h; this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.wallH = S.wallH ? S.wallH.slice() : new Uint8Array(S.tiles.length); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos);
-    this.spawn = { x: S.spawn.x, y: S.spawn.y }; this.countries = JSON.parse(JSON.stringify(S.countries)); this.seed = S.seed || 0;
+    this.w = S.w; this.h = S.h; this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.wallH = S.wallH ? S.wallH.slice() : new Uint8Array(S.tiles.length); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos); this._setLots(S.lots);
+    this.spawn = { x: S.spawn.x, y: S.spawn.y }; this.countries = JSON.parse(JSON.stringify(S.countries)); this.seed = S.seed || 0; this.model = S.model || '';
     this.reindex(); this.markAll(); this.emit('reset');
   };
   World.prototype.replaceAll = function (m, name) {
     var a = this._auto(), before = this.snapshotState();
-    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, wallH: m.wallH, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, legacyZone: this.legacyZone });
+    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, wallH: m.wallH, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, model: m.model || '', lots: m.lots, legacyZone: this.legacyZone });
     var after = this.snapshotState();
     this._rec({ k: 'snap', a: before, b: after }, this.w * this.h * 4 + 4000); this._tx.name = name || this._tx.name; this.emit('reset'); this.emit('change', 'reset'); if (a) this.commit();
   };
@@ -213,6 +233,7 @@
       case 'padd': this.places.push(o.p); this._pIdx(o.p); break;
       case 'pdel': i = this.places.indexOf(o.p); if (i >= 0) this.places.splice(i, 1); this._pUn(o.p); break;
       case 'pedit': this._applyPlaceFields(o.p, o.after); break;
+      case 'lot': this._lotSet(o.i, o.neu); break;
       case 'cmeta': this._applyCountry(o.c, o.after); break;
       case 'spawn': this.spawn = { x: o.neu.x, y: o.neu.y }; break;
       case 'snap': this._loadState(o.b); break;
@@ -230,6 +251,7 @@
       case 'padd': i = this.places.indexOf(o.p); if (i >= 0) this.places.splice(i, 1); this._pUn(o.p); break;
       case 'pdel': this.places.push(o.p); this._pIdx(o.p); break;
       case 'pedit': this._applyPlaceFields(o.p, o.before); break;
+      case 'lot': this._lotSet(o.i, o.old); break;
       case 'cmeta': this._applyCountry(o.c, o.before); break;
       case 'spawn': this.spawn = { x: o.old.x, y: o.old.y }; break;
       case 'snap': this._loadState(o.a); break;
@@ -252,7 +274,7 @@
   World.prototype.isDirty = function () { return this.hcur !== this.savedPos; };
   World.prototype.clearHistory = function () { this.savedPos = this.savedPos === this.hcur ? 0 : -1; this.hist = []; this.hcur = 0; this.histCost = 0; this.emit('history'); };
   /* xuất JSON (tương thích WM.toJSON) */
-  World.prototype.toJSON = function () { var j = g.WM.toJSON(this); if (this.legacyZone) j.legacyZone = this.legacyZone; return j; };
+  World.prototype.toJSON = function () { var j = g.WM.toJSON(this); var L = this.lotList(); if (L.length) j.lots = L; else delete j.lots; if (this.legacyZone) j.legacyZone = this.legacyZone; return j; };
 
   WMC.World = World;
 
