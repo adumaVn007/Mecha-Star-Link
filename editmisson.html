@@ -12,7 +12,7 @@
 <div id="msg"></div>
 <div class="mu" style="margin-top:8px">Ghi vào <code>database/quests.json</code> (nhiệm vụ, thành tựu, danh tiếng) và <code>database/npc.json</code> (chức năng/hội thoại NPC). Tiến độ người chơi nằm trong save, không ghi vào đây.</div>
 </div>
-<script src="vg-github.js"></script>
+<script src="vg-grade.js?v=20261207"></script><script src="vg-github.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},DK='vg_editmisson_draft',QP='database/quests.json',NP='database/npc.json';
@@ -22,7 +22,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function msg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'er'}
 function get(p){return fetch(p+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON(p).catch(function(){return null})})}
 function normQ(j){j=j||{};j.v=1;['factions','repLevels','quests','achievements'].forEach(function(k){if(!Array.isArray(j[k]))j[k]=[]});
- j.quests.forEach(function(q){q.objectives=q.objectives||[];q.choices=q.choices||[];q.next=q.next||[];q.req=q.req||{};q.rewards=q.rewards||{};q.type=q.type||'side';q.scope=q.scope||'system';q.grade=Math.min(5,Math.max(1,Math.round(+q.grade)||1))});return j}
+ j.quests.forEach(function(q){q.objectives=q.objectives||[];q.choices=q.choices||[];q.next=q.next||[];q.req=q.req||{};q.rewards=q.rewards||{};q.type=q.type||'side';q.scope=q.scope||'system';q.grade=VG.grade.clamp(q.grade)});return j}
 function normN(j){j=j||{};if(!Array.isArray(j.npcs))j.npcs=[];j.v=Math.max(2,j.v|0);return j}
 function draft(){try{localStorage.setItem(DK,JSON.stringify({Q:Q,N:N}))}catch(e){}}
 /* ---------- gán giá trị theo đường dẫn ---------- */
@@ -43,7 +43,7 @@ function show(o,p,t){var v=getp(o,p);if(t=='list')return (v||[]).join(', ');if(t
 function F(o,l,p,t,ex){ex=ex||'';var ta=(t=='map'||t=='items'||t=='shop'||t=='json'||t=='lines');
  return '<div><label>'+l+'</label>'+(ta?'<textarea rows="'+(t=='json'?9:3)+'" ':'<input '+(t=='n'?'type="number" inputmode="numeric" ':'')+'value="'+esc(show(o,p,t))+'" ')+'data-p="'+p+'" data-t="'+(t||'')+'" '+ex+(ta?'>'+esc(show(o,p,t))+'</textarea>':'>')+'</div>'}
 function S(o,l,p,opts){var v=getp(o,p);return '<div><label>'+l+'</label><select data-p="'+p+'">'+opts.map(function(x){return '<option value="'+esc(x[0])+'"'+(String(v==null?'':v)===String(x[0])?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></div>'}
-var GRD=[[1,'1 · Phổ thông'],[2,'2 · Tốt'],[3,'3 · Hiếm'],[4,'4 · Sử thi'],[5,'5 · Truyền thuyết']],GN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'];
+var GN=VG.grade.N,GRD=[1,2,3,4,5,6].map(function(i){return[i,i+' · '+GN[i]]});
 var NPCO=function(){return [['','— không (nhận/trả trong bảng Nhiệm vụ)']].concat(N.npcs.map(function(n){return [n.id,n.name+' ('+n.id+')']}))};
 var TGT={buy:'Linh dược',plant:'Linh dược',harvest:'Linh dược',give:'Linh dược giao',talk:'NPC',kill:'Quái',collect:'Vật phẩm',use:'NPC',explore:'—',visit:'Thành trì (trống = bất kỳ)',deliver:'—'};
 var DEF={buy:'Mua {n} {target}',plant:'Trồng {n} cây {target}',harvest:'Thu hoạch {n} cây {target}',give:'Giao {n} {target} cho {to}',kill:'Tiêu diệt {n} {target}',collect:'Thu thập {n} {target}',talk:'Trò chuyện với {target}',use:'Dùng chức năng {fn} của {target}',explore:'Đến ô ({x}, {y})',visit:'Ghé thăm {n} thành trì',deliver:'Giao {item} từ {from} đến {to}'};
@@ -62,7 +62,7 @@ function render(){
  var t='';[['q','📜 Nhiệm vụ'],['n','🧙 NPC'],['a','🏆 Thành tựu'],['r','🏅 Danh tiếng']].forEach(function(x){t+='<button data-tab="'+x[0]+'" class="'+(tab==x[0]?'on':'')+'">'+x[1]+'</button>'});$('tabs').innerHTML=t;
  $('ed').innerHTML=tab=='q'?rQ():tab=='n'?rN():tab=='a'?rA():rR()}
 function rQ(){
- var h='<div class="card"><div class="row"><div><label>Chọn nhiệm vụ ('+Q.quests.length+')</label><select id="qsel">'+Q.quests.map(function(q,i){return '<option value="'+i+'"'+(i==cur?' selected':'')+'>['+esc(q.type)+' · '+GN[Math.min(5,Math.max(1,Math.round(+q.grade)||1))]+'] '+esc(q.name||q.id)+'</option>'}).join('')+'</select></div><button class="btn fix" data-a="qnew">＋ Thêm</button></div></div>';
+ var h='<div class="card"><div class="row"><div><label>Chọn nhiệm vụ ('+Q.quests.length+')</label><select id="qsel">'+Q.quests.map(function(q,i){return '<option value="'+i+'"'+(i==cur?' selected':'')+'>['+esc(q.type)+' · '+GN[VG.grade.clamp(q.grade)]+'] '+esc(q.name||q.id)+'</option>'}).join('')+'</select></div><button class="btn fix" data-a="qnew">＋ Thêm</button></div></div>';
  var q=Q.quests[cur];if(!q)return h+'<div class="card mu">Chưa có nhiệm vụ. Bấm “＋ Thêm”.</div>';
  h+='<div class="card"><h2>Thông tin</h2><div class="row">'+F(q,'ID (không đổi sau khi tạo)','id','',' readonly')+F(q,'Tên','name')+'</div><div class="row">'+
  S(q,'Loại','type',[['system','Hệ thống'],['main','Chính tuyến'],['side','Phụ tuyến'],['chain','Chuỗi'],['daily','Lặp lại (ngày)'],['repeat','Lặp lại']])+S(q,'Tab hiển thị','scope',[['country','Quốc gia'],['sect','Tông môn'],['system','Hệ thống']])+S(q,'Phẩm cấp (1 thấp → 5 cao)','grade',GRD)+'</div>'+F(q,'Mô tả (dùng được biến số, xem khung bên dưới)','desc')+'<div class="sub mu" id="pvd">'+pv(q)+'</div><div class="mu">Biến số: <code>{n}</code> số lượng · <code>{target}</code> tên quái/NPC/vật phẩm · <code>{from}</code> <code>{to}</code> nơi nhận/giao · <code>{item}</code> tên vật phẩm · <code>{x}</code> <code>{y}</code> ô · <code>{giver}</code> <code>{turnIn}</code> NPC giao/trả · <code>{reward}</code> thưởng · <code>{name}</code> tên nhiệm vụ. Với mục tiêu thứ 2, 3…: <code>{o2.n}</code>, <code>{o2.target}</code>, <code>{o2.to}</code>… Tên được lấy từ database nên đổi tên quái/NPC/thành thì mô tả tự đổi theo.</div>'+

@@ -100,18 +100,18 @@
 
 <div id="rotate"><div><b>↻</b><br>Xoay ngang màn hình để chơi</div></div>
 
-<script src="vg-github.js?v=202611254"></script>
-<script src="vg-stats.js?v=20261205a"></script>
-<script src="vg-core.js?v=20261205a"></script>
+<script src="vg-grade.js?v=20261207"></script><script src="vg-github.js?v=202611254"></script>
+<script src="vg-stats.js?v=20261207"></script>
+<script src="vg-core.js?v=20261207"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261205a"></script>
 <script src="vg-skillitem.js?v=20261205"></script>
 <script src="vg-skillrun.js?v=20261205"></script>
-<script src="vg-bag.js?v=20261205"></script>
+<script src="vg-bag.js?v=20261207"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
-<script src="js/battle-ui.js?v=20261130b"></script>
+<script src="js/battle-ui.js?v=20261207"></script>
 <script>
 const GM=VG.game;let SV,EV,PRACTICE=false;
 const $=s=>document.querySelector(s);
@@ -122,7 +122,7 @@ const DR={pet:{n:"Pet",ic:"🐾",d:"Đồng hành, tự hỗ trợ."},sentry:{n:
 let G,SK=[],PAS=[],LIB=null;
 /* Nền theo địa hình: khóa từ index.html (ST.pending.ter) hoặc ?scene=... ; cấu hình ghi đè ở database/combat-ui.json (sửa bằng EditPlayoutCombat.html) */
 let SC=null,SCENE="grass",bgSeq=0;
-const RC=["","#a89f8d","#4fa86a","#3d7fd6","#8c52d6","#d9a21b"],RN=["Cơ bản","Phổ thông","Tốt","Hiếm","Sử thi","Truyền thuyết"];
+const RC=VG.grade.C,RN=["Cơ bản"].concat(VG.grade.N.slice(1));
 const scName=()=>((SC&&SC[SCENE])||{}).name||"";
 function applyScene(){
  const c=SC&&(SC[SCENE]||SC.grass);if(!c)return null;
@@ -289,7 +289,7 @@ function hitP(d){const ab=Math.min(G.sh,d),hpD=d-ab;G.sh-=ab;G.hp-=hpD;if(ab>0)p
 function buildSkills(){
  const all=VG.skill.collect(SV,LIB),own=all.filter(s=>s.slot!=="pet"&&s.slot!=="drone"),E={};
  ((LIB&&LIB.equips)||[]).forEach(e=>{if(e&&e.id)E[e.id]=e});
- own.forEach(s=>{const r=Math.round(+((E[s.eqid]||{}).rarity));s.r=r>=1?Math.min(5,r):1});
+ own.forEach(s=>{const r=Math.round(+((E[s.eqid]||{}).rarity));s.r=VG.grade.clamp(r)});
  const act=own.map((s,i)=>[s,i]).filter(x=>VG.skill.act(x[0])).sort((a,b)=>b[0].r-a[0].r||a[1]-b[1]).map(x=>x[0]);
  const IR=VG.skillitem&&VG.skillitem.ready&&VG.skillrun?VG.skillrun.build(SV):{act:[],pas:[]};
  SK=IR.act.concat(act).concat(VG.skill.BASIC.map(s=>Object.assign({},s,{r:0})));

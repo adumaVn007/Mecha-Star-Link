@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 Georgia,"Noto S
 #vgnav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;background:var(--bg)}
 #vgnav a.on{border-color:var(--red);color:var(--red);font-weight:700}
 /* ---- phẩm chất / phẩm cấp (5 bậc) ---- */
-.q1{--rc:#a89f8d}.q2{--rc:#4fa86a}.q3{--rc:#3d7fd6}.q4{--rc:#8c52d6}.q5{--rc:#d9a21b}
+.q1{--rc:#a89f8d}.q2{--rc:#4fa86a}.q3{--rc:#3d7fd6}.q4{--rc:#8c52d6}.q5{--rc:#d9a21b}.q6{--rc:#e0463c}
 .qtag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--rc,var(--bd));color:#fff}
 /* ---- trang dạng form: body.ed ---- */
 body.ed{margin:0 auto;padding:12px;max-width:720px}

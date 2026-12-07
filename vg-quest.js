@@ -334,9 +334,9 @@
     el.innerHTML = '<b>' + esc(q.name) + '</b><span>' + esc(t) + '</span>'; el.style.display = 'block';
   };
   function where(id, at) { var n = id && Q.npc(id); if (n) return 'NPC ' + esc(n.name); if (at) return 'ô (' + at.x + ', ' + at.y + ')'; return null; }
-  /* 5 phẩm cấp nhiệm vụ (thấp → cao), cùng hệ với phẩm chất trang bị. q.grade thiếu = 1 */
-  Q.GN = ['', 'Phổ thông', 'Tốt', 'Hiếm', 'Sử thi', 'Truyền thuyết']; Q.GC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d6342c']; Q.fg = 0;
-  Q.grade = function (q) { var g = Math.round(+(q && q.grade)); return g >= 1 ? Math.min(5, g) : 1; };
+  /* 6 phẩm cấp nhiệm vụ (thấp → cao, bảng dùng chung vg-grade.js), cùng hệ với phẩm chất trang bị. q.grade thiếu = 1 */
+  Q.GN = VG.grade.N; Q.GC = VG.grade.C; Q.fg = 0;
+  Q.grade = function (q) { return VG.grade.clamp(q && q.grade); };
   Q.list = function (scope) {
     var by = { active: [], done: [], avail: [], claimed: [] };
     Q.D.quests.forEach(function (q) { if ((q.scope || 'system') !== scope) return; if (Q.fg && Q.grade(q) !== Q.fg) return; var s = Q.state(q); if (by[s]) by[s].push(q); });
@@ -353,7 +353,7 @@
     scope = scope || 'country';
     var tabs = '<div class="tabs"><button data-a="q:tab:country"' + (scope === 'country' ? ' class="on"' : '') + '>Quốc gia</button><button data-a="q:tab:sect"' + (scope === 'sect' ? ' class="on"' : '') + '>Tông môn</button><button data-a="q:tab:system"' + (scope === 'system' ? ' class="on"' : '') + '>Hệ thống</button></div>';
     var has = Q.D.quests.some(function (q) { return (q.scope || 'system') === scope; }), body = '';
-    if (has) tabs += '<div class="tabs" style="flex-wrap:wrap"><button data-a="q:fg:' + scope + ':0"' + (!Q.fg ? ' class="on"' : '') + '>Mọi phẩm cấp</button>' + [1, 2, 3, 4, 5].map(function (i) { return '<button data-a="q:fg:' + scope + ':' + i + '"' + (Q.fg === i ? ' class="on"' : '') + ' style="border-left:4px solid ' + Q.GC[i] + '">' + Q.GN[i] + '</button>'; }).join('') + '</div>';
+    if (has) tabs += '<div class="tabs" style="flex-wrap:wrap"><button data-a="q:fg:' + scope + ':0"' + (!Q.fg ? ' class="on"' : '') + '>Mọi phẩm cấp</button>' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<button data-a="q:fg:' + scope + ':' + i + '"' + (Q.fg === i ? ' class="on"' : '') + ' style="border-left:4px solid ' + Q.GC[i] + '">' + Q.GN[i] + '</button>'; }).join('') + '</div>';
     if (scope === 'sect' && !has) body = '<p>Nhiệm vụ tông môn.</p><div class="note">⚠ Chưa kết nối hệ thống thật: chưa có nhiệm vụ tông môn nào trong database/quests.json (thêm bằng editmisson.html, chọn phạm vi “Tông môn”).</div>';
     else body = Q.list(scope);
     body += '<button class="btn" data-a="q:ach:combat">🏆 Thành tựu<small>Dị thú đã hạ, sự kiện hoàn thành, v.v.</small></button>';

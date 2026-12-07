@@ -13,7 +13,7 @@
 <div id="msg"></div>
 <div class="mu" style="margin-top:8px">Dữ liệu ghi vào <code>database/jobs.json</code>. Game đọc tệp này để hiển thị bảng Nghề.</div>
 </div>
-<script src="vg-github.js"></script>
+<script src="vg-grade.js?v=20261207"></script><script src="vg-github.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},PATH='database/jobs.json',DK='vg_jobs_draft';
@@ -22,10 +22,10 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function msg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'er'}
 function uid(p){return p+Math.random().toString(36).slice(2,7)}
 function norm(j){if(!j||!Array.isArray(j.jobs))throw Error('Tệp không đúng định dạng (thiếu mảng jobs)');
- j.v=1;j.jobs.forEach(function(b){['levels','equips','recipes'].forEach(function(k){if(!Array.isArray(b[k]))b[k]=[]});b.equips.forEach(function(e){e.rarity=Math.min(5,Math.max(1,Math.round(+e.rarity)||1))});b.id=b.id||uid('job');b.name=b.name||'Nghề';b.icon=b.icon||'⚒';b.desc=b.desc||''});return j}
+ j.v=1;j.jobs.forEach(function(b){['levels','equips','recipes'].forEach(function(k){if(!Array.isArray(b[k]))b[k]=[]});b.equips.forEach(function(e){e.rarity=VG.grade.clamp(e.rarity)});b.id=b.id||uid('job');b.name=b.name||'Nghề';b.icon=b.icon||'⚒';b.desc=b.desc||''});return j}
 function draft(){try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}dirty=true}
-var QN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'];
-function qsel(p,v){v=Math.min(5,Math.max(1,Math.round(+v)||1));var o='';for(var i=1;i<=5;i++)o+='<option value="'+i+'"'+(i==v?' selected':'')+'>'+QN[i]+'</option>';return '<div><label>Phẩm chất</label><select data-p="'+p+'">'+o+'</select></div>'}
+var QN=VG.grade.N;
+function qsel(p,v){v=VG.grade.clamp(v);var o='';for(var i=1;i<=6;i++)o+='<option value="'+i+'"'+(i==v?' selected':'')+'>'+QN[i]+'</option>';return '<div><label>Phẩm chất</label><select data-p="'+p+'">'+o+'</select></div>'}
 function field(l,p,v,t){return '<div><label>'+l+'</label><input data-p="'+p+'" '+(t=='n'?'type="number" inputmode="numeric" min="0"':'')+' value="'+esc(v)+'"></div>'}
 function render(){
  var h='';D.jobs.forEach(function(b,i){h+='<button data-j="'+i+'" class="'+(i==cur?'on':'')+'">'+esc(b.icon)+' '+esc(b.name)+'</button>'});

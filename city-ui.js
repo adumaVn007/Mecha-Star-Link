@@ -5,8 +5,8 @@
 (function (global) {
 'use strict';
 const ST = [{k:'thuong',n:'Hạ',v:1},{k:'trung',n:'Trung',v:100},{k:'cao',n:'Cao',v:10000},{k:'sieu',n:'Siêu',v:1000000}];
-const TIER = ['', 'Hoàng Giai', 'Huyền Giai', 'Địa Giai', 'Thiên Giai', 'Thánh Giai', 'Thần Giai']; /* 6 phẩm chất Hoàng → Thần (bỏ hệ Phàm phẩm → Cực phẩm cũ) */
-const TCOL = ['', '#9aa', '#7bc47f', '#5aa9e6', '#b583e8', '#f0b24a', '#ff6fb5'];
+const TIER = VG.grade.N; /* 6 phẩm chất: bảng dùng chung trong vg-grade.js */
+const TCOL = VG.grade.C;
 const TYPE = {thao:'Linh Thảo', dan:'Đan Dược', khi:'Pháp Khí', phu:'Phù Chú', khoang:'Khoáng Liệu'};
 const ICON = {thao:'🌿', dan:'💊', khi:'⚔️', phu:'📜', khoang:'💎'};
 const fmt = n => Math.round(n).toLocaleString('en-US');

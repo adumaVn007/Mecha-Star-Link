@@ -27,7 +27,7 @@
     compensateOldSave: true,                      /* true: save cũ giữ nguyên HP/ATK/SPEED/MP/Giáp bằng cộng phẳng p.bonus (không mất sức mạnh). Nhân vật mới KHÔNG có bù này */
     critDmgAttrCap: 150,                          /* trần phần Crit DMG sinh ra từ Str/Agi/Int (chỉ số kết hợp) */
     critDmgMax: 400,                              /* trần Crit DMG của cả game (gồm trang bị/đan/skill) */
-    monQuality: {                                 /* phẩm chất quái 1–5 → PDef (= tỷ lệ × ATK quái) và ACC mặc định; editor quái chỉnh riêng từng con */
+    monQuality: {                                 /* phẩm chất quái 1–6 (6 chưa khai báo thì dùng như 5) → PDef (= tỷ lệ × ATK quái) và ACC mặc định; editor quái chỉnh riêng từng con */
       1: { pDefRatio: 0.10, acc: 0 }, 2: { pDefRatio: 0.20, acc: 5 }, 3: { pDefRatio: 0.30, acc: 10 },
       4: { pDefRatio: 0.45, acc: 15 }, 5: { pDefRatio: 0.60, acc: 20 }
     },
@@ -261,10 +261,10 @@
     var rk = rank != null ? rank : m && m.rank, attr = S.unitAttr(m, rk), mul = S.monMul(m, rk), c = S.compute(attr, {}).core;
     return { hp: Math.max(1, Math.round(c.hp * mul)), atk: Math.max(1, Math.round(c.pAtk * mul)), spd: Math.max(1, Math.round(c.speed * mul)), mul: Math.round(mul * 1000) / 1000, attr: attr };
   };
-  S.monQ = function (m) { var r = Math.round(num(m && m.rarity)); return r >= 1 ? Math.min(5, r) : 1; };
+  S.monQ = function (m) { var r = Math.round(num(m && m.rarity)); return r >= 1 ? Math.min(6, r) : 1; };
   /* PDef / ACC mặc định theo phẩm chất; m.pdef / m.acc (≥0, khác rỗng) ghi đè */
   S.monDefaults = function (m, atk) {
-    var q = S.CFG.monQuality[S.monQ(m)], A = num(atk != null ? atk : m && m.atk);
+    var q = S.CFG.monQuality[S.monQ(m)] || S.CFG.monQuality[5], A = num(atk != null ? atk : m && m.atk);
     return { pDef: Math.round(A * q.pDefRatio * 100) / 100, acc: q.acc };
   };
   /* Mốc cảnh giới tính điểm của TỪNG nhân vật: p.rb (save mới = 0; save cũ = 12, do GM.load đánh dấu) */

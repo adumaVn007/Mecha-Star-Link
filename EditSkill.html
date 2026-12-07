@@ -19,18 +19,18 @@
 <div class="row" style="margin-top:8px"><button class="btn g" id="gl">Tải từ GitHub</button><button class="btn g" id="gp">Đẩy lên GitHub</button><button class="btn g" id="gt">Xóa token</button></div>
 <div id="msg" class="mu" style="margin-top:6px"></div>
 <div class="mu" style="margin-top:8px">Sau khi đẩy lên GitHub, kiểm tra trong game: <a href="bag-test.html" target="_blank">Test Túi đồ &amp; Trang bị</a> · <a href="battle.html?scene=grass" target="_blank">Chiến đấu thử</a> (GitHub Pages cần vài phút cập nhật).</div></div>
-<script src="vg-github.js?v=202611281"></script>
-<script src="vg-core.js?v=202611281"></script>
+<script src="vg-grade.js?v=20261207"></script><script src="vg-github.js?v=202611281"></script>
+<script src="vg-core.js?v=20261207"></script>
 <script src="vg-skill.js?v=20261203b"></script>
 <script>
 (function(){
 var S=VG.skill,GM=VG.game,LK='vg_skill_ov_v1',LIB=null,W={equips:{},basic:null},tab='eq',sel='',dirty=false,F={q:'',slot:'',mode:''},stale=0;
 var SLOTS={head:'Đầu',body:'Thân',shoulder:'Vai',arm:'Tay',glove:'Găng',leg:'Chân',boot:'Giày',weapon:'Vũ khí',backpack:'Ba lô',wing:'Cánh',pet:'Pet',drone:'Drone'};
-var RN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'],RC=['','#a89f8d','#4fa86a','#3d7fd6','#8c52d6','#d9a21b'];
+var RN=VG.grade.N,RC=VG.grade.C;
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function msg(t,c){var m=$('msg');m.className=c||'mu';m.textContent=t||''}
-var rar=function(e){var r=Math.round(+e.rarity);return r>=1?Math.min(5,r):1};
+var rar=function(e){var r=Math.round(+e.rarity);return VG.grade.clamp(r)};
 var eqs=function(){return LIB&&Array.isArray(LIB.equips)?LIB.equips.filter(function(e){return e&&e.id}):[]};
 var own=function(e){return Array.isArray(W.equips[e.id])};
 var eff=function(e){return own(e)?W.equips[e.id]:(Array.isArray(e.skills)?e.skills:[])};

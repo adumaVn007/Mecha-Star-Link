@@ -21,11 +21,11 @@
 <div id="msg"></div>
 <div class="mu" style="margin-top:8px">Ghi vào <code>database/pills.json</code>. Bản vẽ + nguyên liệu: <a href="AdminEditBlueprint.html">AdminEditBlueprint.html</a> (id <code>bp_pill_001…130</code>, nghề Luyện đan). Cấp nghề: <a href="EditJobMSL.html">EditJobMSL.html</a>. Linh dược: <a href="AdminEditHerb.html">AdminEditHerb.html</a>. Loại <code>brk</code> (đột phá) chưa dùng được vì game chưa có hệ đột phá. <code>nano/cell/tonic</code> = hồi HP%/năng lượng/hồn lực, dùng được cả khi chiến đấu.</div>
 </div>
-<script src="vg-github.js"></script>
+<script src="vg-grade.js?v=20261207"></script><script src="vg-github.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},PATH='database/pills.json',D={items:[],craft:{baseByTier:{}}},dirty=false;
-var RN=['','Phổ thông','Tốt','Hiếm','Sử thi','Truyền thuyết'],TN=['','Hoàng','Huyền','Địa','Thiên','Thánh','Thần'],TY=[['exp','exp – +% EXP'],['brk','brk – đột phá (chưa nối)'],['stat','stat – chỉ số vĩnh viễn'],['bat','bat – buff chiến đấu'],['nano','nano – hồi HP %'],['cell','cell – hồi năng lượng'],['tonic','tonic – hồi hồn lực']];
+var RN=VG.grade.N,TN=['','Hoàng','Huyền','Địa','Thiên','Thánh','Thần'],TY=[['exp','exp – +% EXP'],['brk','brk – đột phá (chưa nối)'],['stat','stat – chỉ số vĩnh viễn'],['bat','bat – buff chiến đấu'],['nano','nano – hồi HP %'],['cell','cell – hồi năng lượng'],['tonic','tonic – hồi hồn lực']];
 var STS=['max','atk','spd','enMax','soulMax','shMax'],BFS=['atk','spd','dmgRed'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function msg(t,ok){$('msg').innerHTML='<div style="margin-top:8px;padding:8px;border-radius:8px;border:1px solid '+(ok?'#2e8a4a':'#c0392b')+'">'+esc(t)+'</div>'}
@@ -37,7 +37,7 @@ function cfg(){var c=D.craft=D.craft||{baseByTier:{}};c.baseByTier=c.baseByTier|
 $('cf').oninput=function(e){var k=e.target.dataset.c;if(!k)return;var v=+e.target.value||0,c=D.craft;if(k==='maxActive'){D.combat=D.combat||{};D.combat.maxActive=Math.max(1,Math.round(v))}else if(k[0]==='b'&&k.length===2)c.baseByTier[k[1]]=v;else c[k]=v;mark()};
 function row(m,i){
  var h='<div class="hl"><b class="r'+m.rarity+'">#'+m.stt+' '+esc(m.name)+'</b> <small style="display:inline">'+esc(m.groupName||'')+' · '+RN[m.rarity]+' · bậc '+TN[m.tier]+' · '+esc(m.id)+'</small>';
- h+='<div class="g3"><div><label>Tên</label>'+inp(i,'name',m.name,'type="text"')+'</div><div><label>Phẩm (1–5)</label>'+inp(i,'rarity',m.rarity,null,'min="1" max="5"')+'</div><div><label>Bậc (1–6)</label>'+inp(i,'tier',m.tier,null,'min="1" max="6"')+'</div></div>';
+ h+='<div class="g3"><div><label>Tên</label>'+inp(i,'name',m.name,'type="text"')+'</div><div><label>Phẩm (1–6)</label>'+inp(i,'rarity',m.rarity,null,'min="1" max="6"')+'</div><div><label>Bậc (1–6)</label>'+inp(i,'tier',m.tier,null,'min="1" max="6"')+'</div></div>';
  h+='<div class="g3"><div><label>Loại</label><select data-i="'+i+'" data-f="type">'+TY.map(function(t){return'<option value="'+t[0]+'"'+(m.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></div><div><label>Cảnh giới tối thiểu (0–48)</label>'+inp(i,'minLv',m.minLv)+'</div><div><label>Giá tham khảo (LT Thường)</label>'+inp(i,'price',m.price)+'</div></div>';
  if(m.type==='stat'){h+='<div class="g3"><div><label>Tối đa viên/nhân vật</label>'+inp(i,'lim',m.lim)+'</div></div><div class="g3">'+STS.map(function(s){return'<div><label>+'+s+'</label><input type="number" data-i="'+i+'" data-st="'+s+'" value="'+((m.stats&&m.stats[s])||0)+'"></div>'}).join('')+'</div>'}
  else if(m.type==='bat'){h+='<div class="g3"><div><label>Số trận hiệu lực</label>'+inp(i,'battles',m.battles)+'</div><div><label>Hệ (id, cách nhau dấu phẩy)</label>'+inp(i,'elTxt',(m.el||[]).join(','),'type="text"')+'</div></div><div class="g3">'+BFS.map(function(s){var b=(m.buff||[]).filter(function(x){return x.stat===s})[0];return'<div><label>% '+s+'</label><input type="number" data-i="'+i+'" data-bf="'+s+'" value="'+(b?b.pct:0)+'"></div>'}).join('')+'</div>'}

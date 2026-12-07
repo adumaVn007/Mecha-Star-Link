@@ -44,11 +44,11 @@ Tạo/sửa bằng `EditJobMSL.html`. `{ v:1, jobs:[ … ] }`. Mỗi nghề: `id
 Tiến trình nghề của người chơi lưu trong save: `ST.jobs[jobId] = { lv, xp }` (mặc định cấp 1, 0 EXP).
 
 ## Phẩm chất — trường `rarity` (tùy chọn) trên `equips[]`, `items[]`, `materials[]` và trang bị nghề (`jobs.json › equips[]`)
-5 bậc, thấp → cao: 1 Phổ thông · 2 Tốt · 3 Hiếm · 4 Sử thi · 5 Truyền thuyết. Thiếu trường = 1. Dữ liệu cũ có `rarity` = 6 (Thần thoại, đã bỏ) tự gộp vào 5 khi mở Mecha Studio / vào game.
+6 bậc, thấp → cao: 1 Hoàng phẩm · 2 Huyền phẩm · 3 Địa phẩm · 4 Thiên phẩm · 5 Thánh phẩm · 6 Thần phẩm (màu đỏ). Bảng tên/màu DUY NHẤT nằm trong `vg-grade.js` (`VG.grade`), mọi trang đọc từ đó. Thiếu trường = 1; số lớn hơn 6 gộp về 6. Vật phẩm cũ giữ nguyên số `rarity`, không cần di trú.
 Thêm/sửa: Mecha Studio (`admin.html`, ô "Phẩm chất", có thanh lọc theo phẩm chất; danh sách xếp từ thấp → cao) và `EditJobMSL.html` (trang bị nghề).
 
 ## Phẩm cấp nhiệm vụ — trường `grade` (tùy chọn) trên `quests[]` của `database/quests.json`
-Cùng 5 bậc với phẩm chất (1–5, thiếu = 1, lớn hơn 5 gộp về 5). Thêm/sửa trong `editmisson.html` (ô "Phẩm cấp"). Trong game: bảng Nhiệm vụ có thanh lọc phẩm cấp, mỗi nhóm trạng thái xếp thấp → cao, viền màu + nhãn phẩm cấp ở danh sách và chi tiết.
+Cùng 6 bậc với phẩm chất (1–6, thiếu = 1, lớn hơn 6 gộp về 6). Thêm/sửa trong `editmisson.html` (ô "Phẩm cấp"). Trong game: bảng Nhiệm vụ có thanh lọc phẩm cấp, mỗi nhóm trạng thái xếp thấp → cao, viền màu + nhãn phẩm cấp ở danh sách và chi tiết.
 
 ## Giao diện chỉnh sửa dùng chung
 `vg-admin.css` + `vg-admin.js` là mẫu duy nhất cho `admin.html`, `AdminEditNPCPlayer.html`, `AdminEditMonster.html`, `EditJobMSL.html`, `editmisson.html`, `stat-formula.html`, `player.html`: màu/phông nằm ở biến `:root` của `vg-admin.css`; `vg-admin.js` chèn thanh điều hướng giữa các công cụ. Trang dạng form gắn `class="ed"` vào `<body>`. `worldmap-editor.html` là trình vẽ bản đồ toàn màn hình nên giữ bố cục riêng (đã có trong thanh điều hướng của các trang khác).
@@ -113,7 +113,7 @@ CityUI adapter bổ sung `loadMarket,quoteMarket,tradeMarket,marketSnapshot,mark
 Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bán; trừ inv trước petBag. Hàng cho nhiệm vụ collect vẫn bán được kèm cảnh báo; tiến độ dựa trên lượng còn lại.
 
 ## database/pills.json — 130 đan dược (MỚI)
-`{v, craft, combat, items[]}`. Mỗi item: `id pill_001…130, stt, name, rarity 1-5, tier 1-6, group (exp|brk|stat|bat|heal|elem|multi), type, minLv, price (tham khảo, không bán chợ), desc, note`.
+`{v, craft, combat, items[]}`. Mỗi item: `id pill_001…130, stt, name, rarity 1-6, tier 1-6, group (exp|brk|stat|bat|heal|elem|multi), type, minLv, price (tham khảo, không bán chợ), desc, note`.
 - `type:exp` val = % EXP cần cho cảnh giới kế · `stat` stats{max,atk,spd,enMax,soulMax,shMax} + lim (số viên tối đa/nhân vật) · `bat` buff[{stat:atk|spd|dmgRed,pct}] + battles (số trận) + el[] (id hệ, lưu sẵn, chưa tác động) · `brk` val (CHƯA nối) · `nano|cell|tonic` hồi HP%/năng lượng/hồn lực (dùng được cả trong chiến đấu), `fx` = hiệu ứng phụ dự phòng (chưa nối).
 - `craft`: baseByTier, perLv, min, max, failExpPct. Tỉ lệ = nền(bậc) + perLv×(cấp nghề − reqLv bản vẽ), kẹp [min,max]; đan có thể ghi đè `rate0, perLv, failExpPct`. Thất bại: mất nguyên liệu + linh thạch, nhận failExpPct% EXP nghề.
 - Save: `ST.pill = {used:{id:n}, buff:[{id,name,battles,fx,el}]}`. Bản vẽ: `bp_pill_NNN` (nghề `luyendan`, nguyên liệu = linh dược trong linh-duoc.json). Nghề Luyện đan mở rộng 10 cấp trong jobs.json.

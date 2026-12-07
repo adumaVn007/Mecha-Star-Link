@@ -22,8 +22,7 @@
   var COMP = ['pet', 'drone'];
   var NEEDBP = { wing: 1, pet: 1, drone: 1 };
 
-  var RN = ['', 'Hoàng Giai', 'Huyền Giai', 'Địa Giai', 'Thiên Giai', 'Thánh Giai', 'Thần Giai']; /* 6 phẩm chất Hoàng → Thần (thay hệ Phổ thông → Truyền thuyết cũ; số 1–5 cũ giữ nguyên ý nghĩa thứ bậc) */
-  var RC = ['', '#a89f8d', '#4fa86a', '#3d7fd6', '#8c52d6', '#d9a21b', '#ff6fb5'];
+  var RN = VG.grade.N, RC = VG.grade.C; /* 6 phẩm chất: bảng dùng chung trong vg-grade.js */
   var ITIMG = { cell: 'assets/items/cell.png', tonic: 'assets/items/tonic.png', nano: 'assets/items/nano.png', shcell: 'assets/items/shcell.png' };
   var KIC = {
     cell: '🔋', tonic: '💧', nano: '🧪', shcell: '🔰', exp: '💊', stat: '💊', bat: '💊', brk: '💊',
