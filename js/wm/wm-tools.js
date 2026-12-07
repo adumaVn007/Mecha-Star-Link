@@ -332,19 +332,41 @@
   /* ===== Ô nhỏ nội thành (B): đặt chức năng cho từng ô nhỏ 2×2 trong ô worldmap của thành ===== */
   function subApply(ctx, ev, key) {
     var w = ctx.world, q = ctx.s2g && ev && ev.px != null ? ctx.s2g(ev.px, ev.py) : null; if (!q) return;
-    var gx = q.gx, gy = q.gy, p = g.WMR.placeCover(w.places, Math.floor(gx), Math.floor(gy));
-    if (!p || !g.WMR.hasInterior(p)) { if (key == null) ctx.toast('Bấm vào ô trong Kinh đô / Thành trì / Thị trấn'); return; }
-    var c = g.WMR.subAt(p, gx, gy); if (!c) return; var k = g.WMR.subKey(c.a, c.b), tag = p.id + '|' + k;
+    var gx = q.gx, gy = q.gy, p = g.WMR.placeCover(w.places, Math.floor(gx), Math.floor(gy)), CB = g.WMR.CB && g.WMR.CB.ready ? g.WMR.CB : null, o = ctx.opt, mode = o.subMode || 'b';
+    if (!p || !g.WMR.hasInterior(p)) { if (key == null) ctx.toast('Bấm vào ô trong Kinh đô / Thành trì / Thị trấn / Làng'); return; }
+    var I = g.WMR.interior(p), c = g.WMR.subAt(p, gx, gy); if (!c) return;
+    if (c.part && I.map[c.part]) c = I.map[c.part];                                   /* bấm vào phần phủ của nhà lớn = bấm vào ô neo */
+    var k = g.WMR.subKey(c.a, c.b), tag = p.id + '|' + k + (mode === 'x' ? '|' + Math.round(((gx - I.f.x0) * 2 - c.a) * 4) + Math.round(((gy - I.f.y0) * 2 - c.b) * 4) : '');
     if (key === tag) return; this.st.key = tag;
-    if (c.fn === 'road' || c.fn === 'keep') { if (key == null) ctx.toast(c.fn === 'road' ? 'Ô đường — không xây được' : 'Lõi cung điện/thành chủ — không đổi được'); return; }
-    var sub = JSON.parse(JSON.stringify(p.sub || {}));
-    if (ev.alt) { ctx.opt.subFn = c.fn; ctx.opt.subLock = !!c.lock; ctx.paletteChanged(); ctx.toast('Hút: ' + (g.WMR.SUB_NAME[c.fn] || c.fn) + (c.lock ? ' 🔒' : '')); return; }
-    if (ev.shift) delete sub[k]; else sub[k] = { fn: ctx.opt.subFn || 'house' }, ctx.opt.subLock && (sub[k].lock = 1);
+    if (c.fn === 'keep' || (c.fn === 'road' && mode !== 'x')) { if (key == null) ctx.toast(c.fn === 'road' ? 'Ô đường — không xây công trình được (trang trí thì được)' : 'Lõi cung điện/thành chủ — không đổi được'); return; }
+    var sub = JSON.parse(JSON.stringify(p.sub || {})), cur = sub[k] || null;
+    if (mode === 'x') {                                                                 /* ===== trang trí nhỏ đặt tay ===== */
+      var fx = Math.max(.12, Math.min(.88, (gx - I.f.x0) * 2 - c.a)), fy = Math.max(.12, Math.min(.88, (gy - I.f.y0) * 2 - c.b));
+      var list = cur && cur.deco ? cur.deco.slice() : (c.decoAuto ? c.decoAuto.slice() : []);
+      if (ev.alt) { var bi = -1, bd = 9, i; list.forEach(function (d, i2) { var dd = Math.hypot(d.x - fx, d.y - fy); if (dd < bd) { bd = dd; bi = i2; } }); if (bi >= 0) { o.subDeco = list[bi].i; ctx.paletteChanged(); ctx.toast('Hút trang trí: ' + ((CB && CB.dby[o.subDeco] || {}).name || o.subDeco)); } return; }
+      if (ev.shift) { if (list.length) { var ri = 0, rd = 9; list.forEach(function (d, i2) { var dd = Math.hypot(d.x - fx, d.y - fy); if (dd < rd) { rd = dd; ri = i2; } }); list.splice(ri, 1); } }
+      else { if (list.length >= 4) { if (key == null) ctx.toast('Mỗi ô nhỏ tối đa 4 trang trí (Shift+bấm để xoá bớt)'); return; } if (!o.subDeco || !(CB && CB.dby[o.subDeco])) { ctx.toast('Chọn 1 trang trí ở bảng bên'); return; } list.push({ i: o.subDeco, x: +fx.toFixed(2), y: +fy.toFixed(2) }); }
+      sub[k] = Object.assign({}, cur || {}, { deco: list });
+      if (!sub[k].fn && !list.length) { delete sub[k].deco; sub[k].deco = []; }                  /* danh sách rỗng = cố ý không có trang trí (tắt tự rải ô này) */
+    } else {                                                                            /* ===== công trình ===== */
+      if (ev.alt) { o.subFn = c.fn; o.subLock = !!c.lock; if (c.bid) o.subB = c.bid; o.subDir = cur && cur.dir || 'auto'; ctx.paletteChanged(); ctx.toast('Hút: ' + ((CB && c.bid && CB.by[c.bid] ? CB.by[c.bid].name : g.WMR.SUB_NAME[c.fn]) || c.fn) + (c.lock ? ' 🔒' : '')); return; }
+      if (ev.shift) { var keepDeco = cur && cur.deco; if (cur) { delete sub[k]; if (keepDeco) sub[k] = { deco: keepDeco }; } }
+      else {
+        var B = CB && o.subB ? CB.by[o.subB] : null, fn = B ? B.fn : (o.subFn || 'house'), ent = { fn: fn }, big = B && CB.isBig(B.id) ? B.size : null;
+        if (B) ent.b = B.id; if (o.subLock || (B && B.lock)) ent.lock = 1; if (o.subDir && o.subDir !== 'auto') ent.dir = o.subDir; if (cur && cur.deco) ent.deco = cur.deco;
+        if (big) {                                                                      /* nhà lớn: ô bấm = góc trên-trái, phủ big[0]×big[1] ô nhỏ */
+          var i, j, bad = null; for (j = 0; j < big[1] && !bad; j++) for (i = 0; i < big[0] && !bad; i++) { var cc = I.map[(c.a + i) + ',' + (c.b + j)]; if (!cc || cc.fn === 'road' || cc.fn === 'keep') bad = 'Không đủ chỗ ' + big[0] + '×' + big[1] + ' ô đất thường ở đây (vướng đường/lõi/tường)'; else if ((i || j) && (cc.big || cc.part)) bad = 'Đè lên nhà lớn khác'; else if (!i && !j && cc.part) bad = 'Đè lên nhà lớn khác'; }
+          if (bad) { if (key == null) ctx.toast(bad); return; }
+          for (j = 0; j < big[1]; j++) for (i = 0; i < big[0]; i++) if (i || j) delete sub[(c.a + i) + ',' + (c.b + j)];
+        }
+        sub[k] = ent;
+      }
+    }
     var any = false, kk; for (kk in sub) { any = true; break; }
     w.editPlace(p, { sub: any ? sub : undefined }); ctx.selChanged(true);
   }
   TOOLS.sub = {
-    name: 'Ô nhỏ nội thành', key: 'J', icon: '🏘️', hint: 'Chọn chức năng ở bảng bên rồi bấm/kéo lên ô nhỏ trong nội thành (zoom gần) · Shift = trả về tự sinh · Alt = hút · bật 🔒 = công trình đặc thù khoá sẵn',
+    name: 'Ô nhỏ nội thành', key: 'J', icon: '🏘️', hint: 'Chọn công trình hoặc trang trí ở bảng bên rồi bấm/kéo lên ô nhỏ (zoom gần) · Shift = trả về tự sinh / xoá bớt trang trí · Alt = hút · nhà lớn 2×2: bấm vào ô góc trên-trái',
     down: function (ctx, c, ev) { this.st = { key: null }; ctx.world.begin('Sửa ô nhỏ nội thành'); subApply.call(this, ctx, ev, null); },
     move: function (ctx, c, ev) { if (this.st) subApply.call(this, ctx, ev, this.st.key || 'x'); },
     up: function (ctx) { if (this.st) { ctx.world.commit(); } this.st = null; },

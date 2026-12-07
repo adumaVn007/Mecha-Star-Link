@@ -139,6 +139,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-flags-data.js?v=20261205b"></script>
 <script src="js/wm/wm-compound.js?v=20261206f"></script>
+<script src="js/wm/wm-citydata.js?v=1"></script>
 <script src="js/wm/wm-ground.js?v=20261205d"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261205b"></script>
@@ -166,6 +167,7 @@ const SKILLS=[
 const FUNCS=[['tinhchu','🌟','Tinh Chủ'],['char','🧙','Nhân vật'],['bag','🎒','Túi đồ'],['sect','🏯','Tông môn'],['craft','⚒','Nghề'],['quest','📜','Nhiệm vụ'],['ach','🏆','Thành tựu'],['map','🧭','Bản đồ'],['setting','⚙','Cấu hình']];
 
 let world=null,zone=null,ST=null,tiles=[],wmap=null,pmap=null;
+if(window.WMR&&WMR.CB){WMR.CB.assetSrc=k=>wmap&&wmap.assets?wmap.assets[k]||null:null;WMR.CB.load('database/city-buildings.json')}
 const isTown=p=>p&&(p.kind==='city'||p.kind==='capital'||p.kind==='fortress'||p.kind==='village');
 const cv=$('#map'),g=cv.getContext('2d');
 const CFGK='vg_cfg_v1',MSK='vg_manual_save';

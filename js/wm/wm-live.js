@@ -30,15 +30,15 @@
     var e = L.cities[p.id];
     if (!e || e.sub !== (p.sub || null) || e.w !== p.w || e.h !== p.h || e.kind !== p.kind || e.ring !== p.ring || e.seed !== L.seed || e.x !== p.x || e.y !== p.y) {
       var keep = WMR.live; WMR.live = null; var I = WMR.interior(p); WMR.live = keep; if (!I) return;
-      e = L.cities[p.id] = { sub: p.sub || null, w: p.w, h: p.h, kind: p.kind, ring: p.ring, seed: L.seed, x: p.x, y: p.y, city: WML.makeCity((L.seed ^ strHash(p.id)) | 0, I.cells, null), day: 0 };
+      e = L.cities[p.id] = { sub: p.sub || null, w: p.w, h: p.h, kind: p.kind, ring: p.ring, seed: L.seed, x: p.x, y: p.y, city: WML.makeCity((L.seed ^ strHash(p.id)) | 0, I.cells.filter(function (c) { return !c.part; }), null), base: I.map, day: 0 };
     }
     if (e.day === L.day && L.livePlots[p.id] === e.city.plots) return;
     if (L.day < e.city.day) rebuild(e, p);
     WML.advanceCity(e.city, L.day); e.day = L.day;
-    var sub = {}, k, q; for (k in e.city.plots) { q = e.city.plots[k]; sub[k] = { fn: q.fn, lock: q.lock ? 1 : 0 }; }
+    var sub = {}, k, q, bc; for (k in e.city.plots) { q = e.city.plots[k]; sub[k] = { fn: q.fn, lock: q.lock ? 1 : 0 }; bc = e.base && e.base[k]; if (bc && bc.fn === q.fn) { if (bc.bid) sub[k].b = bc.bid; if (bc.dir) sub[k].dir = bc.dir; if (bc.deco) sub[k].deco = bc.deco; } }
     L.liveSub[p.id] = sub; L.livePlots[p.id] = e.city.plots;
   };
-  function rebuild(e, p) { var keep = WMR.live; WMR.live = null; var I = WMR.interior(p); WMR.live = keep; e.city = WML.makeCity(e.city.seed, I.cells, null); return e.city; }
+  function rebuild(e, p) { var keep = WMR.live; WMR.live = null; var I = WMR.interior(p); WMR.live = keep; e.base = I.map; e.city = WML.makeCity(e.city.seed, I.cells.filter(function (c) { return !c.part; }), null); return e.city; }
 
   function reset() { L.cities = {}; Object.keys(L.liveSub).forEach(function (k) { delete L.liveSub[k]; delete L.livePlots[k]; }); S.redraw(); }
   S.liveReset = reset;

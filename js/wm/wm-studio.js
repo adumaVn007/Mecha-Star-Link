@@ -476,6 +476,8 @@
   };
 
   /* ---------------- Tài nguyên (asset) ---------------- */
+  /* danh mục công trình/trang trí trong thành: nạp 1 lần, ảnh lấy từ tài nguyên đang gắn trong map */
+  if (WMR.CB) { WMR.CB.assetSrc = function (key) { return st.assets[key] || null; }; WMR.CB.onImg = function () { S.redraw(); }; WMR.CB.onChange = function () { S.redraw(); S.refresh(['content', 'palette']); }; WMR.CB.load('database/city-buildings.json'); }
   S.setAsset = function (key, obj) { if (obj) st.assets[key] = obj; else delete st.assets[key]; st.ground.setAssets(st.assets); S.noteChange('Tài nguyên ' + key); S.redraw(); S.refresh(['content', 'palette']); };
   S.noteChange = function (why) { st.assetsDirty = true; scheduleDraft(); };
   function b64FromBlob(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(blob); }); }
@@ -500,7 +502,7 @@
         else if (isT && img.naturalWidth !== 512) warn = 'Texture đất chuẩn 512×512 (ảnh này ' + img.naturalWidth + '×' + img.naturalHeight + ').';
         var ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg', cur = st.assets[key] || {};
         var pk = /^k_(capital|city|fortress|village)/.exec(key), ps = pk ? WMR.PLACE_S[pk[1]] : 0;   /* công trình: mặc định đúng Cỡ khuyến nghị (6/4/2/1 ô) và đáy ảnh = đỉnh dưới hình thoi chân */
-        S.setAsset(key, { src: url, s: cur.s || ps || 1, dy: cur.dy != null && cur.s ? cur.dy : (ps ? 16 * ps - 8 : 0), pending: { name: key.replace(/[^a-z0-9_]+/gi, '-') + '.' + ext, file: file } });
+        S.setAsset(key, { src: url, s: cur.s || ps || (/^b_/.test(key) ? 1.25 : 1), dy: cur.dy != null && cur.s ? cur.dy : (ps ? 16 * ps - 8 : 0), pending: { name: key.replace(/[^a-z0-9_]+/gi, '-') + '.' + ext, file: file } });
         S.toast(warn || ('Đã gắn ảnh cho ' + key + ' — nhớ Lưu để upload lên GitHub'), warn ? 'w' : 'i'); S.log('Gắn ' + key + ' ← ' + file.name + ' (' + img.naturalWidth + '×' + img.naturalHeight + ', ' + Math.round(file.size / 1024) + ' KB)' + (warn ? ' ⚠ ' + warn : ''));
       });
     });

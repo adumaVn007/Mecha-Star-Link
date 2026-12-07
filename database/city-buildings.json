@@ -1,0 +1,1183 @@
+{
+ "version": 1,
+ "note": "Danh mục công trình & trang trí trong nội thành. Sửa tay hoặc điền art sau. Kích thước size = số ô nhỏ (1 ô nhỏ = hình thoi 32×16 px). deco.h/w tính bằng px ở zoom 100%. needRole: resident (người thuê ô) / manager (thành chủ, quản lý) / system (hệ thống đặt sẵn). art: {se,sw,nw,ne,any} = đường dẫn ảnh (để trống = vẽ tạm bằng code); art.s = bề ngang ảnh theo bề ngang chân (mặc định 1.25), art.dy = dịch dọc px.",
+ "buildingGroups": [
+  {
+   "id": "house",
+   "name": "Nhà dân"
+  },
+  {
+   "id": "shop",
+   "name": "Cửa hàng / quán"
+  },
+  {
+   "id": "public",
+   "name": "Công trình công"
+  },
+  {
+   "id": "big",
+   "name": "Nhà lớn 2×2"
+  },
+  {
+   "id": "special",
+   "name": "Đặc thù 🔒"
+  },
+  {
+   "id": "nature",
+   "name": "Nền"
+  }
+ ],
+ "decoGroups": [
+  {
+   "id": "light",
+   "name": "Ánh sáng & cờ"
+  },
+  {
+   "id": "street",
+   "name": "Đồ đường phố"
+  },
+  {
+   "id": "plant",
+   "name": "Cây & hoa"
+  },
+  {
+   "id": "misc",
+   "name": "Ghế đá, biển, đá"
+  },
+  {
+   "id": "border",
+   "name": "Ranh giới"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "house_mud",
+   "name": "Nhà đất",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 6,
+    "hw": 0.13,
+    "body": "#b89f78",
+    "roof": "#9a7d44"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {},
+   "desc": "Nhà đất mái tranh"
+  },
+  {
+   "id": "house_wood",
+   "name": "Nhà gỗ",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 7,
+    "hw": 0.14,
+    "body": "#a9835a",
+    "roof": "#5a4636"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "house_tile",
+   "name": "Nhà mái ngói",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 8,
+    "hw": 0.14,
+    "body": "#e2d6bb"
+   },
+   "needRole": "resident",
+   "weight": 3,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "house_2f",
+   "name": "Nhà 2 tầng",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 14,
+    "hw": 0.15,
+    "body": "#d9cdb0"
+   },
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {},
+   "desc": "Nhà 2 tầng, cao gần gấp đôi"
+  },
+  {
+   "id": "house_white",
+   "name": "Nhà tường trắng",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 9,
+    "hw": 0.14,
+    "body": "#efe9dc",
+    "roof": "#3a3f4a"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "house_moss",
+   "name": "Nhà rêu",
+   "group": "house",
+   "fn": "house",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 7,
+    "hw": 0.14,
+    "body": "#a9a58a",
+    "roof": "#5d7a52"
+   },
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_tea",
+   "name": "Quán trà",
+   "group": "shop",
+   "fn": "tavern",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 11,
+    "hw": 0.17,
+    "body": "#d9b98a",
+    "roof": "#a8472f"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_medicine",
+   "name": "Tiệm thuốc",
+   "group": "shop",
+   "fn": "alchemy",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 12,
+    "hw": 0.16,
+    "body": "#cfd8cf",
+    "roof": "#3f8f6f"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_smithy",
+   "name": "Lò rèn",
+   "group": "shop",
+   "fn": "forge",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 12,
+    "hw": 0.17,
+    "body": "#8c8c92",
+    "roof": "#4a4a52"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_cloth",
+   "name": "Tiệm vải",
+   "group": "shop",
+   "fn": "shop",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 10,
+    "hw": 0.17,
+    "body": "#e0c8a0",
+    "roof": "#c9553d"
+   },
+   "needRole": "resident",
+   "weight": 3,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_wine",
+   "name": "Quán rượu",
+   "group": "shop",
+   "fn": "tavern",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 12,
+    "hw": 0.17,
+    "body": "#d9b98a",
+    "roof": "#7a3434"
+   },
+   "needRole": "resident",
+   "weight": 2,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "shop_inn",
+   "name": "Tiệm trọ",
+   "group": "shop",
+   "fn": "tavern",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 13,
+    "hw": 0.18,
+    "body": "#d9cdb0",
+    "roof": "#a8472f"
+   },
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_stall",
+   "name": "Chợ mái dù",
+   "group": "public",
+   "fn": "market",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 9,
+    "hw": 0.19,
+    "body": "#e0c88a",
+    "roof": "#c9553d"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_storage",
+   "name": "Kho",
+   "group": "public",
+   "fn": "storage",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 9,
+    "hw": 0.18,
+    "body": "#a8977a",
+    "roof": "#6f6454"
+   },
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_post",
+   "name": "Trạm dịch",
+   "group": "public",
+   "fn": "post",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 9,
+    "hw": 0.18,
+    "body": "#b89f7a",
+    "roof": "#6f4a34"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_tower",
+   "name": "Tháp canh nhỏ",
+   "group": "public",
+   "fn": "tower",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 24,
+    "hw": 0.11,
+    "body": "#a39b8a",
+    "roof": "#6f6454"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_temple",
+   "name": "Miếu",
+   "group": "public",
+   "fn": "temple",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 15,
+    "hw": 0.15,
+    "body": "#e8dfc8",
+    "roof": "#c9a23d"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_well",
+   "name": "Giếng",
+   "group": "public",
+   "fn": "well",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 5,
+    "hw": 0.09,
+    "body": "#9a9a9a",
+    "roof": "#6b4f32"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "pub_dojo",
+   "name": "Võ đường",
+   "group": "public",
+   "fn": "dojo",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 10,
+    "hw": 0.19,
+    "body": "#cdbf9f",
+    "roof": "#7a3434"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "big_tavern",
+   "name": "Lầu quán",
+   "group": "big",
+   "fn": "tavern",
+   "size": [
+    2,
+    2
+   ],
+   "style": {
+    "h": 22,
+    "hw": 0.4,
+    "body": "#d9b98a",
+    "roof": "#a8472f"
+   },
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "big_study",
+   "name": "Thư phòng",
+   "group": "big",
+   "fn": "school",
+   "size": [
+    2,
+    2
+   ],
+   "style": {
+    "h": 16,
+    "hw": 0.4,
+    "body": "#e2d6bb",
+    "roof": "#3d6f9c"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "big_mansion",
+   "name": "Phủ quan",
+   "group": "big",
+   "fn": "official",
+   "size": [
+    2,
+    2
+   ],
+   "style": {
+    "h": 18,
+    "hw": 0.42,
+    "body": "#d8cdb0",
+    "roof": "#7a3434"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "big_guild",
+   "name": "Nhà hội thương",
+   "group": "big",
+   "fn": "guild",
+   "size": [
+    2,
+    2
+   ],
+   "style": {
+    "h": 20,
+    "hw": 0.41,
+    "body": "#e0c88a",
+    "roof": "#8f5fb0"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "big_pavilion",
+   "name": "Đình",
+   "group": "big",
+   "fn": "pavilion",
+   "size": [
+    2,
+    2
+   ],
+   "style": {
+    "h": 20,
+    "hw": 0.36,
+    "body": "#e8dfc8",
+    "roof": "#c9a23d"
+   },
+   "needRole": "manager",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "sp_market",
+   "name": "Phường thị",
+   "group": "special",
+   "fn": "market",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 11,
+    "hw": 0.19,
+    "body": "#e0c88a",
+    "roof": "#c9553d"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "sp_auction",
+   "name": "Đại hội đấu giá",
+   "group": "special",
+   "fn": "auction",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 13,
+    "hw": 0.19,
+    "body": "#d8cdb0",
+    "roof": "#8f5fb0"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "sp_vanbao",
+   "name": "Phân hội Vạn Bảo",
+   "group": "special",
+   "fn": "vanbao",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 15,
+    "hw": 0.19,
+    "body": "#e8dfc8",
+    "roof": "#c9a23d"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "sp_school",
+   "name": "Học đường",
+   "group": "special",
+   "fn": "school",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 11,
+    "hw": 0.18,
+    "body": "#e2d6bb",
+    "roof": "#3d6f9c"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "sp_barracks",
+   "name": "Doanh trại",
+   "group": "special",
+   "fn": "barracks",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 9,
+    "hw": 0.19,
+    "body": "#9c8a7a",
+    "roof": "#7a3434"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "sp_temple",
+   "name": "Miếu thờ",
+   "group": "special",
+   "fn": "temple",
+   "size": [
+    1,
+    1
+   ],
+   "style": {
+    "h": 15,
+    "hw": 0.15,
+    "body": "#e8dfc8",
+    "roof": "#c9a23d"
+   },
+   "needRole": "system",
+   "weight": 1,
+   "lock": true,
+   "special": true,
+   "art": {}
+  },
+  {
+   "id": "n_garden",
+   "name": "Vườn cây",
+   "group": "nature",
+   "fn": "garden",
+   "size": [
+    1,
+    1
+   ],
+   "style": {},
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  },
+  {
+   "id": "n_empty",
+   "name": "Đất trống (cho thuê)",
+   "group": "nature",
+   "fn": "empty",
+   "size": [
+    1,
+    1
+   ],
+   "style": {},
+   "needRole": "resident",
+   "weight": 1,
+   "lock": false,
+   "special": false,
+   "art": {}
+  }
+ ],
+ "decos": [
+  {
+   "id": "lantern_red",
+   "name": "Đèn lồng đỏ",
+   "group": "light",
+   "shape": "pole",
+   "color": "#d6483a",
+   "h": 13,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#ffd27a",
+   "auto": {
+    "on": [
+     "road"
+    ],
+    "weight": 3
+   }
+  },
+  {
+   "id": "stone_lamp",
+   "name": "Đèn đá",
+   "group": "light",
+   "shape": "pole",
+   "color": "#9a9a9a",
+   "h": 11,
+   "w": 4,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#ffd27a",
+   "auto": {
+    "on": [
+     "road"
+    ],
+    "weight": 2
+   }
+  },
+  {
+   "id": "flag_pole",
+   "name": "Cột cờ nhỏ",
+   "group": "light",
+   "shape": "flag",
+   "color": "#6b4f32",
+   "h": 16,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#e4c27b",
+   "auto": {
+    "on": [
+     "public",
+     "empty"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "door_flag",
+   "name": "Cờ treo cửa",
+   "group": "light",
+   "shape": "flag",
+   "color": "#6b4f32",
+   "h": 10,
+   "w": 4,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#c9553d",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "water_jar",
+   "name": "Lu nước",
+   "group": "street",
+   "shape": "round",
+   "color": "#8c6a48",
+   "h": 7,
+   "w": 6,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6fa8c2",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 3
+   }
+  },
+  {
+   "id": "barrel",
+   "name": "Thùng gỗ",
+   "group": "street",
+   "shape": "box",
+   "color": "#8a6a46",
+   "h": 6,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6b4f32",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 3
+   }
+  },
+  {
+   "id": "veg_stall",
+   "name": "Sạp rau",
+   "group": "street",
+   "shape": "box",
+   "color": "#c9a266",
+   "h": 7,
+   "w": 10,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6ea860",
+   "auto": {
+    "on": [
+     "road",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "cart",
+   "name": "Xe kéo",
+   "group": "street",
+   "shape": "box",
+   "color": "#7a5a3a",
+   "h": 7,
+   "w": 10,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#b89f78",
+   "auto": {
+    "on": [
+     "road",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "rice_sack",
+   "name": "Bao gạo",
+   "group": "street",
+   "shape": "round",
+   "color": "#d9cdb0",
+   "h": 5,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#b8a98a",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 2
+   }
+  },
+  {
+   "id": "crate",
+   "name": "Hòm đồ",
+   "group": "street",
+   "shape": "box",
+   "color": "#9a7a52",
+   "h": 5,
+   "w": 6,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6b4f32",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 2
+   }
+  },
+  {
+   "id": "firewood",
+   "name": "Đống củi",
+   "group": "street",
+   "shape": "box",
+   "color": "#7a5a3a",
+   "h": 4,
+   "w": 7,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#a8845a",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 2
+   }
+  },
+  {
+   "id": "drying_rack",
+   "name": "Giàn phơi",
+   "group": "street",
+   "shape": "rack",
+   "color": "#7a5a3a",
+   "h": 9,
+   "w": 10,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#d9cdb0",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "banyan",
+   "name": "Cây đa",
+   "group": "plant",
+   "shape": "tree",
+   "color": "#4f7f4a",
+   "h": 26,
+   "w": 18,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6b4f32",
+   "auto": {
+    "on": [
+     "empty",
+     "road"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "willow",
+   "name": "Liễu",
+   "group": "plant",
+   "shape": "tree",
+   "color": "#7fae6a",
+   "h": 22,
+   "w": 14,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6b4f32",
+   "auto": {
+    "on": [
+     "empty",
+     "house"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "flower_pot",
+   "name": "Chậu hoa",
+   "group": "plant",
+   "shape": "pot",
+   "color": "#c9553d",
+   "h": 6,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#e8a4b8",
+   "auto": {
+    "on": [
+     "house",
+     "shop",
+     "public"
+    ],
+    "weight": 4
+   }
+  },
+  {
+   "id": "planter",
+   "name": "Bồn cây",
+   "group": "plant",
+   "shape": "box",
+   "color": "#9a8a6a",
+   "h": 6,
+   "w": 9,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6ea860",
+   "auto": {
+    "on": [
+     "road",
+     "public"
+    ],
+    "weight": 2
+   }
+  },
+  {
+   "id": "flower_bush",
+   "name": "Bụi hoa",
+   "group": "plant",
+   "shape": "bush",
+   "color": "#6ea860",
+   "h": 7,
+   "w": 8,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#e8a4b8",
+   "auto": {
+    "on": [
+     "empty",
+     "house",
+     "garden"
+    ],
+    "weight": 3
+   }
+  },
+  {
+   "id": "stone_bench",
+   "name": "Ghế đá",
+   "group": "misc",
+   "shape": "box",
+   "color": "#9a9a9a",
+   "h": 4,
+   "w": 9,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#7e7e7e",
+   "auto": {
+    "on": [
+     "empty",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "go_table",
+   "name": "Bàn cờ đá",
+   "group": "misc",
+   "shape": "box",
+   "color": "#a8a8a8",
+   "h": 6,
+   "w": 8,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#7e7e7e",
+   "auto": {
+    "on": [
+     "empty"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "signpost",
+   "name": "Biển chỉ đường",
+   "group": "misc",
+   "shape": "sign",
+   "color": "#7a5a3a",
+   "h": 13,
+   "w": 8,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#d9cdb0",
+   "auto": {
+    "on": [
+     "road"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "stele",
+   "name": "Bia đá",
+   "group": "misc",
+   "shape": "stele",
+   "color": "#9a9a9a",
+   "h": 11,
+   "w": 5,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#7e7e7e",
+   "auto": {
+    "on": [
+     "empty",
+     "public"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "rockery",
+   "name": "Hòn non bộ",
+   "group": "misc",
+   "shape": "round",
+   "color": "#8a8f94",
+   "h": 10,
+   "w": 10,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6ea860",
+   "auto": {
+    "on": [
+     "empty"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "bamboo_fence",
+   "name": "Hàng rào tre",
+   "group": "border",
+   "shape": "fence",
+   "color": "#b89f58",
+   "h": 5,
+   "w": 14,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#9a8444",
+   "auto": {
+    "on": [
+     "house",
+     "garden"
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "id": "stone_step",
+   "name": "Bậc đá",
+   "group": "border",
+   "shape": "box",
+   "color": "#a8a8a8",
+   "h": 2,
+   "w": 10,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#8a8a8a"
+  },
+  {
+   "id": "small_arch",
+   "name": "Cổng vòm nhỏ",
+   "group": "border",
+   "shape": "arch",
+   "color": "#c9553d",
+   "h": 16,
+   "w": 12,
+   "needRole": "resident",
+   "art": {},
+   "color2": "#6b4f32"
+  }
+ ]
+}
