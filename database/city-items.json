@@ -6,7 +6,7 @@
    "name": "Linh Thảo",
    "rarity": 1,
    "desc": "Cỏ linh khí phổ thông, nguyên liệu căn bản.",
-   "price": 40,
+   "price": 20,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -16,7 +16,7 @@
    "name": "Huyết Tâm Thảo",
    "rarity": 1,
    "desc": "Lá đỏ như máu, dùng luyện đan hồi huyết.",
-   "price": 90,
+   "price": 45,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -26,7 +26,7 @@
    "name": "Minh Đăng Thảo",
    "rarity": 1,
    "desc": "Cỏ mọc trên nấm mộ, đêm đến ngọn cỏ sáng lân xanh như đèn.",
-   "price": 142,
+   "price": 70,
    "he": "Ám · Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -36,7 +36,7 @@
    "name": "Băng Tâm Liên",
    "rarity": 2,
    "desc": "Sen mọc nơi hàn đàm, thanh tâm tịnh khí.",
-   "price": 400,
+   "price": 140,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -46,7 +46,7 @@
    "name": "Tử Vân Quả",
    "rarity": 2,
    "desc": "Quả tím nở rộ khi mây tụ, bổ linh lực.",
-   "price": 750,
+   "price": 260,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -56,7 +56,7 @@
    "name": "Kim Nguyên Hoa",
    "rarity": 3,
    "desc": "Hoa kim sắc, nguyên liệu Trúc Cơ Đan.",
-   "price": 3000,
+   "price": 750,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -66,7 +66,7 @@
    "name": "Huyền Nguyệt Chi",
    "rarity": 4,
    "desc": "Linh chi hấp thụ nguyệt hoa trăm năm.",
-   "price": 25000,
+   "price": 3750,
    "he": "Ám",
    "cat": "thao",
    "branch": "herb"
@@ -76,7 +76,7 @@
    "name": "Cửu Diệp Linh Chi",
    "rarity": 5,
    "desc": "Cực phẩm linh dược, vạn năm khó gặp.",
-   "price": 300000,
+   "price": 18000,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -86,7 +86,7 @@
    "name": "Giải Độc Đan",
    "rarity": 1,
    "desc": "Giải độc tố cấp thấp.",
-   "price": 150,
+   "price": 75,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -96,7 +96,7 @@
    "name": "Tẩy Tủy Đan",
    "rarity": 2,
    "desc": "Thanh lọc tạp chất trong cơ thể.",
-   "price": 800,
+   "price": 280,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -106,7 +106,7 @@
    "name": "Tụ Khí Đan",
    "rarity": 2,
    "desc": "Tăng tốc tu luyện Luyện Khí kỳ.",
-   "price": 1200,
+   "price": 420,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -116,7 +116,7 @@
    "name": "Trúc Cơ Đan",
    "rarity": 3,
    "desc": "Hỗ trợ đột phá Trúc Cơ.",
-   "price": 5000,
+   "price": 1250,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -126,7 +126,7 @@
    "name": "Kết Đan Đan",
    "rarity": 4,
    "desc": "Hỗ trợ ngưng kết kim đan.",
-   "price": 40000,
+   "price": 6000,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -136,7 +136,7 @@
    "name": "Phá Cảnh Đan",
    "rarity": 5,
    "desc": "Tăng mạnh xác suất phá cảnh giới.",
-   "price": 400000,
+   "price": 24000,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -146,7 +146,7 @@
    "name": "Thiết Kiếm",
    "rarity": 1,
    "desc": "Kiếm sắt phàm, bền chắc.",
-   "price": 200,
+   "price": 100,
    "he": "Kim",
    "cat": "khi",
    "branch": "artifact"
@@ -156,7 +156,7 @@
    "name": "Hạc Vũ Phù Bút",
    "rarity": 2,
    "desc": "Bút lông hạc, vẽ phù thêm linh lực.",
-   "price": 476,
+   "price": 170,
    "he": "Mộc",
    "cat": "khi",
    "branch": "artifact"
@@ -166,7 +166,7 @@
    "name": "Thanh Phong Kiếm",
    "rarity": 2,
    "desc": "Nhẹ như gió, tốc độ cao.",
-   "price": 1500,
+   "price": 520,
    "he": "Mộc",
    "cat": "khi",
    "branch": "artifact"
@@ -176,7 +176,7 @@
    "name": "Hàn Thiết Giáp",
    "rarity": 3,
    "desc": "Giáp luyện từ hàn thiết.",
-   "price": 4500,
+   "price": 1100,
    "he": "Kim",
    "cat": "khi",
    "branch": "artifact"
@@ -186,7 +186,7 @@
    "name": "Ly Hỏa Kiếm",
    "rarity": 4,
    "desc": "Kiếm mang hỏa diễm.",
-   "price": 30000,
+   "price": 4500,
    "he": "Hỏa",
    "cat": "khi",
    "branch": "artifact"
@@ -196,7 +196,7 @@
    "name": "Trụ Thần Chung",
    "rarity": 5,
    "desc": "Pháp bảo phòng ngự cực phẩm.",
-   "price": 350000,
+   "price": 21000,
    "he": "Thổ",
    "cat": "khi",
    "branch": "artifact"
@@ -206,7 +206,7 @@
    "name": "Hỏa Cầu Phù",
    "rarity": 1,
    "desc": "Phù tấn công cơ bản.",
-   "price": 80,
+   "price": 40,
    "he": "Hỏa",
    "cat": "phu",
    "branch": "talisman"
@@ -216,7 +216,7 @@
    "name": "Tĩnh Thần Phù",
    "rarity": 2,
    "desc": "Giữ vững thần thức.",
-   "price": 600,
+   "price": 210,
    "he": "—",
    "cat": "phu",
    "branch": "talisman"
@@ -226,7 +226,7 @@
    "name": "Truyền Tống Phù",
    "rarity": 3,
    "desc": "Dịch chuyển tức thời một quãng ngắn.",
-   "price": 3500,
+   "price": 880,
    "he": "—",
    "cat": "phu",
    "branch": "talisman"
@@ -236,7 +236,7 @@
    "name": "Hộ Thân Phù",
    "rarity": 4,
    "desc": "Tạo lá chắn chặn sát thương lớn.",
-   "price": 20000,
+   "price": 3000,
    "he": "—",
    "cat": "phu",
    "branch": "talisman"
@@ -246,7 +246,7 @@
    "name": "Hàn Thiết",
    "rarity": 1,
    "desc": "Quặng sắt lạnh.",
-   "price": 60,
+   "price": 30,
    "he": "Kim",
    "cat": "khoang",
    "branch": "ore"
@@ -256,7 +256,7 @@
    "name": "Thanh Diệp Thảo",
    "rarity": 1,
    "desc": "Lá xanh mướt, dùng làm phụ liệu luyện đan.",
-   "price": 55,
+   "price": 30,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -266,7 +266,7 @@
    "name": "Hỏa Vân Quả",
    "rarity": 2,
    "desc": "Quả đỏ rực mọc gần mạch địa hỏa.",
-   "price": 680,
+   "price": 240,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -276,7 +276,7 @@
    "name": "Bạch Ngọc Sâm",
    "rarity": 3,
    "desc": "Nhân sâm trắng ngà, đại bổ nguyên khí.",
-   "price": 3800,
+   "price": 950,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -286,7 +286,7 @@
    "name": "Thiên Tâm Thảo",
    "rarity": 4,
    "desc": "Chỉ nở khi sương đầu mùa đông rơi.",
-   "price": 22000,
+   "price": 3300,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -296,7 +296,7 @@
    "name": "Bổ Huyết Đan",
    "rarity": 2,
    "desc": "Dược liệu hậu kỳ cho luyện thể.",
-   "price": 700,
+   "price": 240,
    "he": "—",
    "cat": "dan",
    "branch": "pill"
@@ -306,7 +306,7 @@
    "name": "Thanh Đồng",
    "rarity": 1,
    "desc": "Đồng xanh phổ thông.",
-   "price": 70,
+   "price": 35,
    "he": "Kim",
    "cat": "khoang",
    "branch": "ore"
@@ -316,7 +316,7 @@
    "name": "Bạch Ngân",
    "rarity": 2,
    "desc": "Bạc tinh luyện, dẫn linh khí tốt.",
-   "price": 450,
+   "price": 160,
    "he": "Kim",
    "cat": "khoang",
    "branch": "ore"
@@ -326,7 +326,7 @@
    "name": "Tinh Kim",
    "rarity": 2,
    "desc": "Kim loại tinh luyện.",
-   "price": 500,
+   "price": 180,
    "he": "Kim",
    "cat": "khoang",
    "branch": "ore"
@@ -336,7 +336,7 @@
    "name": "Huyền Băng Thiết",
    "rarity": 3,
    "desc": "Thiết lạnh vạn năm.",
-   "price": 2500,
+   "price": 620,
    "he": "Thủy",
    "cat": "khoang",
    "branch": "ore"
@@ -346,7 +346,7 @@
    "name": "Thiên Ngọc",
    "rarity": 4,
    "desc": "Ngọc chứa linh khí đậm đặc.",
-   "price": 18000,
+   "price": 2700,
    "he": "Thổ",
    "cat": "khoang",
    "branch": "ore"
@@ -356,7 +356,7 @@
    "name": "Ngũ Hành Tinh",
    "rarity": 5,
    "desc": "Kết tinh năm hệ, vật liệu luyện bảo tối thượng.",
-   "price": 250000,
+   "price": 15000,
    "he": "Ngũ hành",
    "cat": "khoang",
    "branch": "ore"
@@ -366,7 +366,7 @@
    "name": "Ngưng Khí Thảo",
    "rarity": 1,
    "desc": "Nguyên liệu chính luyện Ngưng Khí Đan, tăng nhẹ tốc độ tụ khí.",
-   "price": 40.0,
+   "price": 20,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -376,7 +376,7 @@
    "name": "Chỉ Huyết Hoa",
    "rarity": 1,
    "desc": "Cầm máu tức thì, hồi 15% HP cơ bản khi ăn sống.",
-   "price": 40.0,
+   "price": 20,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -386,7 +386,7 @@
    "name": "Thanh Tâm Diệp",
    "rarity": 1,
    "desc": "Giảm 10% tỷ lệ tẩu hỏa nhập ma khi đột phá tiểu cảnh giới.",
-   "price": 50.0,
+   "price": 25,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -396,7 +396,7 @@
    "name": "Huyết Tinh Quả",
    "rarity": 1,
    "desc": "Bổ sung khí huyết cho Thể Tu sơ cấp, tăng 5 điểm Thể Chất.",
-   "price": 50.0,
+   "price": 25,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -406,7 +406,7 @@
    "name": "Tụ Linh Căn",
    "rarity": 1,
    "desc": "Hấp thụ linh khí quanh thân, tăng 10% EXP tu luyện trong 1 giờ.",
-   "price": 60.0,
+   "price": 30,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -416,7 +416,7 @@
    "name": "Băng Tâm Thảo",
    "rarity": 1,
    "desc": "Giải nhiệt độc cấp thấp, tăng kháng Hỏa nhẹ.",
-   "price": 60.0,
+   "price": 30,
    "he": "Băng",
    "cat": "thao",
    "branch": "herb"
@@ -426,7 +426,7 @@
    "name": "Xích Hỏa Quả",
    "rarity": 1,
    "desc": "Tăng 10% sát thương hệ Hỏa trong 10 phút, dùng luyện đan Hỏa hệ.",
-   "price": 60.0,
+   "price": 30,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -436,7 +436,7 @@
    "name": "Thiết Cốt Đằng",
    "rarity": 1,
    "desc": "Cứng như sắt, dùng ngâm rượu tắm giúp Thể Tu tăng phòng thủ vật lý.",
-   "price": 70.0,
+   "price": 35,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -446,7 +446,7 @@
    "name": "An Thần Hoa",
    "rarity": 1,
    "desc": "Hồi phục 20% Thần Thức (MP/Mana) đã tiêu hao.",
-   "price": 70.0,
+   "price": 35,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -456,7 +456,7 @@
    "name": "Giải Độc Thảo",
    "rarity": 1,
    "desc": "Hóa giải các loại độc tố của yêu thú cấp 1-2.",
-   "price": 80.0,
+   "price": 40,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -466,7 +466,7 @@
    "name": "Khinh Thân Diệp",
    "rarity": 1,
    "desc": "Tăng 15% tốc độ di chuyển ngoài bản đồ trong 30 phút.",
-   "price": 80.0,
+   "price": 40,
    "he": "Phong",
    "cat": "thao",
    "branch": "herb"
@@ -476,7 +476,7 @@
    "name": "Hoàng Tinh Chi",
    "rarity": 1,
    "desc": "Nấm linh chi mọc ở vách đá, tăng nhẹ giới hạn HP tối đa.",
-   "price": 90.0,
+   "price": 45,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -486,7 +486,7 @@
    "name": "Lộ Thủy Liên",
    "rarity": 1,
    "desc": "Ngưng tụ sương mai, thanh lọc tạp chất trong kinh mạch.",
-   "price": 90.0,
+   "price": 45,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -496,7 +496,7 @@
    "name": "Hắc Diệp Thảo",
    "rarity": 1,
    "desc": "Mọc nơi thiếu sáng, nguyên liệu cơ bản cho Ma Tu.",
-   "price": 90.0,
+   "price": 45,
    "he": "Âm",
    "cat": "thao",
    "branch": "herb"
@@ -506,7 +506,7 @@
    "name": "Kim Ti Cúc",
    "rarity": 1,
    "desc": "Tăng nhẹ độ sắc bén cho vũ khí khi bôi dịch chiết lên.",
-   "price": 100.0,
+   "price": 50,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -516,7 +516,7 @@
    "name": "Địa Long Căn",
    "rarity": 1,
    "desc": "Rễ cây hình giun đất, tăng kháng Độc và kháng Thổ.",
-   "price": 100.0,
+   "price": 50,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -526,7 +526,7 @@
    "name": "Nguyệt Quang Hoa",
    "rarity": 1,
    "desc": "Chỉ nở ban đêm, hỗ trợ tu luyện công pháp hệ Âm/Thủy.",
-   "price": 110.0,
+   "price": 55,
    "he": "Âm",
    "cat": "thao",
    "branch": "herb"
@@ -536,7 +536,7 @@
    "name": "Dương Viêm Thảo",
    "rarity": 1,
    "desc": "Sinh trưởng nơi nắng gắt, khắc chế hàn khí nhập thể.",
-   "price": 110.0,
+   "price": 55,
    "he": "Dương",
    "cat": "thao",
    "branch": "herb"
@@ -546,7 +546,7 @@
    "name": "Mê Điệp Hoa",
    "rarity": 1,
    "desc": "Gây ảo giác nhẹ cho yêu thú cấp thấp, dùng chế bẫy/mê hương.",
-   "price": 120.0,
+   "price": 60,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -556,7 +556,7 @@
    "name": "Tử Vân Đằng",
    "rarity": 1,
    "desc": "Dây leo dẻo dai, tăng tỷ lệ thành công khi luyện đan cấp 1 thêm 5%.",
-   "price": 120.0,
+   "price": 60,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -566,7 +566,7 @@
    "name": "Bạch Ngọc Sâm",
    "rarity": 1,
    "desc": "Nhân sâm 50 năm tuổi, hồi phục toàn diện HP và MP mức độ thấp.",
-   "price": 120.0,
+   "price": 60,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -576,7 +576,7 @@
    "name": "Thanh Phong Quả",
    "rarity": 1,
    "desc": "Giúp thân pháp linh hoạt hơn, tăng 3% tỷ lệ né tránh.",
-   "price": 130.0,
+   "price": 65,
    "he": "Phong",
    "cat": "thao",
    "branch": "herb"
@@ -586,7 +586,7 @@
    "name": "Huyền Thiết Mộc",
    "rarity": 1,
    "desc": "Vỏ cây cứng như thép, dùng làm cán pháp khí hoặc luyện thể.",
-   "price": 130.0,
+   "price": 65,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -596,7 +596,7 @@
    "name": "Tĩnh Thủy Bình Bồng",
    "rarity": 1,
    "desc": "Bèo linh khí trên mặt hồ, giúp ổn định tâm cảnh khi thiền định.",
-   "price": 140.0,
+   "price": 70,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -606,7 +606,7 @@
    "name": "Hỏa Táo",
    "rarity": 1,
    "desc": "Quả nhỏ màu đỏ rực, ăn vào giữ ấm cơ thể trong vùng băng tuyết.",
-   "price": 140.0,
+   "price": 70,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -616,7 +616,7 @@
    "name": "Trúc Cơ Thảo",
    "rarity": 2,
    "desc": "Linh dược cốt lõi để luyện Trúc Cơ Đan, thiếu nó không thể vào Trúc Cơ.",
-   "price": 400.0,
+   "price": 140,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -626,7 +626,7 @@
    "name": "Tẩy Tủy Hoa",
    "rarity": 2,
    "desc": "Đào thải tạp chất phàm nhân, tăng 10% tư chất linh căn (dùng 1 lần).",
-   "price": 420.0,
+   "price": 150,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -636,7 +636,7 @@
    "name": "Huyết Lan Chi",
    "rarity": 2,
    "desc": "Kích thích khí huyết sôi trào, tăng 20% công vật lý trong 5 phút.",
-   "price": 440.0,
+   "price": 150,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -646,7 +646,7 @@
    "name": "U Minh Thảo",
    "rarity": 2,
    "desc": "Mọc ở bãi tha ma cổ, giúp Hồn Tu cảm nhận được linh thể/quỷ vật.",
-   "price": 460.0,
+   "price": 160,
    "he": "Âm",
    "cat": "thao",
    "branch": "herb"
@@ -656,7 +656,7 @@
    "name": "Lôi Kích Mộc",
    "rarity": 2,
    "desc": "Gỗ cây bị sét đánh nhưng chưa chết, mang tia điện, tăng sát thương Lôi.",
-   "price": 480.0,
+   "price": 170,
    "he": "Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -666,7 +666,7 @@
    "name": "Băng Phách Quả",
    "rarity": 2,
    "desc": "Kết tinh từ băng tuyết ngàn năm, giúp Thủy/Băng linh căn đột phá bình cảnh.",
-   "price": 500.0,
+   "price": 180,
    "he": "Băng",
    "cat": "thao",
    "branch": "herb"
@@ -676,7 +676,7 @@
    "name": "Kim Cương Quả",
    "rarity": 2,
    "desc": "Thể Tu ăn vào giúp da thịt cứng như đồng, giảm 15% sát thương nhận vào.",
-   "price": 520.0,
+   "price": 180,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -686,7 +686,7 @@
    "name": "Dưỡng Hồn Mộc",
    "rarity": 2,
    "desc": "Đeo bên người giúp hồi phục Thần Thức nhanh gấp đôi khi nghỉ ngơi.",
-   "price": 550.0,
+   "price": 190,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -696,7 +696,7 @@
    "name": "Thất Tinh Thảo",
    "rarity": 2,
    "desc": "Lá có 7 đốm sáng như sao, nguyên liệu luyện đan tăng độ thuần khiết.",
-   "price": 570.0,
+   "price": 200,
    "he": "Tinh",
    "cat": "thao",
    "branch": "herb"
@@ -706,7 +706,7 @@
    "name": "Xích Luyện Xà Quả",
    "rarity": 2,
    "desc": "Mọc gần hang rắn độc, Độc Tu dùng để luyện bản mệnh độc công.",
-   "price": 590.0,
+   "price": 210,
    "he": "Độc",
    "cat": "thao",
    "branch": "herb"
@@ -716,7 +716,7 @@
    "name": "Địa Tâm Nhũ",
    "rarity": 2,
    "desc": "Sữa đá nhỏ giọt trong hang sâu, tăng vĩnh viễn 100 điểm Linh Lực tối đa.",
-   "price": 610.0,
+   "price": 210,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -726,7 +726,7 @@
    "name": "Thanh Linh Quả",
    "rarity": 2,
    "desc": "Giúp đôi mắt nhìn thấu ẩn thân của yêu thú và tu sĩ cùng cấp.",
-   "price": 630.0,
+   "price": 220,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -736,7 +736,7 @@
    "name": "Hỏa Linh Chi",
    "rarity": 2,
    "desc": "Tăng 15% hiệu quả của Đan Hỏa khi Luyện Đan Sư chế thuốc.",
-   "price": 650.0,
+   "price": 230,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -746,7 +746,7 @@
    "name": "Hàn Ngọc Thảo",
    "rarity": 2,
    "desc": "Giữ cho đan điền không bị bạo tẩu khi hấp thụ linh khí quá nhanh.",
-   "price": 670.0,
+   "price": 230,
    "he": "Băng",
    "cat": "thao",
    "branch": "herb"
@@ -756,7 +756,7 @@
    "name": "Kiếm Ý Thảo",
    "rarity": 2,
    "desc": "Lá sắc như lưỡi kiếm, Kiếm Tu ngồi thiền bên cạnh dễ lĩnh ngộ kiếm chiêu.",
-   "price": 690.0,
+   "price": 240,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -766,7 +766,7 @@
    "name": "Hoán Huyết Đằng",
    "rarity": 2,
    "desc": "Giúp Yêu Tu cấp thấp thanh lọc huyết mạch, tăng tỷ lệ hóa hình.",
-   "price": 710.0,
+   "price": 250,
    "he": "Huyết",
    "cat": "thao",
    "branch": "herb"
@@ -776,7 +776,7 @@
    "name": "Tử Khí Đông Lai Thảo",
    "rarity": 2,
    "desc": "Hấp thụ ánh nắng bình minh, tăng 15% EXP tu luyện vào buổi sáng.",
-   "price": 730.0,
+   "price": 260,
    "he": "Dương",
    "cat": "thao",
    "branch": "herb"
@@ -786,7 +786,7 @@
    "name": "Mộng Yểm Hoa",
    "rarity": 2,
    "desc": "Phấn hoa gây hôn mê sâu, dùng luyện đan dược khống chế tâm trí.",
-   "price": 750.0,
+   "price": 260,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -796,7 +796,7 @@
    "name": "Thiên Niên Hà Thủ Ô",
    "rarity": 2,
    "desc": "Tăng tuổi thọ thêm 20 năm (quan trọng nếu game có cơ chế thọ nguyên).",
-   "price": 780.0,
+   "price": 270,
    "he": "Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -806,7 +806,7 @@
    "name": "Phong Lôi Quả",
    "rarity": 2,
    "desc": "Tăng tốc độ xuất chiêu và tốc độ phi hành trên phi kiếm thêm 20%.",
-   "price": 800.0,
+   "price": 280,
    "he": "Phong/Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -816,7 +816,7 @@
    "name": "Ngọc Tủy Chi",
    "rarity": 2,
    "desc": "Hồi phục tức thì 50% HP, chữa lành gãy xương và nội thương nặng.",
-   "price": 820.0,
+   "price": 290,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -826,7 +826,7 @@
    "name": "Âm Dương Liên",
    "rarity": 2,
    "desc": "Một đài sen hai màu đen trắng, giúp cân bằng xung đột hai loại linh khí.",
-   "price": 840.0,
+   "price": 290,
    "he": "Âm/Dương",
    "cat": "thao",
    "branch": "herb"
@@ -836,7 +836,7 @@
    "name": "Bích Hải San Hô",
    "rarity": 2,
    "desc": "Sinh trưởng dưới đáy biển sâu, tăng khả năng chiến đấu dưới nước.",
-   "price": 860.0,
+   "price": 300,
    "he": "Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -846,7 +846,7 @@
    "name": "Thiết Huyết Hoa",
    "rarity": 2,
    "desc": "Nở trên chiến trường cổ đẫm máu, tăng sát khí và tỷ lệ bạo kích.",
-   "price": 880.0,
+   "price": 310,
    "he": "Kim/Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -856,7 +856,7 @@
    "name": "Vân Vụ Trà",
    "rarity": 2,
    "desc": "Pha trà uống giúp tăng 25% tốc độ lĩnh ngộ bí kíp công pháp.",
-   "price": 900.0,
+   "price": 320,
    "he": "Phong",
    "cat": "thao",
    "branch": "herb"
@@ -866,7 +866,7 @@
    "name": "Kết Kim Đan Thảo",
    "rarity": 3,
    "desc": "Dược liệu bắt buộc để ngưng tụ Kim Đan, tăng 20% tỷ lệ kết đan.",
-   "price": 3000.0,
+   "price": 750,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -876,7 +876,7 @@
    "name": "Long Huyết Thảo",
    "rarity": 3,
    "desc": "Tương truyền dính máu rồng, Thể Tu dùng sẽ khai mở 'Long Lực' sơ cấp.",
-   "price": 3200.0,
+   "price": 800,
    "he": "Hỏa/Thổ",
    "cat": "thao",
    "branch": "herb"
@@ -886,7 +886,7 @@
    "name": "Thiên Hồn Hoa",
    "rarity": 3,
    "desc": "Mở rộng Thức Hải thêm 30%, tăng tầm quét của Thần Thức.",
-   "price": 3300.0,
+   "price": 820,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -896,7 +896,7 @@
    "name": "Cửu Diệp Linh Chi",
    "rarity": 3,
    "desc": "Cứ 100 năm mọc 1 lá, 9 lá là cực phẩm, tăng mạnh tu vi Kim Đan.",
-   "price": 3500.0,
+   "price": 880,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -906,7 +906,7 @@
    "name": "Băng Hỏa Lưỡng Nghi Thảo",
    "rarity": 3,
    "desc": "Cực kỳ khó hái, dùng luyện thể giúp miễn nhiễm 50% sát thương Băng & Hỏa.",
-   "price": 3600.0,
+   "price": 900,
    "he": "Băng/Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -916,7 +916,7 @@
    "name": "Phá Chướng Quả",
    "rarity": 3,
    "desc": "Phá tan tâm ma và ảo cảnh, miễn nhiễm hiệu ứng Mê Hoặc/Hoảng Loạn.",
-   "price": 3800.0,
+   "price": 950,
    "he": "Dương",
    "cat": "thao",
    "branch": "herb"
@@ -926,7 +926,7 @@
    "name": "U Minh Quỷ Diện Hoa",
    "rarity": 3,
    "desc": "Ma Tu dùng để luyện Vạn Hồn Phiên hoặc tăng uy lực ma công.",
-   "price": 3900.0,
+   "price": 980,
    "he": "Ma/Âm",
    "cat": "thao",
    "branch": "herb"
@@ -936,7 +936,7 @@
    "name": "Thái Ất Thanh Mộc",
    "rarity": 3,
    "desc": "Tái tạo kinh mạch bị đứt đoạn do giao chiến hoặc phản phệ công pháp.",
-   "price": 4100.0,
+   "price": 1000,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -946,7 +946,7 @@
    "name": "Tử Lôi Quả",
    "rarity": 3,
    "desc": "Hấp thụ thiên lôi mà thành, tăng 30% kháng Lôi khi độ kiếp Kim Đan.",
-   "price": 4300.0,
+   "price": 1100,
    "he": "Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -956,7 +956,7 @@
    "name": "Huyết Bồ Đề",
    "rarity": 3,
    "desc": "Thánh vật kỳ lạ, vừa tăng mạnh khí huyết vừa thanh tẩy sát khí.",
-   "price": 4400.0,
+   "price": 1100,
    "he": "Phật/Huyết",
    "cat": "thao",
    "branch": "herb"
@@ -966,7 +966,7 @@
    "name": "Thất Thải Bảo Liên",
    "rarity": 3,
    "desc": "Bổ sung đồng thời 5 thuộc tính Kim-Mộc-Thủy-Hỏa-Thổ cho Ngũ Hành Linh Căn.",
-   "price": 4600.0,
+   "price": 1150,
    "he": "Ngũ Hành",
    "cat": "thao",
    "branch": "herb"
@@ -976,7 +976,7 @@
    "name": "Khai Khiếu Quả",
    "rarity": 3,
    "desc": "Khai mở linh trí cho linh thú, giúp thú cưng học được kỹ năng chủ động.",
-   "price": 4700.0,
+   "price": 1200,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -986,7 +986,7 @@
    "name": "Huyền Băng Tủy",
    "rarity": 3,
    "desc": "Đóng băng kẻ địch xung quanh khi dùng làm dược dẫn trận pháp.",
-   "price": 4900.0,
+   "price": 1200,
    "he": "Băng",
    "cat": "thao",
    "branch": "herb"
@@ -996,7 +996,7 @@
    "name": "Xích Diễm Hồng Liên",
    "rarity": 3,
    "desc": "Nở trong dung nham núi lửa, giúp Hỏa Tu ngưng tụ dị hỏa cấp thấp.",
-   "price": 5100.0,
+   "price": 1300,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -1006,7 +1006,7 @@
    "name": "Vạn Độc Vương Quả",
    "rarity": 3,
    "desc": "Kết tinh từ trăm loài độc trùng, Độc Tu ăn vào bách độc bất xâm.",
-   "price": 5200.0,
+   "price": 1300,
    "he": "Độc",
    "cat": "thao",
    "branch": "herb"
@@ -1016,7 +1016,7 @@
    "name": "Thiên Kiếm Thảo",
    "rarity": 3,
    "desc": "Kiếm Tu hấp thụ giúp ngưng tụ 'Kiếm Tâm', tăng 25% sát thương kiếm chiêu.",
-   "price": 5400.0,
+   "price": 1350,
    "he": "Kim",
    "cat": "thao",
    "branch": "herb"
@@ -1026,7 +1026,7 @@
    "name": "Hóa Hình Thảo",
    "rarity": 3,
    "desc": "Linh dược tối thượng giúp Yêu Tu cấp 3 hóa thành hình người hoàn chỉnh.",
-   "price": 5500.0,
+   "price": 1400,
    "he": "Yêu",
    "cat": "thao",
    "branch": "herb"
@@ -1036,7 +1036,7 @@
    "name": "Tinh Thần Sa Quả",
    "rarity": 3,
    "desc": "Hấp thụ ánh sao đêm, dùng luyện đan tăng thuộc tính Thân Pháp và Nhanh Nhẹn.",
-   "price": 5700.0,
+   "price": 1400,
    "he": "Tinh",
    "cat": "thao",
    "branch": "herb"
@@ -1046,7 +1046,7 @@
    "name": "Khô Mộc Phùng Xuân Đằng",
    "rarity": 3,
    "desc": "Khi HP về 0, tự động kích hoạt hồi sinh với 30% HP (hồi chiêu 24h).",
-   "price": 5800.0,
+   "price": 1450,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -1056,7 +1056,7 @@
    "name": "Thiên Cơ Thảo",
    "rarity": 3,
    "desc": "Giúp Bói Toán Sư / Trận Pháp Sư nhìn thấu sơ hở của đại trận địch.",
-   "price": 6000.0,
+   "price": 1500,
    "he": "Khác",
    "cat": "thao",
    "branch": "herb"
@@ -1066,7 +1066,7 @@
    "name": "Ngưng Anh Quả",
    "rarity": 4,
    "desc": "Linh dược cốt lõi giúp phá vỡ Kim Đan, ngưng tụ Nguyên Anh thành công.",
-   "price": 22000.0,
+   "price": 3300,
    "he": "Hồn/Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -1076,7 +1076,7 @@
    "name": "Tịnh Thế Bạch Liên",
    "rarity": 4,
    "desc": "Thanh tẩy toàn bộ debuff, nguyền rủa và ma khí xâm thực trong cơ thể.",
-   "price": 24700.0,
+   "price": 3700,
    "he": "Phật/Thủy",
    "cat": "thao",
    "branch": "herb"
@@ -1086,7 +1086,7 @@
    "name": "Cửu U Hoàng Tuyền Thảo",
    "rarity": 4,
    "desc": "Mọc bên bờ vực âm khí, giúp Nguyên Anh xuất khiếu mà không sợ gió âm thổi tan.",
-   "price": 27400.0,
+   "price": 4100,
    "he": "Âm/Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -1096,7 +1096,7 @@
    "name": "Bất Tử Phượng Hoàng Hoa",
    "rarity": 4,
    "desc": "Mang huyết mạch Phượng Hoàng, tái tạo lại thân xác nếu nhục thân bị hủy.",
-   "price": 30100.0,
+   "price": 4500,
    "he": "Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -1106,7 +1106,7 @@
    "name": "Thái Cổ Long Tủy Chi",
    "rarity": 4,
    "desc": "Tăng vĩnh viễn 500 điểm Phòng Thủ và 2000 HP cho Thể Tu.",
-   "price": 32900.0,
+   "price": 4950,
    "he": "Thổ/Kim",
    "cat": "thao",
    "branch": "herb"
@@ -1116,7 +1116,7 @@
    "name": "Hư Không Thảo",
    "rarity": 4,
    "desc": "Mọc ở khe nứt không gian, nguyên liệu chế tạo Túi Trữ Vật cấp cao hoặc Phù Dịch Chuyển.",
-   "price": 35600.0,
+   "price": 5350,
    "he": "Không Gian",
    "cat": "thao",
    "branch": "herb"
@@ -1126,7 +1126,7 @@
    "name": "Đoạt Thiên Tạo Hóa Quả",
    "rarity": 4,
    "desc": "Nghịch thiên cải mệnh, tăng 1 bậc tư chất linh căn (ví dụ: Địa Linh Căn -> Thiên Linh Căn).",
-   "price": 38300.0,
+   "price": 5750,
    "he": "Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -1136,7 +1136,7 @@
    "name": "Vạn Niên Huyết Sâm",
    "rarity": 4,
    "desc": "Hình dáng như trẻ con biết chạy, hồi phục 100% HP và Nguyên Anh ngay lập tức.",
-   "price": 41000.0,
+   "price": 6150,
    "he": "Huyết",
    "cat": "thao",
    "branch": "herb"
@@ -1146,7 +1146,7 @@
    "name": "Thiên Lôi Trúc",
    "rarity": 4,
    "desc": "Ruột rỗng dẫn lôi, dùng luyện thành bản mệnh pháp bảo khắc chế Ma Tu.",
-   "price": 43700.0,
+   "price": 6550,
    "he": "Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -1156,7 +1156,7 @@
    "name": "Cửu Chuyển Hoàn Hồn Thảo",
    "rarity": 4,
    "desc": "Hồi sinh đồng đội đã tử vong trong vòng 10 phút mà không bị rớt cấp tu vi.",
-   "price": 46400.0,
+   "price": 6950,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -1166,7 +1166,7 @@
    "name": "Băng Phách Tuyết Liên",
    "rarity": 4,
    "desc": "Đóng băng thời gian xung quanh người dùng trong 3 giây để thoát hiểm.",
-   "price": 49100.0,
+   "price": 7350,
    "he": "Băng",
    "cat": "thao",
    "branch": "herb"
@@ -1176,7 +1176,7 @@
    "name": "Thiên Ma Huyết Tinh Hoa",
    "rarity": 4,
    "desc": "Kết tinh từ máu của Thiên Ma vực ngoại, tăng 50% sát thương ma công (giảm 20% phòng thủ).",
-   "price": 51900.0,
+   "price": 7800,
    "he": "Ma",
    "cat": "thao",
    "branch": "herb"
@@ -1186,7 +1186,7 @@
    "name": "Ngộ Đạo Trà Diệp",
    "rarity": 4,
    "desc": "Lá của cây Ngộ Đạo cổ thụ, uống 1 ngụm lập tức lĩnh ngộ 1 tầng Ý Cảnh.",
-   "price": 54600.0,
+   "price": 8200,
    "he": "Đạo",
    "cat": "thao",
    "branch": "herb"
@@ -1196,7 +1196,7 @@
    "name": "Kim Ô Thần Thảo",
    "rarity": 4,
    "desc": "Mang sức nóng mặt trời, thiêu rụi mọi độc tố và âm khí trong bán kính 50m.",
-   "price": 57300.0,
+   "price": 8600,
    "he": "Dương/Hỏa",
    "cat": "thao",
    "branch": "herb"
@@ -1206,7 +1206,7 @@
    "name": "Thất Khiếu Linh Lung Quả",
    "rarity": 4,
    "desc": "Tăng vĩnh viễn 50% tốc độ thi triển phép thuật và độ chính xác kỹ năng.",
-   "price": 60000.0,
+   "price": 9000,
    "he": "Hồn",
    "cat": "thao",
    "branch": "herb"
@@ -1216,7 +1216,7 @@
    "name": "Hóa Thần Quả",
    "rarity": 5,
    "desc": "Giúp Nguyên Anh hợp nhất với thiên địa, bước vào cảnh giới Hóa Thần.",
-   "price": 300000.0,
+   "price": 18000,
    "he": "Đạo",
    "cat": "thao",
    "branch": "herb"
@@ -1226,7 +1226,7 @@
    "name": "Bàn Đào (3000 Năm)",
    "rarity": 5,
    "desc": "Tăng 500 năm tuổi thọ, tăng mạnh toàn bộ chỉ số cơ bản vĩnh viễn.",
-   "price": 366700.0,
+   "price": 22000,
    "he": "Tiên/Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -1236,7 +1236,7 @@
    "name": "Nhân Sâm Quả (Thảo Hoàn)",
    "rarity": 5,
    "desc": "Hình hài như hài nhi, ngửi thôi đã tăng tu vi, ăn vào đột phá thẳng 1 đại cảnh giới.",
-   "price": 433300.0,
+   "price": 26000,
    "he": "Thổ/Mộc",
    "cat": "thao",
    "branch": "herb"
@@ -1246,7 +1246,7 @@
    "name": "Thời Gian Sa Thảo",
    "rarity": 5,
    "desc": "Làm chậm tốc độ tấn công và hồi chiêu của kẻ địch xung quanh đi 50%.",
-   "price": 500000.0,
+   "price": 30000,
    "he": "Thời Gian",
    "cat": "thao",
    "branch": "herb"
@@ -1256,7 +1256,7 @@
    "name": "Thái Sơ Tử Khí Liên",
    "rarity": 5,
    "desc": "Sinh ra từ khí hỗn độn, có thể dung hợp với bất kỳ công pháp nào để tăng uy lực.",
-   "price": 566700.0,
+   "price": 34000,
    "he": "Hỗn Độn",
    "cat": "thao",
    "branch": "herb"
@@ -1266,7 +1266,7 @@
    "name": "Chân Long Nghịch Lân Thảo",
    "rarity": 5,
    "desc": "Hấp thụ khí tức Chân Long, kích hoạt trạng thái 'Hóa Long' trong 60 giây.",
-   "price": 633300.0,
+   "price": 38000,
    "he": "Kim/Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -1276,7 +1276,7 @@
    "name": "Luân Hồi Hoa",
    "rarity": 5,
    "desc": "Trải qua 9 kiếp luân hồi mới nở, giúp tu sĩ giữ lại ký ức và 50% tu vi khi chuyển sinh (Rebirth).",
-   "price": 700000.0,
+   "price": 42000,
    "he": "Hồn/Đạo",
    "cat": "thao",
    "branch": "herb"
@@ -1286,7 +1286,7 @@
    "name": "Hỗn Độn Thanh Liên Tử",
    "rarity": 5,
    "desc": "Hạt sen hỗn độn, dùng luyện thành Bản Mệnh Pháp Bảo cấp bậc Tiên Khí.",
-   "price": 766700.0,
+   "price": 46000,
    "he": "Hỗn Độn",
    "cat": "thao",
    "branch": "herb"
@@ -1296,7 +1296,7 @@
    "name": "Thiên Kiếp Lôi Liên",
    "rarity": 5,
    "desc": "Nở ngay giữa tâm lôi kiếp, dùng nó giúp vượt qua Đại Thiên Kiếp mà không tổn hại.",
-   "price": 833300.0,
+   "price": 50000,
    "he": "Lôi",
    "cat": "thao",
    "branch": "herb"
@@ -1306,7 +1306,7 @@
    "name": "Vô Cực Đạo Quả",
    "rarity": 5,
    "desc": "Cho phép người chơi tự sáng tạo ra 1 chiêu thức (Custom Skill) mang dấu ấn riêng.",
-   "price": 900000.0,
+   "price": 54000,
    "he": "Đạo",
    "cat": "thao",
    "branch": "herb"
@@ -1318,7 +1318,7 @@
    "name": "Hồi Khí Đan",
    "rarity": 1,
    "desc": "Hồi một lượng nhỏ linh lực.",
-   "price": 120,
+   "price": 60,
    "he": "—",
    "cat": "dan",
    "type": "cell",
@@ -1329,7 +1329,7 @@
    "name": "Hồi Huyết Đan",
    "rarity": 1,
    "desc": "Hồi một lượng nhỏ HP.",
-   "price": 100,
+   "price": 50,
    "he": "—",
    "cat": "dan",
    "type": "nano",
@@ -1340,7 +1340,7 @@
    "name": "Trung Hồi Khí Đan",
    "rarity": 2,
    "desc": "Hồi 150 linh lực.",
-   "price": 650,
+   "price": 230,
    "he": "—",
    "cat": "dan",
    "type": "cell",
@@ -1351,7 +1351,7 @@
    "name": "Cao Hồi Khí Đan",
    "rarity": 3,
    "desc": "Hồi 400 linh lực.",
-   "price": 3000,
+   "price": 750,
    "he": "—",
    "cat": "dan",
    "type": "cell",
@@ -1362,7 +1362,7 @@
    "name": "Trung Hồi Huyết Đan",
    "rarity": 2,
    "desc": "Hồi 50% HP.",
-   "price": 900,
+   "price": 320,
    "he": "—",
    "cat": "dan",
    "type": "nano",
@@ -1373,7 +1373,7 @@
    "name": "Cao Hồi Huyết Đan",
    "rarity": 3,
    "desc": "Hồi 100% HP.",
-   "price": 4000,
+   "price": 1000,
    "he": "—",
    "cat": "dan",
    "type": "nano",
@@ -1384,7 +1384,7 @@
    "name": "Ngưng Hồn Đan",
    "rarity": 2,
    "desc": "Hồi 60 hồn lực.",
-   "price": 800,
+   "price": 280,
    "he": "—",
    "cat": "dan",
    "type": "tonic",
@@ -1395,7 +1395,7 @@
    "name": "Cao Ngưng Hồn Đan",
    "rarity": 3,
    "desc": "Hồi 200 hồn lực.",
-   "price": 3500,
+   "price": 880,
    "he": "—",
    "cat": "dan",
    "type": "tonic",

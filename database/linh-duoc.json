@@ -15,7 +15,7 @@
    "branch": "herb",
    "stt": 1,
    "cat": "thao",
-   "price": 40.0,
+   "price": 20,
    "growH": 2
   },
   {
@@ -31,7 +31,7 @@
    "branch": "herb",
    "stt": 2,
    "cat": "thao",
-   "price": 40.0,
+   "price": 20,
    "growH": 2
   },
   {
@@ -47,7 +47,7 @@
    "branch": "herb",
    "stt": 3,
    "cat": "thao",
-   "price": 50.0,
+   "price": 25,
    "growH": 3
   },
   {
@@ -63,7 +63,7 @@
    "branch": "herb",
    "stt": 4,
    "cat": "thao",
-   "price": 50.0,
+   "price": 25,
    "growH": 3
   },
   {
@@ -79,7 +79,7 @@
    "branch": "herb",
    "stt": 5,
    "cat": "thao",
-   "price": 60.0,
+   "price": 30,
    "growH": 4
   },
   {
@@ -95,7 +95,7 @@
    "branch": "herb",
    "stt": 6,
    "cat": "thao",
-   "price": 60.0,
+   "price": 30,
    "growH": 4
   },
   {
@@ -111,7 +111,7 @@
    "branch": "herb",
    "stt": 7,
    "cat": "thao",
-   "price": 60.0,
+   "price": 30,
    "growH": 4
   },
   {
@@ -127,7 +127,7 @@
    "branch": "herb",
    "stt": 8,
    "cat": "thao",
-   "price": 70.0,
+   "price": 35,
    "growH": 5
   },
   {
@@ -143,7 +143,7 @@
    "branch": "herb",
    "stt": 9,
    "cat": "thao",
-   "price": 70.0,
+   "price": 35,
    "growH": 5
   },
   {
@@ -159,7 +159,7 @@
    "branch": "herb",
    "stt": 10,
    "cat": "thao",
-   "price": 80.0,
+   "price": 40,
    "growH": 6
   },
   {
@@ -175,7 +175,7 @@
    "branch": "herb",
    "stt": 11,
    "cat": "thao",
-   "price": 80.0,
+   "price": 40,
    "growH": 6
   },
   {
@@ -191,7 +191,7 @@
    "branch": "herb",
    "stt": 12,
    "cat": "thao",
-   "price": 90.0,
+   "price": 45,
    "growH": 7
   },
   {
@@ -207,7 +207,7 @@
    "branch": "herb",
    "stt": 13,
    "cat": "thao",
-   "price": 90.0,
+   "price": 45,
    "growH": 7
   },
   {
@@ -223,7 +223,7 @@
    "branch": "herb",
    "stt": 14,
    "cat": "thao",
-   "price": 90.0,
+   "price": 45,
    "growH": 7
   },
   {
@@ -239,7 +239,7 @@
    "branch": "herb",
    "stt": 15,
    "cat": "thao",
-   "price": 100.0,
+   "price": 50,
    "growH": 8
   },
   {
@@ -255,7 +255,7 @@
    "branch": "herb",
    "stt": 16,
    "cat": "thao",
-   "price": 100.0,
+   "price": 50,
    "growH": 8
   },
   {
@@ -271,7 +271,7 @@
    "branch": "herb",
    "stt": 17,
    "cat": "thao",
-   "price": 110.0,
+   "price": 55,
    "growH": 9
   },
   {
@@ -287,7 +287,7 @@
    "branch": "herb",
    "stt": 18,
    "cat": "thao",
-   "price": 110.0,
+   "price": 55,
    "growH": 9
   },
   {
@@ -303,7 +303,7 @@
    "branch": "herb",
    "stt": 19,
    "cat": "thao",
-   "price": 120.0,
+   "price": 60,
    "growH": 10
   },
   {
@@ -319,7 +319,7 @@
    "branch": "herb",
    "stt": 20,
    "cat": "thao",
-   "price": 120.0,
+   "price": 60,
    "growH": 10
   },
   {
@@ -335,7 +335,7 @@
    "branch": "herb",
    "stt": 21,
    "cat": "thao",
-   "price": 120.0,
+   "price": 60,
    "growH": 10
   },
   {
@@ -351,7 +351,7 @@
    "branch": "herb",
    "stt": 22,
    "cat": "thao",
-   "price": 130.0,
+   "price": 65,
    "growH": 11
   },
   {
@@ -367,7 +367,7 @@
    "branch": "herb",
    "stt": 23,
    "cat": "thao",
-   "price": 130.0,
+   "price": 65,
    "growH": 11
   },
   {
@@ -383,7 +383,7 @@
    "branch": "herb",
    "stt": 24,
    "cat": "thao",
-   "price": 140.0,
+   "price": 70,
    "growH": 12
   },
   {
@@ -399,7 +399,7 @@
    "branch": "herb",
    "stt": 25,
    "cat": "thao",
-   "price": 140.0,
+   "price": 70,
    "growH": 12
   },
   {
@@ -415,7 +415,7 @@
    "branch": "herb",
    "stt": 26,
    "cat": "thao",
-   "price": 400.0,
+   "price": 140,
    "growH": 12
   },
   {
@@ -431,7 +431,7 @@
    "branch": "herb",
    "stt": 27,
    "cat": "thao",
-   "price": 420.0,
+   "price": 150,
    "growH": 12
   },
   {
@@ -447,7 +447,7 @@
    "branch": "herb",
    "stt": 28,
    "cat": "thao",
-   "price": 440.0,
+   "price": 150,
    "growH": 13
   },
   {
@@ -463,7 +463,7 @@
    "branch": "herb",
    "stt": 29,
    "cat": "thao",
-   "price": 460.0,
+   "price": 160,
    "growH": 14
   },
   {
@@ -479,7 +479,7 @@
    "branch": "herb",
    "stt": 30,
    "cat": "thao",
-   "price": 480.0,
+   "price": 170,
    "growH": 14
   },
   {
@@ -495,7 +495,7 @@
    "branch": "herb",
    "stt": 31,
    "cat": "thao",
-   "price": 500.0,
+   "price": 180,
    "growH": 14
   },
   {
@@ -511,7 +511,7 @@
    "branch": "herb",
    "stt": 32,
    "cat": "thao",
-   "price": 520.0,
+   "price": 180,
    "growH": 15
   },
   {
@@ -527,7 +527,7 @@
    "branch": "herb",
    "stt": 33,
    "cat": "thao",
-   "price": 550.0,
+   "price": 190,
    "growH": 16
   },
   {
@@ -543,7 +543,7 @@
    "branch": "herb",
    "stt": 34,
    "cat": "thao",
-   "price": 570.0,
+   "price": 200,
    "growH": 16
   },
   {
@@ -559,7 +559,7 @@
    "branch": "herb",
    "stt": 35,
    "cat": "thao",
-   "price": 590.0,
+   "price": 210,
    "growH": 16
   },
   {
@@ -575,7 +575,7 @@
    "branch": "herb",
    "stt": 36,
    "cat": "thao",
-   "price": 610.0,
+   "price": 210,
    "growH": 17
   },
   {
@@ -591,7 +591,7 @@
    "branch": "herb",
    "stt": 37,
    "cat": "thao",
-   "price": 630.0,
+   "price": 220,
    "growH": 18
   },
   {
@@ -607,7 +607,7 @@
    "branch": "herb",
    "stt": 38,
    "cat": "thao",
-   "price": 650.0,
+   "price": 230,
    "growH": 18
   },
   {
@@ -623,7 +623,7 @@
    "branch": "herb",
    "stt": 39,
    "cat": "thao",
-   "price": 670.0,
+   "price": 230,
    "growH": 18
   },
   {
@@ -639,7 +639,7 @@
    "branch": "herb",
    "stt": 40,
    "cat": "thao",
-   "price": 690.0,
+   "price": 240,
    "growH": 19
   },
   {
@@ -655,7 +655,7 @@
    "branch": "herb",
    "stt": 41,
    "cat": "thao",
-   "price": 710.0,
+   "price": 250,
    "growH": 20
   },
   {
@@ -671,7 +671,7 @@
    "branch": "herb",
    "stt": 42,
    "cat": "thao",
-   "price": 730.0,
+   "price": 260,
    "growH": 20
   },
   {
@@ -687,7 +687,7 @@
    "branch": "herb",
    "stt": 43,
    "cat": "thao",
-   "price": 750.0,
+   "price": 260,
    "growH": 20
   },
   {
@@ -703,7 +703,7 @@
    "branch": "herb",
    "stt": 44,
    "cat": "thao",
-   "price": 780.0,
+   "price": 270,
    "growH": 21
   },
   {
@@ -719,7 +719,7 @@
    "branch": "herb",
    "stt": 45,
    "cat": "thao",
-   "price": 800.0,
+   "price": 280,
    "growH": 22
   },
   {
@@ -735,7 +735,7 @@
    "branch": "herb",
    "stt": 46,
    "cat": "thao",
-   "price": 820.0,
+   "price": 290,
    "growH": 22
   },
   {
@@ -751,7 +751,7 @@
    "branch": "herb",
    "stt": 47,
    "cat": "thao",
-   "price": 840.0,
+   "price": 290,
    "growH": 22
   },
   {
@@ -767,7 +767,7 @@
    "branch": "herb",
    "stt": 48,
    "cat": "thao",
-   "price": 860.0,
+   "price": 300,
    "growH": 23
   },
   {
@@ -783,7 +783,7 @@
    "branch": "herb",
    "stt": 49,
    "cat": "thao",
-   "price": 880.0,
+   "price": 310,
    "growH": 24
   },
   {
@@ -799,7 +799,7 @@
    "branch": "herb",
    "stt": 50,
    "cat": "thao",
-   "price": 900.0,
+   "price": 320,
    "growH": 24
   },
   {
@@ -815,7 +815,7 @@
    "branch": "herb",
    "stt": 51,
    "cat": "thao",
-   "price": 3000.0,
+   "price": 750,
    "growH": 24
   },
   {
@@ -831,7 +831,7 @@
    "branch": "herb",
    "stt": 52,
    "cat": "thao",
-   "price": 3200.0,
+   "price": 800,
    "growH": 27
   },
   {
@@ -847,7 +847,7 @@
    "branch": "herb",
    "stt": 53,
    "cat": "thao",
-   "price": 3300.0,
+   "price": 820,
    "growH": 29
   },
   {
@@ -863,7 +863,7 @@
    "branch": "herb",
    "stt": 54,
    "cat": "thao",
-   "price": 3500.0,
+   "price": 880,
    "growH": 32
   },
   {
@@ -879,7 +879,7 @@
    "branch": "herb",
    "stt": 55,
    "cat": "thao",
-   "price": 3600.0,
+   "price": 900,
    "growH": 34
   },
   {
@@ -895,7 +895,7 @@
    "branch": "herb",
    "stt": 56,
    "cat": "thao",
-   "price": 3800.0,
+   "price": 950,
    "growH": 37
   },
   {
@@ -911,7 +911,7 @@
    "branch": "herb",
    "stt": 57,
    "cat": "thao",
-   "price": 3900.0,
+   "price": 980,
    "growH": 39
   },
   {
@@ -927,7 +927,7 @@
    "branch": "herb",
    "stt": 58,
    "cat": "thao",
-   "price": 4100.0,
+   "price": 1000,
    "growH": 42
   },
   {
@@ -943,7 +943,7 @@
    "branch": "herb",
    "stt": 59,
    "cat": "thao",
-   "price": 4300.0,
+   "price": 1100,
    "growH": 44
   },
   {
@@ -959,7 +959,7 @@
    "branch": "herb",
    "stt": 60,
    "cat": "thao",
-   "price": 4400.0,
+   "price": 1100,
    "growH": 47
   },
   {
@@ -975,7 +975,7 @@
    "branch": "herb",
    "stt": 61,
    "cat": "thao",
-   "price": 4600.0,
+   "price": 1150,
    "growH": 49
   },
   {
@@ -991,7 +991,7 @@
    "branch": "herb",
    "stt": 62,
    "cat": "thao",
-   "price": 4700.0,
+   "price": 1200,
    "growH": 52
   },
   {
@@ -1007,7 +1007,7 @@
    "branch": "herb",
    "stt": 63,
    "cat": "thao",
-   "price": 4900.0,
+   "price": 1200,
    "growH": 54
   },
   {
@@ -1023,7 +1023,7 @@
    "branch": "herb",
    "stt": 64,
    "cat": "thao",
-   "price": 5100.0,
+   "price": 1300,
    "growH": 57
   },
   {
@@ -1039,7 +1039,7 @@
    "branch": "herb",
    "stt": 65,
    "cat": "thao",
-   "price": 5200.0,
+   "price": 1300,
    "growH": 59
   },
   {
@@ -1055,7 +1055,7 @@
    "branch": "herb",
    "stt": 66,
    "cat": "thao",
-   "price": 5400.0,
+   "price": 1350,
    "growH": 62
   },
   {
@@ -1071,7 +1071,7 @@
    "branch": "herb",
    "stt": 67,
    "cat": "thao",
-   "price": 5500.0,
+   "price": 1400,
    "growH": 64
   },
   {
@@ -1087,7 +1087,7 @@
    "branch": "herb",
    "stt": 68,
    "cat": "thao",
-   "price": 5700.0,
+   "price": 1400,
    "growH": 67
   },
   {
@@ -1103,7 +1103,7 @@
    "branch": "herb",
    "stt": 69,
    "cat": "thao",
-   "price": 5800.0,
+   "price": 1450,
    "growH": 69
   },
   {
@@ -1119,7 +1119,7 @@
    "branch": "herb",
    "stt": 70,
    "cat": "thao",
-   "price": 6000.0,
+   "price": 1500,
    "growH": 72
   },
   {
@@ -1135,7 +1135,7 @@
    "branch": "herb",
    "stt": 71,
    "cat": "thao",
-   "price": 22000.0,
+   "price": 3300,
    "growH": 72
   },
   {
@@ -1151,7 +1151,7 @@
    "branch": "herb",
    "stt": 72,
    "cat": "thao",
-   "price": 24700.0,
+   "price": 3700,
    "growH": 75
   },
   {
@@ -1167,7 +1167,7 @@
    "branch": "herb",
    "stt": 73,
    "cat": "thao",
-   "price": 27400.0,
+   "price": 4100,
    "growH": 79
   },
   {
@@ -1183,7 +1183,7 @@
    "branch": "herb",
    "stt": 74,
    "cat": "thao",
-   "price": 30100.0,
+   "price": 4500,
    "growH": 82
   },
   {
@@ -1199,7 +1199,7 @@
    "branch": "herb",
    "stt": 75,
    "cat": "thao",
-   "price": 32900.0,
+   "price": 4950,
    "growH": 86
   },
   {
@@ -1215,7 +1215,7 @@
    "branch": "herb",
    "stt": 76,
    "cat": "thao",
-   "price": 35600.0,
+   "price": 5350,
    "growH": 89
   },
   {
@@ -1231,7 +1231,7 @@
    "branch": "herb",
    "stt": 77,
    "cat": "thao",
-   "price": 38300.0,
+   "price": 5750,
    "growH": 93
   },
   {
@@ -1247,7 +1247,7 @@
    "branch": "herb",
    "stt": 78,
    "cat": "thao",
-   "price": 41000.0,
+   "price": 6150,
    "growH": 96
   },
   {
@@ -1263,7 +1263,7 @@
    "branch": "herb",
    "stt": 79,
    "cat": "thao",
-   "price": 43700.0,
+   "price": 6550,
    "growH": 99
   },
   {
@@ -1279,7 +1279,7 @@
    "branch": "herb",
    "stt": 80,
    "cat": "thao",
-   "price": 46400.0,
+   "price": 6950,
    "growH": 103
   },
   {
@@ -1295,7 +1295,7 @@
    "branch": "herb",
    "stt": 81,
    "cat": "thao",
-   "price": 49100.0,
+   "price": 7350,
    "growH": 106
   },
   {
@@ -1311,7 +1311,7 @@
    "branch": "herb",
    "stt": 82,
    "cat": "thao",
-   "price": 51900.0,
+   "price": 7800,
    "growH": 110
   },
   {
@@ -1327,7 +1327,7 @@
    "branch": "herb",
    "stt": 83,
    "cat": "thao",
-   "price": 54600.0,
+   "price": 8200,
    "growH": 113
   },
   {
@@ -1343,7 +1343,7 @@
    "branch": "herb",
    "stt": 84,
    "cat": "thao",
-   "price": 57300.0,
+   "price": 8600,
    "growH": 117
   },
   {
@@ -1359,7 +1359,7 @@
    "branch": "herb",
    "stt": 85,
    "cat": "thao",
-   "price": 60000.0,
+   "price": 9000,
    "growH": 120
   },
   {
@@ -1375,7 +1375,7 @@
    "branch": "herb",
    "stt": 86,
    "cat": "thao",
-   "price": 300000.0,
+   "price": 18000,
    "growH": 120
   },
   {
@@ -1391,7 +1391,7 @@
    "branch": "herb",
    "stt": 87,
    "cat": "thao",
-   "price": 366700.0,
+   "price": 22000,
    "growH": 125
   },
   {
@@ -1407,7 +1407,7 @@
    "branch": "herb",
    "stt": 88,
    "cat": "thao",
-   "price": 433300.0,
+   "price": 26000,
    "growH": 131
   },
   {
@@ -1423,7 +1423,7 @@
    "branch": "herb",
    "stt": 89,
    "cat": "thao",
-   "price": 500000.0,
+   "price": 30000,
    "growH": 136
   },
   {
@@ -1439,7 +1439,7 @@
    "branch": "herb",
    "stt": 90,
    "cat": "thao",
-   "price": 566700.0,
+   "price": 34000,
    "growH": 141
   },
   {
@@ -1455,7 +1455,7 @@
    "branch": "herb",
    "stt": 91,
    "cat": "thao",
-   "price": 633300.0,
+   "price": 38000,
    "growH": 147
   },
   {
@@ -1471,7 +1471,7 @@
    "branch": "herb",
    "stt": 92,
    "cat": "thao",
-   "price": 700000.0,
+   "price": 42000,
    "growH": 152
   },
   {
@@ -1487,7 +1487,7 @@
    "branch": "herb",
    "stt": 93,
    "cat": "thao",
-   "price": 766700.0,
+   "price": 46000,
    "growH": 157
   },
   {
@@ -1503,7 +1503,7 @@
    "branch": "herb",
    "stt": 94,
    "cat": "thao",
-   "price": 833300.0,
+   "price": 50000,
    "growH": 163
   },
   {
@@ -1519,7 +1519,7 @@
    "branch": "herb",
    "stt": 95,
    "cat": "thao",
-   "price": 900000.0,
+   "price": 54000,
    "growH": 168
   },
   {
