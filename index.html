@@ -7,7 +7,7 @@
 <title>Mecha Star Link · Vân Giáp</title>
 <link rel="stylesheet" href="vg-char.css?v=202611301">
 <link rel="stylesheet" href="css/vn-font.css?v=1">
-<link rel="stylesheet" href="css/marketplace.css?v=202611303">
+<link rel="stylesheet" href="css/marketplace.css?v=202612063">
 <link rel="stylesheet" href="css/marketplace-skin.css?v=11">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
@@ -133,7 +133,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-char-presets.js?v=202611301"></script>
 <script src="vg-char.js?v=20261206"></script>
 <script src="vg-skillitem.js?v=20261206"></script>
-<script src="vg-skillmarket.js?v=20261206"></script>
+<script src="vg-skillmarket.js?v=20261207"></script>
 <script src="vg-bag.js?v=20261206"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
@@ -143,10 +143,10 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=202611301"></script>
-<script src="vg-market.js?v=20261206"></script>
-<script src="vg-market-ui.js?v=20261206"></script>
+<script src="vg-market.js?v=20261207"></script>
+<script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
-<script src="city-ui.js?v=20261206"></script>
+<script src="city-ui.js?v=20261208"></script>
 <script>
 (function(){
 "use strict";
@@ -914,7 +914,7 @@ const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.
 let MARKET_LOAD=null,MARKET_CATALOG=null;
 function loadMarket(){
  if(MARKET_CATALOG)return Promise.resolve({ok:true,items:MARKET_CATALOG});if(MARKET_LOAD)return MARKET_LOAD;
- MARKET_LOAD=Promise.all([loadCityItems(),libMerged()]).then(([,lib])=>{
+ MARKET_LOAD=Promise.all([loadCityItems(),libMerged(),VG.skillmarket?VG.skillmarket.load().catch(()=>0):0]).then(([,lib])=>{
   if(!lib||!VG.market||!VG.marketUI)throw Error('Chưa tải được thư viện Marketplace. Vui lòng thử lại.');
   VG.bag.setLib(lib);LIB_CACHE=lib;libSet=true;
   const items=VG.market.setCatalog(CityUI.items);if(!items.length)throw Error('Chưa có vật phẩm hợp lệ trong Phường thị.');
@@ -940,6 +940,7 @@ CityUI.configure({
  quoteMarket:req=>MARKET_CATALOG?VG.market.quote(ST,req):{ok:false,code:'NOT_READY',msg:'Danh mục đang tải.'},
  tradeMarket,
  marketSnapshot,
+ marketStock:(city,id)=>MARKET_CATALOG?VG.market.stock(ST,city,id):null,
  marketQuestWarning,
  getStones:()=>ST.stones,
  addStones:(k,n)=>{ST.stones[k]=Math.max(0,(ST.stones[k]||0)+n);persist();renderHUD()},

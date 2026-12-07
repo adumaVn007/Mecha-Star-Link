@@ -10,10 +10,21 @@
     khi: ["⚔️", "Pháp Khí"],
     phu: ["📜", "Phù Chú"],
     khoang: ["💎", "Khoáng Liệu"],
+    skill: ["✨", "Skill"],
+    bp: ["📜", "Bản vẽ Skill"],
+    craft: ["⚒", "Chế tạo"],
+  };
+  var CATS = {
+    item: ["all", "thao", "dan", "khi", "phu", "khoang"],
+    skill: ["all", "skill", "bp", "craft"],
+  };
+  var cd = function (ms) {
+    var m = Math.max(0, Math.ceil(ms / 60000)), h = Math.floor(m / 60);
+    return (h ? h + " giờ " : "") + (m % 60) + " phút";
   };
   var RAR = ["", "Hoàng Giai", "Huyền Giai", "Địa Giai", "Thiên Giai", "Thánh Giai", "Thần Giai"];
   var art = function (i) {
-    return i.img && /^assets\/items\/\w+\.png$/.test(i.img) ? '<img class="px" alt="" src="' + i.img + '">' : CAT[i.type][0];
+    return i.img && /^assets\/items\/\w+\.png$/.test(i.img) ? '<img class="px" alt="" src="' + i.img + '">' : i.ic || CAT[i.type][0];
   };
   var esc = function (v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -39,6 +50,7 @@
   function destroy() {
     if (!active) return;
     active.dead = true;
+    clearInterval(active.timer);
     active.host.removeEventListener("click", active.click);
     active.host.removeEventListener("input", active.input);
     active.host.removeEventListener("change", active.change);
@@ -67,6 +79,7 @@
       busy: false,
       mobileDetail: false,
       listScroll: 0,
+      timer: 0,
     };
     active = x;
     function snap() {
@@ -82,10 +95,22 @@
         }
       );
     }
+    var sk = function () { return x.side === "skill" && ctx.skill; };
+    function skItems() {
+      try { return (ctx.skill && ctx.skill.items()) || null; } catch (e) { return null; }
+    }
+    function stk(i) {
+      if (sk() || x.side !== "buy" || !ctx.stock) return null;
+      try { return ctx.stock(i.id) || null; } catch (e) { return null; }
+    }
+    function unitOf(i) {
+      return i.kind ? i.price : Math.round(i.price * (x.side === "buy" ? 1.2 : 0.5));
+    }
     function quote(id, q) {
       try {
+        if (sk()) return ctx.skill.quote(id) || { ok: false, msg: "Chưa có báo giá.", maxQty: 0 };
         return (
-          ctx.quote({ side: x.side, id: id, qty: q }) || {
+          ctx.quote({ side: x.side, id: id, qty: q, city: ctx.cityName }) || {
             ok: false,
             msg: "Chưa có báo giá.",
             maxQty: 0,
@@ -144,7 +169,8 @@
       );
     }
     function nav() {
-      return Object.keys(CAT)
+      var src = sk() ? x.skItems || [] : x.items;
+      return CATS[x.side === "skill" ? "skill" : "item"]
         .map(function (k) {
           return (
             '<button type="button" class="mk-cat ' +
@@ -156,7 +182,7 @@
             "</span>" +
             CAT[k][1] +
             "<small>" +
-            x.items.filter(function (i) {
+            src.filter(function (i) {
               return k === "all" || i.type === k;
             }).length +
             "</small></button>"
@@ -166,32 +192,42 @@
     }
     function visible() {
       var st = snap(),
-        q = fold(x.search);
-      var a = x.items.filter(function (i) {
+        q = fold(x.search),
+        src = sk() ? x.skItems || [] : x.items;
+      var a = src.filter(function (i) {
+        var k = stk(i);
         return (
           (x.cat === "all" || i.type === x.cat) &&
           (!q || fold(i.name).includes(q)) &&
           (x.rarity === "0" || i.tier === Number(x.rarity)) &&
           (x.side !== "sell" || own(st, i.id) > 0) &&
-          (!x.afford || x.side === "sell" || quote(i.id, 1).maxQty > 0)
+          (!k || k.cap > 0) &&
+          (!x.afford || x.side === "sell" || i.kind === "c" || quote(i.id, 1).maxQty > 0)
         );
       });
       a.sort(function (a, b) {
-        if (x.sort === "priceup")
-          return (
-            Math.round(a.price * (x.side === "buy" ? 1.2 : 0.5)) -
-            Math.round(b.price * (x.side === "buy" ? 1.2 : 0.5))
-          );
-        if (x.sort === "pricedown")
-          return (
-            Math.round(b.price * (x.side === "buy" ? 1.2 : 0.5)) -
-            Math.round(a.price * (x.side === "buy" ? 1.2 : 0.5))
-          );
+        if (x.sort === "priceup") return unitOf(a) - unitOf(b);
+        if (x.sort === "pricedown") return unitOf(b) - unitOf(a);
         if (x.sort === "rarity")
           return b.tier - a.tier || a.name.localeCompare(b.name, "vi");
         return a.name.localeCompare(b.name, "vi");
       });
       return a;
+    }
+    function resetAt() {
+      var r = sk() && ctx.skill.nextReset ? ctx.skill.nextReset() : ctx.nextReset ? ctx.nextReset() : 0;
+      return r;
+    }
+    function drawReset() {
+      var el = host.querySelector(".mk-reset"), r = x.side === "sell" ? 0 : resetAt();
+      if (el) el.textContent = r ? "Làm mới sau " + cd(r - Date.now()) + " (mỗi " + (ctx.resetHours ? ctx.resetHours() : 3) + " giờ)" : "";
+    }
+    function refreshNav() {
+      var h = nav();
+      host.querySelectorAll(".mk-nav .mk-cat, .mk-mobile-categories .mk-cat").forEach(function (n) { n.remove(); });
+      var a = host.querySelector(".mk-mobile-categories"), b = host.querySelector(".mk-nav .mk-section-label");
+      if (a) a.innerHTML = h;
+      if (b) b.insertAdjacentHTML("afterend", h);
     }
     function drawList() {
       var list = visible(),
@@ -205,15 +241,20 @@
         x.qty = 1;
         x.confirm = null;
       }
-      host.querySelector(".mk-count").textContent = list.length + " vật phẩm";
+      host.querySelector(".mk-count").textContent = list.length + (sk() ? " mặt hàng" : " vật phẩm");
+      drawReset();
       host.querySelector(".mk-grid").innerHTML = list.length
         ? list
             .map(function (i) {
-              var p = Math.round(i.price * (x.side === "buy" ? 1.2 : 0.5));
+              var p = unitOf(i),
+                k = stk(i),
+                left = sk() ? i.left : k ? k.left : null,
+                out = (k || (sk() && i.kind !== "c")) && left <= 0;
               return (
                 '<button type="button" class="mk-product rarity-' +
                 i.tier +
                 " " +
+                (out ? "is-soldout " : "") +
                 (x.sel === i.id ? "is-selected" : "") +
                 '" data-mk-action="select" data-mk-id="' +
                 esc(i.id) +
@@ -230,9 +271,13 @@
                 '</b><span class="mk-rarity"><i></i>' +
                 RAR[i.tier] +
                 '</span><span class="mk-card-bottom"><strong>◆ ' +
-                fmt(p) +
-                "</strong><small>Đang có " +
-                fmt(own(st, i.id)) +
+                (i.kind === "c" ? "×" + fmt(i.left) : fmt(p)) +
+                "</strong><small>" +
+                (out
+                  ? "HẾT HÀNG"
+                  : left != null && i.kind !== "c"
+                    ? "Còn " + fmt(left)
+                    : "Đang có " + fmt(own(st, i.id))) +
                 "</small></span></button>"
               );
             })
@@ -256,7 +301,7 @@
     }
     function drawDetail() {
       var el = host.querySelector(".mk-inspector"),
-        i = x.items.find(function (t) {
+        i = (sk() ? x.skItems || [] : x.items).find(function (t) {
           return t.id === x.sel;
         });
       host
@@ -270,8 +315,10 @@
       var st = snap(),
         q = quote(i.id, x.qty),
         one = quote(i.id, 1),
-        unit =
-          one.unitPrice || Math.round(i.price * (x.side === "buy" ? 1.2 : 0.5));
+        isSk = !!i.kind,
+        k = stk(i),
+        left = isSk ? i.left : k ? k.left : null,
+        unit = one.unitPrice || unitOf(i);
       var warn = ctx.questWarning
         ? ctx.questWarning({ side: x.side, id: i.id, qty: x.qty })
         : "";
@@ -288,19 +335,31 @@
         art(i) +
         "</div><h2>" +
         esc(i.name) +
-        '</h2><p class="mk-description">' +
-        esc(i.desc || "Vật phẩm được niêm yết tại Phường thị.") +
-        '</p><dl class="mk-facts"><div><dt>Thuộc tính</dt><dd>' +
+        "</h2>" +
+        (isSk && ctx.skill.detail && i.kind === "s" ? "" : '<p class="mk-description">' + esc(i.desc || "Vật phẩm được niêm yết tại Phường thị.") + "</p>") +
+        (isSk && ctx.skill.detail ? '<div class="mk-skdetail">' + ctx.skill.detail(i) + "</div>" : "") +
+        '<dl class="mk-facts"><div><dt>' +
+        (isSk ? "Loại" : "Thuộc tính") +
+        "</dt><dd>" +
         esc(i.he || "—") +
-        "</dd></div><div><dt>Túi chính / Pet</dt><dd>" +
-        fmt((st.inv && st.inv[i.id]) || 0) +
-        " / " +
-        fmt((st.petBag && st.petBag[i.id]) || 0) +
-        "</dd></div><div><dt>Đơn giá " +
-        (x.side === "buy" ? "mua" : "bán") +
+        "</dd></div>" +
+        (left != null && i.kind !== "c"
+          ? '<div><dt>Hàng còn lại</dt><dd class="' + (left <= 0 ? "mk-out" : "") + '">' + (left <= 0 ? "HẾT HÀNG" : fmt(left) + " / " + fmt(isSk ? i.cap : k.cap)) + "</dd></div>"
+          : "") +
+        (isSk
+          ? i.kind === "c"
+            ? "<div><dt>Chi phí</dt><dd>" + esc(i.cost) + " · +" + fmt(i.exp) + " EXP nghề</dd></div><div><dt>Bản vẽ trong túi</dt><dd>" + fmt(i.left) + "</dd></div>"
+            : ""
+          : "<div><dt>Túi chính / Pet</dt><dd>" + fmt((st.inv && st.inv[i.id]) || 0) + " / " + fmt((st.petBag && st.petBag[i.id]) || 0) + "</dd></div>") +
+        (i.kind === "c"
+          ? ""
+          : "<div><dt>Đơn giá " +
+            (isSk || x.side === "buy" ? "mua" : "bán") +
         '</dt><dd class="mk-gold">◆ ' +
-        fmt(unit) +
-        " <small>LT Hạ</small></dd></div></dl>";
+            '</dt><dd class="mk-gold">◆ ' +
+            fmt(unit) +
+            " <small>LT Hạ</small></dd></div>") +
+        "</dl>";
       var form = "";
       if (x.confirm) {
         var c = x.confirm;
@@ -323,6 +382,13 @@
           ">Xác nhận " +
           (c.side === "buy" ? "mua" : "bán") +
           '</button><button type="button" class="mk-secondary" data-mk-action="cancel">Quay lại</button></div>';
+      } else if (isSk) {
+        form =
+          (i.kind === "c"
+            ? '<p class="mk-secure">Cần đã học nghề, đủ cấp nghề và linh thạch. Thất bại không mất bản vẽ.</p><button type="button" class="mk-primary" data-mk-action="craft" ' + (x.busy ? "disabled" : "") + '>⚒ Chế tạo <span>→</span></button>'
+            : '<div class="mk-total"><span>Tổng thanh toán</span><strong>◆ ' + fmt(q.total || 0) + '</strong><small>LT Hạ</small></div><div class="mk-after">Số dư sau giao dịch <b>' + fmt(q.balanceAfter || 0) + "</b></div>" +
+              (!q.ok ? '<p class="mk-warning">' + esc(q.msg || "Chưa thể mua.") + "</p>" : "") +
+              '<button type="button" class="mk-primary" data-mk-action="review" ' + (!q.ok || x.busy ? "disabled" : "") + ">" + (left <= 0 ? "Hết hàng" : "Mua " + (i.kind === "b" ? "bản vẽ" : "skill")) + " <span>→</span></button>");
       } else {
         form =
           '<label class="mk-qty-label" for="mk-qty">Số lượng <span>Tối đa ' +
@@ -350,7 +416,7 @@
           '<button type="button" class="mk-primary" data-mk-action="review" ' +
           (!q.ok || x.busy ? "disabled" : "") +
           ">" +
-          (x.side === "buy" ? "Mua vật phẩm" : "Bán vật phẩm") +
+          (x.side === "buy" ? (left === 0 ? "Hết hàng" : "Mua vật phẩm") : "Bán vật phẩm") +
           ' <span>→</span></button><p class="mk-secure">◇ Kiểm tra giá và số lượng trước khi xác nhận</p>';
       }
       el.innerHTML =
@@ -360,8 +426,22 @@
         form +
         "</div></div>";
     }
+    function loadSkill() {
+      if (!ctx.skill) return;
+      var ready = function () { x.skItems = skItems(); return x.skItems; };
+      if (ready()) return;
+      notice("Đang nạp dữ liệu Chợ Skill…", "");
+      Promise.resolve(ctx.skill.load()).then(function () {
+        if (x.dead || x.side !== "skill") return;
+        if (!ready()) return notice("Chưa nạp được dữ liệu Skill (database/skill-items.json).", "is-error");
+        notice("");
+        refreshNav();
+        draw();
+      });
+    }
     function draw() {
       if (x.dead) return;
+      if (sk() && !x.skItems) x.skItems = skItems();
       host.querySelector(".mk-wallet-area").innerHTML = wallet();
       host.querySelectorAll(".mk-cat").forEach(function (b) {
         b.classList.toggle("is-on", b.dataset.mkValue === x.cat);
@@ -378,11 +458,11 @@
         esc(ctx.cityName || "Thành Vân Giáp") +
         '</p><h1>Marketplace</h1><p class="mk-subtitle">Hành trang cho chuyến viễn chinh tiếp theo.</p></div></div><div class="mk-wallet-area">' +
         wallet() +
-        '</div></header><div class="mk-controls"><div class="mk-control-top"><div class="mk-side-tabs" role="group" aria-label="Mua hoặc bán"><button class="is-on" data-mk-action="side" data-mk-value="buy">Mua vật phẩm</button><button data-mk-action="side" data-mk-value="sell">Bán từ túi</button></div><label class="mk-search"><span>⌕</span><input type="search" data-mk-input="search" placeholder="Tìm vật phẩm…" aria-label="Tìm vật phẩm"><kbd>⌕</kbd></label></div><div class="mk-control-bottom"><label>Phẩm cấp <select data-mk-input="rarity" aria-label="Lọc phẩm cấp"><option value="0">Tất cả phẩm cấp</option><option value="1">Hoàng Giai</option><option value="2">Huyền Giai</option><option value="3">Địa Giai</option><option value="4">Thiên Giai</option><option value="5">Thánh Giai</option><option value="6">Thần Giai</option></select></label><label class="mk-afford"><input type="checkbox" data-mk-input="afford"> Chỉ hiện món đủ tiền</label><label class="mk-sort">Sắp xếp <select data-mk-input="sort" aria-label="Sắp xếp"><option value="name">Tên A–Z</option><option value="priceup">Giá tăng dần</option><option value="pricedown">Giá giảm dần</option><option value="rarity">Phẩm cấp cao trước</option></select></label></div></div><div class="mk-notice" role="status" aria-live="polite" hidden></div><div class="mk-mobile-categories">' +
+        '</div></header><div class="mk-controls"><div class="mk-control-top"><div class="mk-side-tabs" role="group" aria-label="Mua hoặc bán"><button class="is-on" data-mk-action="side" data-mk-value="buy">Mua vật phẩm</button><button data-mk-action="side" data-mk-value="sell">Bán từ túi</button>' + (ctx.skill ? '<button data-mk-action="side" data-mk-value="skill">Chợ Skill</button>' : "") + '</div><label class="mk-search"><span>⌕</span><input type="search" data-mk-input="search" placeholder="Tìm vật phẩm…" aria-label="Tìm vật phẩm"><kbd>⌕</kbd></label></div><div class="mk-control-bottom"><label>Phẩm cấp <select data-mk-input="rarity" aria-label="Lọc phẩm cấp"><option value="0">Tất cả phẩm cấp</option><option value="1">Hoàng Giai</option><option value="2">Huyền Giai</option><option value="3">Địa Giai</option><option value="4">Thiên Giai</option><option value="5">Thánh Giai</option></select></label><label class="mk-afford"><input type="checkbox" data-mk-input="afford"> Chỉ hiện món đủ tiền</label><label class="mk-sort">Sắp xếp <select data-mk-input="sort" aria-label="Sắp xếp"><option value="name">Tên A–Z</option><option value="priceup">Giá tăng dần</option><option value="pricedown">Giá giảm dần</option><option value="rarity">Phẩm cấp cao trước</option></select></label></div></div><div class="mk-notice" role="status" aria-live="polite" hidden></div><div class="mk-mobile-categories">' +
         nav() +
         '</div><div class="mk-workspace"><aside class="mk-nav"><p class="mk-section-label">DANH MỤC</p>' +
         nav() +
-        '<div class="mk-policy"><span>◇</span><b>Giá niêm yết</b><p>Mua 120% · Bán 50%<br>Thanh toán bằng Linh Thạch</p><small>Vật phẩm phẩm cấp 1–3</small></div></aside><section class="mk-browse"><div class="mk-results-heading"><h2>Vật phẩm đang niêm yết</h2><span class="mk-count"></span></div><div class="mk-grid"></div></section><aside class="mk-inspector" aria-label="Chi tiết vật phẩm"></aside></div><footer class="mk-footer"><span><i>●</i> Giao dịch với thương nhân NPC</span><span>1 Trung = 100 Hạ</span></footer></section>';
+        '<div class="mk-policy"><span>◇</span><b>Giá niêm yết</b><p>Mua 120% · Bán 50%<br>Thanh toán bằng Linh Thạch</p><small>Hàng có hạn, làm mới mỗi ' + (ctx.resetHours ? ctx.resetHours() : 3) + ' giờ · Không bán Thần Giai</small></div></aside><section class="mk-browse"><div class="mk-results-heading"><h2>Vật phẩm đang niêm yết</h2><span class="mk-count"></span><span class="mk-reset"></span></div><div class="mk-grid"></div></section><aside class="mk-inspector" aria-label="Chi tiết vật phẩm"></aside></div><footer class="mk-footer"><span><i>●</i> Giao dịch với thương nhân NPC</span><span>1 Trung = 100 Hạ</span></footer></section>';
       draw();
     }
     function changeFilters() {
@@ -411,8 +491,12 @@
         x.side = v;
         x.confirm = null;
         x.qty = 1;
+        x.cat = "all";
+        x.sel = null;
         x.mobileDetail = false;
         notice("");
+        if (v === "skill") loadSkill();
+        refreshNav();
         draw();
       } else if (a === "back") {
         showList();
@@ -454,23 +538,36 @@
         };
         drawDetail();
         host.querySelector('[data-mk-action="confirm"]').focus();
+      } else if (a === "craft") {
+        x.busy = true;
+        b.disabled = true;
+        Promise.resolve()
+          .then(function () { return ctx.skill.craft(x.sel.replace(/^c:/, "")); })
+          .then(function (r) { if (!x.dead) { notice((r && r.msg) || "Không chế tạo được.", r && r.ok ? "is-success" : "is-error"); x.skItems = skItems(); } })
+          .catch(function (err) { if (!x.dead) notice(err.message || "Chưa chế tạo được.", "is-error"); })
+          .finally(function () { x.busy = false; if (!x.dead) { refreshNav(); draw(); } });
       } else if (a === "cancel") {
         x.confirm = null;
         drawDetail();
       } else if (a === "confirm" && x.confirm) {
         var req = Object.assign({}, x.confirm, {
           expectedUnitPrice: x.confirm.unitPrice,
+          city: ctx.cityName,
         });
+        var skMode = !!sk();
         x.confirm = null;
         x.busy = true;
         b.disabled = true;
         Promise.resolve()
           .then(function () {
-            return ctx.trade(req);
+            return skMode ? ctx.skill.buy(req.id) : ctx.trade(req);
           })
           .then(function (r) {
             if (x.dead) return;
-            if (r && r.ok) {
+            if (r && r.ok && skMode) {
+              notice(r.msg || "Đã mua.", "is-success");
+              x.qty = 1;
+            } else if (r && r.ok) {
               notice(
                 r.persisted === false
                   ? "Giao dịch đã áp dụng trong phiên; chưa xác minh lưu. Xuất save để dự phòng."
@@ -489,6 +586,10 @@
                 r.persisted === false ? "is-warning" : "is-success",
               );
               x.qty = 1;
+              if (r.left === 0)
+                setTimeout(function () {
+                  if (!x.dead) notice("Đã mua hết hàng này: HẾT HÀNG. Chợ sẽ nhập lại sau " + cd(resetAt() - Date.now()) + ".", "is-warning");
+                }, 0);
             } else
               notice(
                 (r && r.msg) || "Không thực hiện được giao dịch.",
@@ -504,7 +605,7 @@
           })
           .finally(function () {
             x.busy = false;
-            if (!x.dead) draw();
+            if (!x.dead) { if (sk()) x.skItems = skItems(); draw(); }
           });
       } else if (a === "retry") load();
     };
@@ -557,6 +658,12 @@
             throw Error((r && r.msg) || "Chưa tải được danh mục.");
           x.items = r.items || [];
           frame();
+          x.timer = setInterval(function () {
+            if (x.dead) return;
+            if (x.resetAt && Date.now() >= x.resetAt) { x.resetAt = resetAt(); if (sk()) x.skItems = skItems(); refreshNav(); draw(); }
+            else drawReset();
+          }, 30000);
+          x.resetAt = resetAt();
         })
         .catch(function (e) {
           if (x.dead) return;

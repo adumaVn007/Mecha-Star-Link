@@ -238,7 +238,19 @@ function marketContext(){return {
  quote:req=>typeof A.quoteMarket==='function'?A.quoteMarket(req):{ok:false,msg:'Marketplace chưa sẵn sàng.'},
  trade:req=>typeof A.tradeMarket==='function'?A.tradeMarket(req):{ok:false,msg:'Marketplace chưa sẵn sàng.'},
  getState:()=>typeof A.marketSnapshot==='function'?A.marketSnapshot():{stones:A.getStones(),inv:A.getBag(),petBag:{},items:{},eq:{},used:0,cap:200,petUsed:0,petCap:20},
- questWarning:req=>typeof A.marketQuestWarning==='function'?A.marketQuestWarning(req):''
+ questWarning:req=>typeof A.marketQuestWarning==='function'?A.marketQuestWarning(req):'',
+ stock:id=>typeof A.marketStock==='function'?A.marketStock(cfg.name,id):null,
+ nextReset:()=>global.VG&&global.VG.market?global.VG.market.nextReset():0,
+ resetHours:()=>global.VG&&global.VG.market?global.VG.market.resetHours():3,
+ skill:(global.VG&&global.VG.skillmarket)?{
+  load:()=>global.VG.skillmarket.load(),
+  items:()=>global.VG.skillmarket.items(cfg.name),
+  quote:id=>global.VG.skillmarket.quote(cfg.name,id),
+  buy:id=>global.VG.skillmarket.buy(cfg.name,id),
+  craft:id=>global.VG.skillmarket.craft(id),
+  detail:i=>global.VG.skillmarket.detail(i),
+  nextReset:()=>global.VG.skillmarket.nextReset()
+ }:null
 };}
 function unmountMarket(){if(global.VG&&global.VG.marketUI)global.VG.marketUI.destroy();}
 const row = (i, sub, btns) => '<div class="cu-r"><div><b style="color:' + TCOL[i.tier] + '">' + ICON[i.type] + ' ' + esc(i.name) + '</b><div class="cu-s">' + sub + '</div></div><span>' + btns + '</span></div>';
@@ -246,7 +258,7 @@ const row = (i, sub, btns) => '<div class="cu-r"><div><b style="color:' + TCOL[i
 /* ===== VẠN BẢO ===== */
 let VB = null;
 function vbStock() { const key = cfg.name + ':' + A.getDay(); if (VB && VB.key === key) return VB;
-  const r = rng('vb:' + key), pool = ITEMS.filter(i => i.tier >= 3), n = 10 + Math.floor(r() * 6);
+  const r = rng('vb:' + key), pool = ITEMS.filter(i => i.tier >= 3 && i.tier < 6), n = 10 + Math.floor(r() * 6);
   const arr = pool.map(i => [r(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const list = []; for (let i = 0; i < n; i++) { const it = arr[i % arr.length]; if (list.find(x => x.id === it.id)) continue; list.push({id:it.id, qty:1 + Math.floor(r() * 3), price:Math.round(it.price * (1.2 + r() * .2))}); }
   VB = {key, list: list.sort((a, b) => IT(a.id).tier - IT(b.id).tier)}; return VB; }
@@ -298,11 +310,10 @@ const needMsg = (n, what) => 'Không đủ linh thạch ' + what + ': cần ' + 
 const fullMsg = what => 'Túi đã đầy (0 ô trống), không thể ' + what + '. Cất bớt đồ rồi thử lại.';
 const FEAT = {
   su_vu:['📋','Sự vụ','Nhận nhiệm vụ của ' , () => go({title:'Sự vụ', html:questHtml})],
-  phuong_thi:['🏮','Marketplace · Phường thị','Mua bán Linh Thảo, Đan Dược, Pháp Khí và nguyên liệu', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
+  phuong_thi:['🏮','Marketplace · Phường thị','Mua bán vật phẩm, Chợ Skill · hàng có hạn, làm mới mỗi 3 giờ', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
   dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
   van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
   lo_dan:['⚗️','Lò luyện đan','Chế 130 loại đan dược từ bản vẽ · cấp Luyện đan càng cao càng dễ thành · thất bại vẫn nhận EXP nghề', () => { PF.g = PF.g || ''; go({title:'Lò luyện đan · '+cfg.name, html:pillHtml}); }],
-  cho_skill:['🧿','Chợ Skill','10 Skill + 5 bản vẽ Skill, làm mới định kỳ · chế tạo từ bản vẽ', () => go({title:'Chợ Skill · '+cfg.name, html:() => (global.VG && global.VG.skillmarket) ? global.VG.skillmarket.html(cfg, () => { if (root) render(true); }) : '<p class="cu-note">Chưa tải được Chợ Skill. Hãy tải lại trang.</p>'})],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
   thu_vien:['📚','Thư viện','Tra cứu Đan dược, Linh thảo, Vật phẩm...', () => go({title:'Thư viện', html:libHtml})]
 };
@@ -325,9 +336,9 @@ function pillRows(d) {
   return h;
 }
 function menuHtml() {
-  const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi','cho_skill'] : Object.keys(FEAT));
+  const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
   return '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>' +
-    f.map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
+    f.filter(k => FEAT[k]).map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
     ((A.transportEntry && A.transportEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'; }
 function css() { if (document.getElementById('cu-css')) return; const s = document.createElement('style'); s.id = 'cu-css'; s.textContent = `
 .cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:"VGVi",Georgia,'Times New Roman',serif}
@@ -378,8 +389,6 @@ const ACT = {
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
-  skbuy(d) { const r = global.VG.skillmarket.buy(cfg.name, d.v); (r.ok ? ok : no)(r.msg); render(true); },
-  skcraft(d) { const r = global.VG.skillmarket.craft(d.v); (r.ok ? ok : no)(r.msg); render(true); },
   pgrp(d) { PF.g = d.v; render(true); },
   pcan() { PF.can = !PF.can; render(true); },
   pcraft(d) { const r = A.pillCraft ? A.pillCraft(d.v) : {ok:false, msg:'Chưa nối hệ thống chế tạo.'}; (r.ok ? (r.win ? ok : no) : no)(r.msg); render(true); },
@@ -417,7 +426,7 @@ function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'ci
 
 function setItems(db) { // nạp từ database/city-items.json
   const toT = {herb:'thao', pill:'dan', artifact:'khi', talisman:'phu', ore:'khoang'}, L = [];
-  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(6, Math.max(1, e.rarity | 0 || 1)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
+  ['materials', 'items'].forEach(k => (db[k] || []).forEach(e => { if (e && e.id && e.cat) L.push({id:e.id, name:e.name, type:e.cat, tier:Math.min(6, Math.max(1, e.rarity | 0 || 1, e.tier | 0)), price:+e.price || 1, he:e.he || '—', desc:e.desc || '', img:/^(cell|tonic|nano|shcell)$/.test(e.type) ? 'assets/items/' + e.type + '.png' : undefined}); }));
   if (L.length) { ITEMS.length = 0; L.forEach(x => ITEMS.push(x)); }
   if (Array.isArray(db.recipes) && db.recipes.length) { const R = db.recipes.slice(); RECIPES.length = 0; R.forEach(x => RECIPES.push(x)); } }
 function toDB() { // xuất ITEMS hiện có thành format database của game

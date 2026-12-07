@@ -12,7 +12,7 @@
   var STN = { thuong: 'Hạ', trung: 'Trung', cao: 'Cao', sieu: 'Siêu' };
 
   SM.CFG = { resetHours: 3, skillCount: 10, blueprintCount: 5, stock: 1,
-    skillPrice: { COMBAT: 400, ELEMENTAL: 600, WEAPON: 600, MECHA: 600, SUPPORT: 600, PASSIVE: 400, SPECIAL: 2000 }, skillPriceDefault: 600, blueprintPrice: 150 };
+    skillPrice: { COMBAT: 120, ELEMENTAL: 250, WEAPON: 250, MECHA: 250, SUPPORT: 250, PASSIVE: 120, SPECIAL: 1500 }, skillPriceDefault: 250, blueprintPrice: 60 };
   SM.ready = false; SM.jobs = null;
   var loading = null;
 
@@ -73,7 +73,7 @@
     var stock = SM.stock(city), L = stock && stock.skills.concat(stock.bps), it = L && L.filter(function (x) { return x.id === hid; })[0];
     if (!it) return { ok: false, msg: 'Mặt hàng này đã được làm mới hoặc không còn bán.' };
     var b = bought(ST, stock.key), have = Math.floor(num(b[hid])), lim = SM.CFG.stock;
-    if (have >= lim) return { ok: false, msg: 'Bạn đã mua hết hàng này trong đợt bán hiện tại.' };
+    if (have >= lim) return { ok: false, msg: 'Mặt hàng này đã HẾT HÀNG trong đợt bán hiện tại. Hàng sẽ được nhập lại khi chợ làm mới.' };
     ST.stones = ST.stones || {};
     if (wealth(ST.stones) < it.price) return { ok: false, msg: 'Không đủ linh thạch (cần ' + it.price + ' Hạ quy đổi).' };
     var def = SKI.def(it.sid), r = BG.add(ST, it.kind === 's' ? it.sid : it.bid, 1);
@@ -108,28 +108,46 @@
     return { ok: true, msg: 'Chế tạo thành công Skill ' + (def ? def.name : x.sid) + ' · +' + (+bp.exp || 0) + ' EXP ' + job.name + (pr.lv > lv ? ' · Lên cấp nghề ' + pr.lv + '!' : '') + '.' };
   };
 
-  /* ===== Giao diện (dùng lớp CSS của city-ui: cu-card, cu-r, cu-s, cu-sm, cu-note) ===== */
-  function cd(ms) { var m = Math.max(0, Math.ceil(ms / 60000)), h = Math.floor(m / 60); return (h ? h + ' giờ ' : '') + (m % 60) + ' phút'; }
-  function line(def, price, btn, extra) {
-    var SKI = VG.skillitem, col = SKI.color(def);
-    return '<div class="cu-r"><div style="min-width:0"><b style="color:' + col + '">' + esc(SKI.icon(def)) + ' ' + esc(def.name) + '</b>' + (extra || '') +
-      '<div class="cu-s">' + esc((SKI.BR[def.branch] || [''])[0]) + ' · ' + esc(SKI.typeText(def)) + ' · Khảm: ' + esc(SKI.slotText(def)) + '</div>' +
-      '<div class="cu-s">' + esc(def.desc || '') + '</div></div><span style="white-space:nowrap">' + (price != null ? '<small>' + price + ' Hạ</small> ' : '') + btn + '</span></div>';
-  }
-  SM.html = function (cfg, refresh) {
-    var SKI = VG.skillitem;
-    if (!SM.ready || !SKI || !SKI.ready) { SM.load().then(function () { if (SM.ready && refresh) refresh(); }); return '<p class="cu-note">Đang nạp dữ liệu Skill…</p>'; }
-    var ST = state(); if (!ST) return '<p class="cu-note">Chợ Skill chưa nối được bản save.</p>';
-    var city = cfg && cfg.name || '', S = SM.stock(city), b = bought(ST, S.key), lim = SM.CFG.stock;
-    var h = '<div class="cu-card col"><b>🧿 Chợ Skill · ' + esc(city) + '</b><span>Làm mới sau ' + cd(S.next - Date.now()) + ' (mỗi ' + SM.CFG.resetHours + ' giờ)</span><small>Mỗi hàng mua tối đa ' + lim + ' lần trong một đợt. Kho mỗi thành khác nhau.</small></div>';
-    var btn = function (it) { var n = Math.floor(num(b[it.id])); return n >= lim ? '<button class="cu-sm" disabled>Đã mua</button>' : '<button class="cu-sm" data-a="skbuy" data-v="' + esc(it.id) + '">Mua</button>'; };
-    h += '<h3 style="margin:10px 0 2px;font-size:14px">Skill (' + S.skills.length + ')</h3>' + S.skills.map(function (it) { return line(SKI.def(it.sid), it.price, btn(it)); }).join('');
-    h += '<h3 style="margin:12px 0 2px;font-size:14px">Bản vẽ Skill (' + S.bps.length + ')</h3>' + S.bps.map(function (it) {
-      var d = SKI.def(it.sid), bp = SKI.BP[it.bid].bp; return line(d, it.price, btn(it), ' <small>· ' + esc(bp.name) + ' · nghề ' + esc(bp.job) + ' cấp ' + (+bp.reqLv || 1) + '</small>'); }).join('');
-    var mine = Object.keys(SKI.BP).filter(function (id) { return haveBp(ST, id) > 0; });
-    h += '<h3 style="margin:12px 0 2px;font-size:14px">Chế tạo từ bản vẽ trong túi (' + mine.length + ')</h3>' + (mine.map(function (id) {
-      var x = SKI.BP[id], bp = x.bp, st = bp.stones || {}, cost = Object.keys(STN).filter(function (k) { return num(st[k]) > 0; }).map(function (k) { return st[k] + ' LT ' + STN[k]; }).join(' + ') || 'Miễn phí';
-      return line(SKI.def(x.sid), null, '<button class="cu-sm" data-a="skcraft" data-v="' + esc(id) + '">⚒ Chế tạo</button>', ' <small>×' + haveBp(ST, id) + ' · ' + esc(cost) + ' · +' + (+bp.exp || 0) + ' EXP nghề</small>'); }).join('') || '<p class="cu-note">Chưa có bản vẽ Skill nào trong túi. Mua ở trên hoặc nhận từ nhiệm vụ.</p>');
+  /* ===== Dữ liệu cho giao diện Phường thị (vg-market-ui.js, tab "Chợ Skill") =====
+     Mỗi dòng cùng hình dạng với vật phẩm chợ: {id,kind,type,name,tier,price,he,desc,left,cap}. kind: s=Skill, b=Bản vẽ, c=Chế tạo từ bản vẽ trong túi. */
+  var BRN = function (d) { var SKI = VG.skillitem; return (SKI.BR[d.branch] || [''])[0]; };
+  function bpTier(bp) { return Math.max(1, Math.min(5, Math.round(num(bp && bp.rarity)) || 1)); }
+  function costText(bp) { var st = bp.stones || {}; return Object.keys(STN).filter(function (k) { return num(st[k]) > 0; }).map(function (k) { return st[k] + ' LT ' + STN[k]; }).join(' + ') || 'Miễn phí'; }
+  SM.items = function (city) {
+    var SKI = VG.skillitem, ST = state();
+    if (!SM.ready || !SKI || !SKI.ready || !ST) return null;
+    var S = SM.stock(city), b = bought(ST, S.key), lim = SM.CFG.stock, out = [];
+    S.skills.forEach(function (it) {
+      var d = SKI.def(it.sid); if (!d) return;
+      out.push({ id: it.id, kind: 's', type: 'skill', sid: it.sid, name: d.name, tier: SKI.rarity(d), price: it.price, he: BRN(d), desc: d.desc || '', left: Math.max(0, lim - Math.floor(num(b[it.id]))), cap: lim, ic: SKI.icon(d), col: SKI.color(d) });
+    });
+    S.bps.forEach(function (it) {
+      var d = SKI.def(it.sid), x = SKI.BP[it.bid]; if (!d || !x) return;
+      out.push({ id: it.id, kind: 'b', type: 'bp', sid: it.sid, bid: it.bid, name: x.bp.name || ('Bản vẽ ' + d.name), tier: bpTier(x.bp), price: it.price, he: 'Nghề ' + (x.bp.job || '—') + ' · cấp ' + (+x.bp.reqLv || 1), desc: 'Dùng để chế tạo Skill ' + d.name + '. ' + (d.desc || ''), left: Math.max(0, lim - Math.floor(num(b[it.id]))), cap: lim, ic: '📜', col: SKI.color(d) });
+    });
+    Object.keys(SKI.BP).filter(function (id) { return haveBp(ST, id) > 0; }).forEach(function (id) {
+      var x = SKI.BP[id], d = SKI.def(x.sid); if (!d) return;
+      out.push({ id: 'c:' + id, kind: 'c', type: 'craft', sid: x.sid, bid: id, name: d.name, tier: bpTier(x.bp), price: 0, he: 'Nghề ' + (x.bp.job || '—') + ' · cấp ' + (+x.bp.reqLv || 1), desc: 'Chế tạo Skill ' + d.name + ' từ bản vẽ trong túi.', left: haveBp(ST, id), cap: haveBp(ST, id), ic: '⚒', col: SKI.color(d), cost: costText(x.bp), exp: +x.bp.exp || 0 });
+    });
+    return out;
+  };
+  SM.balance = function () { var ST = state(); return ST && ST.stones ? wealth(ST.stones) : 0; };
+  SM.find = function (city, id) { var L = SM.items(city) || []; return L.filter(function (x) { return x.id === id; })[0] || null; };
+  SM.quote = function (city, id) {
+    var it = SM.find(city, id), bal = SM.balance();
+    if (!it) return { ok: false, code: 'GONE', msg: 'Mặt hàng này đã được làm mới hoặc không còn bán.', maxQty: 0, left: 0, balance: bal, balanceAfter: bal };
+    var r = { ok: false, code: '', msg: '', id: id, unitPrice: it.price, total: it.price, balance: bal, balanceAfter: bal, left: it.left, maxQty: it.left > 0 ? 1 : 0, resetAt: SM.nextReset() };
+    if (it.kind === 'c') { r.ok = true; r.code = 'OK'; return r; }
+    if (it.left <= 0) { r.code = 'SOLD_OUT'; r.msg = 'Vật phẩm này đã HẾT HÀNG trong đợt bán hiện tại. Hàng sẽ được nhập lại khi chợ làm mới.'; return r; }
+    if (bal < it.price) { r.code = 'INSUFFICIENT_FUNDS'; r.msg = 'Không đủ linh thạch (cần ' + it.price + ' Hạ quy đổi).'; r.maxQty = 0; return r; }
+    r.ok = true; r.code = 'OK'; r.balanceAfter = bal - it.price; return r;
+  };
+  /* Khung chi tiết (HTML) cho ô bên phải của Phường thị */
+  var esc2 = esc;
+  SM.detail = function (it) {
+    var SKI = VG.skillitem, d = SKI && SKI.def(it.sid); if (!d) return '';
+    var h = SKI.tipHtml(d, 1), x = it.bid && SKI.BP[it.bid], bp = x && x.bp;
+    if (bp) h = '<div class="mk-bpbox"><b>' + esc2(bp.name || it.name) + '</b><span>Nghề ' + esc2(bp.job || '—') + ' · yêu cầu cấp nghề ' + (+bp.reqLv || 1) + '</span><span>Chi phí chế tạo: ' + esc2(costText(bp)) + ' · +' + (+bp.exp || 0) + ' EXP nghề</span></div>' + h;
     return h;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
