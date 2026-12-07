@@ -1237,3 +1237,23 @@
     padding-top: 13px;
   }
 }
+
+/* ===== Hàng có hạn · Chợ Skill ===== */
+.mk-reset{margin-left:auto;font-size:12px;color:#c9b47a;white-space:nowrap}
+.mk-results-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mk-product.is-soldout{filter:grayscale(.85) brightness(.7)}
+.mk-product.is-soldout .mk-card-bottom small{color:#ff8c7a;font-weight:700}
+.mk-facts .mk-out{color:#ff8c7a;font-weight:700}
+.mk-skdetail{margin:8px 0}
+.mk-bpbox{display:flex;flex-direction:column;gap:2px;margin:0 0 8px;padding:8px 10px;border:1px dashed #a0782a;border-radius:8px;background:#2b2530;font-size:12px;color:#e9dfbf}
+.mk-bpbox b{color:#ffd96a;font-size:13px}
+.mk-side-tabs button{padding:0 14px}
+.mk-skdetail .sktip-hd{flex-wrap:wrap}
+.mk-skdetail .sktip-ic{flex:0 0 52px;min-height:52px;font-size:28px}
+.mk-skdetail .sktip-ti{flex:1;min-width:0}
+.mk-skdetail .sktip-ti b{font-size:16px;word-break:normal}
+.mk-skdetail .sktip-lv{margin:6px 8px;align-self:center}
+.mk-skdetail .sktip-hd{flex-direction:column;align-items:stretch}
+.mk-skdetail .sktip-ic{flex:none;width:100%;min-height:54px}
+.mk-skdetail .sktip-ti{padding:8px 10px 0}
+.mk-skdetail .sktip-lv{align-self:flex-start;margin:6px 10px}
