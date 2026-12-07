@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSL · Demo Attack + VFX va chạm</title>
+<!-- Demo chuẩn trong docs/ANIMATION-VFX-STANDARD.md. Mở thẳng bằng file:// được (không cần server).
+     Cấu hình ANIM/VFX bên dưới chép từ database/anims.json và database/vfx.json — sửa JSON thì sửa ở đây theo. -->
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:14px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:14px}
+#wrap{width:min(100%,1100px)}
+#stage{position:relative;width:100%;aspect-ratio:1100/520;background:linear-gradient(#1b2a3a,#24384a 70%,#2d3b2b 70%,#1f2a1d);border-radius:10px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+button{background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:600}
+button.off{background:#30363d}
+#tl{display:flex;gap:3px}#tl div{width:42px;height:26px;border-radius:4px;background:#30363d;display:grid;place-items:center;font-size:12px}
+#tl div.cur{background:#f0b429;color:#000}#tl div.hit{outline:2px solid #ff5e5e}
+small{color:#8b949e}
+</style></head><body>
+<div id="wrap">
+<div id="stage"><canvas id="cv" width="1100" height="520"></canvas></div>
+<div class="bar">
+<button id="go">▶ Tấn công</button>
+<span>Tốc độ:</span><button class="sp" data-s="1">x1</button><button class="sp off" data-s="2">x2</button><button class="sp off" data-s="3">x3</button>
+<span>Hit-frame:</span><button class="hf" data-f="3">F3</button><button class="hf off" data-f="4">F4</button><button class="hf off" data-f="5">F5</button>
+<span>Tia:</span><button id="bm">Bật</button>
+</div>
+<div class="bar">
+<span>VFX va chạm:</span><button class="ht" data-t="hit_pierce">Đâm</button><button class="ht off" data-t="hit_slash">Chém</button><button class="ht off" data-t="hit_energy">Năng lượng</button>
+<span>Màu (tint):</span><input type="color" id="tint" value="#5eead4">
+</div>
+<div class="bar"><span>Timeline:</span><div id="tl"></div></div>
+<p><small>Tới hit-frame thì cùng lúc: tia bắn từ mũi thương (socket muzzle) → VFX va chạm tại điểm va chạm (giao của đường đâm với hurtbox quái) → trừ máu, bật số, rung, khựng hình. Sheet VFX là mask trắng, màu nhuộm lúc chạy.</small></p>
+</div>
+<script>
+{
+// ====== chép từ database/anims.json ======
+const ANIM={sheet:'../assets/anim/van-kiem/attack.webp',frame:[650,457],frames:8,fps:8.33,pivot:[261,404],hitFrame:3,
+  muzzle:[null,null,[502,299],[639,207],[612,218],[609,222],[603,201],[563,218]]};
+// ====== chép từ database/vfx.json ======
+const VFX={
+  hit_pierce:{sheet:'../assets/vfx/hit/hit_pierce.png',frame:[288,303],frames:5,fps:18,anchor:[144,151],scale:.72,glow:10,hitStop:70},
+  hit_slash :{sheet:'../assets/vfx/hit/hit_slash.png', frame:[299,310],frames:5,fps:18,anchor:[149,155],scale:.72,glow:10,hitStop:60},
+  hit_energy:{sheet:'../assets/vfx/hit/hit_energy.png',frame:[288,299],frames:5,fps:18,anchor:[144,149],scale:.72,glow:12,hitStop:80}};
+
+const cv=document.getElementById('cv'),c=cv.getContext('2d');
+const load=src=>{const i=new Image();i.src=src;return i};
+const heroImg=load(ANIM.sheet);for(const k in VFX)VFX[k].img=load(VFX[k].sheet);
+let tint='#5eead4';const tinted={};
+// Nhuộm mask trắng sang màu tint (cache theo vfx+màu)
+function tintedSheet(v,id){const key=id+tint;if(tinted[key])return tinted[key];if(!v.img.complete||!v.img.naturalWidth)return null;
+  const o=document.createElement('canvas');o.width=v.img.naturalWidth;o.height=v.img.naturalHeight;const g=o.getContext('2d');
+  g.drawImage(v.img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=tint;g.fillRect(0,0,o.width,o.height);return tinted[key]=o}
+
+const FRAME_MS=1000/ANIM.fps,S=.8,HERO={x:230,ground:440};
+// Quái tạm: hurtbox elip quanh thân (game thật lấy từ monsters.json → hurtbox)
+const MON={x:HERO.x+(800-ANIM.pivot[0])*S,y:HERO.ground,rx:70,ry:80,hp:1000,max:1000};
+let speed=1,hitFrame=ANIM.hitFrame,beamOn=true,vfxId='hit_pierce';
+let st={playing:false,t:0,frame:0,hitDone:false},fx=[],pops=[],mf={shake:0,flash:0},hitstop=0,shake=0;
+
+const tl=document.getElementById('tl');
+for(let i=0;i<ANIM.frames;i++){const d=document.createElement('div');d.textContent='F'+i;tl.appendChild(d)}
+const drawTL=()=>[...tl.children].forEach((d,i)=>d.className=(i===st.frame&&st.playing?'cur ':'')+(i===hitFrame?'hit':''));
+const group=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b);document.querySelectorAll(sel).forEach(x=>x.classList.toggle('off',x!==b))});
+document.getElementById('go').onclick=()=>{st={playing:true,t:0,frame:0,hitDone:false}};
+group('.sp',b=>speed=+b.dataset.s);
+group('.hf',b=>{hitFrame=+b.dataset.f;drawTL()});
+group('.ht',b=>vfxId=b.dataset.t);
+document.getElementById('bm').onclick=e=>{beamOn=!beamOn;e.target.textContent=beamOn?'Bật':'Tắt';e.target.classList.toggle('off',!beamOn)};
+document.getElementById('tint').oninput=e=>tint=e.target.value;
+
+// Socket muzzle của frame f → toạ độ sân đấu
+function muzzleAt(f){const m=ANIM.muzzle[f]||ANIM.muzzle[ANIM.hitFrame];return[HERO.x+(m[0]-ANIM.pivot[0])*S,HERO.ground+(m[1]-ANIM.pivot[1])*S]}
+// Điểm va chạm: đường đâm ngang tại độ cao mũi vũ khí, cắt mép trước hurtbox, kẹp trong thân
+function hitPoint(tx,ty){const mcy=MON.y-MON.ry,y=Math.max(mcy-MON.ry*.75,Math.min(mcy+MON.ry*.75,ty));
+  return[MON.x-MON.rx*Math.sqrt(1-((y-mcy)/MON.ry)**2)+14,y]}
+
+function onHit(){ // === mọi thứ xảy ra trong CÙNG hit-frame ===
+  const[tx,ty]=muzzleAt(hitFrame),[hx,hy]=hitPoint(tx,ty),v=VFX[vfxId];
+  if(beamOn)fx.push({k:'beam',x1:tx,y1:ty,x2:hx,y2:hy,t:0,max:.28});
+  fx.push({k:'hit',v,id:vfxId,x:hx,y:hy,t:0,max:v.frames/v.fps+.06});
+  for(let i=0;i<18;i++){const a=Math.random()*6.28,s=200+Math.random()*380;fx.push({k:'spark',x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,max:.3+Math.random()*.3})}
+  const dmg=180+Math.floor(Math.random()*60);MON.hp-=dmg;if(MON.hp<=0)MON.hp=MON.max;
+  pops.push({v:dmg,x:MON.x,y:MON.y-2*MON.ry-10,t:0});
+  mf.shake=1;mf.flash=1;shake=1;hitstop=v.hitStop/1000;
+}
+let last=performance.now();
+function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(hitstop>0){hitstop-=dt;dt*=.05}
+  const sdt=dt*speed;
+  if(st.playing){st.t+=sdt*1000;const f=Math.floor(st.t/FRAME_MS);
+    if(f>=ANIM.frames){st.playing=false;st.frame=0}else st.frame=f;
+    if(st.playing&&!st.hitDone&&st.frame>=hitFrame){st.hitDone=true;onHit()}}
+  fx.forEach(e=>{e.t+=sdt;if(e.k==='spark'){e.x+=e.vx*sdt;e.y+=e.vy*sdt;e.vy+=600*sdt}});fx=fx.filter(e=>e.t<e.max);
+  pops.forEach(p=>p.t+=sdt);pops=pops.filter(p=>p.t<.9);
+  mf.shake=Math.max(0,mf.shake-sdt*4);mf.flash=Math.max(0,mf.flash-sdt*5);shake=Math.max(0,shake-sdt*5);
+  render();drawTL();requestAnimationFrame(loop)}
+function render(){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1100,520);
+  const s=shake*shake*8;c.translate((Math.random()-.5)*s,(Math.random()-.5)*s);
+  const mx=MON.x+Math.sin(performance.now()/18)*10*mf.shake;
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(mx,MON.y,MON.rx,14,0,0,7);c.fill();
+  c.save();c.filter=mf.flash>0?`brightness(${1+mf.flash*2.5})`:'none';
+  c.fillStyle='#7a3b5a';c.beginPath();c.ellipse(mx,MON.y-MON.ry,MON.rx,MON.ry,0,0,7);c.fill();
+  c.fillStyle='#ffd23f';c.beginPath();c.arc(mx-22,MON.y-MON.ry-20,9,0,7);c.arc(mx+18,MON.y-MON.ry-20,9,0,7);c.fill();c.restore();
+  c.fillStyle='#111';c.fillRect(MON.x-60,MON.y-2*MON.ry-30,120,9);c.fillStyle='#e5484d';c.fillRect(MON.x-60,MON.y-2*MON.ry-30,120*MON.hp/MON.max,9);
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(HERO.x,HERO.ground,60,12,0,0,7);c.fill();
+  const[FW,FH]=ANIM.frame;if(heroImg.complete)c.drawImage(heroImg,st.frame*FW,0,FW,FH,HERO.x-ANIM.pivot[0]*S,HERO.ground-ANIM.pivot[1]*S,FW*S,FH*S);
+  c.globalCompositeOperation='lighter';
+  for(const e of fx){const k=e.t/e.max;
+    if(e.k==='spark'){c.strokeStyle=tint;c.globalAlpha=1-k;c.lineWidth=2;c.beginPath();c.moveTo(e.x,e.y);c.lineTo(e.x-e.vx*.03,e.y-e.vy*.03);c.stroke();c.globalAlpha=1}
+    if(e.k==='beam'){const L=Math.min(1,k*4);c.strokeStyle=tint;c.lineCap='round';
+      [[26,.25],[12,.6]].forEach(([w,a])=>{c.globalAlpha=a*(1-k);c.lineWidth=w*(1-k*.7);c.beginPath();c.moveTo(e.x1,e.y1);c.lineTo(e.x1+(e.x2-e.x1)*L,e.y1+(e.y2-e.y1)*L);c.stroke()});
+      c.strokeStyle='#fff';c.globalAlpha=1-k;c.lineWidth=4;c.beginPath();c.moveTo(e.x1,e.y1);c.lineTo(e.x1+(e.x2-e.x1)*L,e.y1+(e.y2-e.y1)*L);c.stroke();c.globalAlpha=1}
+    if(e.k==='hit'){const v=e.v,ts=tintedSheet(v,e.id);if(!ts)continue;
+      const f=Math.min(v.frames-1,Math.floor(e.t*v.fps)),[w,h]=v.frame,sc=v.scale,dx=e.x-v.anchor[0]*sc,dy=e.y-v.anchor[1]*sc;
+      const a=f===v.frames-1?Math.max(0,1-(e.t*v.fps-f)):1;
+      c.globalAlpha=a;c.shadowColor=tint;c.shadowBlur=v.glow*2;
+      c.drawImage(ts,f*w,0,w,h,dx,dy,w*sc,h*sc);            // lớp màu + glow
+      c.shadowBlur=0;c.globalAlpha=a*.85;
+      c.drawImage(v.img,f*w,0,w,h,dx,dy,w*sc,h*sc);         // lõi trắng
+      c.globalAlpha=1}}
+  c.globalCompositeOperation='source-over';
+  pops.forEach(p=>{const k=p.t/.9,y=p.y-40*Math.min(1,p.t*5)+k*10;c.font='900 38px system-ui';c.lineWidth=6;c.strokeStyle=`rgba(0,0,0,${1-k})`;c.fillStyle=`rgba(255,80,80,${1-k})`;c.strokeText(p.v,p.x-30,y);c.fillText(p.v,p.x-30,y)});
+}
+requestAnimationFrame(loop);
+}
+</script></body></html>

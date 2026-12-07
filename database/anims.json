@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "_doc": "Chuẩn: docs/ANIMATION-VFX-STANDARD.md. Toạ độ tính theo pixel trong 1 frame, gốc (0,0) ở góc trên trái frame. pivot = điểm chân chạm đất. muzzle[i] = mũi vũ khí ở frame i (null = không có).",
+  "anims": {
+    "van_kiem.attack": {
+      "sheet": "assets/anim/van-kiem/attack.webp",
+      "frame": [650, 457], "frames": 8, "fps": 8.33, "loop": false,
+      "pivot": [261, 404],
+      "hitFrame": 3,
+      "weaponKind": "spear",
+      "muzzle": [null, null, [502, 299], [639, 207], [612, 218], [609, 222], [603, 201], [563, 218]],
+      "vfx": { "hit": "hit_pierce", "trail": "beam_cyan" },
+      "notes": "F0 đứng, F1-F2 xòe cánh lấy đà, F3 đâm xa nhất (hit), F4-F7 thu về. Lỗi còn: thương đổi màu đồng→xanh từ F4, cánh F3 trắng xám, F7 chưa về tư thế F0."
+    }
+  }
+}

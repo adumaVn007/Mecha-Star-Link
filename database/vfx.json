@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "_doc": "Chuẩn: docs/ANIMATION-VFX-STANDARD.md. Mỗi khóa là 1 VFX. sheet = dải ngang N frame, mask trắng, nhuộm bằng tint lúc chạy.",
+  "vfx": {
+    "hit_pierce": {
+      "kind": "sprite", "sheet": "assets/vfx/hit/hit_pierce.png", "preview": "assets/vfx/hit/hit_pierce_cyan.png",
+      "frame": [288, 303], "frames": 5, "fps": 18, "anchor": [144, 151],
+      "at": "hitPoint", "blend": "lighter", "scale": 0.72,
+      "tint": "#5eead4", "glow": 10, "shake": 1, "hitStop": 70, "sfx": "hit_pierce"
+    },
+    "hit_slash": {
+      "kind": "sprite", "sheet": "assets/vfx/hit/hit_slash.png", "preview": "assets/vfx/hit/hit_slash_cyan.png",
+      "frame": [299, 310], "frames": 5, "fps": 18, "anchor": [149, 155],
+      "at": "hitPoint", "blend": "lighter", "scale": 0.72,
+      "tint": "#5eead4", "glow": 10, "shake": 1, "hitStop": 60, "sfx": "hit_slash"
+    },
+    "hit_energy": {
+      "kind": "sprite", "sheet": "assets/vfx/hit/hit_energy.png", "preview": "assets/vfx/hit/hit_energy_cyan.png",
+      "frame": [288, 299], "frames": 5, "fps": 18, "anchor": [144, 149],
+      "at": "hitPoint", "blend": "lighter", "scale": 0.72,
+      "tint": "#5eead4", "glow": 12, "shake": 1, "hitStop": 80, "sfx": "hit_energy"
+    },
+    "beam_cyan": {
+      "kind": "beam", "from": "muzzle", "to": "hitPoint", "color": "#5eead4", "ms": 280
+    }
+  }
+}
