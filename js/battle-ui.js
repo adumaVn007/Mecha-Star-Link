@@ -45,7 +45,7 @@
   };
   const SCENES = { grass: 'Đồng bằng', forest: 'Rừng', water: 'Mặt nước', rock: 'Núi đá', sand: 'Bãi cát', snow: 'Tuyết sơn',
     swamp: 'Đầm lầy', road: 'Đường mòn', ruin: 'Phế tích', herb: 'Linh thảo', wall: 'Tường thành', city: 'Thành trì' };
-  const RC = ['#a89f8d', '#8fb36a', '#4aa3d8', '#a56bd9', '#e0763a', '#d9a21b'];   // màu viền theo phẩm chất
+  const RC = VG.grade.C;   // màu viền theo phẩm chất (bảng dùng chung vg-grade.js)
   /* 7 hệ dùng cho icon buff/debuff (màu theo hệ). Đề xuất — chốt lại khi game có hệ thuộc tính chính thức. */
   const ELEMENTS = {
     'Kim':  { c: '#d8dde6', d: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z' },
@@ -349,7 +349,7 @@
       b.style.setProperty('--y', Math.round(by - f.h) + 'px');
       b.style.setProperty('--r', (th * 180 / Math.PI).toFixed(1) + 'deg');
       b.style.setProperty('--z', i + 1);
-      b.style.setProperty('--rc', RC[clamp(s.r || 1, 0, 5)]);
+      b.style.setProperty('--rc', RC[clamp(s.r || 1, 1, 6)]);
       b.innerHTML = '<span class="sk-face"></span>' +
         '<span class="sk-cb sk-nl">' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">🔥' + (s.hl || 0) + '</span>' +
         '<span class="sk-stars">' + '★'.repeat(clamp(s.r || 0, 0, 5)) + '</span>' +
