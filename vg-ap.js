@@ -1,7 +1,7 @@
 /* vg-ap.js — Hệ thống Action Point (AP) trong chiến đấu. Nguồn quy tắc: Combat_Action_Point__AP__System_Spec.md.
    - Quỹ AP mỗi lượt = bậc cảnh giới lớn (Hoàng 1 … Thần 6), tính từ số thứ tự cảnh giới 0–48 (CFG.tierMin). Mốc đổi tại 1 chỗ này.
    - Mỗi skill CHỦ ĐỘNG (SK) tốn CFG.cost AP. Nội tại/bị động không tốn. Vật phẩm & Chạy: 0 AP.
-   - Hồi chiêu skill thường: trường `cd` (số lượt) trong skill (mecha-studio.json equips[].skills / skills.json basic). Skill Item dùng cd của vg-skillrun (không đụng).
+   - Hồi chiêu skill thường: trường `cd` (số lượt; tối thiểu 1 = không dùng lại cùng skill trong cùng lượt) trong skill (mecha-studio.json equips[].skills / skills.json basic). Skill Item dùng cd của vg-skillrun (không đụng).
    - Quái dùng cùng bảng AP theo rank (CFG.enemyActs=false để quái chỉ ra 1 đòn/lượt như cũ). Pet/Drone không có AP riêng. */
 (function (g) {
   var VG = g.VG = g.VG || {}, A = VG.ap = {};
@@ -21,7 +21,7 @@
   A.ok = function (G, s) { return !A.reason(G, s); };
   A.spend = function (G, s) {
     G.ap = Math.max(0, num(G.ap) - A.CFG.cost);
-    if (s && !s.item && num(s.cd) > 0) { G.apcd = G.apcd || {}; G.apcd[A.key(s)] = Math.round(s.cd) + 1; }
+    if (s && !s.item) { G.apcd = G.apcd || {}; var cd = Math.round(num(s.cd)); G.apcd[A.key(s)] = cd > 0 ? cd + 1 : 1; } /* cd tối thiểu 1: khóa skill đến hết lượt này, chống spam trong 1 lượt */
     return G.ap;
   };
   A.refund = function (G) { G.ap = num(G.ap) + A.CFG.cost; };

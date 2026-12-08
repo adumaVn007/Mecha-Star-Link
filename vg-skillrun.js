@@ -231,7 +231,7 @@
     prepare(G, s, rest, cx, B);
     if (d.dmg) doDamage(G, s, cx, B); else { B.lunge('pm', 'r'); B.vfx('#pm', '#pm', '#e5a93c', 'support'); B.say(s.name + '!'); }
     cx.after.forEach(function (p) { if (!G.e.dead || p.op === 'extraTurn') afterOp(G, s, p, B); });
-    if (num(d.cd) > 0) S.cd[s.iid] = d.cd + 1;
+    S.cd[s.iid] = num(d.cd) > 0 ? d.cd + 1 : 1; /* cd tối thiểu 1: chống spam trong 1 lượt */
     B.refresh();
   };
 
