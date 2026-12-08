@@ -59,7 +59,7 @@ function card(s,j,basic){var T=S.TYPES,ac=S.act(s),f='';
  if(basic)f+=se('eff','Hiệu ứng',S.EFFS[7].map(function(k){return[k,S.EFFN[k]]}),s.eff);
  if(!basic){f+=se('type','Loại skill',Object.keys(T).map(function(k){return[k,k+' · '+T[k].n]}),s.type);if(S.EFFS[s.type].length>1)f+=se('eff','Hiệu ứng',S.EFFS[s.type].map(function(k){return[k,S.EFFN[k]]}),s.eff)}
  f+=n('lv','Mở ở cảnh giới (0 = luôn mở)');
- if(ac)f+=n('en','NL tốn')+n('so','Hồn lực tốn');
+ if(ac)f+=n('en','NL tốn')+n('so','Hồn lực tốn')+n('cd','Hồi chiêu (lượt, 0 = không)');
  if(s.eff==='dmg')f+=n('mul','Sát thương ×',0.1)+n('hits','Số đòn');
  if(s.eff==='heal')f+=n('pct','Hồi % HP tối đa');
  if(s.eff==='shield'||s.eff==='en'||s.eff==='soul')f+=n('val','Giá trị');
