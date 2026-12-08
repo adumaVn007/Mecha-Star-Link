@@ -559,14 +559,24 @@
     });
   }
   function randomModal() {
-    var b = S.modal('🎲 Tạo ngẫu nhiên', '<label class="f">Seed (cùng seed ra cùng bản đồ)</label><input type="text" id="seed" value="' + Math.floor(Math.random() * 1e8) + '"><div class="hint">Mọi thao tác là 1 bước Undo. Hai lựa chọn đầu giữ nguyên địa điểm, điểm xuất phát và mở đường cho địa điểm bị kẹt.</div><div class="chips"><button id="r1" class="pri">Địa hình + lãnh thổ</button><button id="r2">Chỉ rải lại icon</button><button id="r3" class="dng">Toàn bộ (địa điểm sinh lại)</button></div>', [{ t: 'Đóng' }]);
+    var b = S.modal('🎲 Tạo ngẫu nhiên', '<label class="f">Seed (cùng seed ra cùng bản đồ)</label><input type="text" id="seed" value="' + Math.floor(Math.random() * 1e8) + '"><div class="hint">Mọi thao tác là 1 bước Undo. Hai lựa chọn đầu giữ nguyên địa điểm, điểm xuất phát và mở đường cho địa điểm bị kẹt. Map Ô (v3): không tạo tường thành, giữ vùng sở hữu + Ô đất.</div><div class="chips"><button id="r1" class="pri">Địa hình + lãnh thổ</button><button id="r2">Chỉ rải lại icon</button><button id="r3" class="dng">Toàn bộ (địa điểm sinh lại)</button></div>', [{ t: 'Đóng' }]);
     var sd = function () { return (parseInt($('#seed', b).value, 10) || 1) >>> 0; }, w = st.world;
+    /* Map Ô (model:"cell"): bộ sinh cũ tạo TƯỜNG THÀNH quanh lãnh thổ + không biết vùng sở hữu/Ô đất → làm sai mô hình 1 ô.
+       Ở map Ô: bỏ tường (thành đất cỏ), giữ model + vùng sở hữu + Ô đất, và đảm bảo ô thành / ô sở hữu / Ô đất đi được. */
+    var isCellW = function () { return w.model === 'cell'; };
+    var noWall = function (n) { var T = WM.tIndex; for (var i = 0; i < n.tiles.length; i++) if (n.tiles[i] === T.wall) n.tiles[i] = T.grass; if (n.wallH) n.wallH = new Uint8Array(n.tiles.length); };
+    var openCell = function (n, x, y) { if (x < 0 || y < 0 || x >= n.w || y >= n.h) return; var i = y * n.w + x; if (WM.isBlocked(n.tiles[i])) n.tiles[i] = WM.tIndex.grass; };
     $('#r1', b).onclick = function () { var s = sd(); S.closeModal(); var n = WM.generate(s); n.places = w.places.map(function (p) { return JSON.parse(JSON.stringify(p)); }); n.spawn = { x: w.spawn.x, y: w.spawn.y };
+      if (isCellW()) { noWall(n); n.model = 'cell'; n.owner = w.owner; n.lots = w.lotList ? w.lotList() : []; n.places.forEach(function (p) { (p.cells || []).forEach(function (c) { openCell(n, c[0], c[1]); }); }); n.lots.forEach(function (l) { openCell(n, l.x, l.y); }); }
       n.places.forEach(function (p) { var i = p.y * n.w + p.x; if (WM.isBlocked(n.tiles[i])) n.tiles[i] = WM.tIndex.road; }); if (WM.isBlocked(n.tiles[n.spawn.y * n.w + n.spawn.x])) n.tiles[n.spawn.y * n.w + n.spawn.x] = WM.tIndex.road;
-      var R = WM.rng(s + 5); n.decos = []; WM.scatterDecos(n, R, s); n.decos = n.decos.filter(function (d) { return !n.places.some(function (p) { return p.x === d.x && p.y === d.y; }); });
-      w.replaceAll(n, 'Random địa hình + lãnh thổ (seed ' + s + ')'); w.seed = s; S.toast('Đã random địa hình + lãnh thổ'); S.runCheck(); };
+      var R = WM.rng(s + 5); n.decos = []; WM.scatterDecos(n, R, s); n.decos = n.decos.filter(function (d) { return !n.places.some(function (p) { return p.x === d.x && p.y === d.y; }) && !(n.lots || []).some(function (l) { return l.x === d.x && l.y === d.y; }); });
+      w.replaceAll(n, 'Random địa hình' + (isCellW() ? '' : ' + lãnh thổ') + ' (seed ' + s + ')'); w.seed = s; S.toast('Đã random địa hình + lãnh thổ'); S.runCheck(); };
     $('#r2', b).onclick = function () { var s = sd(); S.closeModal(); var n = { w: w.w, h: w.h, tiles: w.tiles, owner: w.owner, places: w.places, decos: [], spawn: w.spawn, countries: w.countries }; WM.scatterDecos(n, WM.rng(s), s); w.begin('Rải lại icon (seed ' + s + ')'); w.decos.slice().forEach(function (d) { w.removeDeco(d); }); n.decos.forEach(function (d) { w.addDeco(d.t, d.x, d.y); }); w.commit(); S.toast('Đã rải lại icon'); };
-    $('#r3', b).onclick = function () { var s = sd(); S.confirm('Thay toàn bộ bản đồ (kể cả địa điểm) bằng bản random mới? Có thể hoàn tác.', function () { var n = WM.generate(s); w.replaceAll(n, 'Random toàn bộ (seed ' + s + ')'); w.seed = s; S.focus(w.spawn.x, w.spawn.y); S.runCheck(); }, 'Thay thế'); };
+    $('#r3', b).onclick = function () { var s = sd(); S.confirm('Thay toàn bộ bản đồ (kể cả địa điểm) bằng bản random mới? Có thể hoàn tác.', function () { var n = WM.generate(s); var cellW = isCellW(); if (cellW) { noWall(n); n.model = 'cell'; n.lots = []; }
+      if (cellW) w.begin('Random toàn bộ (seed ' + s + ')');
+      w.replaceAll(n, 'Random toàn bộ (seed ' + s + ')'); w.seed = s;
+      if (cellW) { var short = 0; w.places.slice().forEach(function (p) { var N = WMR.zoneN ? WMR.zoneN(p.kind) : 0; if (N) { var zc = WMR.zoneFill(w, p, N); w.editPlace(p, { cells: zc }); if (zc.length < N) short++; } }); w.commit(); if (short) S.toast(short + ' địa điểm chưa đủ ô sở hữu (hết đất đi được) — xem Map Check, tô thêm bằng tool Sở hữu (O)'); }
+      S.focus(w.spawn.x, w.spawn.y); S.runCheck(); }, 'Thay thế'); };
   }
 
   /* ---------------- Refresh panels ---------------- */
