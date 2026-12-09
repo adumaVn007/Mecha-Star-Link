@@ -1,0 +1,155 @@
+{
+  "project": "Mecha-Star-Link",
+  "collection": "Solomon Concept Set 02 — Part 2",
+  "range": "#35–#44",
+  "source_artwork": "contact-sheet.png",
+  "purpose": "Art reference only; not production sprites, GLB, rig, animation or gameplay records.",
+  "models": [
+    {
+      "number": 35,
+      "slug": "marchosias",
+      "name": "Marchosias",
+      "role": "Chiến binh lang thú · Hỏa diễm",
+      "description": "Mecha chiến binh lấy cảm hứng từ sói chiến và Griffin; thiên về áp sát, kiếm hỏa và phá tuyến. Duy trì hình thể humanoid hai chân, đặc trưng thú thể hiện qua giáp đầu, bờm năng lượng và module lưng.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/marchosias.png",
+      "source_dimensions": [
+        283,
+        442
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 36,
+      "slug": "stolas",
+      "name": "Stolas",
+      "role": "Thiên văn · Tinh tú",
+      "description": "Mecha thiên văn với giáp xanh lam, vòng quỹ đạo và mô-típ tinh tú; nhấn mạnh khả năng phân tích, định vị và điều khiển năng lượng sao. Đây là concept/biến thể mỹ thuật của Stolas đã có trong roster GLB, không phải Ma Thần mới.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/stolas.png",
+      "source_dimensions": [
+        288,
+        442
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": true
+    },
+    {
+      "number": 37,
+      "slug": "phenex",
+      "name": "Phenex",
+      "role": "Phượng hoàng · Tái sinh",
+      "description": "Giáp tướng Phượng Hoàng với cánh năng lượng rực lửa, lõi nhiệt và mô-típ tái sinh; ưu tiên hiệu ứng bùng nổ và hồi phục.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/phenex.png",
+      "source_dimensions": [
+        290,
+        442
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 38,
+      "slug": "halphas",
+      "name": "Halphas",
+      "role": "Pháo đài · Công thành",
+      "description": "Mecha công thành hạng nặng, kết hợp pháo kích tầm xa, giáp thành lũy và hệ thống phòng thủ cơ động.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/halphas.png",
+      "source_dimensions": [
+        288,
+        442
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 39,
+      "slug": "malphas",
+      "name": "Malphas",
+      "role": "Kiến trúc · Trinh sát",
+      "description": "Mecha kiến tạo với mô-đun công trình, trinh sát và phòng tuyến; hướng đến vai trò xây dựng, do thám và hỗ trợ chiến trường.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/malphas.png",
+      "source_dimensions": [
+        283,
+        442
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 40,
+      "slug": "raum",
+      "name": "Raum",
+      "role": "Quạ đen · Đột kích",
+      "description": "Mecha đột kích tốc độ cao với giáp cánh quạ, cơ chế ẩn thân và đòn đánh xuyên phá; tối ưu cơ động và tập kích.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/raum.png",
+      "source_dimensions": [
+        283,
+        506
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 41,
+      "slug": "focalor",
+      "name": "Focalor",
+      "role": "Hải phong · Bão tố",
+      "description": "Mecha điều khiển hải phong, lôi phong và dòng khí áp; tạo vùng bão, gây nhiễu và khống chế khu vực.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/focalor.png",
+      "source_dimensions": [
+        288,
+        506
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 42,
+      "slug": "vepar",
+      "name": "Vepar",
+      "role": "Hải vực · Sinh vật biển sâu",
+      "description": "Mecha thống lĩnh hải vực với giáp thủy áp, mô-típ sinh vật biển sâu và vũ khí dòng chảy; thiên về khống chế vùng nước.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/vepar.png",
+      "source_dimensions": [
+        290,
+        506
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 43,
+      "slug": "sabnock",
+      "name": "Sabnock",
+      "role": "Sư tử · Thành lũy",
+      "description": "Mecha giáp tướng sư tử hạng nặng, sở hữu sức mạnh và uy quyền vương giả; thiên về công phá, phòng tuyến và sức bền.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/sabnock.png",
+      "source_dimensions": [
+        288,
+        506
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    },
+    {
+      "number": 44,
+      "slug": "shax",
+      "name": "Shax",
+      "role": "Ảo ảnh · Ngụy trang",
+      "description": "Mecha tác chiến ảo ảnh với module ngụy trang, phân thân và huyễn thuật; chuyên đánh lạc hướng và tạo đột biến chiến thuật.",
+      "asset": "assets/solomon/concept-set-02-part-2/images/shax.png",
+      "source_dimensions": [
+        283,
+        506
+      ],
+      "status": "concept_reference_only",
+      "existing_roster_entry": false
+    }
+  ],
+  "notes": [
+    "Mỗi ảnh trong images/ là crop từ một bảng tổng hợp 5x2; độ phân giải thấp hơn một concept sheet độc lập. Dùng làm reference, không dùng làm sprite cuối.",
+    "Stolas #36 đã có trong roster GLB hiện hữu; concept ở đợt này là biến thể/định hướng mỹ thuật, không tăng số Ma Thần duy nhất.",
+    "Không đưa các concept này vào solomon-mecha.json, database/mecha-studio.json, combat hoặc save cho đến khi có model và quyết định tích hợp riêng.",
+    "Giữ silhouette humanoid hai chân; đặc trưng thú/quỷ được chuyển thành mũ giáp, giáp vai, backpack, tail module hoặc vũ khí cơ khí."
+  ]
+}

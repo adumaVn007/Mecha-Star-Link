@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "project": "Mecha-Star-Link",
+  "collection_id": "solomon-concept-set-02",
+  "collection_title": "Solomon Mecha · Concept Set 02",
+  "purpose": "Art-direction reference only. These are four-view presentation boards, not production sprites, rigged models, GLB files, equipment records, or playable units.",
+  "views": [
+    "Đông Nam",
+    "Đông Bắc",
+    "Tây Nam",
+    "Tây Bắc"
+  ],
+  "image_dimensions": "1086x1448 px (source boards)",
+  "gameplay_impact": "none",
+  "models": [
+    {
+      "id": "agares",
+      "number": 2,
+      "name": "Agares",
+      "src": "agares_chân_dung_bốn_hướng.png",
+      "note": "Bản concept 4 hướng đầu tiên của set 02.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-02-agares-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "vassago",
+      "number": 3,
+      "name": "Vassago",
+      "src": "bảng_chiến_lược_mecha_vassago_thần_điểu.png",
+      "note": "Dùng bản sửa: chuyển trọng tâm về mecha hình người/cơ giới, giảm cảm giác thú bốn chân.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-03-vassago-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "corrected",
+      "use": "reference-only"
+    },
+    {
+      "id": "gamigin",
+      "number": 4,
+      "name": "Gamigin",
+      "src": "gamigin_hiệp_sĩ_kỳ_lân_bốn_hướng.png",
+      "note": "Dùng bản sửa: giữ hình tượng kỳ lân nhưng trình bày như hiệp sĩ cơ giới, tránh silhouette thú bốn chân.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-04-gamigin-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "corrected",
+      "use": "reference-only"
+    },
+    {
+      "id": "marbas",
+      "number": 5,
+      "name": "Marbas",
+      "src": "hướng_isometric_bốn_góc_của_marbas.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-05-marbas-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "amon",
+      "number": 7,
+      "name": "Amon",
+      "src": "bốn_hướng_chiến_đấu_của_amon.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-07-amon-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "barbatos",
+      "number": 8,
+      "name": "Barbatos",
+      "src": "bảng_thiết_kế_mecha_barbatos_isometric.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-08-barbatos-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "buer",
+      "number": 10,
+      "name": "Buer",
+      "src": "bảng_bốn_góc_nhìn_mecha_hồi_phục_buer.png",
+      "note": "Dùng bản sửa: ưu tiên dáng giáp cơ giới hình người thay cho thú bốn chân.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-10-buer-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "corrected",
+      "use": "reference-only"
+    },
+    {
+      "id": "gusion",
+      "number": 11,
+      "name": "Gusion",
+      "src": "bảng_gusion_bốn_hướng_đẳng_tích_rực_sáng.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-11-gusion-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "sitri",
+      "number": 12,
+      "name": "Sitri",
+      "src": "sitri_bản_đồ_cơ_giáp_isometric.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-12-sitri-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    },
+    {
+      "id": "beleth",
+      "number": 13,
+      "name": "Beleth",
+      "src": "bảng_thiết_kế_solomon_mecha_13_beleth.png",
+      "note": "Bản concept 4 hướng.",
+      "asset": "assets/solomon/concept-set-02/images/solomon-13-beleth-isometric-board.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "status": "new-concept",
+      "use": "reference-only"
+    }
+  ],
+  "revision_policy": {
+    "vassago": "Use current image from images/; prior board is archived under archive/superseded/.",
+    "gamigin": "Use current image from images/; prior board is archived under archive/superseded/.",
+    "buer": "Use current image from images/; prior board is archived under archive/superseded/."
+  },
+  "production_warning": "Do not load these board PNGs as in-game sprites. For production, crop each direction, remove frame/title/text/platform/background, create transparent sprites, then manually clean pixel-art silhouettes and add animation frames."
+}

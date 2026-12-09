@@ -1,0 +1,206 @@
+<!doctype html><html lang="vi"><head><title>Vân Giáp – Admin: Sự kiện</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="vg-admin.css?v=202611262">
+<script src="vg-admin.js?v=202612091" defer></script>
+<style>
+.ed .li{border-left:5px solid var(--tc,var(--bd));padding-left:8px}
+.ed .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid #0003}
+.ed .tr{display:grid;grid-template-columns:52px 1fr 64px 84px;gap:6px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.ed .tr:last-child{border-bottom:0}
+.ed .tr input[type=color]{padding:2px;height:38px}
+.ed .tr .st{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.ed .pct{font-weight:700;color:var(--tx)}
+.ed .pv{border:1px solid var(--bd);border-radius:6px;padding:12px;background:#1d1812;color:#eadfcb}
+.ed .pv .tg{display:inline-block;font-size:12px;padding:2px 9px;border-radius:10px;color:#fff;margin-right:6px}
+.ed .pv b.nm{color:#e8c47e}.ed .pv .rw{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted #5a4a36;font-size:13px}
+.ed .pv .rw span:last-child{text-align:right}
+.ed .warn{color:#a8661a;font-size:13px}
+.ed .dead{opacity:.85}
+</style></head><body class="ed">
+<h1>✦ Vân Giáp – Admin: Sự kiện</h1>
+<div class="card mu" id="src">Đang tải dữ liệu…</div>
+
+<div class="card"><h2>Bậc sự kiện &amp; tỉ lệ xuất hiện</h2>
+<div class="mu">Mỗi khi bản đồ sinh một sự kiện, game chọn <b>bậc</b> theo trọng số (chỉ tính bậc có ít nhất 1 sự kiện), rồi chọn ngẫu nhiên 1 sự kiện trong bậc đó. Bậc còn quyết định cảnh giới dị thú so với người chơi (cố định trong game).</div>
+<div id="tiers"></div></div>
+
+<div class="card"><h2>Danh sách sự kiện</h2>
+<div class="chips" id="flt"></div>
+<div class="row"><div><input id="q" type="search" placeholder="Tìm theo tên, ID, mô tả…" aria-label="Tìm sự kiện"></div><div class="fix"><button class="btn s" id="add">＋ Thêm sự kiện</button></div></div>
+<div id="list"></div></div>
+
+<div class="card" id="edc"><h2 id="edt">Chỉnh sự kiện</h2><div id="ed"><div class="mu">Chọn một sự kiện trong danh sách.</div></div></div>
+
+<div class="card"><h2>Xem thử (giống bảng hiện ra trong game)</h2><div id="pv"><div class="mu">Chọn một sự kiện để xem thử.</div></div></div>
+
+<div class="card"><h2>Đồng bộ</h2>
+<label>Token GitHub (chỉ lưu tạm trong phiên, không ghi vào code)</label><input id="tk" type="password" placeholder="ghp_… hoặc github_pat_…" autocomplete="off">
+<div class="row" style="margin-top:8px"><button class="btn" id="bUp">⬆ Lưu LÊN GitHub</button><button class="btn g" id="bDn">⬇ Lấy TỪ GitHub</button></div>
+<div class="row" style="margin-top:8px"><button class="btn g" id="bEx">Tải JSON xuống</button><button class="btn g" id="bIm">Dán JSON</button><button class="btn g" id="bRs">Hoàn tác về bản đã tải</button></div>
+<div class="row" id="drow" style="margin-top:8px;display:none"><button class="btn g" id="bDr">Khôi phục bản nháp</button></div>
+<textarea id="io" rows="5" style="display:none;margin-top:8px" placeholder="Dán nội dung world-events.json rồi bấm Dán JSON lần nữa"></textarea>
+<div id="msg"></div>
+<div class="mu" style="margin-top:8px">Ghi vào <code>database/world-events.json</code>. Trang này chỉ sửa <b>bậc</b> và <b>sự kiện</b>; phần <code>zones</code> (khu vực cũ) và <code>monsters</code> (quái gốc) trong file được giữ nguyên. Quái &amp; boss sửa ở <a href="AdminEditMonster.html">Quái &amp; Boss</a>. Mỗi 3 giây trang tự lưu bản nháp trên máy này.</div></div>
+
+<script src="vg-github.js?v=202612091"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},PATH='database/world-events.json',DK='vg_event_draft';
+/* Trang mới: nếu trình duyệt còn giữ vg-github.js cũ trong cache thì vẫn cho phép ghi file này. */
+if(window.VG&&VG.cfg&&VG.cfg.writable.indexOf(PATH)<0)VG.cfg.writable.push(PATH);
+var TO=['small','medium','large','super'],PFX={small:'s',medium:'m',large:'l',super:'x'};
+var TDEF={small:{name:'Nhỏ',color:'#77c5a6',weight:55,icon:'✦'},medium:{name:'Trung',color:'#6fa8dc',weight:28,icon:'✧'},large:{name:'Lớn',color:'#b98ce0',weight:13,icon:'❖'},super:{name:'Siêu Cấp',color:'#ff7a52',weight:4,icon:'✹'}};
+var SHIFT={small:-3,medium:0,large:3,super:6}; /* = pickMon() trong index.html */
+var STK=[['thuong','Hạ (thường)'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']];
+var BASE=null,D=null,LOCK=new WeakSet(),sel=null,flt='',qs='',IDS={},MON={},NORANK=0,dirty=false,SAVED='';
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'er'}
+function int(v,a,b,df){v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):df}
+function flo(v,a,b,df){v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.round(v*100)/100)):df}
+function idOk(id){return!!id&&(IDS[id]||IDS[id.indexOf('cty_')===0?id.slice(4):'cty_'+id])}
+function idName(id){return IDS[id]||IDS[id.indexOf('cty_')===0?id.slice(4):'cty_'+id]||''}
+
+/* ---------- chuẩn hóa: giữ mọi trường lạ (type, zones, monsters, note…) ---------- */
+function normEv(e){var o=clone(e);
+ o.id=String(o.id||'').trim();o.name=String(o.name||'');o.tier=TO.indexOf(o.tier)>=0?o.tier:'small';o.desc=String(o.desc||'');
+ o.xp=int(o.xp,0,1e6,0);
+ var st={};STK.forEach(function(k){var a=o.stone&&o.stone[k[0]];if(Array.isArray(a)){var lo=Math.max(0,Math.round(+a[0])||0),hi=Math.max(lo,Math.round(+a[1])||0);if(hi>0)st[k[0]]=[lo,hi]}});o.stone=st;
+ /* chance là PHẦN TRĂM như game đọc (Math.random()*100 < chance; thiếu = 100). Giữ nguyên số gốc, không tự đổi. */
+ o.drops=(Array.isArray(o.drops)?o.drops:[]).filter(function(d){return d&&typeof d==='object'}).map(function(d){return{id:String(d.id||'').trim(),q:int(d.q,1,9999,1),chance:d.chance==null||d.chance===''?100:flo(d.chance,0,100,100)}});
+ o.monsters=(Array.isArray(o.monsters)?o.monsters:[]).map(String);
+ if(o.lvDelta!=null)o.lvDelta=int(o.lvDelta,-48,48,0);if(o.hpMul!=null)o.hpMul=flo(o.hpMul,0.1,20,1);if(o.atkMul!=null)o.atkMul=flo(o.atkMul,0.1,20,1);
+ if(!o.type)o.type='battlevsmonster';
+ return o}
+function norm(j,fb){var o=clone(j&&typeof j==='object'?j:{});fb=fb||{};
+ if(!Array.isArray(o.zones)||!o.zones.length)o.zones=clone(fb.zones||[]);
+ if(!Array.isArray(o.monsters))o.monsters=clone(fb.monsters||[]);
+ o.v=o.v||1;var t=o.tiers&&typeof o.tiers==='object'?o.tiers:{};o.tiers={};
+ TO.forEach(function(k){var x=Object.assign({},TDEF[k],t[k]||{});x.name=String(x.name||TDEF[k].name);x.icon=String(x.icon||TDEF[k].icon);x.color=/^#[0-9a-f]{6}$/i.test(x.color)?x.color:TDEF[k].color;x.weight=int(x.weight,1,10000,TDEF[k].weight);o.tiers[k]=x});
+ Object.keys(t).forEach(function(k){if(TO.indexOf(k)<0)o.tiers[k]=t[k]});
+ o.events=(Array.isArray(o.events)?o.events:[]).filter(function(e){return e&&e.id}).map(normEv);
+ return o}
+function out(){var o=clone(D);o.events=o.events.map(function(e){var x=clone(e);if(!x.drops||!x.drops.length)delete x.drops;return x});
+ var r={};['v','note','tiers','monsters','events','zones'].forEach(function(k){if(k in o)r[k]=o[k]});Object.keys(o).forEach(function(k){if(!(k in r))r[k]=o[k]});return r}
+function snap(){return JSON.stringify(out())}
+function snapOf(j){var k=D;D=norm(j,BASE);var s=snap();D=k;return s}
+
+/* ---------- tỉ lệ ---------- */
+function stats(){var by={},tot=0;TO.forEach(function(t){by[t]=D.events.filter(function(e){return e.tier===t}).length});
+ /* giống pickEvent() trong index.html: chỉ tính bậc có sự kiện, trọng số 0 bị coi là 1 */
+ TO.forEach(function(t){if(by[t])tot+=(D.tiers[t].weight||1)});
+ var pt={};TO.forEach(function(t){pt[t]=by[t]&&tot?(D.tiers[t].weight||1)/tot:0});return{by:by,pt:pt,tot:tot}}
+function pct(x){var v=x*100;return v.toFixed(v>=1||v===0?1:2).replace('.',',')+'%'}
+function evP(e,s){s=s||stats();return s.by[e.tier]?s.pt[e.tier]/s.by[e.tier]:0}
+
+/* ---------- bậc ---------- */
+function tiersR(){var s=stats();
+ $('tiers').innerHTML=TO.map(function(t){var x=D.tiers[t];return'<div class="tr" data-t="'+t+'"><div><label>Biểu tượng</label><input data-tf="icon" maxlength="3" value="'+esc(x.icon)+'"></div><div><label>Tên bậc <code>'+t+'</code></label><input data-tf="name" value="'+esc(x.name)+'"></div><div><label>Màu</label><input type="color" data-tf="color" value="'+esc(x.color)+'"></div><div><label>Trọng số</label><input type="number" min="1" data-tf="weight" value="'+x.weight+'"></div><div class="st" data-ts="'+t+'"></div></div>'}).join('');tiersS()}
+function tiersS(){var s=stats();TO.forEach(function(t){var el=document.querySelector('[data-ts="'+t+'"]');if(!el)return;var n=s.by[t],sh=SHIFT[t];
+ el.innerHTML=n?('<span class="pct">'+pct(s.pt[t])+'</span> số sự kiện trên bản đồ thuộc bậc này · '+n+' sự kiện · dị thú '+(sh>0?'cao hơn':sh<0?'thấp hơn':'ngang')+' người chơi'+(sh?' '+Math.abs(sh)+' bậc':'')):'<span class="warn">Chưa có sự kiện nào thuộc bậc này nên bậc này không xuất hiện trên bản đồ.</span>'})}
+$('tiers').addEventListener('input',function(e){var f=e.target.dataset.tf,row=e.target.closest('[data-t]');if(!f||!row)return;var x=D.tiers[row.dataset.t];
+ if(f==='weight')x.weight=int(e.target.value,1,10000,x.weight);else if(f==='color')x.color=e.target.value;else x[f]=e.target.value;
+ dirty=true;tiersS();fltR();listR();pvR()});
+
+/* ---------- danh sách ---------- */
+function fltR(){var s=stats();$('flt').innerHTML='<button data-f="" class="'+(flt===''?'on':'')+'">Tất cả ('+D.events.length+')</button>'+TO.map(function(t){var x=D.tiers[t];return'<button data-f="'+t+'" class="'+(flt===t?'on':'')+'"><span class="sw" style="background:'+esc(x.color)+'"></span>'+esc(x.icon+' '+x.name)+' ('+s.by[t]+')</button>'}).join('')}
+function stoneTxt(st){var a=STK.filter(function(k){return st&&st[k[0]]}).map(function(k){var r=st[k[0]];return(r[0]===r[1]?r[0]:r[0]+'–'+r[1])+' '+k[1].split(' ')[0]});return a.length?a.join(', '):'không có linh thạch'}
+function listR(){var s=stats(),k=qs.trim().toLowerCase();
+ var L=D.events.filter(function(e){return(!flt||e.tier===flt)&&(!k||(e.id+' '+e.name+' '+e.desc).toLowerCase().indexOf(k)>=0)}).sort(function(a,b){return TO.indexOf(a.tier)-TO.indexOf(b.tier)||(a.id<b.id?-1:a.id>b.id?1:0)});
+ $('list').innerHTML=L.length?L.map(function(e){var x=D.tiers[e.tier],bad=(e.drops||[]).some(function(d){return!idOk(d.id)})&&Object.keys(IDS).length;
+  return'<div class="li'+(sel===e?' sel':'')+'" data-id="'+esc(e.id)+'" style="--tc:'+esc(x.color)+'"><div><b>'+esc(e.name||'(chưa đặt tên)')+'</b><span class="tag" style="background:'+esc(x.color)+';color:#fff">'+esc(x.icon+' '+x.name)+'</span>'+(LOCK.has(e)?'':'<span class="tag b">mới</span>')+'<div class="mu">'+esc(e.id)+' · +'+e.xp+' KN · '+esc(stoneTxt(e.stone))+((e.drops||[]).length?' · '+e.drops.length+' vật phẩm':'')+(bad?' · <span class="er">có ID vật phẩm lạ</span>':'')+'</div></div><div class="nw mu" title="Tỉ lệ mỗi sự kiện sinh ra trên bản đồ là sự kiện này">'+pct(evP(e,s))+'</div></div>'}).join(''):'<div class="mu">Không có sự kiện phù hợp.</div>'}
+$('flt').onclick=function(e){var b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;fltR();listR()}};
+$('q').oninput=function(){qs=this.value;listR()};
+$('list').onclick=function(e){var r=e.target.closest('[data-id]');if(!r)return;sel=D.events.filter(function(x){return x.id===r.dataset.id})[0]||null;listR();formR();pvR();if(window.innerWidth<900)$('edc').scrollIntoView({behavior:'smooth',block:'start'})};
+function newId(t){var p='ev_'+PFX[t],n=1;while(D.events.some(function(e){return e.id===p+n}))n++;return p+n}
+$('add').onclick=function(){var t=flt||'small',e=normEv({id:newId(t),name:'Sự kiện mới',tier:t,type:'battlevsmonster',desc:'',xp:t==='small'?30:t==='medium'?60:t==='large'?120:300,stone:{thuong:[10,20]},monsters:(BASE&&BASE.monsters||[]).map(function(m){return m.id}),lvDelta:0,hpMul:1,atkMul:1});
+ D.events.push(e);sel=e;dirty=true;all();msg('Đã thêm '+e.id+'. Nhớ bấm “Lưu LÊN GitHub” khi xong.',1)};
+
+/* ---------- form chỉnh ---------- */
+function formR(){var e=sel;if(!e){$('edt').textContent='Chỉnh sự kiện';$('ed').innerHTML='<div class="mu">Chọn một sự kiện trong danh sách.</div>';return}
+ $('edt').textContent='Chỉnh: '+(e.name||e.id);var lock=LOCK.has(e),h='';
+ h+='<div class="row"><div><label>ID'+(lock?' (đã dùng trong save người chơi, không đổi)':' (chữ thường, số, dấu _)')+'</label><input data-f="id" value="'+esc(e.id)+'"'+(lock?' readonly':'')+'></div><div><label>Bậc</label><select data-f="tier">'+TO.map(function(t){return'<option value="'+t+'"'+(e.tier===t?' selected':'')+'>'+esc(D.tiers[t].icon+' '+D.tiers[t].name)+'</option>'}).join('')+'</select></div></div>';
+ h+='<label>Tên sự kiện</label><input data-f="name" value="'+esc(e.name)+'">';
+ h+='<label>Mô tả (hiện trong bảng sự kiện)</label><textarea data-f="desc" rows="2">'+esc(e.desc)+'</textarea>';
+ h+='<h3>Phần thưởng khi thắng</h3><div class="row"><div><label>Kinh nghiệm (KN gốc)</label><input data-f="xp" type="number" min="0" value="'+e.xp+'"></div></div><div class="mu">KN thực nhận = KN gốc × hệ số theo cảnh giới dị thú. Dùng khi dị thú không có KN riêng trong Quái &amp; Boss.</div>';
+ h+='<div class="box" style="margin-top:6px"><table><tr><th>Linh thạch</th><th>Tối thiểu</th><th>Tối đa</th></tr>'+STK.map(function(k){var a=e.stone[k[0]]||[0,0];return'<tr><td>'+k[1]+'</td><td><input type="number" min="0" data-s="'+k[0]+'" data-i="0" value="'+a[0]+'"></td><td><input type="number" min="0" data-s="'+k[0]+'" data-i="1" value="'+a[1]+'"></td></tr>'}).join('')+'</table></div>';
+ h+='<h3>Vật phẩm rơi</h3>'+e.drops.map(function(d,i){var known=!Object.keys(IDS).length||idOk(d.id);return'<div class="sub"><div class="row"><div><label>ID vật phẩm'+(d.id?(known?' — '+esc(idName(d.id)):' <span class="er">(không có trong database)</span>'):'')+'</label><input list="ids" data-d="'+i+'" data-k="id" value="'+esc(d.id)+'"></div><div class="nw" style="width:80px"><label>Số lượng</label><input type="number" min="1" data-d="'+i+'" data-k="q" value="'+d.q+'"></div><div class="nw" style="width:90px"><label>Tỉ lệ %</label><input type="number" min="0" max="100" step="0.1" data-d="'+i+'" data-k="chance" value="'+d.chance+'"></div><div class="fix"><button class="btn r s" data-del="'+i+'" aria-label="Xóa vật phẩm">✕</button></div></div></div>'}).join('')+'<button class="btn g s" id="addD">＋ Thêm vật phẩm rơi</button>';
+ h+='<details class="dead" style="margin-top:10px"><summary><b>Trường chưa có tác dụng trong game hiện tại</b></summary><div class="mu">Game chọn dị thú theo <b>cảnh giới người chơi + bậc + địa hình</b>, không theo danh sách dưới đây (danh sách chỉ dùng ở chế độ luyện tập khi mở thẳng battle.html). Lệch cảnh giới và hệ số HP/ATK chỉ áp dụng cho dị thú <b>không có cảnh giới riêng</b>; '+(NORANK?'hiện có '+NORANK+' dị thú như vậy.':'hiện mọi dị thú đều có cảnh giới riêng nên các ô này chưa ảnh hưởng trận đấu.')+' Vẫn lưu để dùng về sau.</div>';
+ h+='<div class="row"><div><label>Lệch cảnh giới</label><input type="number" min="-48" max="48" data-f="lvDelta" value="'+(e.lvDelta==null?0:e.lvDelta)+'"></div><div><label>Hệ số HP</label><input type="number" min="0.1" step="0.05" data-f="hpMul" value="'+(e.hpMul==null?1:e.hpMul)+'"></div><div><label>Hệ số ATK</label><input type="number" min="0.1" step="0.05" data-f="atkMul" value="'+(e.atkMul==null?1:e.atkMul)+'"></div></div>';
+ h+='<label>Dị thú (chế độ luyện tập)</label><div class="ck" style="max-height:180px;overflow:auto">'+Object.keys(MON).map(function(id){return'<label><input type="checkbox" data-m="'+esc(id)+'"'+(e.monsters.indexOf(id)>=0?' checked':'')+'>'+esc(MON[id])+'</label>'}).join('')+'</div></details>';
+ h+='<div class="row" style="margin-top:12px"><button class="btn g s" id="dup">⧉ Nhân bản</button><button class="btn r s" id="del">🗑 Xóa sự kiện</button></div>';
+ h+='<datalist id="ids">'+Object.keys(IDS).map(function(k){return'<option value="'+esc(k)+'">'+esc(IDS[k])+'</option>'}).join('')+'</datalist>';
+ $('ed').innerHTML=h}
+$('ed').addEventListener('input',function(ev){var t=ev.target,e=sel;if(!e)return;dirty=true;var f=t.dataset.f;
+ if(f==='id'){if(LOCK.has(e))return;e.id=t.value.trim()}
+ else if(f==='name'||f==='desc')e[f]=t.value;
+ else if(f==='xp')e.xp=int(t.value,0,1e6,0);
+ else if(f==='lvDelta')e.lvDelta=int(t.value,-48,48,0);else if(f==='hpMul'||f==='atkMul')e[f]=flo(t.value,0.1,20,1);
+ else if(t.dataset.s){var k=t.dataset.s,a=e.stone[k]||[0,0];a[+t.dataset.i]=Math.max(0,Math.round(+t.value)||0);if(t.dataset.i==='0'&&a[1]<a[0])a[1]=a[0];if(a[1]>0)e.stone[k]=a;else delete e.stone[k]}
+ else if(t.dataset.d!==undefined){var d=e.drops[+t.dataset.d];if(t.dataset.k==='id'){d.id=t.value.trim();var lb=t.parentNode.querySelector('label');if(lb)lb.innerHTML='ID vật phẩm'+(d.id?(!Object.keys(IDS).length||idOk(d.id)?' — '+esc(idName(d.id)):' <span class="er">(không có trong database)</span>'):'')}else if(t.dataset.k==='q')d.q=int(t.value,1,9999,1);else d.chance=flo(t.value,0,100,100)}
+ if(f==='name')$('edt').textContent='Chỉnh: '+(e.name||e.id);
+ fltR();listR();pvR()});
+$('ed').addEventListener('change',function(ev){var t=ev.target,e=sel;if(!e)return;dirty=true;
+ if(t.dataset.f==='tier'){e.tier=t.value;tiersS();fltR();listR();pvR()}
+ if(t.dataset.m){var i=e.monsters.indexOf(t.dataset.m);if(t.checked&&i<0)e.monsters.push(t.dataset.m);else if(!t.checked&&i>=0)e.monsters.splice(i,1)}
+ if(t.dataset.s){formR()}});
+$('ed').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||!sel)return;var e=sel;
+ if(b.id==='addD'){e.drops.push({id:'',q:1,chance:100});dirty=true;formR();pvR()}
+ else if(b.dataset.del!==undefined){e.drops.splice(+b.dataset.del,1);dirty=true;formR();pvR();listR()}
+ else if(b.id==='dup'){var c=clone(e);c.id=newId(c.tier);c.name=(e.name||'Sự kiện')+' (bản sao)';D.events.push(c);sel=c;dirty=true;all();msg('Đã nhân bản thành '+c.id+'.',1)}
+ else if(b.id==='del'){if(!confirm('Xóa sự kiện "'+(e.name||e.id)+'"?'+(LOCK.has(e)?'\nSự kiện này đang có trên bản đồ của người chơi; sau khi xóa, các điểm sự kiện đó sẽ tự biến mất và được sinh lại bằng sự kiện khác.':'')))return;D.events.splice(D.events.indexOf(e),1);sel=null;dirty=true;all();msg('Đã xóa (chưa lưu lên GitHub).',1)}});
+
+/* ---------- xem thử ---------- */
+function pvR(){var e=sel;if(!e){$('pv').innerHTML='<div class="mu">Chọn một sự kiện để xem thử.</div>';return}var x=D.tiers[e.tier],sh=SHIFT[e.tier];
+ var dr=e.drops.filter(function(d){return d.id}).map(function(d){return esc(idName(d.id)||d.id)+' ×'+d.q+(d.chance<100?' ('+String(d.chance).replace('.',',')+'%)':'')});
+ $('pv').innerHTML='<div class="pv"><p style="margin:0 0 6px"><span class="tg" style="background:'+esc(x.color)+'">'+esc(x.icon+' '+x.name)+'</span><b class="nm">'+esc(e.name||'(chưa đặt tên)')+'</b></p><p style="margin:0 0 8px">'+esc(e.desc||'')+'</p>'+
+ '<div class="rw"><span>Dị thú</span><span>chọn ngẫu nhiên theo địa hình</span></div><div class="rw"><span>Cảnh giới địch</span><span>người chơi '+(sh>=0?'+':'−')+Math.abs(sh)+' bậc (±4)</span></div><div class="rw"><span>Thưởng kinh nghiệm</span><span>+'+e.xp+'</span></div>'+
+ '<div class="rw"><span>Linh thạch (khi thắng)</span><span>'+esc(stoneTxt(e.stone))+'</span></div>'+(dr.length?'<div class="rw"><span>Vật phẩm rơi</span><span>'+dr.join('<br>')+'</span></div>':'')+
+ '<div class="rw" style="border:0"><span>Tỉ lệ xuất hiện</span><span>'+pct(evP(e))+' mỗi sự kiện sinh ra</span></div></div><div class="mu" style="margin-top:6px">Bảng trong game hiện 3 dòng đầu + KN; linh thạch và vật phẩm được cộng khi thắng.</div>'}
+
+function all(){tiersR();fltR();listR();formR();pvR()}
+
+/* ---------- kiểm tra trước khi lưu ---------- */
+function chk(){var err=[],warn=[],seen={};
+ if(!D.zones||!D.zones.length)err.push('File thiếu "zones" (game sẽ không khởi động). Hãy “Lấy TỪ GitHub” rồi sửa lại.');
+ if(!D.events.length)err.push('Cần ít nhất 1 sự kiện.');
+ D.events.forEach(function(e){var n=e.name||e.id;
+  if(!e.id)err.push('Có sự kiện chưa có ID.');else if(!/^[a-z0-9_]+$/i.test(e.id))err.push('ID "'+e.id+'" chỉ được dùng chữ, số, dấu _.');else if(seen[e.id])err.push('Trùng ID "'+e.id+'".');seen[e.id]=1;
+  if(!String(e.name).trim())err.push(e.id+': chưa đặt tên.');
+  e.drops.forEach(function(d){if(!d.id)err.push(n+': có vật phẩm rơi chưa nhập ID.');else if(Object.keys(IDS).length&&!idOk(d.id))warn.push(n+': ID vật phẩm "'+d.id+'" không có trong database (người chơi sẽ không nhận được).')})});
+ TO.forEach(function(t){if(!D.events.some(function(e){return e.tier===t}))warn.push('Bậc "'+D.tiers[t].name+'" chưa có sự kiện nào nên sẽ không xuất hiện.')});
+ return{err:err,warn:warn}}
+
+/* ---------- đồng bộ ---------- */
+function draft(){try{localStorage.setItem(DK,JSON.stringify({t:Date.now(),d:out()}))}catch(e){}}
+setInterval(function(){if(dirty){draft();dirty=false}},3000);
+window.addEventListener('beforeunload',function(ev){if(D&&snap()!==SAVED){ev.preventDefault();ev.returnValue=''}});
+/* Khóa ID theo CHÍNH sự kiện đã có trong file (id nằm trong save người chơi), không theo chuỗi id đang gõ. */
+function setD(j,from){D=norm(j,BASE);LOCK=new WeakSet();var had={};(BASE&&BASE.events||[]).forEach(function(e){if(e&&e.id)had[e.id]=1});D.events.forEach(function(e){if(had[e.id])LOCK.add(e)});sel=null;all();if(from)$('src').textContent=from}
+$('tk').value=VG.getToken();
+$('bUp').onclick=function(){var tk=$('tk').value.trim();if(!tk)return msg('Hãy nhập token GitHub.',0);var c=chk();
+ if(c.err.length)return msg('Chưa lưu:\n'+c.err.join('\n'),0);
+ if(c.warn.length&&!confirm('Cảnh báo:\n'+c.warn.join('\n')+'\n\nVẫn lưu lên GitHub?'))return;
+ VG.setToken(tk);msg('Đang lưu lên GitHub…',1);var o=out();
+ VG.save(PATH,o,'Cập nhật sự kiện (EditEvent)').then(function(){SAVED=JSON.stringify(o);BASE=norm(o);D.events.forEach(function(e){LOCK.add(e)});dirty=false;listR();formR();try{localStorage.removeItem(DK)}catch(e){};$('drow').style.display='none';msg('✔ Thành công: đã lưu lên GitHub (database/world-events.json). Game nhận dữ liệu mới sau khi tải lại trang.',1)}).catch(function(e){msg('✘ Thất bại: '+e.message,0)})};
+$('bDn').onclick=function(){if(snap()!==SAVED&&!confirm('Bỏ các thay đổi chưa lưu và lấy bản trên GitHub?'))return;msg('Đang tải từ GitHub…',1);
+ VG.fetchJSON(PATH).then(function(j){if(!j)return msg('GitHub chưa có file world-events.json.',0);BASE=norm(j);setD(j);SAVED=snap();msg('✔ Đã lấy dữ liệu từ GitHub.',1)}).catch(function(e){msg('✘ '+e.message,0)})};
+$('bEx').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out(),null,1)],{type:'application/json'}));a.download='world-events.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)};
+$('bIm').onclick=function(){var io=$('io');if(io.style.display==='none'){io.style.display='block';io.focus();return}
+ try{var j=JSON.parse(io.value);if(!j||!Array.isArray(j.events))throw 0;setD(j);io.style.display='none';io.value='';dirty=true;msg('✔ Đã nạp JSON (chưa lưu lên GitHub).',1)}catch(e){msg('JSON không hợp lệ hoặc thiếu mảng "events".',0)}};
+$('bRs').onclick=function(){if(confirm('Hoàn tác mọi thay đổi về bản đã tải lúc mở trang?')){setD(BASE);msg('Đã hoàn tác.',1)}};
+$('bDr').onclick=function(){try{var d=JSON.parse(localStorage.getItem(DK)||'null');if(d&&d.d){setD(d.d);dirty=true;$('drow').style.display='none';msg('✔ Đã khôi phục bản nháp (chưa lưu lên GitHub).',1)}}catch(e){msg('Không đọc được bản nháp.',0)}};
+
+function get(p){return fetch(p+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return VG.fetchJSON(p).catch(function(){return null})})}
+Promise.all([get(PATH),get('database/monsters.json'),get('database/mecha-studio.json'),get('database/city-items.json'),get('database/linh-duoc.json'),get('database/pills.json'),get('database/skill-items.json')]).then(function(a){
+ var j=a[0],mo=a[1],lib=a[2],ci=a[3],ld=a[4],pi=a[5],sk=a[6];
+ [lib&&lib.equips,lib&&lib.items,lib&&lib.materials,ci&&ci.items,ci&&ci.materials,ld&&ld.materials,ld&&ld.items,pi&&pi.items,sk&&sk.skills].forEach(function(L){(L||[]).forEach(function(e){if(e&&e.id)IDS[e.id]=e.name||e.id})});
+ if(!j||!Array.isArray(j.events)){$('src').innerHTML='<span class="er">Không tải được database/world-events.json. Hãy mở trang qua GitHub Pages hoặc HTTP (không dùng file://).</span>';BASE=norm({});D=norm({});all();SAVED=snap();return}
+ BASE=norm(j);
+ /* quái thực tế trong game = quái gốc trong world-events.json, bị monsters.json ghi đè theo id (giống GM.loadMonsters) */
+ var mm={};(BASE.monsters||[]).forEach(function(m){if(m&&m.id)mm[m.id]=m});((mo&&mo.monsters)||[]).forEach(function(m){if(m&&m.id)mm[m.id]=m});
+ Object.keys(mm).forEach(function(id){var m=mm[id];if(m.rank==null)NORANK++;if(!m.bossMap&&m.kind!=='boss')MON[id]=m.name||id});
+ setD(j,'Nguồn: database/world-events.json · '+BASE.events.length+' sự kiện · '+Object.keys(MON).length+' dị thú · '+Object.keys(IDS).length+' vật phẩm trong database.');SAVED=snap();
+ try{var d=JSON.parse(localStorage.getItem(DK)||'null');if(d&&d.d&&Array.isArray(d.d.events)&&snapOf(d.d)!==SAVED){$('bDr').textContent='Khôi phục bản nháp (lưu lúc '+new Date(d.t).toLocaleString('vi-VN')+')';$('drow').style.display=''}}catch(e){}
+});
+})();
+</script></body></html>
