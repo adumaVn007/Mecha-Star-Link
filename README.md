@@ -14,6 +14,7 @@ Trang chính (GitHub Pages): https://adumavn007.github.io/Mecha-Star-Link/
 - https://adumavn007.github.io/Mecha-Star-Link/stat-formula.html — chỉ số theo cấp bậc
 - https://adumavn007.github.io/Mecha-Star-Link/AdminEditNPCPlayer.html — NPC
 - https://adumavn007.github.io/Mecha-Star-Link/AdminEditMonster.html — quái & boss
+- https://adumavn007.github.io/Mecha-Star-Link/EditEvent.html — sự kiện ngẫu nhiên trên bản đồ: bậc, tỉ lệ xuất hiện, thưởng linh thạch & vật phẩm rơi (database/world-events.json)
 - https://adumavn007.github.io/Mecha-Star-Link/EditJobMSL.html — nghề
 - https://adumavn007.github.io/Mecha-Star-Link/AdminEditBlueprint.html — bản vẽ chế tạo
 - https://adumavn007.github.io/Mecha-Star-Link/editmisson.html — nhiệm vụ / NPC / thành tựu / danh tiếng

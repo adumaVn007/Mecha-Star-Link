@@ -58,6 +58,16 @@ Module `vg-bag.js`. Khóa tùy chọn trong save: `inv {id:số lượng}` (id =
 Sức chứa túi chính 200 ô (10 ô/hàng), mỗi id là 1 ô (cộng dồn số lượng). Túi đầy → vào `petBag` (cần mặc Ba lô + Pet, tối đa 20 ô); không có Pet thì báo không nhặt được. Hàm nhặt đồ: `VG.bag.add(ST, id, qty)` → `{ok, where, msg}`.
 Pet/Drone: `hp` là HP riêng, không cộng vào chỉ số Mecha. Cánh/Drone/Pet cần mặc Ba lô trước.
 
+## `database/world-events.json` (v:1) — Sự kiện ngẫu nhiên trên bản đồ
+Tạo/sửa bằng `EditEvent.html` (trước đây sửa tay). `{ v, note, tiers{}, monsters[], events[], zones[] }`. Game bắt buộc có `events` và `zones` (thiếu thì không khởi động). `EditEvent.html` chỉ sửa `tiers` và `events`, giữ nguyên `monsters` và `zones`.
+- `tiers`: đúng 4 khóa cố định `small` · `medium` · `large` · `super` (thứ tự trong game, không thêm được bậc mới). Mỗi bậc: `name`, `icon`, `color`, `weight` (≥1; game coi 0 là 1).
+  Chọn sự kiện: bốc bậc theo `weight` (chỉ tính bậc có ít nhất 1 sự kiện), rồi bốc ngẫu nhiên 1 sự kiện trong bậc. Bậc quyết định cảnh giới dị thú so với người chơi: Nhỏ −3, Trung 0, Lớn +3, Siêu +6 (±4, trong `index.html › pickMon`). Bí cảnh và boss cũng dùng bậc này.
+- `events[]`: `id` (duy nhất; đang nằm trong save người chơi nên không đổi id đã dùng — xóa thì điểm sự kiện cũ tự biến mất khi tải), `name`, `tier`, `desc`, `type` (`battlevsmonster`, hiện chưa dùng),
+  `xp` (KN gốc × hệ số theo cảnh giới dị thú; chỉ dùng khi quái không có `xp` riêng), `stone {thuong|trung|cao|sieu: [min,max]}` (cộng khi thắng),
+  `drops[] {id, q, chance}` (`chance` là PHẦN TRĂM 0–100, thiếu = 100; ví dụ `chance:1` = 1%),
+  `monsters[]` (chỉ dùng ở chế độ luyện tập; trên bản đồ dị thú chọn theo cảnh giới + địa hình), `lvDelta` / `hpMul` / `atkMul` (chỉ áp dụng cho quái KHÔNG có `rank`; hiện mọi quái trong `monsters.json` đều có `rank`).
+- `monsters[]`: quái gốc (`name, lv, hp, atk, spd, sh, shape`), bị `monsters.json` ghi đè theo `id`. `zones[]`: khu vực cũ 22×22, dùng khi không có `worldmap.json`.
+
 ## `database/monsters.json` (v:1) — Quái & Boss (MỚI)
 Tạo/sửa bằng `AdminEditMonster.html`. `{ v:1, monsters:[ … ] }`. Trộn vào `world.monsters` theo `id` (trùng id = ghi đè quái gốc trong `world-events.json`); quái thiếu `hp`/`atk`/`spd` > 0 thì bị bỏ qua (chưa vào game).
 Mỗi quái: `id`, `name`, `kind` (`monster`|`boss`), `shape` (wolf|turtle|tiger), `rank` (0–48, cùng hệ cảnh giới người chơi), `hp`/`atk`/`spd`/`sh` (chỉ số cơ bản, lấy từ database), `weight` (trọng số xuất hiện), `xp` (tùy chọn, trống = theo sự kiện), `terrain[]` (trống = mọi nơi), `roam` (di chuyển trên bản đồ; 5 phút/bước theo đồng hồ thật), `range` (phạm vi tấn công, ô; 0 = tự động theo bậc), `angry` (0–100, độ hung dữ), `img` (data URL), `desc`.
