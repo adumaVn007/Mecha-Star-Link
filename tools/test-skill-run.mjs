@@ -74,7 +74,7 @@ J.skills.forEach(def => {
   try {
     if (pa) { const x = SR.statMods(G, G.S.all); for (const k in x.flat) ok(isFinite(x.flat[k]), def.id + ' flat NaN ' + k); SR.startTurn(B); SR.costRed(G); }
     else {
-      const w = SR.reason(G, o); if (w && !/Drone|hệ|Tải nhiệt|Ba lô|mặc/.test(w)) ok(false, def.id + ' reason lạ: ' + w);
+      const w = SR.reason(G, o); if (w && !/Drone|hệ|Tải nhiệt|Ba lô|mặc|HP để hy sinh/.test(w)) ok(false, def.id + ' reason lạ: ' + w);
       const tot = () => G.e.hp + G.e.sh, before = tot(); for (let t = 0; t < 30 && tot() === before && sd.dmg; t++) SR.cast(o, B); if (!sd.dmg) SR.cast(o, B);
       if (sd.dmg) ok(tot() < before, def.id + ' không gây sát thương sau 30 lần'); cnt++;
       SR.buffStates(G); SR.enemyStates(G); SR.endAct(G); SR.enemyTurn(B); SR.endAct(G);
