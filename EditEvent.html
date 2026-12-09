@@ -135,14 +135,18 @@ $('ed').addEventListener('input',function(ev){var t=ev.target,e=sel;if(!e)return
  else if(f==='name'||f==='desc')e[f]=t.value;
  else if(f==='xp')e.xp=int(t.value,0,1e6,0);
  else if(f==='lvDelta')e.lvDelta=int(t.value,-48,48,0);else if(f==='hpMul'||f==='atkMul')e[f]=flo(t.value,0.1,20,1);
- else if(t.dataset.s){var k=t.dataset.s,a=e.stone[k]||[0,0];a[+t.dataset.i]=Math.max(0,Math.round(+t.value)||0);if(t.dataset.i==='0'&&a[1]<a[0])a[1]=a[0];if(a[1]>0)e.stone[k]=a;else delete e.stone[k]}
+ else if(t.dataset.s){var k=t.dataset.s,a=(e.stone[k]||[0,0]).slice();a[+t.dataset.i]=Math.max(0,Math.round(+t.value)||0);
+  /* min > max thì đẩy max lên, cập nhật ô "Tối đa" tại chỗ (không vẽ lại form để không mất lần bấm sang ô khác) */
+  if(t.dataset.i==='0'&&a[1]<a[0]){a[1]=a[0];var mx=$('ed').querySelector('input[data-s="'+k+'"][data-i="1"]');if(mx&&mx!==document.activeElement)mx.value=a[1]}
+  if(a[1]>0)e.stone[k]=[a[0],Math.max(a[0],a[1])];else delete e.stone[k]}
  else if(t.dataset.d!==undefined){var d=e.drops[+t.dataset.d];if(t.dataset.k==='id'){d.id=t.value.trim();var lb=t.parentNode.querySelector('label');if(lb)lb.innerHTML='ID vật phẩm'+(d.id?(!Object.keys(IDS).length||idOk(d.id)?' — '+esc(idName(d.id)):' <span class="er">(không có trong database)</span>'):'')}else if(t.dataset.k==='q')d.q=int(t.value,1,9999,1);else d.chance=flo(t.value,0,100,100)}
  if(f==='name')$('edt').textContent='Chỉnh: '+(e.name||e.id);
  fltR();listR();pvR()});
 $('ed').addEventListener('change',function(ev){var t=ev.target,e=sel;if(!e)return;dirty=true;
  if(t.dataset.f==='tier'){e.tier=t.value;tiersS();fltR();listR();pvR()}
  if(t.dataset.m){var i=e.monsters.indexOf(t.dataset.m);if(t.checked&&i<0)e.monsters.push(t.dataset.m);else if(!t.checked&&i>=0)e.monsters.splice(i,1)}
- if(t.dataset.s){formR()}});
+ /* rời ô "Tối đa" mà nhỏ hơn "Tối thiểu" thì hiện lại giá trị đã chuẩn hóa, chỉ ở ô đó */
+ if(t.dataset.s&&t.dataset.i==='1'){var a=e.stone[t.dataset.s];t.value=a?a[1]:0}});
 $('ed').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||!sel)return;var e=sel;
  if(b.id==='addD'){e.drops.push({id:'',q:1,chance:100});dirty=true;formR();pvR()}
  else if(b.dataset.del!==undefined){e.drops.splice(+b.dataset.del,1);dirty=true;formR();pvR();listR()}
