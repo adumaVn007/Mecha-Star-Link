@@ -1,7 +1,7 @@
 {
  "v": 1,
  "item_type": "SKILL",
- "note": "120 Skill Item MSL (đợt 1: dữ liệu). Nguồn: Danh_mục_120_Skill_Item. Chưa nối runtime (runtime:\"pending\"). minRank=0: mọi skill dùng được ở mọi cảnh giới. Khóa mô tả ops xem meta.",
+ "note": "240 Skill Item MSL (đợt 1 + đợt 2 cảm hứng Pokémon/chiến thuật: dữ liệu). Nguồn: Danh_mục_120_Skill_Item. Chưa nối runtime (runtime:\"pending\"). minRank=0: mọi skill dùng được ở mọi cảnh giới. Khóa mô tả ops xem meta.",
  "meta": {
   "tiers": [
    {
@@ -205,7 +205,310 @@
    "cond": {
     "n": "Điều kiện",
     "ref": "—",
-    "rule": "Chỉ áp then khi điều kiện thỏa. Điều kiện: armorBroken (mục tiêu hết khiên hoặc đang bị giảm pDef) · actsBeforeTarget (speed người dùng > mục tiêu) · targetHpBelow30 · distinctElements>=3 (≥3 hệ khác nhau trên đồ đang mặc)."
+    "rule": "Chỉ áp then khi điều kiện thỏa. Điều kiện: armorBroken (mục tiêu hết khiên hoặc đang bị giảm pDef) · actsBeforeTarget (speed người dùng > mục tiêu) · targetHpBelow30 · distinctElements>=3 (≥3 hệ khác nhau trên đồ đang mặc). Đợt 2 thêm: selfHasDebuff · targetHasDebuff · actsAfterTarget (speed người dùng < mục tiêu) · targetFaster (speed mục tiêu > người dùng) · targetUsesDamage · selfJustHit · targetShieldHigh (mục tiêu đang có khiên lớn).",
+    "shieldHighPct": 30
+   },
+   "poison": {
+    "n": "Nhiễm độc",
+    "ref": "Pokémon Poison/Diablo DoT",
+    "rule": "Mỗi đầu lượt mục tiêu mất HP = dotMul × pAtk người gây trong N lượt; làm mới thời hạn, không cộng dồn.",
+    "draft": true,
+    "dotMul": 0.3
+   },
+   "leaveHp": {
+    "n": "Để lại HP",
+    "ref": "Pokémon False Swipe",
+    "rule": "Sát thương không thể hạ mục tiêu dưới hp (tối thiểu 1).",
+    "draft": true
+   },
+   "endeavor": {
+    "n": "Cân bằng sinh lực",
+    "ref": "Pokémon Endeavor",
+    "rule": "Gây sát thương chuẩn = max(0, hp địch − hp bản thân), tối đa capPct% pAtk.",
+    "draft": true
+   },
+   "priority": {
+    "n": "Ưu tiên lượt",
+    "ref": "Pokémon Mach Punch",
+    "rule": "Cộng speedPct% speed chỉ để xếp thứ tự hành động của đòn này. Trong trận ATB: cộng boost × speedPct% vào ATB sau khi dùng để hành động sớm hơn (draft).",
+    "draft": true,
+    "boost": 250
+   },
+   "dmgVsStat": {
+    "n": "Đối chiếu chỉ số",
+    "ref": "Pokémon Psycho Cut",
+    "rule": "Tính sát thương theo công của người dùng nhưng trừ phòng thủ stat (pDef/mDef) của mục tiêu.",
+    "draft": true
+   },
+   "dmgFromStat": {
+    "n": "Sát thương từ chỉ số",
+    "ref": "Pokémon Body Press",
+    "rule": "dmg.kind là chỉ số phòng thủ (pDef) thay cho công.",
+    "draft": true
+   },
+   "onKill": {
+    "n": "Khi hạ gục",
+    "ref": "Pokémon Moxie",
+    "rule": "Khi đòn hạ gục mục tiêu: cộng v% stat cho người dùng trong turns lượt (0 = hết trận).",
+    "draft": true
+   },
+   "recoil": {
+    "n": "Phản chấn",
+    "ref": "Pokémon Flare Blitz/Wood Hammer",
+    "rule": "Người dùng nhận pctDealt% sát thương đã gây ra.",
+    "draft": true
+   },
+   "randomStatus": {
+    "n": "Trạng thái ngẫu nhiên",
+    "ref": "Pokémon Tri Attack",
+    "rule": "Khi trúng, có tỉ lệ gây ngẫu nhiên một trạng thái trong ids.",
+    "draft": true
+   },
+   "elemAuto": {
+    "n": "Tự chọn hệ",
+    "ref": "Pokémon Weather Ball/Judgment",
+    "rule": "topTier = hệ của trang bị cấp cao nhất đang mặc; counter = hệ khắc chế mạnh nhất lên mục tiêu.",
+    "draft": true
+   },
+   "dot": {
+    "n": "Sát thương theo lượt",
+    "ref": "Diablo DoT",
+    "rule": "Mỗi đầu lượt mục tiêu mất pctMaxHp% HP tối đa trong N lượt.",
+    "draft": true
+   },
+   "statusByStat": {
+    "n": "Hiệu ứng theo chỉ số",
+    "ref": "Pokémon Hidden Power",
+    "rule": "Hiệu ứng phụ được chọn theo giá trị stat của người dùng.",
+    "draft": true
+   },
+   "elemAbsorb": {
+    "n": "Hấp thụ nguyên tố",
+    "ref": "Pokémon Water/Volt Absorb",
+    "rule": "Trong turns lượt: đòn cùng hệ giáp thân không gây sát thương mà hồi healPct% hp tối đa.",
+    "draft": true
+   },
+   "ignoreBuff": {
+    "n": "Bỏ qua cường hóa",
+    "ref": "Pokémon Sacred Sword",
+    "rule": "Đòn này bỏ qua Buff của stats trên mục tiêu.",
+    "draft": true
+   },
+   "lockBuff": {
+    "n": "Khóa cường hóa",
+    "ref": "Pokémon Spirit Shackle",
+    "rule": "Mục tiêu không nhận Buff stats trong turns lượt.",
+    "draft": true
+   },
+   "nullifyEquip": {
+    "n": "Vô hiệu trang bị",
+    "ref": "Pokémon Thousand Arrows",
+    "rule": "Vô hiệu bonus stat từ trang bị ở slot của địch trong turns lượt.",
+    "draft": true
+   },
+   "nullifyStat": {
+    "n": "Vô hiệu chỉ số",
+    "ref": "Pokémon Smack Down",
+    "rule": "Đặt stat mục tiêu về 0 trong turns lượt.",
+    "draft": true
+   },
+   "noConsecutive": {
+    "n": "Không dùng liên tiếp",
+    "ref": "Pokémon Gigaton Hammer",
+    "rule": "Không thể dùng skill này 2 lượt liên tiếp.",
+    "draft": true
+   },
+   "aftermath": {
+    "n": "Dư chấn",
+    "ref": "Pokémon Aftermath",
+    "rule": "Khi cơ giáp bị hạ gục: gây sát thương chuẩn pctMaxHp% hp tối đa lên kẻ hạ gục.",
+    "draft": true
+   },
+   "hitsFromStat": {
+    "n": "Số hit theo chỉ số",
+    "ref": "—",
+    "rule": "Số hit = giá trị stat hiện có (vd droneHangar).",
+    "draft": true
+   },
+   "shieldCost": {
+    "n": "Tiêu hao khiên",
+    "ref": "—",
+    "rule": "Tiêu hao pctCurrent% shieldCap hiện tại.",
+    "draft": true
+   },
+   "hpToMp": {
+    "n": "Đổi HP thành MP",
+    "ref": "—",
+    "rule": "Chuyển hpPctMax% hp tối đa thành mpPctMax% mp tối đa.",
+    "draft": true
+   },
+   "trickRoom": {
+    "n": "Đảo thứ tự",
+    "ref": "Pokémon Trick Room",
+    "rule": "Trong turns lượt: speed thấp hành động trước.",
+    "draft": true
+   },
+   "haze": {
+    "n": "Xóa chỉ số",
+    "ref": "Pokémon Haze",
+    "rule": "Xóa mọi Buff/Debuff chỉ số của tất cả đơn vị trên sân.",
+    "draft": true
+   },
+   "helpingHand": {
+    "n": "Tiếp sức",
+    "ref": "Pokémon Helping Hand",
+    "rule": "Skill kế tiếp của 1 đồng minh +pct% sát thương.",
+    "draft": true
+   },
+   "immune": {
+    "n": "Miễn nhiễm trạng thái",
+    "ref": "Pokémon Safeguard",
+    "rule": "who nhận miễn nhiễm các trạng thái trong ids trong turns lượt.",
+    "draft": true
+   },
+   "encore": {
+    "n": "Cưỡng bức lặp",
+    "ref": "Pokémon Encore",
+    "rule": "Mục tiêu phải lặp lại skill vừa dùng trong turns lượt.",
+    "draft": true
+   },
+   "painSplit": {
+    "n": "Chia đều sinh lực",
+    "ref": "Pokémon Pain Split",
+    "rule": "Cộng hp hiện tại của người dùng và mục tiêu rồi chia đều.",
+    "draft": true
+   },
+   "delayedHeal": {
+    "n": "Hồi phục trễ",
+    "ref": "Pokémon Wish",
+    "rule": "Cuối lượt sau delay lượt, hồi pctMax% hp tối đa cho vị trí được chọn.",
+    "draft": true
+   },
+   "snatch": {
+    "n": "Cướp cường hóa",
+    "ref": "Pokémon Snatch",
+    "rule": "Cướp n Buff mạnh nhất từ địch chuyển sang người dùng. Địch chưa có Buff: cướp 'Tụ lực' (trừ 30 NL địch) → Mecha nhận buff theo trường buff.",
+    "draft": true,
+    "buff": {
+     "stat": "pAtk",
+     "v": 20,
+     "turns": 2
+    }
+   },
+   "swapMods": {
+    "n": "Hoán đổi mức chỉ số",
+    "ref": "Pokémon Power/Guard Swap",
+    "rule": "Hoán đổi mức tăng/giảm của hai stat giữa người dùng và mục tiêu.",
+    "draft": true
+   },
+   "recharge": {
+    "n": "Nghỉ nạp",
+    "ref": "Pokémon Hyper Beam",
+    "rule": "Người dùng mất n hành động kế tiếp sau khi dùng.",
+    "draft": true
+   },
+   "perishSong": {
+    "n": "Khúc hát diệt vong",
+    "ref": "Pokémon Perish Song",
+    "rule": "Sau turns lượt mọi đơn vị trên sân bị hạ gục nếu không giải trừ. perishSelf=true: Mecha cũng bị hạ (Phượng hoàng cứu được); đặt false để chỉ hạ địch.",
+    "draft": true,
+    "perishSelf": true
+   },
+   "destinyBond": {
+    "n": "Liên kết định mệnh",
+    "ref": "Pokémon Destiny Bond",
+    "rule": "Trong turns lượt: nếu bị hạ gục, kẻ hạ gục cũng bị hạ gục.",
+    "draft": true
+   },
+   "chargeTurn": {
+    "n": "Tích tụ",
+    "ref": "Pokémon Geomancy",
+    "rule": "Tốn n lượt tích tụ trước khi các hiệu ứng có hiệu lực.",
+    "draft": true
+   },
+   "finalGambit": {
+    "n": "Canh bạc cuối cùng",
+    "ref": "Pokémon Final Gambit",
+    "rule": "Gây sát thương chuẩn = dmgPctCurrentHp% hp hiện tại, sau đó hp về setHp.",
+    "draft": true
+   },
+   "ohko": {
+    "n": "Kết liễu tức thì",
+    "ref": "Pokémon Guillotine/Sheer Cold",
+    "rule": "Tỉ lệ chance% hạ gục ngay (không áp dụng Boss nếu noBoss); thất bại có thể gây else_status.",
+    "draft": true
+   },
+   "immuneDebuff": {
+    "n": "Miễn nhiễm giảm chỉ số",
+    "ref": "Pokémon Keen Eye/Clear Body",
+    "rule": "Miễn nhiễm hiệu ứng giảm các stats ('base' = chỉ số cơ bản).",
+    "draft": true
+   },
+   "sturdy": {
+    "n": "Kiên cố",
+    "ref": "Pokémon Sturdy",
+    "rule": "Khi hp đầy, đòn chí tử luôn để lại 1 hp.",
+    "draft": true
+   },
+   "technician": {
+    "n": "Kỹ thuật viên",
+    "ref": "Pokémon Technician",
+    "rule": "Skill có mul ≤ mulMax được +pct% sát thương.",
+    "draft": true
+   },
+   "sheerForce": {
+    "n": "Sức mạnh thuần túy",
+    "ref": "Pokémon Sheer Force",
+    "rule": "+pct% sát thương Skill nhưng vô hiệu hiệu ứng phụ (status) của Skill đó.",
+    "draft": true
+   },
+   "sameElemBonus": {
+    "n": "Đồng điệu nguyên tố",
+    "ref": "Pokémon Adaptability",
+    "rule": "Skill trùng hệ với trang bị đang khảm: +pct% sát thương.",
+    "draft": true
+   },
+   "stackPerTurn": {
+    "n": "Cộng dồn mỗi lượt",
+    "ref": "Pokémon Speed Boost",
+    "rule": "Cuối mỗi lượt hành động: +v% stat, cộng dồn tối đa cap%.",
+    "draft": true
+   },
+   "autoCleanse": {
+    "n": "Tự thanh lọc",
+    "ref": "Pokémon Shed Skin",
+    "rule": "Cuối mỗi lượt có chance% xóa mọi trạng thái bất lợi của bản thân.",
+    "draft": true
+   },
+   "onKillStack": {
+    "n": "Cộng dồn khi hạ gục",
+    "ref": "Pokémon Moxie",
+    "rule": "Mỗi lần hạ gục: +v% stat, cộng dồn tối đa cap%.",
+    "draft": true
+   },
+   "onAnyKill": {
+    "n": "Khi có đơn vị gục",
+    "ref": "Pokémon Soul-Heart",
+    "rule": "Mỗi khi bất kỳ đơn vị nào bị hạ gục: +v% stat.",
+    "draft": true
+   },
+   "fullHpReduce": {
+    "n": "Giáp đa lớp",
+    "ref": "Pokémon Multiscale",
+    "rule": "Khi hp đầy 100%: giảm pct% mọi sát thương nhận vào.",
+    "draft": true
+   },
+   "pressure": {
+    "n": "Áp suất",
+    "ref": "Pokémon Pressure",
+    "rule": "Skill địch nhắm vào người dùng tốn thêm mpPct% mp.",
+    "draft": true
+   },
+   "endBattleHeal": {
+    "n": "Hồi cuối trận",
+    "ref": "Pokémon Regenerator",
+    "rule": "Khi kết thúc giao tranh hồi pctMax% hp tối đa.",
+    "draft": true
    }
   },
   "cooldownNote": "cd (lượt hồi chiêu) mới: SPECIAL chủ động = 3; còn lại 0. Cần hệ cooldown trong battle.html (đợt 3).",
@@ -243,6 +546,11 @@
     "desc": "Tiêu hao để tháo một Skill khỏi trang bị. Skill giữ nguyên Level.",
     "rarity": 3
    }
+  },
+  "batch2": {
+   "ids": "#121-#240",
+   "source": "Danh_mục_mở_rộng_120_Skill_Item_(Đợt_2)",
+   "note": "Cơ chế đợt 2 đã nối runtime trong vg-skillrun.js (đợt 4); các hệ số trong meta.mechanics vẫn là bản nháp."
   }
  },
  "skills": [
@@ -9185,6 +9493,8780 @@
    "blueprint": {
     "id": "bp_pas_016",
     "name": "Bản vẽ Tối Ưu Hóa Năng Lượng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_019",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Xung Kích Nghịch Cảnh",
+   "nameEn": "Facade Assault",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "selfHasDebuff",
+     "then": [
+      {
+       "op": "dmgBonus",
+       "v": 100
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Facade*: biến trạng thái bất lợi thành sức mạnh bùng nổ.",
+   "effText": "Nhân đôi hệ số sát thương (mul: 2.50) nếu bản thân đang dính Debuff",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_019",
+    "name": "Bản vẽ Xung Kích Nghịch Cảnh",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_020",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Giao Thức Đòn Kiềm Chế",
+   "nameEn": "False Swipe Protocol",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Tactical",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Tactical",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "leaveHp",
+     "hp": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "leaveHp"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *False Swipe*: hữu dụng khi khống chế mục tiêu cần bắt/khảo sát.",
+   "effText": "Luôn để lại tối thiểu 1 hp cho mục tiêu",
+   "dmgText": "mul: 1.30, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_020",
+    "name": "Bản vẽ Giao Thức Đòn Kiềm Chế",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_021",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Đòn Liểu Mạng Cân Bằng",
+   "nameEn": "Endeavor Strike",
+   "ic": "⚔️",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "weapon"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "weapon"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "endeavor",
+     "capPct": 250
+    },
+    {
+     "op": "pierce",
+     "stat": "pDef",
+     "v": 20
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "endeavor"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Endeavor*: kéo hp kẻ địch ngang bằng mức hư hại của cơ giáp.",
+   "effText": "Bỏ qua 20% pDef",
+   "dmgText": "Gây sát thương chuẩn bằng hiệu số (hp địch - hp bản thân), tối đa 250% pAtk",
+   "blueprint": {
+    "id": "bp_cmb_021",
+    "name": "Bản vẽ Đòn Liểu Mạng Cân Bằng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_022",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Đòn Trả Đũa Nặng Ký",
+   "nameEn": "Payback Slam",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.2,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "actsAfterTarget",
+     "then": [
+      {
+       "op": "dmgBonus",
+       "v": 75
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 11,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Payback*: tận dụng speed thấp để tung cú phản công uy lực.",
+   "effText": "Tăng lên mul: 2.10 nếu bản thân hành động sau mục tiêu trong lượt",
+   "dmgText": "mul: 1.20, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_022",
+    "name": "Bản vẽ Đòn Trả Đũa Nặng Ký",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_023",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Quyền Tốc Độ Ánh Sáng",
+   "nameEn": "Mach Punch",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.95,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "priority",
+     "speedPct": 100
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 8,
+    "so": 3
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "priority"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Mach Punch*: tung cú đấm cơ khí ưu tiên ra tay trước.",
+   "effText": "+100% speed tính riêng cho thứ tự ưu tiên của đòn này",
+   "dmgText": "mul: 0.95, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_023",
+    "name": "Bản vẽ Quyền Tốc Độ Ánh Sáng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_024",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Xung Kích Độc Tố",
+   "nameEn": "Venoshock Burst",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.15,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "targetHasDebuff",
+     "then": [
+      {
+       "op": "dmgBonus",
+       "v": 87
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 10,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Venoshock*: khuếch đại sát thương lên mục tiêu đã suy yếu.",
+   "effText": "Tăng lên mul: 2.15 nếu mục tiêu đang chịu hiệu ứng suy giảm/nhiễm độc",
+   "dmgText": "mul: 1.15, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_cmb_024",
+    "name": "Bản vẽ Xung Kích Độc Tố",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_025",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Khóa Đuổi Mục Tiêu",
+   "nameEn": "Pursuit Lock",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Tactical",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Tactical",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "targetFaster",
+     "then": [
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "acc",
+       "v": 25,
+       "turns": 0
+      },
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "physPen",
+       "v": 20,
+       "turns": 0
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Chuyên trị các Mecha trinh sát có tốc độ và né tránh cao.",
+   "effText": "+25% acc, +20% physPen lên mục tiêu có speed cao hơn",
+   "dmgText": "mul: 1.30, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_025",
+    "name": "Bản vẽ Khóa Đuổi Mục Tiêu",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_026",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Va Chạm Con Quay Tốc Độ",
+   "nameEn": "Gyro Ball Impact",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "leg",
+    "boot"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "leg",
+     "boot"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.0,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "dmgPerStatDiff",
+     "stat": "speed",
+     "pctPer": 1.5,
+     "cap": 130,
+     "dir": "enemyFaster"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 8,
+    "so": 3
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Gyro Ball*: cơ giáp càng nặng và chậm, lực va chạm càng lớn.",
+   "effText": "Tính theo pAtk",
+   "dmgText": "mul: 1.00 + (1.5 × chênh lệch speed địch trừ bản thân), tối đa mul: 2.30",
+   "blueprint": {
+    "id": "bp_cmb_026",
+    "name": "Bản vẽ Va Chạm Con Quay Tốc Độ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_027",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Phá Vỡ Kết Giới",
+   "nameEn": "Brick Break",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "strip",
+     "what": "shield"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Brick Break*: chuyên dụng để dọn sạch lá chắn năng lượng.",
+   "effText": "Phá hủy toàn bộ shieldCap hiện có trước khi tính sát thương",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_027",
+    "name": "Bản vẽ Phá Vỡ Kết Giới",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_028",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Trảm Kích Bóng Đêm",
+   "nameEn": "Night Slash",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Precision",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Precision",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritRate",
+     "v": 35,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritDmg",
+     "v": 15,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Đòn đánh chớp nhoáng nhắm vào điểm mù cảm biến với tỷ lệ chí mạng cực cao.",
+   "effText": "+35% physCritRate, +15% physCritDmg",
+   "dmgText": "mul: 1.30, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_028",
+    "name": "Bản vẽ Trảm Kích Bóng Đêm",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_029",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Cầu Năng Lượng Dẫn Đường",
+   "nameEn": "Aura Sphere",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove",
+    "head"
+   ],
+   "socket": "Energy",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "head"
+    ],
+    "socket": "Energy",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magAcc",
+     "v": 100,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Aura Sphere*: luồng năng lượng tự tìm mục tiêu, không thể né.",
+   "effText": "+100% magAcc (bỏ qua chỉ số eva của mục tiêu)",
+   "dmgText": "mul: 1.35, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_cmb_029",
+    "name": "Bản vẽ Cầu Năng Lượng Dẫn Đường",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_030",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Bộc Phát Siêu Lực",
+   "nameEn": "Superpower Crash",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Heavy",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Heavy",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.95,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 22,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Superpower*: dồn toàn bộ công suất tạo sát thương lớn rồi giảm lực.",
+   "effText": "Giảm 15% pAtk và 15% pDef bản thân sau khi dùng (2 lượt)",
+   "dmgText": "mul: 1.95, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_030",
+    "name": "Bản vẽ Bộc Phát Siêu Lực",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_031",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Loạt Đạn Hạt Nhân Mini",
+   "nameEn": "Bullet Seed Volley",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Ranged",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Ranged",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.4,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritRate",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "onKill",
+     "stat": "pAtk",
+     "v": 15,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 14,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "onKill"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Bullet Seed*: bắn liên thanh từ 2 đến 5 phát đạn mỗi lượt.",
+   "effText": "+15% comboDmg",
+   "dmgText": "mul: 0.40, hits: 2 đến 5 ngẫu nhiên (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_031",
+    "name": "Bản vẽ Loạt Đạn Hạt Nhân Mini",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_032",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Quyền Hấp Thụ Năng Lượng",
+   "nameEn": "Drain Punch",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "lifesteal",
+     "v": 40
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Drain Punch*: vừa gây sát thương cận chiến vừa sửa chữa giáp.",
+   "effText": "Hồi hp bằng 40% sát thương thực tế gây ra",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_032",
+    "name": "Bản vẽ Quyền Hấp Thụ Năng Lượng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_033",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Đòn Đánh Phủ Đầu",
+   "nameEn": "Sucker Punch",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Tactical",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Tactical",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.45,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "targetUsesDamage",
+     "then": [
+      {
+       "op": "priority",
+       "speedPct": 50
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 15,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond",
+    "priority"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sucker Punch*: ngắt nhịp tấn công của đối phương.",
+   "effText": "+50% speed ưu tiên nếu mục tiêu chọn Skill gây sát thương",
+   "dmgText": "mul: 1.45, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_033",
+    "name": "Bản vẽ Đòn Đánh Phủ Đầu",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_034",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Lưỡi Cắt Tâm Năng",
+   "nameEn": "Psycho Cut",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Energy",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Energy",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "dmgVsStat",
+     "stat": "pDef"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "dmgVsStat"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Psycho Cut*: dùng năng lượng tinh thần cắt xuyên giáp vật lý.",
+   "effText": "Tính sát thương theo mAtk nhưng đối chiếu với pDef mục tiêu",
+   "dmgText": "mul: 1.30, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_cmb_034",
+    "name": "Bản vẽ Lưỡi Cắt Tâm Năng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_035",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Liên Hoàn Ba Nhịp",
+   "nameEn": "Triple Axel",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "leg",
+    "boot"
+   ],
+   "socket": "Attack",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "leg",
+     "boot"
+    ],
+    "socket": "Attack",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.67,
+    "hits": 3,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "comboDmg",
+     "v": 15,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 23,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Triple Axel*: mỗi cú đá sau mạnh hơn cú đá trước nếu trúng liên tiếp.",
+   "effText": "+15% comboDmg",
+   "dmgText": "mul: 0.45 (Hit 1), 0.65 (Hit 2), 0.90 (Hit 3) (pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_035",
+    "name": "Bản vẽ Liên Hoàn Ba Nhịp",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "CMB_036",
+   "item_type": "SKILL",
+   "branch": "COMBAT",
+   "name": "Đè Nén Trọng Lượng",
+   "nameEn": "Body Press",
+   "ic": "⚔️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "body"
+   ],
+   "socket": "Defense",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Defense",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pDef",
+    "mul": 1.4,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physPen",
+     "v": 15,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 14,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "dmgFromStat"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Body Press*: biến chỉ số phòng ngự khổng lồ thành vũ khí tấn công.",
+   "effText": "+15% physPen",
+   "dmgText": "mul: 1.40, hits: 1 (dùng 100% pDef thay cho pAtk)",
+   "blueprint": {
+    "id": "bp_cmb_036",
+    "name": "Bản vẽ Đè Nén Trọng Lượng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_019",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Ma Trận Tam Hợp",
+   "nameEn": "Tri-Attack Matrix",
+   "ic": "🔷",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.4,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "randomStatus",
+     "ids": [
+      "burn",
+      "freeze",
+      "stun"
+     ],
+     "turns": 2,
+     "chanceBonus": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 14,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "randomStatus"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Tri Attack*: kết hợp thuộc tính trang bị gây hiệu ứng bất ngờ.",
+   "effText": "+25% statusChance gây ngẫu nhiên Thiêu đốt, Đóng băng hoặc Tê liệt",
+   "dmgText": "mul: 1.40, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_019",
+    "name": "Bản vẽ Ma Trận Tam Hợp",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_020",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Biến Thiên Thuộc Tính",
+   "nameEn": "Weather Ball Flux",
+   "ic": "🔷",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "backpack"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "backpack"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.5,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "elemAuto",
+     "mode": "topTier"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 16,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "elemAuto"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Weather Ball*: tự chọn thuộc tính mạnh nhất trên bộ giáp đang mặc.",
+   "effText": "Tự động đổi hệ đòn đánh theo hệ nguyên tố của trang bị có cấp cao nhất",
+   "dmgText": "mul: 1.50, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_020",
+    "name": "Bản vẽ Biến Thiên Thuộc Tính",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_021",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Bùng Nổ Xung Điện",
+   "nameEn": "Discharge Nova",
+   "ic": "⚡",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "body",
+    "arm",
+    "glove"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "arm",
+     "glove"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "statusChance",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "speed",
+     "v": -30,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "element": "electric"
+   },
+   "elem": "electric",
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Giải phóng điện năng diện rộng làm tê liệt hệ thống truyền động địch.",
+   "effText": "Yêu cầu hệ electric; +25% statusChance giảm 30% speed địch",
+   "dmgText": "mul: 1.25, hits: 1 (mAtk - AoE)",
+   "blueprint": {
+    "id": "bp_elm_021",
+    "name": "Bản vẽ Bùng Nổ Xung Điện",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_022",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Tia Nước Siêu Nhiệt",
+   "nameEn": "Scald Jet",
+   "ic": "💧",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "status",
+     "id": "burn",
+     "who": "enemy",
+     "turns": 2,
+     "chanceBonus": 30
+    },
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "pAtk",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "element": "water"
+   },
+   "elem": "water",
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "burn"
+   ],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Scald*: dùng thuộc tính water nhưng gây hiệu ứng bỏng làm giảm công địch.",
+   "effText": "Yêu cầu hệ water; +30% statusChance gây Thiêu đốt (giảm 20% pAtk địch)",
+   "dmgText": "mul: 1.30, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_022",
+    "name": "Bản vẽ Tia Nước Siêu Nhiệt",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_023",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Tia Đông Khô Tuyệt Đối",
+   "nameEn": "Freeze-Dry Beam",
+   "ic": "❄️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "elemEffBonus",
+     "v": 100,
+     "vs": "water"
+    }
+   ],
+   "req": {
+    "element": "ice"
+   },
+   "elem": "ice",
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "elemEffBonus"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Freeze-Dry*: đảo ngược quy luật khắc chế thông thường với hệ water.",
+   "effText": "Yêu cầu hệ ice; gây hiệu quả khắc chế gấp đôi lên mục tiêu hệ water",
+   "dmgText": "mul: 1.30, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_023",
+    "name": "Bản vẽ Tia Đông Khô Tuyệt Đối",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_024",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Lõi Hấp Thụ Sinh Năng",
+   "nameEn": "Giga Drain Core",
+   "ic": "🌿",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "backpack"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "backpack"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "lifesteal",
+     "v": 50
+    }
+   ],
+   "req": {
+    "element": "grass"
+   },
+   "elem": "grass",
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Giga Drain*: hút sinh lực quy mô lớn thông qua thuộc tính grass.",
+   "effText": "Yêu cầu hệ grass; hồi hp bằng 50% sát thương gây ra",
+   "dmgText": "mul: 1.25, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_024",
+    "name": "Bản vẽ Lõi Hấp Thụ Sinh Năng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_025",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Địa Chấn Năng Lượng",
+   "nameEn": "Earth Power Surge",
+   "ic": "⛰️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "leg",
+    "boot"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "leg",
+     "boot"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "statusChance",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "mDef",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "element": "ground"
+   },
+   "elem": "ground",
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Earth Power*: kích hoạt năng lượng địa tầng phá kháng phép địch.",
+   "effText": "Yêu cầu hệ ground; +25% statusChance giảm 20% mDef địch",
+   "dmgText": "mul: 1.35, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_025",
+    "name": "Bản vẽ Địa Chấn Năng Lượng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_026",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Pháo Quang Kim Loại",
+   "nameEn": "Flash Cannon",
+   "ic": "⚙️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.4,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magAcc",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "mDef",
+     "v": -15,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "element": "steel"
+   },
+   "elem": "steel",
+   "cost": {
+    "en": 14,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Flash Cannon*: hội tụ ánh sáng phản xạ từ lớp giáp steel.",
+   "effText": "Yêu cầu hệ steel; +20% magAcc, giảm 15% mDef địch",
+   "dmgText": "mul: 1.40, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_026",
+    "name": "Bản vẽ Pháo Quang Kim Loại",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_027",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Xung Kích Rực Lửa",
+   "nameEn": "Flare Blitz",
+   "ic": "🔥",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.85,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "recoil",
+     "pctDealt": 15
+    }
+   ],
+   "req": {
+    "element": "fire"
+   },
+   "elem": "fire",
+   "cost": {
+    "en": 21,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "recoil"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Flare Blitz*: đòn đánh vật lý mang lửa cực mạnh có sát thương phản hồi.",
+   "effText": "Yêu cầu hệ fire; bản thân chịu phản chấn 15% sát thương gây ra",
+   "dmgText": "mul: 1.85, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_elm_027",
+    "name": "Bản vẽ Xung Kích Rực Lửa",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_028",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Ánh Sáng Chói Lòa",
+   "nameEn": "Dazzling Gleam",
+   "ic": "✨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "head",
+    "body"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "body"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.2,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritRate",
+     "v": 20,
+     "turns": 0
+    }
+   ],
+   "req": {
+    "element": "light"
+   },
+   "elem": "light",
+   "cost": {
+    "en": 11,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Dazzling Gleam*: phát tán luồng quang năng diện rộng lên toàn đội địch.",
+   "effText": "Yêu cầu hệ light; +20% magCritRate",
+   "dmgText": "mul: 1.20, hits: 1 (mAtk - AoE)",
+   "blueprint": {
+    "id": "bp_elm_028",
+    "name": "Bản vẽ Ánh Sáng Chói Lòa",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_029",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Xung Động Bóng Tối",
+   "nameEn": "Dark Pulse",
+   "ic": "🌘",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "status",
+     "id": "stun",
+     "who": "enemy",
+     "turns": 1,
+     "chanceBonus": 20
+    }
+   ],
+   "req": {
+    "element": "dark"
+   },
+   "elem": "dark",
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "stun"
+   ],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Dark Pulse*: phát sóng hắc ám gây nhiễu loạn thần kinh điều khiển.",
+   "effText": "Yêu cầu hệ dark; +20% statusChance làm địch mất lượt (Flinch)",
+   "dmgText": "mul: 1.35, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_029",
+    "name": "Bản vẽ Xung Động Bóng Tối",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_030",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Hồ Quang Nhảy Tầng",
+   "nameEn": "Plasma Arcing",
+   "ic": "🔆",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.8,
+    "hits": 2,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritDmg",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "energyCtl",
+     "v": -15,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "element": "plasma"
+   },
+   "elem": "plasma",
+   "cost": {
+    "en": 17,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Lan truyền tia plasma giữa các bộ phận cơ giáp của mục tiêu.",
+   "effText": "Yêu cầu hệ plasma; +25% magCritDmg, giảm 15% energyCtl địch",
+   "dmgText": "mul: 0.80, hits: 2 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_030",
+    "name": "Bản vẽ Hồ Quang Nhảy Tầng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_031",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Phân Rã Đồng Vị",
+   "nameEn": "Isotope Decay",
+   "ic": "☢️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "backpack",
+    "arm",
+    "glove"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack",
+     "arm",
+     "glove"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.15,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "dot",
+     "pctMaxHp": 8,
+     "turns": 2,
+     "element": "radiation"
+    }
+   ],
+   "req": {
+    "element": "radiation"
+   },
+   "elem": "radiation",
+   "cost": {
+    "en": 10,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "dot"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Gây nhiễm xạ kéo dài khiến lớp giáp địch tự phân rã theo lượt.",
+   "effText": "Yêu cầu hệ radiation; gây sát thương duy trì 8% hp tối đa trong 2 lượt",
+   "dmgText": "mul: 1.15, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_031",
+    "name": "Bản vẽ Phân Rã Đồng Vị",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_032",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Khe Nứt Không Gian Rỗng",
+   "nameEn": "Null Space Rift",
+   "ic": "🌑",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.45,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "pierce",
+     "stat": "magDmgRed",
+     "v": 35
+    },
+    {
+     "op": "pierce",
+     "stat": "mDef",
+     "v": 35
+    }
+   ],
+   "req": {
+    "element": "void"
+   },
+   "elem": "void",
+   "cost": {
+    "en": 15,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Xé rách không gian bằng năng lượng void để xuyên thẳng vào lõi địch.",
+   "effText": "Yêu cầu hệ void; bỏ qua 35% magDmgRed và mDef địch",
+   "dmgText": "mul: 1.45, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_032",
+    "name": "Bản vẽ Khe Nứt Không Gian Rỗng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_033",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Ngụy Trang Thuộc Tính",
+   "nameEn": "Elemental Camouflage",
+   "ic": "🔷",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "elemCopy",
+     "frm": "weapon",
+     "to": "armor",
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "elemCopy"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Camouflage*: biến đổi tần số năng lượng toàn thân theo vũ khí.",
+   "effText": "Đồng bộ hệ nguyên tố toàn bộ giáp theo thuộc tính của Vũ khí (3 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_elm_033",
+    "name": "Bản vẽ Ngụy Trang Thuộc Tính",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_034",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Khai Mở Tiềm Năng Ẩn",
+   "nameEn": "Hidden Power Unlock",
+   "ic": "🔷",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "head",
+    "arm",
+    "glove"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "arm",
+     "glove"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magAcc",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "statusByStat",
+     "stat": "int"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "statusByStat"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Hidden Power*: điều chỉnh bước sóng nguyên tố phù hợp nhất với chỉ số int.",
+   "effText": "+20% magAcc; kích hoạt hiệu ứng phụ theo int của người điều khiển",
+   "dmgText": "mul: 1.30, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_034",
+    "name": "Bản vẽ Khai Mở Tiềm Năng Ẩn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_035",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Lõi Hấp Thu Nguyên Tố",
+   "nameEn": "Absorption Core",
+   "ic": "🔷",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "backpack"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "backpack"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "elemAbsorb",
+     "healPct": 15,
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "elemAbsorb"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Water/Volt Absorb*: biến đòn đánh cùng thuộc tính thành năng lượng sửa chữa.",
+   "effText": "Khi nhận sát thương cùng hệ với Giáp thân, hồi 15% hp thay vì mất máu (1 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_elm_035",
+    "name": "Bản vẽ Lõi Hấp Thu Nguyên Tố",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "ELM_036",
+   "item_type": "SKILL",
+   "branch": "ELEMENTAL",
+   "name": "Quá Tải Cộng Hưởng",
+   "nameEn": "Elemental Overload",
+   "ic": "🔷",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Elemental",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Elemental",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.65,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritDmg",
+     "v": 30,
+     "turns": 0
+    }
+   ],
+   "req": {
+    "sameElem": [
+     "weapon",
+     "glove"
+    ]
+   },
+   "elem": null,
+   "cost": {
+    "en": 18,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cộng hưởng đồng nhất giữa hai món trang bị để nhân bội uy lực nguyên tố.",
+   "effText": "Yêu cầu Vũ khí và Giáp tay cùng hệ nguyên tố; +30% magCritDmg",
+   "dmgText": "mul: 1.65, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_elm_036",
+    "name": "Bản vẽ Quá Tải Cộng Hưởng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_007",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Thánh Kiếm Phá Giáp",
+   "nameEn": "Sacred Sword",
+   "ic": "🗡️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.45,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "ignoreBuff",
+     "stats": [
+      "pDef",
+      "eva"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 15,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "ignoreBuff"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sacred Sword*: nhát chém chuẩn mực bỏ qua mọi cường hóa phòng thủ địch.",
+   "effText": "Bỏ qua hoàn toàn các Buff tăng pDef và eva của mục tiêu",
+   "dmgText": "mul: 1.45, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_swd_007",
+    "name": "Bản vẽ Thánh Kiếm Phá Giáp",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_008",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Đao Lá Sắc Bén",
+   "nameEn": "Leaf Blade",
+   "ic": "🗡️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritRate",
+     "v": 35,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "meleeAcc",
+     "v": 15,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Leaf Blade*: đường kiếm nhẹ, sắc và cực kỳ dễ chí mạng.",
+   "effText": "+35% physCritRate, +15% meleeAcc",
+   "dmgText": "mul: 1.35, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_swd_008",
+    "name": "Bản vẽ Đao Lá Sắc Bén",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_009",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Thế Thủ Phản Kiếm",
+   "nameEn": "False Guard Riposte",
+   "ic": "🗡️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.55,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "critRes",
+     "v": 25,
+     "turns": 1
+    },
+    {
+     "op": "cond",
+     "if": "selfJustHit",
+     "then": [
+      {
+       "op": "dmgBonus",
+       "v": 30
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 16,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Nhử đối phương tấn công trước rồi tung nhát chém phản đòn chí mạng.",
+   "effText": "+25% critRes (1 lượt); gây thêm +30% sát thương nếu bản thân vừa bị đánh",
+   "dmgText": "mul: 1.55, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_swd_009",
+    "name": "Bản vẽ Thế Thủ Phản Kiếm",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_010",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Kiếm Khí Xé Gió",
+   "nameEn": "Air Slash",
+   "ic": "🗡️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": false,
+    "scale": [
+     {
+      "stat": "agi",
+      "pct": 20
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "status",
+     "id": "stun",
+     "who": "enemy",
+     "turns": 1,
+     "chanceBonus": 20
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "stun"
+   ],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Air Slash*: vung kiếm tạo luồng áp suất không khí sắc như dao.",
+   "effText": "+20% statusChance khiến địch chùn bước (mất lượt)",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk + 20% agi)",
+   "blueprint": {
+    "id": "bp_wpn_swd_010",
+    "name": "Bản vẽ Kiếm Khí Xé Gió",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_011",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Vũ Điệu Kiếm Khí",
+   "nameEn": "Swords Dance Overclock",
+   "ic": "🗡️",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pAtk",
+     "v": 45,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Swords Dance*: hy sinh 1 lượt tấn công để khuếch đại tối đa lực chém.",
+   "effText": "Tăng mạnh +45% pAtk bản thân trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_wpn_swd_011",
+    "name": "Bản vẽ Vũ Điệu Kiếm Khí",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_SWD_012",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Chém Chữ Thập Nhiễm Độc",
+   "nameEn": "Cross Poison Slash",
+   "ic": "🗡️",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.75,
+    "hits": 2,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritRate",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "status",
+     "id": "poison",
+     "who": "enemy",
+     "turns": 2,
+     "chanceBonus": 30
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 16,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "poison"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Cross Poison*: chém chéo hai đường kèm chất ăn mòn lưỡi kiếm.",
+   "effText": "+25% physCritRate, +30% statusChance gây Rút máu độc (2 lượt)",
+   "dmgText": "mul: 0.75, hits: 2 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_swd_012",
+    "name": "Bản vẽ Chém Chữ Thập Nhiễm Độc",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_007",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Mũi Tên Khóa Linh Hồn",
+   "nameEn": "Spirit Shackle",
+   "ic": "🏹",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "lockBuff",
+     "stats": [
+      "speed",
+      "eva"
+     ],
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "lockBuff"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Spirit Shackle*: bắn ghim bóng mục tiêu, triệt tiêu khả năng cơ động.",
+   "effText": "Khóa mục tiêu không thể nhận Buff tăng speed hoặc eva trong 2 lượt",
+   "dmgText": "mul: 1.35, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_bow_007",
+    "name": "Bản vẽ Mũi Tên Khóa Linh Hồn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_008",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Vạn Tiễn Xuyên Tâm",
+   "nameEn": "Thousand Arrows",
+   "ic": "🏹",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "nullifyEquip",
+     "slot": "wing",
+     "stat": "eva",
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "nullifyEquip"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Thousand Arrows*: bắn hạ ưu thế trên không của các Mecha gắn Wing.",
+   "effText": "Vô hiệu hóa hiệu ứng tăng eva từ trang bị Wing của địch (2 lượt)",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk - AoE)",
+   "blueprint": {
+    "id": "bp_wpn_bow_008",
+    "name": "Bản vẽ Vạn Tiễn Xuyên Tâm",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_009",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Tập Trung Xạ Thủ",
+   "nameEn": "Sniper Focus",
+   "ic": "🏹",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 40,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritDmg",
+     "v": 35,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Focus Energy*: hiệu chỉnh kính ngắm để tối ưu sát thương chí mạng tầm xa.",
+   "effText": "+40% projAcc, +35% physCritDmg trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_wpn_bow_009",
+    "name": "Bản vẽ Tập Trung Xạ Thủ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_010",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Loạt Đạn Phá Thạch",
+   "nameEn": "Rock Blast Volley",
+   "ic": "🏹",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.45,
+    "hits": 3,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "perHitStack",
+     "stat": "physPen",
+     "v": 10
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 13,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Rock Blast*: nã 3 phát đạn động năng cao làm nứt vỡ giáp trụ.",
+   "effText": "Mỗi hit tăng +10% physPen lên mục tiêu",
+   "dmgText": "mul: 0.45, hits: 3 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_bow_010",
+    "name": "Bản vẽ Loạt Đạn Phá Thạch",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_011",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Pháo Khóa Chết Mục Tiêu",
+   "nameEn": "Lock-On Cannon",
+   "ic": "🏹",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.2,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "nextAttack",
+     "mods": [
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "acc",
+       "v": 100,
+       "turns": 0
+      },
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "physCritRate",
+       "v": 100,
+       "turns": 0
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 11,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "nextAttack"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Lock-On*: đánh dấu tọa độ chuẩn xác tuyệt đối cho phát bắn kế tiếp.",
+   "effText": "Đảm bảo đòn đánh tiếp theo của bản thân có 100% acc và chắc chắn Chí mạng",
+   "dmgText": "mul: 1.20, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_bow_011",
+    "name": "Bản vẽ Pháo Khóa Chết Mục Tiêu",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_BOW_012",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Đạn Nảy Đổi Hướng",
+   "nameEn": "Ricochet Shot",
+   "ic": "🏹",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "bow",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "bow"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.9,
+    "hits": 2,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 20,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Bắn đạn nảy giữa các mục tiêu trên chiến trường.",
+   "effText": "+20% projAcc",
+   "dmgText": "mul: 0.90, hits: 2 (pAtk - đánh 2 mục tiêu ngẫu nhiên)",
+   "blueprint": {
+    "id": "bp_wpn_bow_012",
+    "name": "Bản vẽ Đạn Nảy Đổi Hướng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_007",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Búa Tạ Thiên Nhiên",
+   "nameEn": "Wood Hammer Impact",
+   "ic": "🔨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.9,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "recoil",
+     "pctDealt": 15
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 22,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "recoil"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Wood Hammer*: cú đập hủy diệt dồn toàn bộ trọng lực cơ giáp.",
+   "effText": "Bản thân nhận sát thương phản chấn bằng 15% sát thương gây ra",
+   "dmgText": "mul: 1.90, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_ham_007",
+    "name": "Bản vẽ Búa Tạ Thiên Nhiên",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_008",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Quyền Búa Giáng Hạ",
+   "nameEn": "Hammer Arm Slam",
+   "ic": "🔨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "arm",
+    "glove"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "arm",
+     "glove"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.65,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physPen",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "speed",
+     "v": -15,
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 18,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Hammer Arm*: vung búa nặng nề làm giảm nhịp lượt kế tiếp của người dùng.",
+   "effText": "+25% physPen, giảm 15% speed bản thân (1 lượt)",
+   "dmgText": "mul: 1.65, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_ham_008",
+    "name": "Bản vẽ Quyền Búa Giáng Hạ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_009",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "San Phẳng Địa Hình",
+   "nameEn": "Bulldoze Quake",
+   "ic": "🔨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "leg",
+    "boot"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "leg",
+     "boot"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.15,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "speed",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 10,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Bulldoze*: đập búa xuống sàn làm rối loạn nhịp di chuyển toàn đội địch.",
+   "effText": "Giảm 20% speed của toàn bộ kẻ địch trong 2 lượt",
+   "dmgText": "mul: 1.15, hits: 1 (pAtk - AoE)",
+   "blueprint": {
+    "id": "bp_wpn_ham_009",
+    "name": "Bản vẽ San Phẳng Địa Hình",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_010",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Búa Tạ Ngàn Tấn",
+   "nameEn": "Gigaton Hammer",
+   "ic": "🔨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 2.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "noConsecutive"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 27,
+    "so": 9
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "noConsecutive"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Gigaton Hammer*: đòn búa siêu trọng có thời gian hồi phục cơ học 1 lượt.",
+   "effText": "Không thể sử dụng kỹ năng này 2 lượt liên tiếp",
+   "dmgText": "mul: 2.30, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_ham_010",
+    "name": "Bản vẽ Búa Tạ Ngàn Tấn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_011",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Thế Thủ Thiết Bích",
+   "nameEn": "Iron Defense Brace",
+   "ic": "🔨",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": 45,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Iron Defense*: dựng thân búa khổng lồ làm lá chắn che chắn toàn bộ cơ giáp.",
+   "effText": "Tăng mạnh +45% pDef bản thân trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_wpn_ham_011",
+    "name": "Bản vẽ Thế Thủ Thiết Bích",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "WPN_HAM_012",
+   "item_type": "SKILL",
+   "branch": "WEAPON",
+   "name": "Đập Rơi Mục Tiêu",
+   "nameEn": "Smack Down",
+   "ic": "🔨",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Weapon",
+   "weaponKind": "hammer",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Weapon",
+    "weaponKind": "hammer"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.3,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "eva",
+     "v": -30,
+     "turns": 1
+    },
+    {
+     "op": "nullifyStat",
+     "stat": "statusRes",
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "nullifyStat"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Smack Down*: cú đập từ trên xuống ép mục tiêu mất thế cân bằng.",
+   "effText": "Giảm 30% eva và vô hiệu hóa statusRes của mục tiêu trong 1 lượt",
+   "dmgText": "mul: 1.30, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_wpn_ham_012",
+    "name": "Bản vẽ Đập Rơi Mục Tiêu",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_018",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Ma Trận Khiên Drone",
+   "nameEn": "Drone Shield Matrix",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "drone"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "drone"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "shield",
+     "who": "team",
+     "ofStat": [
+      {
+       "stat": "shieldCap",
+       "pct": 25
+      },
+      {
+       "stat": "droneCtl",
+       "pct": 50
+      }
+     ],
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Triển khai các Drone tạo thành lưới năng lượng bảo vệ cả đội hình.",
+   "effText": "Tạo khiên cho toàn đội bằng 25% shieldCap + 50% droneCtl (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_018",
+    "name": "Bản vẽ Ma Trận Khiên Drone",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_019",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Xả Két Tản Nhiệt",
+   "nameEn": "Heat Sink Purge",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "backpack"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "heat",
+     "mode": "set",
+     "v": 0
+    },
+    {
+     "op": "restore",
+     "res": "mp",
+     "who": "self",
+     "pctMax": 15
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Kích hoạt bình làm mát nitơ lỏng đưa nhiệt độ lò phản ứng về mức an toàn.",
+   "effText": "Xóa 100% overheatLoad, hồi 15% mp tối đa",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_019",
+    "name": "Bản vẽ Xả Két Tản Nhiệt",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_020",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Kích Nổ Dư Chấn",
+   "nameEn": "Aftermath Detonation",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "backpack"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "backpack"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "aftermath",
+     "pctMaxHp": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "aftermath"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Aftermath*: hệ thống tự hủy lõi phụ gây tổn thất lớn cho kẻ kết liễu.",
+   "effText": "Kích hoạt tự động khi cơ giáp bị phá hủy",
+   "dmgText": "Gây sát thương chuẩn bằng 25% hp tối đa của bản thân lên kẻ hạ gục",
+   "blueprint": {
+    "id": "bp_mch_020",
+    "name": "Bản vẽ Kích Nổ Dư Chấn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_021",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Xung Nhiễu Radar Diện Rộng",
+   "nameEn": "Radar Jamming Pulse",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.75,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "radar",
+     "v": -30,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "acc",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "projAcc",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 8,
+    "so": 3
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Làm mù hệ thống định vị của đối phương dựa trên chỉ số radar bản thân.",
+   "effText": "Giảm 30% radar, 20% acc và 20% projAcc toàn bộ địch (2 lượt)",
+   "dmgText": "mul: 0.75, hits: 1 (mAtk - AoE)",
+   "blueprint": {
+    "id": "bp_mch_021",
+    "name": "Bản vẽ Xung Nhiễu Radar Diện Rộng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_022",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Loạt Laser Drone Đồng Bộ",
+   "nameEn": "Drone Laser Volley",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "drone"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "drone"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.55,
+    "hits": 3,
+    "aoe": false,
+    "scale": [
+     {
+      "stat": "droneCtl",
+      "pct": 35
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magAcc",
+     "v": 20,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 18,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Các Drone phóng tia laser hội tụ vào một điểm yếu duy nhất.",
+   "effText": "+20% magAcc",
+   "dmgText": "mul: 0.55, hits: 3 (mAtk + 35% droneCtl)",
+   "blueprint": {
+    "id": "bp_mch_022",
+    "name": "Bản vẽ Loạt Laser Drone Đồng Bộ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_023",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Phóng Khoang Tiếp Tế",
+   "nameEn": "Cargo Ballistics",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "backpack"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.2,
+    "hits": 1,
+    "aoe": false,
+    "scale": [
+     {
+      "stat": "bagCap",
+      "pct": 80
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "bagCap",
+     "v": -20,
+     "turns": 9
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 11,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Fling*: phóng thẳng container hàng nặng từ Backpack vào đầu địch.",
+   "effText": "Giảm 20% bagCap tạm thời trong trận sau khi phóng",
+   "dmgText": "mul: 1.20 + (0.8 × bagCap), hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_mch_023",
+    "name": "Bản vẽ Phóng Khoang Tiếp Tế",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_024",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Xả Đạn Quá Nhiệt",
+   "nameEn": "Overheat Barrage",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "backpack"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "backpack"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.65,
+    "hits": 3,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "dmgPerUnit",
+     "unit": "heat",
+     "pct": 1,
+     "draft": true
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 22,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Tận dụng nhiệt năng dư thừa trong lò để cường hóa hỏa lực pháo năng lượng.",
+   "effText": "Cộng thêm +1% sát thương cho mỗi điểm overheatLoad đang tích tụ",
+   "dmgText": "mul: 0.65, hits: 3 (mAtk)",
+   "blueprint": {
+    "id": "bp_mch_024",
+    "name": "Bản vẽ Xả Đạn Quá Nhiệt",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_025",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Pháo Sáng Đánh Lạc Hướng",
+   "nameEn": "Wing Flare Decoy",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "wing"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "wing"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "eva",
+     "v": 35,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "critRes",
+     "v": 25,
+     "turns": 2
+    }
+   ],
+   "req": {
+    "equip": "wing"
+   },
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Thả mồi bẫy nhiệt từ bộ cánh Wing để làm lệch hướng đạn tầm xa.",
+   "effText": "Yêu cầu trang bị Wing; +35% eva và +25% critRes bản thân (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_025",
+    "name": "Bản vẽ Pháo Sáng Đánh Lạc Hướng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_026",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Khởi Động Lại Hệ Thống Phụ",
+   "nameEn": "Sub-System Reboot",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "head",
+    "body"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "body"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "cleanse",
+     "who": "self",
+     "n": 9,
+     "stats": [
+      "pAtk",
+      "pDef",
+      "speed",
+      "acc"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Đưa các thông số vận hành cơ giáp trở về trạng thái chuẩn ban đầu.",
+   "effText": "Xóa toàn bộ hiệu ứng giảm chỉ số (pAtk, pDef, speed, acc) trên bản thân",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_026",
+    "name": "Bản vẽ Khởi Động Lại Hệ Thống Phụ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_027",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Drone Xung Điện Từ",
+   "nameEn": "Drone EMP Strike",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "drone"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "drone"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.9,
+    "hits": 1,
+    "aoe": false,
+    "scale": [
+     {
+      "stat": "droneCtl",
+      "pct": 30
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "energyCtl",
+     "v": -30,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "shieldCap",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 8,
+    "so": 3
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Drone áp sát phóng xung điện làm sập hệ thống điều tiết năng lượng địch.",
+   "effText": "Giảm 30% energyCtl và 20% shieldCap mục tiêu (2 lượt)",
+   "dmgText": "mul: 0.90, hits: 1 (mAtk + 30% droneCtl)",
+   "blueprint": {
+    "id": "bp_mch_027",
+    "name": "Bản vẽ Drone Xung Điện Từ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_028",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Quá Mô-Men Thủy Lực",
+   "nameEn": "Hydraulic Over-Torque",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove",
+    "leg",
+    "boot"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "leg",
+     "boot"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.4,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "str",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "heat",
+     "mode": "flat",
+     "v": 12
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 14,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Ép áp suất dầu thủy lực lên mức tối đa để tung cú đánh ngàn cân.",
+   "effText": "+25% str tạm thời cho đòn đánh; tăng +12 overheatLoad",
+   "dmgText": "mul: 1.40, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_mch_028",
+    "name": "Bản vẽ Quá Mô-Men Thủy Lực",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_029",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Thuật Toán Dự Đoán Quỹ Đạo",
+   "nameEn": "Predictive Targeting",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "acc",
+     "v": 30,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 30,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritRate",
+     "v": 15,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Máy tính trung tâm tính toán trước hướng né tránh của mục tiêu.",
+   "effText": "+30% acc, +30% projAcc, +15% physCritRate (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_029",
+    "name": "Bản vẽ Thuật Toán Dự Đoán Quỹ Đạo",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_030",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Xuất Kích Toàn Bộ Hangar",
+   "nameEn": "Drone Hangar Launch",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "drone"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "drone"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 0.35,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "hitsFromStat",
+     "stat": "droneHangar"
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "comboDmg",
+     "v": 15,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 8,
+    "so": 3
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "hitsFromStat"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Huy động 100% số lượng Drone trong khoang droneHangar cùng tham chiến.",
+   "effText": "+15% comboDmg",
+   "dmgText": "mul: 0.35, hits bằng tổng số droneHangar hiện có (mAtk)",
+   "blueprint": {
+    "id": "bp_mch_030",
+    "name": "Bản vẽ Xuất Kích Toàn Bộ Hangar",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_031",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Kích Nổ Giáp Phản Ứng",
+   "nameEn": "Reactive Armor Blast",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "body"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.25,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "shieldCost",
+     "pctCurrent": 20
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physDmgRed",
+     "v": 25,
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 12,
+    "so": 4
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "shieldCost"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cho nổ lớp gạch giáp phản ứng bên ngoài để đẩy lùi sát thương cận chiến.",
+   "effText": "Tiêu hao 20% shieldCap hiện tại; tăng +25% physDmgRed (1 lượt)",
+   "dmgText": "mul: 1.25, hits: 1 (pAtk - AoE)",
+   "blueprint": {
+    "id": "bp_mch_031",
+    "name": "Bản vẽ Kích Nổ Giáp Phản Ứng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_032",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Bộ Chuyển Đổi Nhiên Liệu",
+   "nameEn": "Bio-Fuel Converter",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "backpack"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "hpToMp",
+     "hpPctMax": 15,
+     "mpPctMax": 40
+    },
+    {
+     "op": "heat",
+     "mode": "flat",
+     "v": -25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "hpToMp"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Rút năng lượng từ khung giáp phụ để cấp nguồn khẩn cấp cho lò phản ứng.",
+   "effText": "Chuyển hóa 15% hp tối đa thành 40% mp tối đa và giảm 25 overheatLoad",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_032",
+    "name": "Bản vẽ Bộ Chuyển Đổi Nhiên Liệu",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_033",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Khoang Tên Lửa Siêu Nhỏ",
+   "nameEn": "Micro-Missile Pod",
+   "ic": "🤖",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "backpack",
+    "arm",
+    "glove"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack",
+     "arm",
+     "glove"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.3,
+    "hits": 6,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "comboDmg",
+     "v": 10,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 6
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Khai hỏa 6 quả tên lửa dẫn đường tầm ngắn tích hợp trên vai/lưng.",
+   "effText": "+20% projAcc, +10% comboDmg",
+   "dmgText": "mul: 0.30, hits: 6 (pAtk)",
+   "blueprint": {
+    "id": "bp_mch_033",
+    "name": "Bản vẽ Khoang Tên Lửa Siêu Nhỏ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "MCH_034",
+   "item_type": "SKILL",
+   "branch": "MECHA",
+   "name": "Chế Độ Pháo Đài Cố Định",
+   "nameEn": "Mecha Fortress Mode",
+   "ic": "🤖",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "leg",
+    "boot"
+   ],
+   "socket": "Mecha",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "leg",
+     "boot"
+    ],
+    "socket": "Mecha",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": 40,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": 40,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 30,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "speed",
+     "v": -50,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Khóa chặt khớp chân xuống mặt đất để tối ưu độ ổn định và phòng thủ.",
+   "effText": "+40% pDef, +40% mDef, +30% projAcc; giảm 50% speed (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_mch_034",
+    "name": "Bản vẽ Chế Độ Pháo Đài Cố Định",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_018",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Tiếng Gầm Uy Hiếp",
+   "nameEn": "Intimidating Roar",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head",
+    "body"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "body"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemies",
+     "stat": "pAtk",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Intimidate*: phát sóng âm tần số thấp làm suy giảm nhuệ khí và lực đánh địch.",
+   "effText": "Giảm 20% pAtk của toàn bộ kẻ địch trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_018",
+    "name": "Bản vẽ Tiếng Gầm Uy Hiếp",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_019",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Luồng Gió Thuận Chiều",
+   "nameEn": "Tailwind Surge",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "wing",
+    "backpack"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "wing",
+     "backpack"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "team",
+     "stat": "speed",
+     "v": 35,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Tailwind*: tạo luồng khí động học đẩy nhanh thứ tự lượt của cả đội.",
+   "effText": "Tăng +35% speed cho toàn bộ đồng minh trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_019",
+    "name": "Bản vẽ Luồng Gió Thuận Chiều",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_020",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Đảo Ngược Không Gian",
+   "nameEn": "Trick Room Inversion",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "trickRoom",
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "trickRoom"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Trick Room*: bẻ cong trường thời gian chiến thuật, cực mạnh cho đội hình giáp nặng.",
+   "effText": "Đảo ngược thứ tự hành động theo speed (chậm đánh trước) trong 3 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_020",
+    "name": "Bản vẽ Đảo Ngược Không Gian",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_021",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Sương Mù Trung Hòa",
+   "nameEn": "Haze Neutralizer",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "backpack"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "haze"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "haze"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Haze*: đưa mọi thông số chiến đấu của hai phe về vạch xuất phát.",
+   "effText": "Xóa toàn bộ Buff và Debuff chỉ số của tất cả đơn vị trên sân",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_021",
+    "name": "Bản vẽ Sương Mù Trung Hòa",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_022",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Tiếp Sức Đồng Đội",
+   "nameEn": "Helping Hand Link",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove",
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "helpingHand",
+     "pct": 40
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "helpingHand"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Helping Hand*: truyền trực tiếp năng lượng hỗ trợ cho đồng đội dồn sát thương.",
+   "effText": "Tăng +40% sát thương cho kỹ năng kế tiếp của 1 đồng minh chỉ định",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_022",
+    "name": "Bản vẽ Tiếp Sức Đồng Đội",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_023",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Ma Trận Bảo Hộ Toàn Diện",
+   "nameEn": "Safeguard Matrix",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "body",
+    "backpack"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "backpack"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "immune",
+     "who": "team",
+     "ids": [
+      "stun",
+      "freeze",
+      "burn",
+      "silence"
+     ],
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "immune"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Safeguard*: thiết lập tường lửa ngăn chặn mọi hiệu ứng khống chế.",
+   "effText": "Miễn nhiễm các trạng thái bất lợi (Choáng, Đóng băng, Thiêu đốt, Câm lặng) cho cả đội (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_023",
+    "name": "Bản vẽ Ma Trận Bảo Hộ Toàn Diện",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_024",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Vòng Lặp Cưỡng Bức",
+   "nameEn": "Encore Loop",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "encore",
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "encore"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Encore*: khóa cứng bộ nhớ lệnh của kẻ địch.",
+   "effText": "Ép mục tiêu địch phải lặp lại kỹ năng vừa dùng ở lượt trước trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_024",
+    "name": "Bản vẽ Vòng Lặp Cưỡng Bức",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_025",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Cân Bằng Tổn Thất",
+   "nameEn": "Pain Split Equalizer",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "body",
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "painSplit"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "painSplit"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Pain Split*: thuật toán san sẻ sinh lực đầy tính đột biến.",
+   "effText": "Cộng hp hiện tại của bản thân và mục tiêu rồi chia đều cho cả hai",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_025",
+    "name": "Bản vẽ Cân Bằng Tổn Thất",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_026",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Sóng Âm Chói Tai",
+   "nameEn": "Screech Resonance",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head",
+    "arm",
+    "glove"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "arm",
+     "glove"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "pDef",
+     "v": -35,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Screech*: phát tần số cộng hưởng làm rạn nứt kết cấu giáp địch.",
+   "effText": "Giảm mạnh 35% pDef của 1 mục tiêu địch trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_026",
+    "name": "Bản vẽ Sóng Âm Chói Tai",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_027",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Giao Thức Nghi Binh Cảm Xúc",
+   "nameEn": "Fake Tears Protocol",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "enemy",
+     "stat": "mDef",
+     "v": -35,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Fake Tears*: đánh lừa hệ thống phòng ngự năng lượng của đối phương.",
+   "effText": "Giảm mạnh 35% mDef của 1 mục tiêu địch trong 2 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_027",
+    "name": "Bản vẽ Giao Thức Nghi Binh Cảm Xúc",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_028",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Đèn Hiệu Cầu Nguyện",
+   "nameEn": "Wish Beacon",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "backpack",
+    "pet"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack",
+     "pet"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "delayedHeal",
+     "who": "ally",
+     "pctMax": 50,
+     "delay": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "delayedHeal"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Wish*: gửi gói tiếp tế hồi phục kích hoạt trễ sau 1 lượt.",
+   "effText": "Cuối lượt kế tiếp, hồi 50% hp tối đa cho vị trí đồng minh được chọn",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_028",
+    "name": "Bản vẽ Đèn Hiệu Cầu Nguyện",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_029",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Làn Sương Phục Hồi",
+   "nameEn": "Aromatic Mist",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "backpack",
+    "pet"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack",
+     "pet"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "team",
+     "stat": "mDef",
+     "v": 25,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "team",
+     "stat": "debuffRes",
+     "v": 25,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "team",
+     "stat": "statusRes",
+     "v": 20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Aromatic Mist*: tỏa hạt nano ổn định hệ thống điện tử toàn đội.",
+   "effText": "+25% mDef, +25% debuffRes, +20% statusRes toàn đội (2 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_029",
+    "name": "Bản vẽ Làn Sương Phục Hồi",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_030",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Đèn Dẫn Hỏa Lực",
+   "nameEn": "Follow Me Beacon",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "body",
+    "pet"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "pet"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "taunt",
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "taunt"
+   ],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Follow Me*: bảo vệ tuyệt đối cho các đồng minh máu giấy.",
+   "effText": "Ép toàn bộ đòn đánh đơn mục tiêu của địch nhắm vào bản thân trong 1 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_030",
+    "name": "Bản vẽ Đèn Dẫn Hỏa Lực",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_031",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Đánh Cắp Cường Hóa",
+   "nameEn": "Snatch Protocol",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head",
+    "arm",
+    "glove"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "arm",
+     "glove"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "snatch",
+     "n": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "snatch"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Snatch*: chiếm đoạt gói dữ liệu cường hóa của đối phương.",
+   "effText": "Cướp lấy 1 Buff tăng chỉ số mạnh nhất từ mục tiêu địch chuyển sang bản thân",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_031",
+    "name": "Bản vẽ Đánh Cắp Cường Hóa",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_032",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Xung Hồi Phục Tập Trung",
+   "nameEn": "Heal Pulse",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove",
+    "pet"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "pet"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "heal",
+     "who": "ally",
+     "pctMax": 45
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Heal Pulse*: tập trung toàn bộ năng lượng sửa chữa vào một mục tiêu.",
+   "effText": "Hồi ngay 45% hp tối đa cho 1 đồng minh chỉ định",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_032",
+    "name": "Bản vẽ Xung Hồi Phục Tập Trung",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_033",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Hoán Đổi Công Suất",
+   "nameEn": "Power Swap",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "swapMods",
+     "stats": [
+      "pAtk",
+      "mAtk"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "swapMods"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Power Swap*: đảo ngược lợi thế tấn công của kẻ địch.",
+   "effText": "Hoán đổi các mức tăng/giảm pAtk và mAtk giữa bản thân và mục tiêu",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_033",
+    "name": "Bản vẽ Hoán Đổi Công Suất",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SUP_034",
+   "item_type": "SKILL",
+   "branch": "SUPPORT",
+   "name": "Hoán Đổi Phòng Ngự",
+   "nameEn": "Guard Swap",
+   "ic": "💠",
+   "vgType": 5,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Support",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Support",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "swapMods",
+     "stats": [
+      "pDef",
+      "mDef"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "swapMods"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Guard Swap*: tước đoạt khả năng chống chịu vừa được buff của địch.",
+   "effText": "Hoán đổi các mức tăng/giảm pDef và mDef giữa bản thân và mục tiêu",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_sup_034",
+    "name": "Bản vẽ Hoán Đổi Phòng Ngự",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_017",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Đại Pháo Siêu Năng Lượng",
+   "nameEn": "Hyper Beam Cannon",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "backpack"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "backpack"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 2.6,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "recharge",
+     "n": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 32,
+    "so": 10
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "recharge"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Hyper Beam*: hỏa lực hủy diệt tối thượng nhưng gây quá tải 1 lượt.",
+   "effText": "Bản thân phải nghỉ 1 lượt hồi năng lượng sau khi bắn",
+   "dmgText": "mul: 2.60, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_spc_017",
+    "name": "Bản vẽ Đại Pháo Siêu Năng Lượng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_018",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Xung Kích Khổng Lồ",
+   "nameEn": "Giga Impact Rush",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "body",
+    "weapon"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "weapon"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 2.6,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "recharge",
+     "n": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 32,
+    "so": 10
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "recharge"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Giga Impact*: phiên bản vật lý của đại pháo siêu năng lượng.",
+   "effText": "Bản thân phải nghỉ 1 lượt ổn định khung giáp sau khi dùng",
+   "dmgText": "mul: 2.60, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_spc_018",
+    "name": "Bản vẽ Xung Kích Khổng Lồ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_019",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Cận Chiến Cuồng Bạo",
+   "nameEn": "Close Combat Fury",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "arm",
+    "glove",
+    "weapon"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "weapon"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 0.7,
+    "hits": 3,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "pierce",
+     "stat": "pDef",
+     "v": 30
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": -20,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 24,
+    "so": 8
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Close Combat*: dồn toàn lực áp sát tấn công, bỏ qua phòng thủ bản thân.",
+   "effText": "Bỏ qua 30% pDef địch; giảm 20% pDef và mDef bản thân (2 lượt)",
+   "dmgText": "mul: 0.70, hits: 3 (pAtk)",
+   "blueprint": {
+    "id": "bp_spc_019",
+    "name": "Bản vẽ Cận Chiến Cuồng Bạo",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_020",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Mưa Thiên Thạch Hủy Diệt",
+   "nameEn": "Draco Meteor Shower",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 2.25,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mAtk",
+     "v": -25,
+     "turns": 2
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 27,
+    "so": 8
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Draco Meteor*: triệu hồi mưa năng lượng diện rộng cực mạnh.",
+   "effText": "Giảm 25% mAtk bản thân sau khi kích hoạt (2 lượt)",
+   "dmgText": "mul: 2.25, hits: 1 (mAtk - AoE)",
+   "blueprint": {
+    "id": "bp_spc_020",
+    "name": "Bản vẽ Mưa Thiên Thạch Hủy Diệt",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_021",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Tần Số Khúc Hát Diệt Vong",
+   "nameEn": "Perish Song Frequency",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "head"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "perishSong",
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "perishSong"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Perish Song*: đòn tâm lý/chiến thuật đếm ngược thời gian trận đấu.",
+   "effText": "Sau 3 lượt, mọi đơn vị trên sân (kể cả bản thân) bị hạ gục nếu không giải trừ",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_spc_021",
+    "name": "Bản vẽ Tần Số Khúc Hát Diệt Vong",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_022",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Liên Kết Định Mệnh",
+   "nameEn": "Destiny Bond Link",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "head"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "head"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "destinyBond",
+     "turns": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "destinyBond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Destiny Bond*: khóa chặt lõi năng lượng với kẻ tấn công chí mạng.",
+   "effText": "Trong 1 lượt, nếu kẻ địch hạ gục bản thân, kẻ đó cũng bị hạ gục theo",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_spc_022",
+    "name": "Bản vẽ Liên Kết Định Mệnh",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_023",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Phá Vỏ Bứt Phá",
+   "nameEn": "Shell Smash Protocol",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": -25,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": -25,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pAtk",
+     "v": 45,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mAtk",
+     "v": 45,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "speed",
+     "v": 45,
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Shell Smash*: tháo bỏ lớp giáp nặng bên ngoài để giải phóng tốc độ và hỏa lực.",
+   "effText": "Giảm 25% pDef và mDef; tăng mạnh +45% pAtk, mAtk và speed (3 lượt)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_spc_023",
+    "name": "Bản vẽ Phá Vỏ Bứt Phá",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_024",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Cộng Hưởng Địa Mạch",
+   "nameEn": "Geomancy Resonance",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "head",
+    "backpack"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "backpack"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "chargeTurn",
+     "n": 1
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mAtk",
+     "v": 40,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": 40,
+     "turns": 3
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "speed",
+     "v": 40,
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "chargeTurn"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Geomancy*: hấp thụ năng lượng trường lực để bứt phá toàn diện.",
+   "effText": "Tích tụ 1 lượt, sau đó tăng +40% mAtk, mDef và speed trong 3 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_spc_024",
+    "name": "Bản vẽ Cộng Hưởng Địa Mạch",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_025",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Phán Quyết Tinh Tú",
+   "nameEn": "Judgment Starfall",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 2.15,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritRate",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "elemAuto",
+     "mode": "counter"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 25,
+    "so": 8
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "elemAuto"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Judgment*: đòn phán quyết tối thượng tự thích ứng với điểm yếu địch.",
+   "effText": "+25% magCritRate; tự động đổi sang hệ khắc chế mạnh nhất với mục tiêu",
+   "dmgText": "mul: 2.15, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_spc_025",
+    "name": "Bản vẽ Phán Quyết Tinh Tú",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_026",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Canh Bạc Cuối Cùng",
+   "nameEn": "Final Gambit",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "finalGambit",
+     "dmgPctCurrentHp": 100,
+     "setHp": 1
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "finalGambit"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Final Gambit*: dồn toàn bộ sinh mệnh cơ giáp vào một đòn duy nhất.",
+   "effText": "hp của bản thân giảm về 1 sau khi kích hoạt",
+   "dmgText": "Gây sát thương chuẩn bằng 100% hp hiện tại của bản thân",
+   "blueprint": {
+    "id": "bp_spc_026",
+    "name": "Bản vẽ Canh Bạc Cuối Cùng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_027",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Trống Trận Cực Hạn",
+   "nameEn": "Belly Drum Overclock",
+   "ic": "🌟",
+   "vgType": 4,
+   "passive": false,
+   "equip": [
+    "body",
+    "arm",
+    "glove"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "arm",
+     "glove"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "hpCost",
+     "pctMax": 50
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pAtk",
+     "v": 80,
+     "turns": 3
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 20,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Belly Drum*: đẩy công suất tấn công vật lý lên ngưỡng tối đa ngay lập tức.",
+   "effText": "Tiêu hao 50% hp tối đa để tăng kịch trần +80% pAtk trong 3 lượt",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_spc_027",
+    "name": "Bản vẽ Trống Trận Cực Hạn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_028",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Máy Chém Tuyệt Mệnh",
+   "nameEn": "Guillotine Sever",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Special",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Special",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 1.5,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "ohko",
+     "chance": 15,
+     "noBoss": true
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 16,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "ohko"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Guillotine*: nhát chém nhắm thẳng vào khoang lái.",
+   "effText": "Có 15% tỷ lệ kết liễu ngay lập tức mục tiêu (không áp dụng lên Boss)",
+   "dmgText": "mul: 1.50, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_spc_028",
+    "name": "Bản vẽ Máy Chém Tuyệt Mệnh",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_029",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Ma Trận Hàn Băng Tuyệt Đối",
+   "nameEn": "Sheer Cold Matrix",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.5,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "ohko",
+     "chance": 15,
+     "noBoss": true,
+     "else_status": "freeze",
+     "else_turns": 2
+    }
+   ],
+   "req": {
+    "element": "ice"
+   },
+   "elem": "ice",
+   "cost": {
+    "en": 16,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "ohko"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sheer Cold*: đóng băng hoàn toàn lõi năng lượng đối phương.",
+   "effText": "Yêu cầu hệ ice; 15% tỷ lệ kết liễu ngay (không áp dụng Boss) hoặc Đóng băng 2 lượt",
+   "dmgText": "mul: 1.50, hits: 1 (mAtk)",
+   "blueprint": {
+    "id": "bp_spc_029",
+    "name": "Bản vẽ Ma Trận Hàn Băng Tuyệt Đối",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_030",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Siêu Xung Kích Chữ V",
+   "nameEn": "V-Create Overdrive",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "body",
+    "wing"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "wing"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 2.5,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "mDef",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "speed",
+     "v": -20,
+     "turns": 2
+    },
+    {
+     "op": "heat",
+     "mode": "flat",
+     "v": 30
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 30,
+    "so": 9
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *V-create*: đòn lao công phá bùng nổ nhiệt năng cực đại.",
+   "effText": "Giảm 20% pDef, mDef và speed bản thân (2 lượt); tăng +30 overheatLoad",
+   "dmgText": "mul: 2.50, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_spc_030",
+    "name": "Bản vẽ Siêu Xung Kích Chữ V",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_031",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Loạt Đạn Tinh Vân",
+   "nameEn": "Astral Barrage",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon",
+    "head"
+   ],
+   "socket": "Special",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "head"
+    ],
+    "socket": "Special",
+    "weaponKind": ""
+   },
+   "dmg": {
+    "kind": "mAtk",
+    "mul": 1.45,
+    "hits": 1,
+    "aoe": true,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritRate",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "onKill",
+     "stat": "mAtk",
+     "v": 15
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 15,
+    "so": 5
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "onKill"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Astral Barrage*: cơn bão năng lượng càng đánh càng mạnh.",
+   "effText": "+20% magCritRate; tăng +15% mAtk mỗi khi hạ gục được mục tiêu",
+   "dmgText": "mul: 1.45, hits: 1 (mAtk - AoE)",
+   "blueprint": {
+    "id": "bp_spc_031",
+    "name": "Bản vẽ Loạt Đạn Tinh Vân",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "SPC_032",
+   "item_type": "SKILL",
+   "branch": "SPECIAL",
+   "name": "Thánh Kiếm Cự Thú",
+   "nameEn": "Behemoth Blade",
+   "ic": "🌟",
+   "vgType": 1,
+   "passive": false,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Special",
+   "weaponKind": "sword",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Special",
+    "weaponKind": "sword"
+   },
+   "dmg": {
+    "kind": "pAtk",
+    "mul": 2.0,
+    "hits": 1,
+    "aoe": false,
+    "scale": []
+   },
+   "ops": [
+    {
+     "op": "cond",
+     "if": "targetShieldHigh",
+     "then": [
+      {
+       "op": "dmgBonus",
+       "v": 100
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 23,
+    "so": 7
+   },
+   "costDraft": true,
+   "cd": 3,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Behemoth Blade*: khắc tinh của các đơn vị khổng lồ hoặc đang bật khiên.",
+   "effText": "Gây gấp đôi sát thương (mul: 4.00) lên mục tiêu đang có khiên shieldCap lớn",
+   "dmgText": "mul: 2.00, hits: 1 (pAtk)",
+   "blueprint": {
+    "id": "bp_spc_032",
+    "name": "Bản vẽ Thánh Kiếm Cự Thú",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_017",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Quang Học Mắt Ưng",
+   "nameEn": "Keen Eye Optics",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "head"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "acc",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "projAcc",
+     "v": 20,
+     "turns": 0
+    },
+    {
+     "op": "immuneDebuff",
+     "stats": [
+      "acc",
+      "projAcc"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "immuneDebuff"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Keen Eye*: hệ thống khóa mục tiêu không bao giờ bị làm mù hay giảm chuẩn xác.",
+   "effText": "+20% acc, +20% projAcc; miễn nhiễm mọi hiệu ứng giảm acc",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_017",
+    "name": "Bản vẽ Quang Học Mắt Ưng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_018",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Khung Gầm Kiên Cố",
+   "nameEn": "Sturdy Chassis",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "body"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "pDef",
+     "v": 15,
+     "turns": 0
+    },
+    {
+     "op": "sturdy"
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "sturdy"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sturdy*: bảo vệ phi công khỏi các đòn sát thương sốc chết người.",
+   "effText": "+15% pDef; nếu hp đang đầy 100%, không thể bị hạ gục trong 1 đòn (giữ lại 1 hp)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_018",
+    "name": "Bản vẽ Khung Gầm Kiên Cố",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_019",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Tinh Chỉnh Kỹ Thuật Viên",
+   "nameEn": "Technician Tuning",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "arm",
+    "glove",
+    "weapon"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "arm",
+     "glove",
+     "weapon"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "technician",
+     "mulMax": 0.8,
+     "pct": 35
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "technician"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Technician*: cường hóa cực mạnh các kỹ năng đa hit hoặc chiêu thức nhẹ.",
+   "effText": "Tăng +35% sát thương cho các Skill có hệ số mul ≤ 0.80",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_019",
+    "name": "Bản vẽ Tinh Chỉnh Kỹ Thuật Viên",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_020",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Lõi Sức Mạnh Thuần Túy",
+   "nameEn": "Sheer Force Core",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "weapon"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "sheerForce",
+     "pct": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "sheerForce"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sheer Force*: đánh đổi hiệu ứng khống chế để lấy sát thương thô tối đa.",
+   "effText": "Tăng +25% sát thương Skill, nhưng vô hiệu hóa các hiệu ứng phụ (statusChance) của Skill đó",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_020",
+    "name": "Bản vẽ Lõi Sức Mạnh Thuần Túy",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_021",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Bản Lĩnh Vượt Ngưỡng",
+   "nameEn": "Guts Overdrive",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "body",
+    "arm",
+    "glove"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "arm",
+     "glove"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "cond",
+     "if": "selfHasDebuff",
+     "then": [
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "pAtk",
+       "v": 35,
+       "turns": 0
+      }
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "cond"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Guts*: cơ giáp càng hư hại/nhiễm lỗi càng đánh mạnh hơn.",
+   "effText": "Tăng +35% pAtk khi bản thân đang chịu bất kỳ trạng thái bất lợi nào",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_021",
+    "name": "Bản vẽ Bản Lĩnh Vượt Ngưỡng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_022",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Đồng Bộ Thích Nghi",
+   "nameEn": "Adaptability Sync",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "weapon",
+    "body"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "body"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "sameElemBonus",
+     "pct": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "sameElemBonus"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Adaptability*: tối đa hóa sức mạnh đồng điệu giữa kỹ năng và trang bị.",
+   "effText": "Tăng thêm +25% sát thương khi dùng Skill trùng hệ nguyên tố với trang bị đang khảm",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_022",
+    "name": "Bản vẽ Đồng Bộ Thích Nghi",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_023",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Tua-bin Gia Tốc Liên Tục",
+   "nameEn": "Speed Boost Turbine",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "leg",
+    "boot",
+    "wing"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "leg",
+     "boot",
+     "wing"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "stackPerTurn",
+     "stat": "speed",
+     "v": 10,
+     "cap": 50
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "stackPerTurn"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Speed Boost*: càng đánh lâu, thứ tự lượt hành động càng áp đảo.",
+   "effText": "Cuối mỗi lượt hành động, tự động tăng +10% speed (cộng dồn tối đa 50%)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_023",
+    "name": "Bản vẽ Tua-bin Gia Tốc Liên Tục",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_024",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Lớp Phủ Kháng Suy Giảm",
+   "nameEn": "Clear Body Coating",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "body"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "debuffRes",
+     "v": 25,
+     "turns": 0
+    },
+    {
+     "op": "immuneDebuff",
+     "stats": [
+      "base"
+     ]
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "immuneDebuff"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Clear Body*: bảo vệ các thông số chuẩn của Mecha trước mọi kỹ năng Debuff.",
+   "effText": "+25% debuffRes; ngăn chặn kẻ địch làm giảm các chỉ số cơ bản của bản thân",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_024",
+    "name": "Bản vẽ Lớp Phủ Kháng Suy Giảm",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_025",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Giao Thức Thay Vỏ Lỗi",
+   "nameEn": "Shed Skin Protocol",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "body",
+    "head"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body",
+     "head"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "autoCleanse",
+     "chance": 35
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "autoCleanse"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Shed Skin*: tự động khởi động lại phân vùng nhiễm lỗi định kỳ.",
+   "effText": "Mỗi cuối lượt có 35% tỷ lệ tự động xóa sạch toàn bộ trạng thái bất lợi trên bản thân",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_025",
+    "name": "Bản vẽ Giao Thức Thay Vỏ Lỗi",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_026",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Động Cơ Hưng Phấn",
+   "nameEn": "Moxie Thruster",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "weapon",
+    "leg",
+    "boot"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "weapon",
+     "leg",
+     "boot"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "onKillStack",
+     "stat": "pAtk",
+     "v": 20,
+     "cap": 60
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "onKillStack"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Moxie*: cỗ máy chiến đấu càng tiêu diệt nhiều càng trở nên đáng sợ.",
+   "effText": "Mỗi khi hạ gục một mục tiêu, tự động tăng +20% pAtk (cộng dồn tối đa 60%)",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_026",
+    "name": "Bản vẽ Động Cơ Hưng Phấn",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_027",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Lõi Tâm Hồn Cộng Hưởng",
+   "nameEn": "Soul-Heart Core",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "head",
+    "backpack"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "backpack"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "onAnyKill",
+     "stat": "mAtk",
+     "v": 15
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "onAnyKill"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Soul-Heart*: thu thập năng lượng dư thừa từ chiến trường để cường hóa mAtk.",
+   "effText": "Mỗi khi bất kỳ đơn vị nào trên sân bị hạ gục, tự động tăng +15% mAtk",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_027",
+    "name": "Bản vẽ Lõi Tâm Hồn Cộng Hưởng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_028",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Bộ Đẩy Lơ Lửng",
+   "nameEn": "Levitate Thrusters",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "leg",
+    "boot",
+    "wing"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "leg",
+     "boot",
+     "wing"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "eva",
+     "v": 15,
+     "turns": 0
+    },
+    {
+     "op": "elemRes",
+     "element": "ground",
+     "v": 50,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Levitate*: giữ cơ giáp lơ lửng cách mặt đất để tránh chấn động địa tầng.",
+   "effText": "+15% eva; giảm 50% sát thương nhận vào từ các đòn thuộc hệ ground",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_028",
+    "name": "Bản vẽ Bộ Đẩy Lơ Lửng",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_029",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Giáp Đa Lớp Bảo Vệ",
+   "nameEn": "Multiscale Armor",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "body"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "body"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "fullHpReduce",
+     "pct": 40
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "fullHpReduce"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Multiscale*: lớp giáp nguyên vẹn có khả năng hấp thụ xung lực cực tốt.",
+   "effText": "Giảm 40% mọi sát thương nhận vào khi hp bản thân đang ở mức 100%",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_029",
+    "name": "Bản vẽ Giáp Đa Lớp Bảo Vệ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_030",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Kính Ngắm Xạ Thủ",
+   "nameEn": "Sniper Optics",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "head",
+    "weapon"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "head",
+     "weapon"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "physCritDmg",
+     "v": 40,
+     "turns": 0
+    },
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "magCritDmg",
+     "v": 40,
+     "turns": 0
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [],
+   "newMechanic": false,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Sniper*: biến mỗi phát bắn chí mạng thành đòn kết liễu thực sự.",
+   "effText": "Tăng thêm +40% physCritDmg và +40% magCritDmg mỗi khi đánh Chí mạng",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_030",
+    "name": "Bản vẽ Kính Ngắm Xạ Thủ",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_031",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Bộ Phát Áp Suất",
+   "nameEn": "Pressure Emitter",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "backpack"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "pressure",
+     "mpPct": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "pressure"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Pressure*: làm tiêu hao nhanh nguồn năng lượng dự trữ của đối phương.",
+   "effText": "Khiến kỹ năng của kẻ địch nhắm vào bản thân tốn thêm +25% mp",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_031",
+    "name": "Bản vẽ Bộ Phát Áp Suất",
+    "job": "luyenkhi",
+    "reqLv": 1,
+    "exp": 20,
+    "rarity": 1,
+    "stones": {
+     "thuong": 100,
+     "trung": 0,
+     "cao": 0,
+     "sieu": 0
+    },
+    "craftLimit": 1,
+    "craftMax": 3,
+    "draft": true
+   }
+  },
+  {
+   "id": "PAS_032",
+   "item_type": "SKILL",
+   "branch": "PASSIVE",
+   "name": "Mô-đun Tái Tạo Dự Phòng",
+   "nameEn": "Regenerator Module",
+   "ic": "🔰",
+   "vgType": 3,
+   "passive": true,
+   "equip": [
+    "backpack",
+    "pet"
+   ],
+   "socket": "Passive",
+   "weaponKind": "",
+   "socketCompat": {
+    "slots": [
+     "backpack",
+     "pet"
+    ],
+    "socket": "Passive",
+    "weaponKind": ""
+   },
+   "dmg": null,
+   "ops": [
+    {
+     "op": "mod",
+     "who": "self",
+     "stat": "hpRegen",
+     "v": 150,
+     "turns": 0
+    },
+    {
+     "op": "endBattleHeal",
+     "pctMax": 25
+    }
+   ],
+   "req": {},
+   "elem": null,
+   "cost": {
+    "en": 0,
+    "so": 0
+   },
+   "costDraft": false,
+   "cd": 0,
+   "minRank": 0,
+   "mech": [
+    "endBattleHeal"
+   ],
+   "newMechanic": true,
+   "runtime": "pending",
+   "desc": "Cảm hứng *Regenerator*: duy trì khả năng sinh tồn bền bỉ qua nhiều đợt đụng độ liên tiếp.",
+   "effText": "+150% hpRegen; hồi ngay 25% hp tối đa khi kết thúc giao tranh",
+   "dmgText": "Không gây damage trực tiếp.",
+   "blueprint": {
+    "id": "bp_pas_032",
+    "name": "Bản vẽ Mô-đun Tái Tạo Dự Phòng",
     "job": "luyenkhi",
     "reqLv": 1,
     "exp": 20,
