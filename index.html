@@ -202,7 +202,10 @@ const MCFG={mult:3,reroll:.35,roamMin:1100,roamMax:2600,roamChance:.55,townSafe:
 let monById=new Map(),evMap=new Map(),nextRoam=0,lastSaveT=0,moved=false;
 const monOf=e=>monById.get(e.mon);
 function addEv(e){const m=monOf(e),r=m&&!(isCh(e)&&!e.kf)?GM.monFoot(m):0;for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++)evMap.set((e.x+dx)*1000+(e.y+dy),e)}
-function rebuildEv(){evMap=new Map();if(ST)ST.events.forEach(addEv)}
+/* uid sự kiện phải duy nhất: trước đây 'e'+thời gian+số ngẫu nhiên 0–9999 hay bị trùng khi sinh hàng trăm sự kiện cùng lúc */
+let UIDN=0;const newUid=p=>p+Date.now().toString(36)+(UIDN++).toString(36)+GM.ri(0,99);
+function fixUid(){if(!ST)return;const seen=new Set();for(const e of ST.events){if(seen.has(e.uid))e.uid=newUid('e');seen.add(e.uid)}}
+function rebuildEv(){evMap=new Map();if(ST){fixUid();ST.events.forEach(addEv)}}
 const evAt=(x,y)=>evMap.get(x*1000+y);
 /* khóa nền chiến đấu (battle.html + database/combat-ui.json): địa hình tại ô người chơi, gần thành trì (≤4 ô) thì dùng 'city' */
 const sceneKey=(x,y)=>{const k=typ(x,y);return nearTown(x,y,4)?'city':(!k||k==='portal'?'grass':k)};
@@ -269,7 +272,7 @@ function spawnEvents(){
   if(Math.random()>wildW(x,y))continue;
   const p=pickEvent(t);if(!p)break;
   const m=monById.get(p.mon);if(m&&GM.monFoot(m)&&!isChD(p.def)&&!footOK(x,y,GM.monFoot(m)))continue;
-  const e={uid:'e'+Date.now().toString(36)+GM.ri(0,9999),id:p.def.id,mon:p.mon,x,y};
+  const e={uid:newUid('e'),id:p.def.id,mon:p.mon,x,y};
   ST.events.push(e);addEv(e)}}
 /* Boss cố định (bossmap): đặt tại tọa độ trong database/monsters.json, hồi sinh sau số ngày/số trận */
 function ensureBosses(){
@@ -659,7 +662,7 @@ function kChoose(i){
  const head=c.check?(win?'✔ Thành công':'✘ Thất bại')+' ('+(STATN[c.check.stat]||c.check.stat)+' · '+ch+'%)':'';
  /* "keep" chỉ có hiệu lực khi KHÔNG thử vận (tránh thử lại tới khi thắng); chọc giận thì kỳ ngộ thành trận đánh */
  if(o.fight){ev.kf=1;rebuildEv()}
- else if(!(o.keep&&!c.check)){ST.events=ST.events.filter(e=>e.uid!==ev.uid);rebuildEv();markDone(d.id)}
+ else if(!(o.keep&&!c.check)){ST.events=ST.events.filter(e=>e!==ev);rebuildEv();markDone(d.id)}
  say(d.name+': '+(head?head+'. ':'')+(out.length?out.join(', '):'không có gì thay đổi')+'.');
  persist();renderHUD();if(Object.keys(st).length&&window.HUD&&HUD.drop)HUD.drop(st);
  const m=monOf(ev);
@@ -768,7 +771,7 @@ function genRealmEvents(R){
   if(t==='water'||evAt(x,y)||!tp.length)continue;
   const tier=GM.rnd(tp),m=pickMon(tier,t,null);if(!m)continue;
   const fr=GM.monFoot(m);if(!footOK(x,y,fr,null))continue;
-  const e={uid:'r'+Date.now().toString(36)+GM.ri(0,99999),id:GM.rnd(world.events.filter(v=>v.tier===tier&&!isChD(v))).id,mon:m.id,x,y};
+  const e={uid:newUid('r'),id:GM.rnd(world.events.filter(v=>v.tier===tier&&!isChD(v))).id,mon:m.id,x,y};
   ST.events.push(e);addEv(e);out.push(e)}
  return out}
 function randSpot(gap,tries){
@@ -1243,7 +1246,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(String(r.uid||'').indexOf('boss_')!==0)markDone(r.id||(ST.pending&&ST.pending.id));ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){{const k=ST.events.findIndex(e=>e.uid===r.uid&&(!r.id||e.id===r.id));if(k>=0)ST.events.splice(k,1)}if(String(r.uid||'').indexOf('boss_')!==0)markDone(r.id||(ST.pending&&ST.pending.id));ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
