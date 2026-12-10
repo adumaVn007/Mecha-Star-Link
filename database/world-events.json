@@ -307,6 +307,1044 @@
      "chance": 1
     }
    ]
+  },
+  {
+   "id": "ev_k_s1",
+   "name": "Xác Vân Giáp bỏ hoang",
+   "tier": "small",
+   "type": "choice",
+   "icon": "🛠",
+   "desc": "Một bộ Vân Giáp cũ nằm nghiêng bên vệ đường. Lõi linh thạch trong ngực giáp vẫn còn le lói ánh xanh.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 32,
+   "stone": {
+    "thuong": [
+     8,
+     22
+    ]
+   },
+   "choices": [
+    {
+     "text": "Tháo lõi linh thạch",
+     "check": {
+      "stat": "str",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bạn bẻ tung lớp giáp gỉ, lõi linh thạch rơi gọn vào tay.",
+      "stone": {
+       "thuong": [
+        15,
+        30
+       ]
+      }
+     },
+     "fail": {
+      "text": "Lõi phóng ngược một luồng linh lực, bỏng rát cả cánh tay.",
+      "hp": -12,
+      "stone": {
+       "thuong": [
+        3,
+        8
+       ]
+      }
+     }
+    },
+    {
+     "text": "Dò lại nhật ký chiến đấu",
+     "check": {
+      "stat": "int",
+      "diff": "easy"
+     },
+     "ok": {
+      "text": "Đoạn ghi chép cuối cùng chỉ ra cách né đòn của bầy dị thú quanh đây.",
+      "xp": 25
+     },
+     "fail": {
+      "text": "Dữ liệu đã hỏng, chỉ còn tiếng nhiễu rè rè.",
+      "xp": 5
+     }
+    },
+    {
+     "text": "Chôn cất người lái rồi đi tiếp",
+     "ok": {
+      "text": "Bạn đắp một nấm mộ nhỏ. Lòng nhẹ nhõm hơn, linh lực cũng dịu lại.",
+      "en": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_s2",
+   "name": "Bụi linh thảo trên vách đá",
+   "tier": "small",
+   "type": "choice",
+   "icon": "🌿",
+   "desc": "Trên gờ đá cheo leo có một bụi linh thảo đang tỏa hương. Bên dưới là vực sâu.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 32,
+   "stone": {
+    "thuong": [
+     8,
+     22
+    ]
+   },
+   "choices": [
+    {
+     "text": "Leo lên hái",
+     "check": {
+      "stat": "agi",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bạn bám gờ đá, hái gọn cả bụi mà không làm dập lá nào.",
+      "drops": [
+       {
+        "id": "ld_ngung_khi_thao",
+        "q": 2,
+        "chance": 100
+       },
+       {
+        "id": "ld_thanh_tam_diep",
+        "q": 1,
+        "chance": 50
+       }
+      ]
+     },
+     "fail": {
+      "text": "Chân trượt khỏi gờ đá, bạn rơi xuống bụi gai bên dưới.",
+      "hp": -15
+     }
+    },
+    {
+     "text": "Vươn cánh tay Mecha tới",
+     "check": {
+      "stat": "str",
+      "diff": "easy"
+     },
+     "ok": {
+      "text": "Cánh tay máy với tới nơi, chỉ tiếc lực kẹp làm dập mất mấy nhánh.",
+      "drops": [
+       {
+        "id": "ld_ngung_khi_thao",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Vách đá sụt lở, bụi linh thảo rơi tuột xuống vực."
+     }
+    },
+    {
+     "text": "Nhớ vị trí, quay lại sau",
+     "ok": {
+      "text": "Bạn ghi nhớ chỗ này rồi đi tiếp. Bụi linh thảo vẫn ở đó.",
+      "keep": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_s3",
+   "name": "Thương nhân lạc đường",
+   "tier": "small",
+   "type": "choice",
+   "icon": "🧳",
+   "desc": "Một thương nhân vác gùi hàng nặng trĩu hỏi đường về thành gần nhất, mắt cứ liếc về phía bụi rậm.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 32,
+   "stone": {
+    "thuong": [
+     8,
+     22
+    ]
+   },
+   "choices": [
+    {
+     "text": "Hộ tống ông ta một đoạn",
+     "ok": {
+      "text": "Tới chỗ đường lớn, thương nhân rối rít cảm ơn và dúi vào tay bạn ít linh thạch.",
+      "xp": 10,
+      "stone": {
+       "thuong": [
+        10,
+        20
+       ]
+      }
+     }
+    },
+    {
+     "text": "Kiểm tra bụi rậm trước",
+     "check": {
+      "stat": "int",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Một con dị thú non đang rình, thấy Mecha của bạn liền bỏ chạy. Thương nhân biếu bạn gói thuốc.",
+      "stone": {
+       "thuong": [
+        5,
+        12
+       ]
+      },
+      "drops": [
+       {
+        "id": "pill_001",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Bụi rậm rung lên dữ dội. Dị thú phóng ra!",
+      "fight": true
+     }
+    },
+    {
+     "text": "Mua bớt hàng giúp ông ta",
+     "cost": {
+      "thuong": 15
+     },
+     "ok": {
+      "text": "Gùi hàng nhẹ hẳn, thương nhân bán rẻ cho bạn mấy vị thuốc.",
+      "drops": [
+       {
+        "id": "ld_chi_huyet_hoa",
+        "q": 2,
+        "chance": 100
+       },
+       {
+        "id": "ld_huyet_tinh_qua",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     }
+    }
+   ],
+   "cooldown": 2
+  },
+  {
+   "id": "ev_k_m1",
+   "name": "Trạm truyền tin đổ nát",
+   "tier": "medium",
+   "type": "choice",
+   "icon": "📡",
+   "desc": "Cột truyền tin cũ vẫn phát ra tín hiệu ngắt quãng. Quanh chân cột, dấu vuốt cào còn rất mới.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Giải mã tín hiệu",
+     "check": {
+      "stat": "int",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Tín hiệu là tọa độ một kho tiếp tế bị bỏ quên. Bên trong vẫn còn linh thạch.",
+      "xp": 30,
+      "stone": {
+       "thuong": [
+        35,
+        70
+       ]
+      }
+     },
+     "fail": {
+      "text": "Tín hiệu nhiễu xộc vào thần thức, đầu bạn đau như búa bổ.",
+      "en": -30
+     }
+    },
+    {
+     "text": "Tháo bộ khuếch đại đem bán",
+     "check": {
+      "stat": "str",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bộ khuếch đại còn dùng được, mang về thành bán được giá.",
+      "stone": {
+       "thuong": [
+        25,
+        50
+       ]
+      }
+     },
+     "fail": {
+      "text": "Tiếng kim loại rít lên, kinh động thứ đang ẩn nấp gần đó.",
+      "fight": true
+     }
+    },
+    {
+     "text": "Không dây dưa, rời đi",
+     "ok": {
+      "text": "Bạn quyết định tránh xa nơi này.",
+      "keep": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_m2",
+   "name": "Suối linh tuyền",
+   "tier": "medium",
+   "type": "choice",
+   "icon": "💧",
+   "desc": "Một dòng suối nhỏ bốc hơi mờ ảo. Linh khí đậm đến mức đọng thành giọt trên lá.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Ngâm mình điều tức",
+     "ok": {
+      "text": "Linh tuyền thấm vào kinh mạch, thương thế lành lại.",
+      "hp": 35,
+      "en": 40
+     }
+    },
+    {
+     "text": "Ngưng tụ linh tuyền thành đan",
+     "check": {
+      "stat": "int",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bạn dẫn linh khí kết tinh thành một viên đan thô.",
+      "xp": 20,
+      "drops": [
+       {
+        "id": "pill_005",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Linh khí tán loạn, dòng suối cạn mất một nửa.",
+      "xp": 5
+     }
+    },
+    {
+     "text": "Lần tìm nguồn suối",
+     "check": {
+      "stat": "agi",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Theo dòng nước, bạn tìm thấy một khe đá mọc đầy linh thảo.",
+      "stone": {
+       "thuong": [
+        20,
+        40
+       ]
+      },
+      "drops": [
+       {
+        "id": "ld_truc_co_thao",
+        "q": 1,
+        "chance": 100
+       },
+       {
+        "id": "ld_tay_tuy_hoa",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Khe đá chật hẹp, bạn bị kẹt và trầy xước khắp người.",
+      "hp": -20
+     }
+    }
+   ],
+   "cooldown": 3
+  },
+  {
+   "id": "ev_k_m3",
+   "name": "Hai dị thú tranh lãnh địa",
+   "tier": "medium",
+   "type": "choice",
+   "icon": "⚔",
+   "desc": "Hai con dị thú đang cắn xé nhau giành lãnh địa. Cả hai đều đã gần kiệt sức.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Chờ ngư ông đắc lợi",
+     "check": {
+      "stat": "agi",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Khi cả hai gục xuống, bạn lẻn vào nhặt yêu đan còn sót lại.",
+      "xp": 40,
+      "stone": {
+       "thuong": [
+        30,
+        60
+       ]
+      }
+     },
+     "fail": {
+      "text": "Con thắng cuộc đánh hơi thấy bạn và lao tới!",
+      "fight": true
+     }
+    },
+    {
+     "text": "Lao vào can thiệp ngay",
+     "ok": {
+      "text": "Bạn khởi động Mecha và xông thẳng vào trận.",
+      "fight": true
+     }
+    },
+    {
+     "text": "Ghi chép tập tính rồi rời đi",
+     "check": {
+      "stat": "int",
+      "diff": "easy"
+     },
+     "ok": {
+      "text": "Bạn rút ra được vài điều về cách chúng tấn công.",
+      "xp": 35
+     },
+     "fail": {
+      "text": "Chúng di chuyển quá nhanh, bạn chẳng ghi được bao nhiêu.",
+      "xp": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_l1",
+   "name": "Phế tích xưởng Vân Giáp",
+   "tier": "large",
+   "type": "choice",
+   "icon": "🏛",
+   "desc": "Giữa rừng sâu lộ ra một xưởng chế tạo Vân Giáp thời thượng cổ. Cánh cửa đá khắc trận pháp vẫn còn sáng.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 125,
+   "stone": {
+    "thuong": [
+     45,
+     95
+    ],
+    "trung": [
+     3,
+     8
+    ]
+   },
+   "choices": [
+    {
+     "text": "Phá giải trận pháp",
+     "check": {
+      "stat": "int",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Trận pháp tắt dần. Trong xưởng còn nguyên một kho linh thạch và vài vị dược liệu quý.",
+      "xp": 60,
+      "stone": {
+       "thuong": [
+        60,
+        120
+       ],
+       "trung": [
+        4,
+        9
+       ]
+      },
+      "drops": [
+       {
+        "id": "ld_ket_kim_dan_thao",
+        "q": 1,
+        "chance": 50
+       }
+      ]
+     },
+     "fail": {
+      "text": "Trận pháp phản phệ, linh lực trong người bị rút cạn.",
+      "en": -60,
+      "hp": -15
+     }
+    },
+    {
+     "text": "Cưỡng ép mở cửa",
+     "check": {
+      "stat": "str",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Cánh cửa đá vỡ toang. Bạn vơ vội những gì còn dùng được.",
+      "stone": {
+       "thuong": [
+        50,
+        100
+       ],
+       "trung": [
+        3,
+        6
+       ]
+      }
+     },
+     "fail": {
+      "text": "Tiếng đổ vỡ đánh thức cơ thú canh giữ phế tích.",
+      "fight": true
+     }
+    },
+    {
+     "text": "Đánh dấu, hẹn ngày trở lại",
+     "ok": {
+      "text": "Bạn khắc ký hiệu lên thân cây gần đó.",
+      "keep": true
+     }
+    }
+   ],
+   "minRank": 6
+  },
+  {
+   "id": "ev_k_l2",
+   "name": "Tu sĩ trọng thương",
+   "tier": "large",
+   "type": "choice",
+   "icon": "🩸",
+   "desc": "Một tu sĩ lạ mặt nằm thoi thóp, tay vẫn ôm chặt túi trữ vật. Phía xa, tiếng truy binh vọng lại.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 125,
+   "stone": {
+    "thuong": [
+     45,
+     95
+    ],
+    "trung": [
+     3,
+     8
+    ]
+   },
+   "choices": [
+    {
+     "text": "Bỏ linh thạch ra cứu chữa",
+     "cost": {
+      "thuong": 40
+     },
+     "ok": {
+      "text": "Tu sĩ tỉnh lại, cảm tạ bằng một viên đan quý rồi lặng lẽ rời đi.",
+      "xp": 50,
+      "drops": [
+       {
+        "id": "pill_009",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     }
+    },
+    {
+     "text": "Dẫn truy binh đi hướng khác",
+     "check": {
+      "stat": "agi",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Bạn dắt truy binh chạy vòng quanh núi rồi cắt đuôi. Tu sĩ tặng bạn túi trữ vật.",
+      "stone": {
+       "thuong": [
+        50,
+        90
+       ],
+       "trung": [
+        3,
+        7
+       ]
+      },
+      "drops": [
+       {
+        "id": "ld_long_huyet_thao",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Truy binh không mắc lừa, chúng dồn bạn vào đường cùng.",
+      "fight": true
+     }
+    },
+    {
+     "text": "Lấy túi trữ vật rồi bỏ đi",
+     "ok": {
+      "text": "Túi trữ vật nặng trĩu, nhưng ánh mắt của tu sĩ khiến tâm bạn rối bời.",
+      "stone": {
+       "thuong": [
+        70,
+        120
+       ],
+       "trung": [
+        4,
+        8
+       ]
+      },
+      "en": -30
+     }
+    }
+   ],
+   "cooldown": 4
+  },
+  {
+   "id": "ev_k_l3",
+   "name": "Mạch linh thạch lộ thiên",
+   "tier": "large",
+   "type": "choice",
+   "icon": "⛏",
+   "desc": "Đất đá sạt lở để lộ một mạch linh thạch lấp lánh. Mặt đất vẫn còn rung nhẹ.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 125,
+   "stone": {
+    "thuong": [
+     45,
+     95
+    ],
+    "trung": [
+     3,
+     8
+    ]
+   },
+   "choices": [
+    {
+     "text": "Khai thác cẩn thận",
+     "check": {
+      "stat": "int",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bạn dò đúng thớ đá, từng khối linh thạch rời ra nguyên vẹn.",
+      "stone": {
+       "thuong": [
+        60,
+        110
+       ],
+       "trung": [
+        5,
+        10
+       ]
+      }
+     },
+     "fail": {
+      "text": "Mạch khoáng nứt vỡ, phần lớn linh thạch hóa thành bụi.",
+      "stone": {
+       "thuong": [
+        20,
+        40
+       ]
+      }
+     }
+    },
+    {
+     "text": "Đào thật nhanh trước khi sạt tiếp",
+     "check": {
+      "stat": "str",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Bạn kịp đào được kha khá trước khi vách đá đổ xuống.",
+      "stone": {
+       "thuong": [
+        50,
+        90
+       ],
+       "trung": [
+        3,
+        8
+       ]
+      }
+     },
+     "fail": {
+      "text": "Một khối đá lớn đổ ập xuống Mecha của bạn.",
+      "hp": -30,
+      "stone": {
+       "thuong": [
+        15,
+        30
+       ]
+      }
+     }
+    },
+    {
+     "text": "Báo cho thành gần nhất",
+     "ok": {
+      "text": "Thành chủ ghi công cho bạn. Kinh nghiệm dẫn đường cũng là một loại tu hành.",
+      "xp": 70
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_x1",
+   "name": "Thiên thạch rơi",
+   "tier": "super",
+   "type": "choice",
+   "icon": "☄",
+   "desc": "Một khối thiên thạch rực lửa vừa rơi xuống, hố va chạm còn bốc khói. Linh khí quanh đây hỗn loạn chưa từng thấy.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 320,
+   "stone": {
+    "trung": [
+     8,
+     20
+    ],
+    "cao": [
+     1,
+     3
+    ]
+   },
+   "choices": [
+    {
+     "text": "Thu tinh hạch thiên thạch",
+     "check": {
+      "stat": "str",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Bạn moi được tinh hạch nóng rực từ lòng thiên thạch.",
+      "xp": 120,
+      "stone": {
+       "trung": [
+        12,
+        25
+       ],
+       "cao": [
+        1,
+        3
+       ]
+      },
+      "drops": [
+       {
+        "id": "ld_ngung_anh_qua",
+        "q": 1,
+        "chance": 30
+       }
+      ]
+     },
+     "fail": {
+      "text": "Có thứ gì đó bò ra từ hố va chạm!",
+      "fight": true
+     }
+    },
+    {
+     "text": "Tham ngộ linh khí hỗn loạn",
+     "check": {
+      "stat": "int",
+      "diff": "extreme"
+     },
+     "ok": {
+      "text": "Giữa cơn hỗn loạn, bạn ngộ ra một tầng mới của công pháp.",
+      "xp": 260
+     },
+     "fail": {
+      "text": "Linh khí xộc vào kinh mạch, bạn thổ huyết.",
+      "hp": -25,
+      "en": -50
+     }
+    },
+    {
+     "text": "Rời xa hố va chạm",
+     "ok": {
+      "text": "Thứ nằm dưới đáy hố có lẽ không nên đánh thức.",
+      "keep": true
+     }
+    }
+   ],
+   "minRank": 12,
+   "cooldown": 7
+  },
+  {
+   "id": "ev_k_x2",
+   "name": "Lời mời của ẩn sĩ",
+   "tier": "super",
+   "type": "choice",
+   "icon": "🍵",
+   "desc": "Trên đỉnh núi mây phủ, một lão ẩn sĩ đã pha sẵn trà, như biết trước bạn sẽ đến.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 320,
+   "stone": {
+    "trung": [
+     8,
+     20
+    ],
+    "cao": [
+     1,
+     3
+    ]
+   },
+   "choices": [
+    {
+     "text": "Đàm đạo về đạo tu luyện",
+     "check": {
+      "stat": "int",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Lão nhân mỉm cười, tặng bạn một viên Kim Đan Ngọc Lộ.",
+      "xp": 300,
+      "drops": [
+       {
+        "id": "pill_013",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     },
+     "fail": {
+      "text": "Câu hỏi của lão quá thâm sâu, bạn chỉ hiểu được đôi phần.",
+      "xp": 80
+     }
+    },
+    {
+     "text": "Xin được so tài",
+     "check": {
+      "stat": "str",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Lão chỉ dùng hai ngón tay đỡ trọn đòn của bạn, rồi gật gù tán thưởng.",
+      "xp": 220,
+      "stone": {
+       "cao": [
+        1,
+        2
+       ]
+      }
+     },
+     "fail": {
+      "text": "Bạn bị đánh văng xuống chân núi, nhưng học được không ít.",
+      "hp": -40,
+      "xp": 60
+     }
+    },
+    {
+     "text": "Dâng linh thạch làm lễ bái sư",
+     "cost": {
+      "trung": 15
+     },
+     "ok": {
+      "text": "Lão nhận lễ, truyền cho bạn một đoạn khẩu quyết cùng vài món bảo vật.",
+      "xp": 150,
+      "drops": [
+       {
+        "id": "ld_tinh_the_bach_lien",
+        "q": 1,
+        "chance": 100
+       },
+       {
+        "id": "pill_013",
+        "q": 1,
+        "chance": 100
+       }
+      ]
+     }
+    }
+   ],
+   "minRank": 10,
+   "once": true
+  },
+  {
+   "id": "ev_k_x3",
+   "name": "Vết nứt không gian",
+   "tier": "super",
+   "type": "choice",
+   "icon": "🌀",
+   "desc": "Không gian trước mặt rạn ra như mặt gương vỡ. Bên kia vết nứt thấp thoáng một thế giới khác.",
+   "weight": 0.35,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 320,
+   "stone": {
+    "trung": [
+     8,
+     20
+    ],
+    "cao": [
+     1,
+     3
+    ]
+   },
+   "choices": [
+    {
+     "text": "Thò cánh tay Mecha qua lấy đồ",
+     "check": {
+      "stat": "agi",
+      "diff": "extreme"
+     },
+     "ok": {
+      "text": "Cánh tay máy rút về, nắm chặt những thứ không thuộc về thế giới này.",
+      "xp": 150,
+      "stone": {
+       "cao": [
+        2,
+        4
+       ]
+      },
+      "drops": [
+       {
+        "id": "ld_ngung_anh_qua",
+        "q": 1,
+        "chance": 50
+       },
+       {
+        "id": "ld_hoa_than_qua",
+        "q": 1,
+        "chance": 25
+       }
+      ]
+     },
+     "fail": {
+      "text": "Vết nứt khép lại đột ngột, suýt cắt đứt cánh tay Mecha.",
+      "hp": -45
+     }
+    },
+    {
+     "text": "Khâu vết nứt bằng trận pháp",
+     "check": {
+      "stat": "int",
+      "diff": "hard"
+     },
+     "ok": {
+      "text": "Bạn khâu lại không gian. Thiên địa như ghi nhận công đức này.",
+      "xp": 280,
+      "stone": {
+       "trung": [
+        10,
+        20
+       ]
+      }
+     },
+     "fail": {
+      "text": "Trận pháp thất bại, một dị thú từ thế giới bên kia chui qua!",
+      "fight": true
+     }
+    },
+    {
+     "text": "Lùi lại quan sát",
+     "ok": {
+      "text": "Bạn giữ khoảng cách, chờ thời cơ khác.",
+      "keep": true
+     }
+    }
+   ],
+   "minRank": 14,
+   "cooldown": 5
   }
  ],
  "zones": [

@@ -61,11 +61,18 @@ Pet/Drone: `hp` là HP riêng, không cộng vào chỉ số Mecha. Cánh/Drone/
 ## `database/world-events.json` (v:1) — Sự kiện ngẫu nhiên trên bản đồ
 Tạo/sửa bằng `EditEvent.html` (trước đây sửa tay). `{ v, note, tiers{}, monsters[], events[], zones[] }`. Game bắt buộc có `events` và `zones` (thiếu thì không khởi động). `EditEvent.html` chỉ sửa `tiers` và `events`, giữ nguyên `monsters` và `zones`.
 - `tiers`: đúng 4 khóa cố định `small` · `medium` · `large` · `super` (thứ tự trong game, không thêm được bậc mới). Mỗi bậc: `name`, `icon`, `color`, `weight` (≥1; game coi 0 là 1).
-  Chọn sự kiện: bốc bậc theo `weight` (chỉ tính bậc có ít nhất 1 sự kiện), rồi bốc ngẫu nhiên 1 sự kiện trong bậc. Bậc quyết định cảnh giới dị thú so với người chơi: Nhỏ −3, Trung 0, Lớn +3, Siêu +6 (±4, trong `index.html › pickMon`). Bí cảnh và boss cũng dùng bậc này.
+  Chọn sự kiện: bốc bậc theo `weight` (chỉ tính bậc có ít nhất 1 sự kiện **đủ điều kiện**), rồi bốc 1 sự kiện trong bậc theo `weight` riêng của sự kiện (mặc định 1). Bậc quyết định cảnh giới dị thú so với người chơi: Nhỏ −3, Trung 0, Lớn +3, Siêu +6 (±4, trong `index.html › pickMon`). Bí cảnh và boss cũng dùng bậc này (chỉ dùng sự kiện giao chiến).
 - `events[]`: `id` (duy nhất; đang nằm trong save người chơi nên không đổi id đã dùng — xóa thì điểm sự kiện cũ tự biến mất khi tải), `name`, `tier`, `desc`, `type` (`battlevsmonster`, hiện chưa dùng),
   `xp` (KN gốc × hệ số theo cảnh giới dị thú; chỉ dùng khi quái không có `xp` riêng), `stone {thuong|trung|cao|sieu: [min,max]}` (cộng khi thắng),
   `drops[] {id, q, chance}` (`chance` là PHẦN TRĂM 0–100, thiếu = 100; ví dụ `chance:1` = 1%),
   `monsters[]` (chỉ dùng ở chế độ luyện tập; trên bản đồ dị thú chọn theo cảnh giới + địa hình), `lvDelta` / `hpMul` / `atkMul` (chỉ áp dụng cho quái KHÔNG có `rank`; hiện mọi quái trong `monsters.json` đều có `rank`).
+- Điều kiện xuất hiện (mọi loại sự kiện, đều không bắt buộc): `weight` (trọng số trong bậc, mặc định 1), `minRank` / `maxRank` (0–48, cảnh giới người chơi), `once` (true = chỉ gặp 1 lần trong save), `cooldown` (số ngày `ST.day` phải chờ sau khi giải quyết). Đã giải quyết = thắng trận hoặc chọn xong kỳ ngộ, ghi vào `ST.evDone{id: ngày}` trong save; boss không tính.
+- **Kỳ ngộ** (`type: "choice"`): sự kiện có lựa chọn, không tự đi lang thang / phục kích, không sinh trong bí cảnh, chiếm 1 ô. Thêm `icon` (ký hiệu trên bản đồ) và `choices[]` (1–4; người chơi luôn có thêm nút “Rời đi”). Mỗi lựa chọn:
+  `text`, `cost {thuong|trung|cao|sieu: số}` (trừ khi chọn; thiếu thì nút bị khóa), `minRank` (lựa chọn ẩn khi chưa đủ cảnh giới),
+  `check {stat: str|agi|int, diff: easy|medium|hard|extreme}` (thử vận; tỉ lệ = 85/65/45/25% + 40 × (chỉ số ÷ mức trung bình ở cảnh giới − 1), mức trung bình = 10 + 10/3 × cảnh giới, kẹp 5–95%),
+  `ok` (kết quả, hoặc khi thử thành công) và `fail` (khi thử thất bại). Mỗi kết quả: `text`, `xp` (× hệ số cảnh giới người chơi), `stone {…: [min,max]}`, `drops[] {id,q,chance}`, `hp` / `en` (% HP / linh lực tối đa, âm = mất, HP không xuống dưới 1),
+  `fight: true` (chọc giận dị thú: kỳ ngộ thành trận đánh, không chọn lại được; thắng nhận `xp`/`stone`/`drops` của sự kiện), `keep: true` (kỳ ngộ ở lại trên bản đồ; chỉ có hiệu lực khi lựa chọn KHÔNG thử vận).
+  Trao thưởng qua `VG.quest.grant` (tự đột phá, túi đầy thì báo). Nội dung kỳ ngộ do dự án tự viết.
 - `monsters[]`: quái gốc (`name, lv, hp, atk, spd, sh, shape`), bị `monsters.json` ghi đè theo `id`. `zones[]`: khu vực cũ 22×22, dùng khi không có `worldmap.json`.
 
 ## `database/monsters.json` (v:1) — Quái & Boss (MỚI)
