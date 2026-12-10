@@ -101,7 +101,7 @@
     if (c === 'actsBeforeTarget') return num(G.spd) > num(e.spd);
     if (c === 'targetHpBelow30') return e.hp < e.max * 0.3;
     if (c === 'distinctElements>=3') return Object.keys(wornEls(G)).length >= 3;
-    return false;
+    return !!(VG.passive && VG.passive.cond(G, c));
   }
 
   /* ===== Kiểm tra dùng được ===== */
@@ -187,7 +187,7 @@
         if (cx.vsStat) du.mDef = num(e.u.pDef);   /* Psycho Cut: mAtk đối chiếu pDef */
         (cx.ignore || []).forEach(function (k) { if (e.u0 && e.u0[k] != null) du[k] = Math.min(num(du[k]), num(e.u0[k])); });
         Object.keys(cx.pierce).forEach(function (k) { if (k !== 'shieldCap') du[k] = num(du[k]) * (1 - Math.min(100, cx.pierce[k]) / 100); });
-        var share = parts.length > 1 ? 0.5 : 1, ex = { kind: pt[0], mul: mul * share, comboIdx: landed, outMul: 1 + cx.bonus / 100 };
+        var share = parts.length > 1 ? 0.5 : 1, ex = { kind: pt[0], mul: mul * share, comboIdx: landed, outMul: 1 + (cx.bonus + num(cx.phd) * i) / 100 };
         if (cx.elemBonus && VG.stats.hooks && VG.stats.hooks.element) { var em = num(VG.stats.hooks.element(null, null)) || 1; ex.elem = em > 1 ? 1 + (em - 1) * (1 + cx.elemBonus / 100) : em; }
         var r = VG.stats.attack(a, du, ex);
         if (!r.hit) { B.say(s.name + ': trượt (tỷ lệ trúng ' + Math.round(r.chance) + '%).'); B.pop('TRƯỢT', 'e', 'dmg'); return; }
@@ -212,7 +212,7 @@
         if (p.id === 'burn') e.st.burn = { t: p.turns, dot: Math.round(num(mech('burn').dotMul || 0.35) * num(G.S.all.mAtk)) };
         else if (p.id === 'poison') e.st.poison = { t: p.turns, dot: Math.round(num(mech('poison').dotMul || 0.3) * num(G.S.all.pAtk)) };
         else e.st[p.id] = p.turns;   /* Choáng/Đóng băng/Câm: đếm bằng số LƯỢT ĐỊCH (giảm ở enemyTurn), không +1 */
-        B.say(e.name + ' dính ' + nm + ' ' + p.turns + ' lượt.'); break;
+        B.say(e.name + ' dính ' + nm + ' ' + p.turns + ' lượt.'); if (VG.passive) VG.passive.onStatus(B, p.id); break;
       }
       case 'heal': {
         var h = num(p.pctMax) / 100 + (p.ofStat ? num(G.S.all[p.ofStat.stat]) * num(p.ofStat.pct) / 100 / Math.max(1, G.max) : 0);
@@ -225,7 +225,7 @@
       case 'shield': {
         if (!G.gear) { B.say('Cần trang bị lá chắn để nạp.'); break; }
         var sv = Math.round((p.ofStat || []).reduce(function (a, x) { return a + num(G.S.all[x.stat]) * num(x.pct) / 100; }, 0));
-        G.sh = Math.min(Math.max(250, G.shMax), G.sh + sv); B.say(s.name + ': +' + sv + ' lá chắn.'); B.pop('+' + sv, 'p', 'sh'); break;
+        G.sh = Math.min(Math.max(250, G.shMax), G.sh + sv); B.say(s.name + ': +' + sv + ' lá chắn.'); B.pop('+' + sv, 'p', 'sh'); if (VG.passive) VG.passive.emit(B, 'shield', sv); break;
       }
       case 'heat': {
         var cap = num(G.S.mecha.ohCap), dv2 = p.mode === 'set' ? -G.heat : p.mode === 'flat' ? p.v : p.mode === 'pctCurrent' ? G.heat * p.v / 100 : cap * p.v / 100;
@@ -235,7 +235,7 @@
       case 'cleanse': {
         var neg = S.buffs.filter(function (b) { return b.v < 0 && (!p.stats || p.stats.indexOf(b.stat) >= 0); }).slice(0, num(p.n) || 1);
         if (!neg.length) { B.say(s.name + ': thanh lọc (Mecha hiện không dính Debuff nào).'); break; }
-        S.buffs = S.buffs.filter(function (b) { return neg.indexOf(b) < 0; }); B.refresh(); B.say(s.name + ': gỡ ' + neg.length + ' Debuff khỏi Mecha.'); break;
+        S.buffs = S.buffs.filter(function (b) { return neg.indexOf(b) < 0; }); B.refresh(); B.say(s.name + ': gỡ ' + neg.length + ' Debuff khỏi Mecha.'); if (VG.passive) VG.passive.emit(B, 'cleanse'); break;
       }
       case 'dispel': case 'strip': {
         if (p.op === 'strip' && p.what === 'shield') { e.sh = 0; B.say(s.name + ': xóa lá chắn của ' + e.name + '.'); break; }
@@ -329,16 +329,18 @@
       }); });
       if (S.hh) { cx.bonus += S.hh; S.hh = 0; }
     }
-    var total = 0;
+    var total = 0, h0 = num(S.comboHits);
+    if (d.dmg && VG.passive) { var pv = VG.passive.attack(G, s); cx.bonus += pv.bonus; cx.hitMods = cx.hitMods.concat(pv.mods); cx.phd = pv.perHit; }
     if (d.dmg) total = doDamage(G, s, cx, B); else { B.lunge('pm', 'r'); B.vfx('#pm', '#pm', '#e5a93c', 'support'); B.say(s.name + '!'); }
     if (cx.deferNext) { S.next = { mods: cx.deferNext }; B.say(s.name + ': đòn đánh kế tiếp được cường hóa (trúng chắc + chí mạng).'); }
     var rc = rest.filter(function (p) { return p.op === 'recoil'; })[0];
-    if (rc && total > 0 && B.hitP) { var rv = Math.min(Math.round(total * num(rc.pctDealt) / 100), Math.max(0, num(G.hp) + num(G.sh) - 1)); if (rv > 0) { B.hitP(rv); B.say(s.name + ': phản chấn ' + rv + ' sát thương lên Mecha.'); } }
+    if (rc && total > 0 && B.hitP) { var rv = Math.min(Math.round(total * num(rc.pctDealt) / 100 * (VG.passive ? VG.passive.recoilMul(G) : 1)), Math.max(0, num(G.hp) + num(G.sh) - 1)); if (rv > 0) { B.hitP(rv); B.say(s.name + ': phản chấn ' + rv + ' sát thương lên Mecha.'); } }
     var ko = rest.filter(function (p) { return p.op === 'onKill'; })[0];
     if (ko && G.e.dead) pushBuff(G, s, { stat: ko.stat, v: ko.v, turns: ko.turns || 9 });
     cx.after.forEach(function (p) { if (sheer && statusy(p)) return; if (!G.e.dead || p.op === 'extraTurn') afterOp(G, s, p, B); });
     S.cd[s.iid] = num(d.cd) > 0 ? d.cd + 1 : 1; /* cd tối thiểu 1: chống spam trong 1 lượt */
     if (rest.some(function (p) { return p.op === 'noConsecutive'; })) S.cd[s.iid] = Math.max(S.cd[s.iid], 2);   /* không dùng 2 lượt liên tiếp */
+    if (VG.passive) VG.passive.acted(B, s, num(S.comboHits) - h0);
     B.refresh();
   };
 

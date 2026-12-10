@@ -200,7 +200,7 @@
       default: return esc(p.op);
     }
   }
-  SK.opTexts = function (def) { return (def.ops || []).map(function (p) { return opText(p, def.passive); }); };
+  SK.opTexts = function (def) { if (def.passive && def.newMechanic && def.effText) return [esc(def.effText)]; return (def.ops || []).map(function (p) { return opText(p, def.passive); }); };
   SK.reqText = function (def) {
     var r = def.req || [], a = [];
     if (r.element) a.push('trang bị hệ ' + elName(r.element));

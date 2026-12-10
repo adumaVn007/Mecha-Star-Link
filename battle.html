@@ -107,8 +107,9 @@
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261207ap"></script>
 <script src="vg-ap.js?v=20261208cd"></script>
-<script src="vg-skillitem.js?v=20261205"></script>
-<script src="vg-skillrun.js?v=20261209mech"></script>
+<script src="vg-skillitem.js?v=20261210"></script>
+<script src="vg-skillrun.js?v=20261210pas"></script>
+<script src="vg-passive.js?v=20261210"></script>
 <script src="vg-bag.js?v=20261207"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
@@ -256,7 +257,7 @@ function spawn(){
  const d=EV.def,m=EV.mon,own=m.rank!=null,lv=own?Math.min(MAXR,Math.max(0,m.rank)):Math.min(MAXR,Math.max(0,G.lv+(d.lvDelta||0))),i=own?0:lv-12,f=k=>Math.max(.5,1+k*i),hm=own?1:(d.hpMul||1),am=own?1:(d.atkMul||1);
  const hp=Math.round(m.hp*f(.15)*hm*(.95+Math.random()*.15)),sh=Math.round((m.sh||0)*f(.1));
  G.e={name:m.name,shape:SHP(m),tierName:"Sự kiện "+EV.tier.name,lv,hp,max:hp,sh,shMax:sh,atk:Math.round(m.atk*f(.13)*am),en:40,enMax:60,spd:Math.max(1,Math.round(m.spd*(1+ri(-6,6)/100))),atb:0,dead:false,boss:!!(m&&m.boss)};
- G.e.u=VG.stats.unitFromMonster(m,G.e.atk,lv);if(VG.skillrun)VG.skillrun.initEnemy(G);   /* đơn vị quái cho công thức: thiếu m.st.* = trung tính */
+ G.e.u=VG.stats.unitFromMonster(m,G.e.atk,lv);G.e.range=GM.monRange(m);if(VG.skillrun)VG.skillrun.initEnemy(G);   /* đơn vị quái cho công thức: thiếu m.st.* = trung tính */
  G.round=0;say(`${G.e.name} (${rankName(lv)}) xuất hiện.`);}
 function say(t){G.log.push(t);if(G.log.length>60)G.log.shift();UI.log(t)}
 
@@ -295,7 +296,7 @@ function buildSkills(){
  const act=own.map((s,i)=>[s,i]).filter(x=>VG.skill.act(x[0])).sort((a,b)=>b[0].r-a[0].r||a[1]-b[1]).map(x=>x[0]);
  const IR=VG.skillitem&&VG.skillitem.ready&&VG.skillrun?VG.skillrun.build(SV):{act:[],pas:[]};
  SK=IR.act.concat(act).concat(VG.skill.BASIC.map(s=>Object.assign({},s,{r:0})));
- G.SVeq=SV.eq||{};if(VG.skillrun)VG.skillrun.init(G,IR.pas);
+ G.SVeq=SV.eq||{};G.weaponKind=(E[G.SVeq.weapon]||{}).weaponKind||'';if(VG.skillrun)VG.skillrun.init(G,IR.pas,IR.act.concat(IR.pas));
  SK.forEach(s=>{s.d=VG.skill.effText(s)});
  PAS=own.filter(s=>!VG.skill.act(s));
  G.passRed=PAS.reduce((a,s)=>a+(s.type===3&&s.stat==="dmgRed"?s.pct:0),0);
@@ -318,13 +319,14 @@ function runSk(s){
   const isSlash=/saber|chém|kiếm|đao/i.test(s.name)||s.id==="saber";
   const col=s.id==="void"?"#b96eff":(s.r>=4?"#ffd15c":"#4de3ff");
   vfxBurst("#pm","#em",col,isSlash?"slash":(s.hits>1?"orb":"beam"));
-  const kind=skKind(s);let landed=0;
+  const kind=skKind(s);let landed=0;const pv=VG.passive&&G.sk?VG.passive.attack(G,s):{bonus:0,mods:[],perHit:0},A=Object.assign({},G.S.all);pv.mods.forEach(m=>A[m.stat]=(+A[m.stat]||0)+m.v);
   for(let i=0;i<s.hits&&!G.e.dead;i++){
-   const r=VG.stats.attack(G.S.all,G.e.u,{kind,mul:s.mul,comboIdx:landed});
+   const r=VG.stats.attack(A,G.e.u,{kind,mul:s.mul,comboIdx:landed,outMul:1+(pv.bonus+pv.perHit*i)/100});
    if(!r.hit){say(`${s.name}: trượt (tỷ lệ trúng ${Math.round(r.chance)}%).`);pop("TRƯỢT","e","dmg");continue}
    landed++;hitE(r.dmg,s.name,r.crit)}
- }else supEff(s,s.name)}
-const mpc=s=>VG.stats.mpCost(s.en*(1-(VG.skillrun&&G.sk&&s.item?VG.skillrun.costRed(G):0)/100),G.S.comb),heatc=s=>VG.stats.heatOf(s);
+  if(VG.passive&&G.sk)VG.passive.acted(BR,s,landed)
+ }else{supEff(s,s.name);if(VG.passive&&G.sk)VG.passive.acted(BR,s,0)}}
+const mpc=s=>VG.stats.mpCost((VG.passive&&G.sk?VG.passive.costMul(G,s):1)*s.en*(1-(VG.skillrun&&G.sk&&s.item?VG.skillrun.costRed(G):0)/100),G.S.comb),heatc=s=>VG.stats.heatOf(s);
 const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=mpc(s)&&VG.ap.ok(G,s)&&(!s.item||!VG.skillrun.reason(G,s));
 const BR={get G(){return G},say,pop,vfx:(a,b,c,k)=>vfxBurst(a,b,c,k),lunge:(id,d)=>lunge(id,d),hitE:(d,n,c,ig)=>hitE(d,n,c,ig),heal,setHeat,refresh:refreshStats,pace,render:()=>renderAll(),hitP:d=>hitP(d),lose:()=>{G.hp=0;pace();renderAll();lose()}};
 function use(i){const s=SK[i];if(!s)return;if(G.turn&&!G.over&&!G.modal){const w=VG.ap.reason(G,s)||(s.item&&VG.skillrun.reason(G,s));if(w){say(w);renderAll();return}}if(!can(s))return;hideTip();clearArmed();
@@ -340,12 +342,12 @@ function endAct(){VG.ap.endTurn(G);if(VG.skillrun&&G.sk)VG.skillrun.endAct(G);G.
  else if(d&&!G.over){G.lock=true;renderAll();setTimeout(()=>{G.lock=false;if(!G.over&&G.drone===d)compAct(d)},350/G.spdX)}
  else renderAll()}
 function endTurn(){if(!G.turn||G.modal)return;const c=VG.stats.coolAmount(G.S.mecha,true);setHeat(G.heat-c);say(`Kết lượt: nghỉ ngơi, tản thêm ${c} nhiệt.`);endAct()}
-function win(){if(VG.skillrun&&G.sk)VG.skillrun.onWin(BR);const e=G.e,d=EV.def,g=Math.max(1,Math.round((EV.mon.xp||d.xp||40)*GM.xpScale(e.lv)));G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
+function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.passive){VG.passive.emit(BR,"kill");if(!PRACTICE)VG.passive.drops(G).forEach(id=>{if(VG.bag.add(SV,id,1).ok)loot.push((VG.skillitem.meta.items[id]||{}).name||id)})}}const e=G.e,d=EV.def,g=Math.max(1,Math.round((EV.mon.xp||d.xp||40)*GM.xpScale(e.lv)));G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
  while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
  finish("win",g,st);G.over=true;G.turn=false;renderAll();
  const nm={thuong:"Hạ",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");
- box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
+ box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${loot.length?"<br>Rơi: "+loot.join(", "):""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
  Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),en:Math.round(G.en),gear:G.gear});
@@ -372,21 +374,21 @@ function enemyHit(){const e=G.e;
  lunge("em","l");
  if(G.drone&&Math.random()<.25&&!(VG.skillrun&&VG.skillrun.droneProtected(G))){
   vfxBurst("#em","#dm",hv?"#ff5e5e":"#ff9b54",hv?"beam":"slash");
-  const shr=VG.skillrun?VG.skillrun.shareOf(G,dd):0;G.drone.hp-=dd-shr;say(`${e.name} bắn trúng drone: ${dd}${shr?` (bạn chịu thay ${shr})`:""}.`);flash("dm");if(shr)hitP(shr);
+  const shr=Math.min(dd,(VG.skillrun?VG.skillrun.shareOf(G,dd):0)+(VG.passive&&G.sk?VG.passive.allyShare(G,dd):0));G.drone.hp-=dd-shr;say(`${e.name} bắn trúng drone: ${dd}${shr?` (bạn chịu thay ${shr})`:""}.`);flash("dm");if(shr)hitP(shr);
   if(G.drone.hp<=0){say("Drone bị phá hủy.");G.drone=null}
  }else{
   vfxBurst("#em","#pm",hv?"#ff3b3b":"#ff8547",hv?"beam":"slash");
-  const r=VG.stats.attack(e.u,G.S.all,{kind:"melee",mul:hv?1.9:1,inMul:inMulP()*(sk4?VG.skillrun.inMul(G):1)});
+  const r=VG.stats.attack(e.u,VG.passive&&G.sk?VG.passive.defStats(G,G.S.all):G.S.all,{kind:"melee",mul:hv?1.9:1,inMul:inMulP()*(sk4?VG.skillrun.inMul(G):1)});
   if(!r.hit){say(`${e.name} ${hv?"tung đòn nặng":"tấn công"} nhưng bị né tránh!`);pop("NÉ","p","heal");pace();renderAll();return}
-  const d=r.dmg,hp0=G.hp,ab=hitP(d);say(`${e.name} ${hv?"tung đòn nặng":"tấn công"}${r.crit?" CHÍ MẠNG":""}: ${d} sát thương${ab?` (khiên chặn ${ab})`:""}.`);
-  if(sk4){VG.skillrun.hurt(G);if(G.hp<=0&&VG.skillrun.guard(G,hp0))say("🛡 Khung gầm kiên cố giữ lại 1 HP!")}
+  const d=r.dmg,hp0=G.hp,sh0=G.sh,ab=hitP(d);say(`${e.name} ${hv?"tung đòn nặng":"tấn công"}${r.crit?" CHÍ MẠNG":""}: ${d} sát thương${ab?` (khiên chặn ${ab})`:""}.`);
+  if(sk4){VG.skillrun.hurt(G);if(G.hp<=0&&VG.skillrun.guard(G,hp0))say("🛡 Khung gầm kiên cố giữ lại 1 HP!");if(VG.passive&&G.hp>0){const P=VG.passive;P.emit(BR,"damaged",hp0-G.hp);if(sh0>0&&G.sh<=0)P.emit(BR,"shieldBreak");if(r.crit)P.emit(BR,"crit");P.counter(BR)}}
   if(G.hp<=0){if(VG.skillrun&&VG.skillrun.tryRevive(BR)){pace();renderAll();return}if(sk4&&VG.skillrun.onDeath(BR)){pace();renderAll();return}G.hp=0;pace();renderAll();return lose()}
  }
  pace();renderAll()}
 function compAct(d){if(d.slot==="pet")d.atb-=1000;   /* chỉ Pet tốn ATB riêng; Drone theo lượt Mecha */
  const srcId=d.slot==="pet"?"#petm":"#dm";
  lunge(d.slot==="pet"?"petm":"dm","r");
- const nm=cName(d),shoot=(mul,s)=>{if(Math.random()*100>d.acc){say(`${nm}: bắn trượt.`);return}vfxBurst(srcId,"#em","#5eead4","beam");const x=Math.round((d.dmg+.25*G.atk)*mul*(.9+Math.random()*.2));for(let i=0;i<(s?s.hits:1);i++)hitE(x,nm)};
+ if(VG.passive&&G.sk&&(d.dmg>0||d.t))VG.passive.emit(BR,"drone");const nm=cName(d),shoot=(mul,s)=>{if(Math.random()*100>d.acc){say(`${nm}: bắn trượt.`);return}vfxBurst(srcId,"#em","#5eead4","beam");const x=Math.round((d.dmg+.25*G.atk)*mul*(.9+Math.random()*.2));for(let i=0;i<(s?s.hits:1);i++)hitE(x,nm)};
  if(d.sk&&d.sk.length){d.sk.forEach(s=>{if(G.over)return;if(s.type===2)shoot(s.mul,s);else if(s.type===6)supEff(s,nm)})}
  else if(d.eq&&d.dmg>0)shoot(1);
  else{
@@ -448,11 +450,11 @@ function bagSel(k){BAGSEL=k;bagRender()}
 function bag(){G.modal=true;bagRender();renderAll()}
 function useAny(k){IT[k]?item(k):useCons(k)}
 function item(k){if(!G.turn||G.items[k]<1)return;G.items[k]--;
- if(k==="cell")G.en=Math.min(G.enMax,G.en+60);if(k==="tonic")setHeat(G.heat-40);if(k==="nano")heal(.3);if(k==="shcell")G.sh=Math.min(G.sh+80,250);
+ const im=VG.passive&&G.sk?VG.passive.itemMul(G):1;if(k==="cell")G.en=Math.min(G.enMax,G.en+Math.round(60*im));if(k==="tonic")setHeat(G.heat-Math.round(40*im));if(k==="nano")heal(.3*im);if(k==="shcell"){G.sh=Math.min(G.sh+Math.round(80*im),250);if(VG.passive&&G.sk)VG.passive.emit(BR,"shield",Math.round(80*im))}
  say(`Dùng ${IT[k][0]}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function useCons(id){const d=CONS[id];if(!G.turn||!d||(G.cons[id]|0)<1||bagFull(d.type))return;
  G.cons[id]--;G.used[id]=(G.used[id]|0)+1;
- if(d.type==="cell")G.en=Math.min(G.enMax,G.en+d.val);else if(d.type==="tonic")setHeat(G.heat-d.val);else heal(d.val/100);
+ const im=VG.passive&&G.sk?VG.passive.itemMul(G):1;if(d.type==="cell")G.en=Math.min(G.enMax,G.en+Math.round(d.val*im));else if(d.type==="tonic")setHeat(G.heat-Math.round(d.val*im));else heal(d.val/100*im);
  say(`Dùng ${d.name}.`);G.modal=false;$("#modal").innerHTML="";endAct()}
 function sumM(){modal(`<h3>Triệu hồi</h3><div class="mut">Chi phí: 1 AP, 30 MP, +40 nhiệt. Chỉ một drone cùng lúc, triệu hồi mới sẽ thay thế.</div>${Object.entries(DR).map(([k,v])=>`<button ${G.turn&&G.ap>=VG.ap.CFG.cost&&G.en>=30&&G.heat+40<=G.S.mecha.ohCap?"":"disabled"} onclick="summon('${k}')">${v.ic} <b>${v.n}</b><div class="mut">${v.d}</div></button>`).join("")}`)}
 function summon(t){if(!G.turn||G.ap<VG.ap.CFG.cost||G.en<30||G.heat+40>G.S.mecha.ohCap||(VG.skillrun&&G.sk&&VG.skillrun.droneLocked(G)))return;G.en-=30;setHeat(G.heat+40);G.drone={t,hp:90,max:90,atb:0,spd:0,sk:[],fresh:true};say(`Triệu hồi ${DR[t].n}.`);G.modal=false;$("#modal").innerHTML="";VG.ap.spend(G);afterSpend()}
