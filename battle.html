@@ -356,7 +356,7 @@ function finish(type,xp,st){
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
  if(type==="lose"){p.hp=Math.round(G.max);p.en=Math.round(G.enMax);SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
- SV.result={type,uid:EV.uid,mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};SV.pending=null;GM.save(SV)}
+ SV.result={type,uid:EV.uid,id:(EV.def&&EV.def.id)||'',mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};SV.pending=null;GM.save(SV)}
 function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
 function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! +${VG.stats.CFG.pointsPerRank} điểm để cộng vào Str/Agi/Int (mở bảng Nhân vật).`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
