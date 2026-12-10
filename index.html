@@ -778,11 +778,12 @@ const STN={thuong:'Hạ',trung:'Trung',cao:'Cao',sieu:'Siêu'};
 const bpName=id=>VG.bag.nameOf(id)||(VG.pill.by[id]&&VG.pill.by[id].name)||id;
 const bpHave=id=>(ST.inv&&ST.inv[id]|0)+(ST.petBag&&ST.petBag[id]|0);
 function bpMats(bp){const m={};['cores','monmats','extra'].forEach(k=>(bp[k]||[]).forEach(x=>{if(x&&x.id&&+x.q>0)m[x.id]=(m[x.id]||0)+Math.floor(+x.q)}));return m}
-function bpRow(x,b,lv,learned){const req=+x.reqLv||1,lock=req>lv,st=x.stones||{},mt=bpMats(x),
+function bpRow(x,b,lv,learned){const req=+x.reqLv||1,lock=req>lv,st=x.stones||{},mt=bpMats(x),own=bpHave(x.id)>0,
   sc=Object.keys(STN).filter(k=>+st[k]>0).map(k=>`<span style="color:${(ST.stones[k]|0)>=+st[k]?'inherit':'#e07a6a'}">${GM.fmt(+st[k])} LT ${STN[k]}</span>`),
   mc=Object.keys(mt).map(id=>`<span style="color:${bpHave(id)>=mt[id]?'inherit':'#e07a6a'}">${esc(bpName(id))} ${bpHave(id)}/${mt[id]}</span>`);
  return`<div class="jr ${lock?'lk':''}">${lock?'🔒 ':''}${esc(x.name)}<small>→ ${esc(bpName(x.target))}${req>1?' · yêu cầu cấp nghề '+req:''} · +${+x.exp||0} EXP${VG.pill&&VG.pill.isPillId(x.target)?' · Thành công '+Math.round(VG.pill.rate(x,lv)*100)+'%':''}</small><small>${sc.concat(mc).join(' · ')||'Không tốn nguyên liệu'}</small>`+
-  (lock?'':(+x.craftLimit>0&&((ST.bpUse&&ST.bpUse[x.id])|0)>=+x.craftLimit?`<small>Đã hết lượt chế tạo (${(ST.bpUse[x.id])|0}/${+x.craftLimit})</small>`:`<button class="btn cb" data-a="craft:${esc(x.id)}">⚒ Chế tạo${+x.craftLimit>0?' ('+(((ST.bpUse&&ST.bpUse[x.id])|0))+'/'+(+x.craftLimit)+' lượt)':''}${learned?'':' (cần học nghề)'}</button>`))+`</div>`}
+  (own?'<small>📜 Đã có bản vẽ</small>':'<small style="color:#e07a6a">📜 Chưa có bản vẽ trong túi — không thể chế tạo</small>')+
+  (lock||!own?'':(+x.craftLimit>0&&((ST.bpUse&&ST.bpUse[x.id])|0)>=+x.craftLimit?`<small>Đã hết lượt chế tạo (${(ST.bpUse[x.id])|0}/${+x.craftLimit})</small>`:`<button class="btn cb" data-a="craft:${esc(x.id)}">⚒ Chế tạo${+x.craftLimit>0?' ('+(((ST.bpUse&&ST.bpUse[x.id])|0))+'/'+(+x.craftLimit)+' lượt)':''}${learned?'':' (cần học nghề)'}</button>`))+`</div>`}
 function craftBp(id,quiet){
  const out=m=>{if(!quiet)toast(m);return{ok:false,msg:m}};
  const bp=BPS&&BPS.blueprints.find(x=>x.id===id);if(!bp)return out('Không tìm thấy bản vẽ trong database.');
@@ -791,6 +792,7 @@ function craftBp(id,quiet){
  if(!pr)return out('Chưa thể chế tạo: bạn chưa học nghề '+job.name+'. Hãy tìm NPC dạy nghề.');
  const lvs=job.levels||[],lv=Math.max(1,Math.min(lvs.length||1,pr.lv|0||1)),req=+bp.reqLv||1;
  if(lv<req)return out('Chưa thể chế tạo: cần cấp nghề '+req+' (hiện cấp '+lv+').');
+ if(bpHave(bp.id)<1)return out('Chưa thể chế tạo: bạn chưa sở hữu "'+bp.name+'" trong túi.');
  if(+bp.craftLimit>0&&((ST.bpUse&&ST.bpUse[bp.id])|0)>=+bp.craftLimit)return out('Bản vẽ này đã hết lượt chế tạo ('+((ST.bpUse[bp.id])|0)+'/'+(+bp.craftLimit)+').');
  if(!VG.bag.nameOf(bp.target)&&!VG.pill.isPillId(bp.target))return out('Chưa thể chế tạo: trang bị đích chưa có trong database (hoặc dữ liệu đang tải, thử lại sau giây lát).');
  VG.bag.init(ST);const st=bp.stones||{},mt=bpMats(bp);
@@ -968,7 +970,8 @@ CityUI.configure({
   const job=JOBS.jobs.find(j=>j.id==='luyendan');if(!job)return{ready:false,msg:'Chưa có nghề Luyện đan trong database/jobs.json.'};
   const pr=(ST.jobs||{}).luyendan,lvs=job.levels||[],lv=pr?Math.max(1,Math.min(lvs.length||1,pr.lv|0||1)):0,L=lvs[lv-1]||{},nd=+L.exp||0;
   const rows=BPS.blueprints.filter(b=>b.job==='luyendan'&&VG.pill.isPillId(b.target)).map(b=>{const it=VG.pill.by[b.target],mt=bpMats(b),st=b.stones||{},req=+b.reqLv||1;
-   const mats=Object.keys(mt).map(i=>({name:bpName(i),have:bpHave(i),need:mt[i]})),stones=Object.keys(STN).filter(k=>+st[k]>0).map(k=>({name:STN[k],have:ST.stones[k]|0,need:+st[k]}));
+   const mats=Object.keys(mt).map(i=>({name:bpName(i),have:bpHave(i),need:mt[i]}));mats.unshift({name:'Bản vẽ',have:Math.min(1,bpHave(b.id)),need:1});
+   const stones=Object.keys(STN).filter(k=>+st[k]>0).map(k=>({name:STN[k],have:ST.stones[k]|0,need:+st[k]}));
    return{id:b.id,name:it.name,group:it.group,groupName:it.groupName,tier:it.tier,rarity:it.rarity,reqLv:req,lock:req>lv,rate:VG.pill.rate(b,Math.max(lv,req)),exp:+b.exp||0,mats,stones,can:!!pr&&req<=lv&&mats.every(m=>m.have>=m.need)&&stones.every(s=>s.have>=s.need)}});
   return{ready:true,learned:!!pr,jobName:job.name,lv,lvName:L.name||'',max:lv>=lvs.length||nd<=0,xp:pr?pr.xp|0:0,nd,rows}},
  pillCraft:id=>craftBp(id,true)
