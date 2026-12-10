@@ -545,6 +545,11 @@
     "name": "Phù Tháo Khảm",
     "desc": "Tiêu hao để tháo một Skill khỏi trang bị. Skill giữ nguyên Level.",
     "rarity": 3
+   },
+   "bp_shard": {
+    "name": "Mảnh Bản Vẽ",
+    "desc": "Mảnh bản vẽ thu được sau giao tranh. Chức năng ghép mảnh chưa mở.",
+    "rarity": 3
    }
   },
   "batch2": {
@@ -556,6 +561,19 @@
    "ids": "#241-#400 (ELM_037-ELM_095, PAS_033-PAS_134)",
    "source": "MSL_400_Skills_Patch4_Complete.xlsx (sheet DanhSach_400_Skills, STT 241-400)",
    "note": "160 skill đợt 3 (12 hệ nguyên tố: 58 chủ động + 45 nội tại) và đợt 4 (57 nội tại chuyên biệt). runtime:\"pending\". Một số ops/điều kiện mới (newMechanic=true) chưa có trong vg-skillrun.js; xem báo cáo."
+  },
+  "resonance": {
+   "draft": true,
+   "tiers": {
+    "2": 8,
+    "3": 15
+   },
+   "note": "Cộng hưởng: ≥2 / ≥3 skill khảm cùng hệ → +% sát thương cho skill hệ đó."
+  },
+  "drops": {
+   "sk_essence": 0,
+   "bp_shard": 0,
+   "note": "Tỉ lệ rơi nền (%) sau trận; nội tại dropBonus cộng thêm."
   }
  },
  "skills": [
@@ -18642,11 +18660,9 @@
      "if": "usingElementFire",
      "then": [
       {
-       "op": "mod",
+       "op": "heal",
        "who": "self",
-       "stat": "hpRegen",
-       "v": 15,
-       "turns": 0
+       "ofRegen": 1.5
       }
      ]
     }
@@ -18666,7 +18682,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Mỗi khi kích hoạt kỹ năng tương tác hệ Fire, hồi phục HP bằng 1.5x hpRegen.",
-   "effText": "+15 hpRegen khi dùng Fire",
+   "effText": "Dùng skill hệ Fire: hồi HP bằng 1.5× hpRegen",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_034",
@@ -19181,7 +19197,7 @@
    "ops": [
     {
      "op": "cond",
-     "if": "usingElementWater",
+     "if": "wearsWater",
      "then": [
       {
        "op": "mod",
@@ -19189,6 +19205,11 @@
        "stat": "eva",
        "v": 15,
        "turns": 0
+      },
+      {
+       "op": "addStat",
+       "stat": "speed",
+       "v": 10
       }
      ]
     }
@@ -19208,7 +19229,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Tăng +15% eva và +10 speed khi cơ giáp trang bị ít nhất một món thuộc tính Water.",
-   "effText": "+15% eva khi dùng Water",
+   "effText": "+15% eva, +10 speed khi mặc đồ hệ Water",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_038",
@@ -21077,7 +21098,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Tạo trường từ nhẹ quanh cơ giáp khi mang trang bị thuộc tính Steel.",
-   "effText": "+15% né đòn tầm xa",
+   "effText": "+15% né đòn tầm xa khi mặc đồ hệ Steel",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_050",
@@ -25598,13 +25619,20 @@
    "ops": [
     {
      "op": "cond",
-     "if": "turnFirst",
+     "if": "idleSword",
      "then": [
       {
        "op": "mod",
        "who": "self",
        "stat": "physCritRate",
        "v": 35,
+       "turns": 0
+      },
+      {
+       "op": "mod",
+       "who": "self",
+       "stat": "physCritDmg",
+       "v": 25,
        "turns": 0
       }
      ]
@@ -25625,7 +25653,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Nếu cơ giáp không tấn công ở lượt trước, đòn kiếm tiếp theo nhận +35% physCritRate và +25% physCritDmg.",
-   "effText": "+35% physCritRate ở lượt đầu",
+   "effText": "Lượt trước không tấn công: đòn kiếm +35% physCritRate, +25% physCritDmg",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_078",
@@ -25674,14 +25702,11 @@
    "ops": [
     {
      "op": "cond",
-     "if": "multiHit",
+     "if": "swordMulti",
      "then": [
       {
-       "op": "mod",
-       "who": "self",
-       "stat": "comboDmg",
-       "v": 20,
-       "turns": 0
+       "op": "perHitDmg",
+       "pct": 12
       }
      ]
     }
@@ -25701,7 +25726,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Khi thực hiện kỹ năng kiếm từ 2 hit trở lên, mỗi hit sau gây thêm +12% sát thương cộng dồn.",
-   "effText": "+20% comboDmg khi đánh >= 2 hit",
+   "effText": "Skill kiếm ≥2 hit: mỗi hit sau +12% sát thương cộng dồn",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_079",
@@ -25897,14 +25922,14 @@
    "ops": [
     {
      "op": "cond",
-     "if": "weaponHeavy",
+     "if": "weaponHammer",
      "then": [
       {
-       "op": "mod",
-       "who": "self",
+       "op": "statPerStat",
        "stat": "physPen",
-       "v": 25,
-       "turns": 0
+       "perStat": "str",
+       "per": 100,
+       "v": 20
       }
      ]
     }
@@ -25924,7 +25949,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Chuyển hóa 20% chỉ số STR thành physPen khi trang bị vũ khí nhóm Búa (Hammer).",
-   "effText": "+25% physPen cho vũ khí nặng",
+   "effText": "Dùng Búa: physPen + 20% STR",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_082",
@@ -26112,6 +26137,10 @@
      "if": "selfDefending",
      "then": [
       {
+       "op": "dmgCut",
+       "pct": 20
+      },
+      {
        "op": "counterChance",
        "pct": 20
       }
@@ -26134,7 +26163,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Khi đang trong trạng thái phòng thủ hoặc đỡ gạt, giảm 20% sát thương nhận vào và phản kích chuẩn xác.",
-   "effText": "+20% tỷ lệ phản đòn khi phòng thủ",
+   "effText": "Khi phòng thủ: -20% sát thương nhận, 20% phản đòn",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_085",
@@ -26188,6 +26217,10 @@
       {
        "op": "dmgBonus",
        "v": 30
+      },
+      {
+       "op": "costUp",
+       "pct": 20
       }
      ]
     }
@@ -26208,7 +26241,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Tăng 30% sát thương cho các kỹ năng vũ khí chỉ gây 1 hit duy nhất nhưng tiêu hao nhiều năng lượng hơn.",
-   "effText": "+30% dmg cho skill 1 hit",
+   "effText": "Skill 1 hit: +30% sát thương, tốn thêm 20% MP",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_086",
@@ -27668,7 +27701,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Kích hoạt một lần mỗi trận khi HP giảm xuống dưới 40%, tăng mạnh né tránh để sống sót qua lượt.",
-   "effText": "+30% eva trong 1 lượt khi HP tụt dưới 40%",
+   "effText": "Một lần mỗi trận khi HP < 40%: +30% eva trong 1 lượt",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_106",
@@ -29166,7 +29199,8 @@
    "ops": [
     {
      "op": "dmgPerDebuff",
-     "pct": 12
+     "pct": 12,
+     "cap": 36
     }
    ],
    "req": {},
@@ -29184,7 +29218,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Mỗi trạng thái bất lợi đang tồn tại trên kẻ địch giúp đòn tấn công của bạn gây thêm +12% sát thương (tối đa 36%).",
-   "effText": "+12% dmg cho mỗi debuff trên mục tiêu",
+   "effText": "+12% sát thương mỗi debuff trên mục tiêu (tối đa 36%)",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_126",
@@ -29754,7 +29788,7 @@
    "newMechanic": true,
    "runtime": "pending",
    "desc": "Tối ưu hóa giao tiếp giữa các Socket trên cơ giáp, tăng +15% hiệu quả thưởng của các tổ hợp kỹ năng.",
-   "effText": "+15% hiệu quả của mọi Skill Liên Kết",
+   "effText": "Tăng 15% hiệu quả Cộng hưởng skill (≥2 skill khảm cùng hệ)",
    "dmgText": "Không gây damage trực tiếp.",
    "blueprint": {
     "id": "bp_pas_134",
