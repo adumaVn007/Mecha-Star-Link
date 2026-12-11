@@ -72,6 +72,7 @@
     send({ t: 'chat', text: t.slice(0, 120) }); return true;
   };
   N.count = count;
+  N.tries = function () { return tries; };
   /* gọi mỗi khung hình: gửi vị trí (chỉ khi ở bản đồ chính) + làm mượt vị trí người khác */
   N.tick = function (now) {
     var dt = Math.min(.1, (now - (lastTick || now)) / 1000); lastTick = now;

@@ -147,7 +147,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=20261207"></script>
-<script src="vg-net.js?v=20261210"></script>
+<script src="vg-net.js?v=20261211"></script>
 <script>
 (function(){
 "use strict";
@@ -1117,12 +1117,13 @@ function buildTaskbar(){
  L.innerHTML=['tinhchu','char','bag'].map(B).join('');
  R.innerHTML=['sect','craft','quest','ach'].map(B).join('')+
   `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><i class="ic ic-ring"><em>○</em></i><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><i class="ic ic-ythuat"></i><small>Nghỉ ngơi</small></button>`;
- hb.innerHTML=`<button data-f="setting" title="Cấu hình"><em>⚙</em></button><button id="bFs" title="Toàn màn hình"><em>⛶</em></button>`;
+ hb.innerHTML=`<button id="bNet" title="Chat thế giới" style="position:relative;opacity:.55"><em>💬</em><b id="netN" style="position:absolute;right:-3px;bottom:-3px;min-width:14px;padding:0 3px;border-radius:8px;background:#2e8a4a;color:#fff;font:bold 9px/14px system-ui;display:none"></b></button><button data-f="setting" title="Cấu hình"><em>⚙</em></button><button id="bFs" title="Toàn màn hình"><em>⛶</em></button>`;
  const onTb=e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
   if(b.dataset.f)openPanel(b.dataset.f);
   else if(b.dataset.sk)skillTap(SKILLS.find(s=>s.id===b.dataset.sk));
   else if(b.id==='bAuto'){ST.auto=!ST.auto;ST.autoSet=1;persist();renderHUD();toast('Auto chiến đấu: '+(ST.auto?'BẬT':'TẮT')+' (ưu tiên, áp dụng mọi trận)')}
   else if(b.id==='bRest')rest(false);
+  else if(b.id==='bNet')openNetChat();
   else if(b.id==='bFs')toggleFS()};
  L.addEventListener('click',onTb);R.addEventListener('click',onTb);hb.addEventListener('click',onTb);
  $('#mm').addEventListener('click',()=>{if(!modal&&ST)openPanel('map')})}
@@ -1221,12 +1222,12 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 /* ===== Thế giới chung (vg-net.js + Cloudflare Worker) ===== */
 const netLog=()=>{const L=VG.net.chat.slice(-30);return L.length?L.map(e=>`<div class="row" style="display:block"><b style="color:${(wmap&&wmap.cols[e.c])||'var(--gold)'}">${esc(e.name)}</b>: <span style="color:var(--txt)">${esc(e.text)}</span></div>`).join(''):'<p>Chưa có tin nhắn.</p>'};
-function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?'Đang kết nối máy chủ… (không có máy chủ/mạng thì game vẫn chơi bình thường)':'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`);const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
+function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?(N.tries()>1?'Chưa kết nối được máy chủ (đã thử '+N.tries()+' lần). Kiểm tra Worker đã deploy và binding WORLD; game vẫn chơi bình thường.':'Đang kết nối máy chủ…'):'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`);const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
 function netSend(){const i=$('#netIn');if(!i)return;const t=i.value.trim();if(!t)return;if(VG.net.say(t))i.value='';else toast('Chưa kết nối thế giới chung.')}
 function netAct(a){if(a==='net:chat')openNetChat();else if(a==='net:send')netSend()}
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='netIn'){e.preventDefault();netSend()}});
 VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,
- onState:s=>{const p=$('#pNet');if(!p)return;const N=VG.net;if(s==='on'){p.style.display='';p.textContent='🌐 '+N.count()}else if(s==='connecting'){p.style.display='';p.textContent='🌐 …'}else p.style.display='none'},
+ onState:s=>{const b=$('#bNet'),n=$('#netN'),N=VG.net;if(b)b.style.opacity=s==='on'?'1':'.55';if(n){if(s==='on'){n.textContent=N.count();n.style.display='block'}else n.style.display='none'}},
  onChat:e=>{const l=$('#netLog');if(l){l.innerHTML=netLog();l.scrollTop=l.scrollHeight}else if(!e.me)toast('💬 '+e.name+': '+e.text)}});
 $('#pNet').onclick=()=>{if(!modal)openNetChat()};
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
