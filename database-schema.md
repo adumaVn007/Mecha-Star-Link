@@ -134,3 +134,13 @@ Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bá
 - `type:exp` val = % EXP cần cho cảnh giới kế · `stat` stats{max,atk,spd,enMax,soulMax,shMax} + lim (số viên tối đa/nhân vật) · `bat` buff[{stat:atk|spd|dmgRed,pct}] + battles (số trận) + el[] (id hệ, lưu sẵn, chưa tác động) · `brk` val (CHƯA nối) · `nano|cell|tonic` hồi HP%/năng lượng/hồn lực (dùng được cả trong chiến đấu), `fx` = hiệu ứng phụ dự phòng (chưa nối).
 - `craft`: baseByTier, perLv, min, max, failExpPct. Tỉ lệ = nền(bậc) + perLv×(cấp nghề − reqLv bản vẽ), kẹp [min,max]; đan có thể ghi đè `rate0, perLv, failExpPct`. Thất bại: mất nguyên liệu + linh thạch, nhận failExpPct% EXP nghề.
 - Save: `ST.pill = {used:{id:n}, buff:[{id,name,battles,fx,el}]}`. Bản vẽ: `bp_pill_NNN` (nghề `luyendan`, nguyên liệu = linh dược trong linh-duoc.json). Nghề Luyện đan mở rộng 10 cấp trong jobs.json.
+
+## `database/drops.json` (v:1) — Vật phẩm rơi khi thắng trận (MỚI) · `vg-loot.js`
+`{v, note, monster:{blueprintChance, bossBlueprintChance, blueprintQty}}` — số là % (0–100). Thiếu file → mặc định 20 / 20 / 1.
+- Lúc thắng trận (battle.html), mỗi nguồn tung riêng rồi cho vào túi ngay, hiện ở bảng "Chiến thắng" (dòng "Rơi:"):
+  1. `drops[]` của sự kiện (`world-events.json`) — như cũ, giờ tính trong trận thay vì lúc về bản đồ.
+  2. `drops[]` của con quái (`monsters.json`, tùy chọn, dạng `{id, q, chance}`) — vật liệu "xác quái" riêng từng loài.
+  3. Bản vẽ Skill: `blueprintChance`% rơi `blueprintQty` bản vẽ, chọn ngẫu nhiên đều trong toàn bộ skill có bản vẽ (`skill-items.json`, 400 cái). Boss dùng `bossBlueprintChance`.
+- Túi đầy: món nào không vừa thì bỏ lại (các món khác vẫn nhận). Luyện tập: không rơi.
+- Save: `ST.result.loot = {got:[{id,q,name,src}], lost:[…]}` để bản đồ ghi nhật ký "Nhặt được …". Kết quả cũ không có `loot` → bản đồ tự tung `drops[]` của sự kiện như trước.
+

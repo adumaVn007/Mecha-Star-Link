@@ -1280,7 +1280,8 @@ function boot(){
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
-   {const ed=world.events.find(v=>v.id===(r.id||(ST.pending&&ST.pending.id))),dr=[];((ed&&ed.drops)||[]).forEach(it=>{if(it&&it.id&&Math.random()*100<(it.chance==null||it.chance===''?100:+it.chance))dr.push({id:String(it.id),q:Math.max(1,Math.round(+it.q)||1)})});dr.forEach(it=>{const g=VG.quest.grant({items:[it]});say(g.ok?'Nhặt được '+g.msg+'.':'Không nhặt được '+it.id+' ('+g.msg+')')})}}
+   if(r.loot){const L=r.loot,t=a=>a.map(x=>x.q+'× '+x.name).join(', ');if(L.got&&L.got.length)say('Nhặt được '+t(L.got)+'.');if(L.lost&&L.lost.length)say('Túi đầy, bỏ lại: '+t(L.lost)+'.')}
+   else{const ed=world.events.find(v=>v.id===(r.id||(ST.pending&&ST.pending.id))),dr=[];((ed&&ed.drops)||[]).forEach(it=>{if(it&&it.id&&Math.random()*100<(it.chance==null||it.chance===''?100:+it.chance))dr.push({id:String(it.id),q:Math.max(1,Math.round(+it.q)||1)})});dr.forEach(it=>{const g=VG.quest.grant({items:[it]});say(g.ok?'Nhặt được '+g.msg+'.':'Không nhặt được '+it.id+' ('+g.msg+')')})}}
   else if(r.type==='flee')say('Thoát khỏi giao tranh với '+r.name+'.');
   else if(r.type==='lose')say('Mecha bị hạ gục, hồi sinh tại điểm xuất phát.');
   ST.result=null}
