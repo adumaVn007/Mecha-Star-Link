@@ -6,6 +6,8 @@
   var WS = 'wss://msl.maninlove0056.workers.dev/ws', K_ON = 'vg_net_on', K_PID = 'vg_net_pid';
   var C = null, ws = null, tmr = 0, hbT = 0, tries = 0, lastPong = 0, started = false, stopped = false;
   var sent = { x: -1, y: -1, t: 0 }, lastTick = 0, me = '';
+  var mir = {}, pend = [], hostId = null, evOK = false;
+  N.bossDown = {}; N.BOSS_MS = 600000; /* boss dùng chung: mỗi "ngày hồi sinh" = 10 phút thực */
   N.peers = {}; N.chat = []; N.state = 'off'; N.online = 0; N.max = 50;
   try { N.on = localStorage.getItem(K_ON) !== '0'; } catch (e) { N.on = true; }
   function pid() {
@@ -17,12 +19,52 @@
   function send(o) { try { if (ws && ws.readyState === 1) ws.send(typeof o === 'string' ? o : JSON.stringify(o)); } catch (e) {} }
   function addPeer(p) { N.peers[p.id] = { id: p.id, name: p.name, c: p.c | 0, x: p.x, y: p.y, rx: p.x, ry: p.y }; }
   function count() { return Object.keys(N.peers).length + (N.state === 'on' ? 1 : 0); }
+  /* ===== Quái / boss dùng chung ===== */
+  function inR() { return !!(C && C.inRealm && C.inRealm()); }
+  function hook(f, a) { try { if (C && C[f]) C[f](a); } catch (e) {} }
+  function slim(e) { var o = { uid: e.uid, id: e.id, mon: e.mon, x: e.x, y: e.y }; if (e.boss) o.boss = 1; if (e.home) o.home = e.home; return o; }
+  function notPend(e) { return pend.indexOf(e.uid) < 0; }
+  function snapshot(list) {
+    mir = {}; list = (list || []).filter(notPend); list.forEach(function (e) { mir[e.uid] = { x: e.x, y: e.y }; });
+    evOK = true; hook('setEvents', list);
+  }
+  function seed() {
+    var L = (C && C.getEvents && C.getEvents()) || []; mir = {};
+    L.forEach(function (e) { mir[e.uid] = { x: e.x, y: e.y }; });
+    send({ t: 'evseed', events: L.map(slim) }); evOK = true;
+  }
+  function evWelcome(m) {
+    hostId = m.host || null; N.bossDown = m.bd || {}; evOK = false; mir = {};
+    pend.forEach(function (u) { send({ t: 'evdel', uid: u }); });
+    if (inR()) return; /* đang ở bí cảnh: đồng bộ lại khi thoát (N.resync) */
+    var evs = m.evs || [];
+    if (evs.length) snapshot(evs); else if (hostId === me) seed();
+  }
+  N.isHost = function () { return !!me && hostId === me; };
+  N.shared = function () { return N.state === 'on' && evOK && !inR(); };
+  N.resync = function () { evOK = false; send({ t: 'evreq' }); };
+  /* báo server xóa quái vừa hạ; chưa kết nối thì xếp hàng gửi khi vào thế giới */
+  N.del = function (uid, mon) {
+    if (!uid) return;
+    if (N.state === 'on' && evOK) { delete mir[uid]; send({ t: 'evdel', uid: uid }); }
+    else { if (pend.indexOf(uid) < 0) pend.push(uid); if (pend.length > 60) pend.shift(); }
+  };
+  /* đẩy thay đổi quái lên server: thêm mới (chỉ host) + di chuyển */
+  N.push = function (list, canAdd) {
+    if (!N.shared()) return; var mv = [], n = 0;
+    (list || []).forEach(function (e) {
+      var m = mir[e.uid];
+      if (!m) { if (canAdd && n < 60) { n++; mir[e.uid] = { x: e.x, y: e.y }; send({ t: 'evadd', e: slim(e) }); } }
+      else if (m.x !== e.x || m.y !== e.y) { m.x = e.x; m.y = e.y; mv.push([e.uid, e.x, e.y]); }
+    });
+    for (var i = 0; i < mv.length; i += 300) send({ t: 'evmv', m: mv.slice(i, i + 300) });
+  };
   function onMsg(ev) {
     if (ev.data === 'pong') { lastPong = Date.now(); return; }
     var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (!m) return;
     if (m.t === 'welcome') {
-      me = m.id; N.peers = {}; (m.players || []).forEach(addPeer); N.max = m.max || 50; tries = 0; lastPong = Date.now(); st('on'); sent.t = 0; sent.x = -1;
+      me = m.id; N.peers = {}; (m.players || []).forEach(addPeer); N.max = m.max || 50; tries = 0; lastPong = Date.now(); st('on'); sent.t = 0; sent.x = -1; evWelcome(m);
     } else if (m.t === 'join' && m.p) { if (m.p.id !== me) addPeer(m.p); st(N.state); }
     else if (m.t === 'leave') { delete N.peers[m.id]; st(N.state); }
     else if (m.t === 'mv') { var p = N.peers[m.id]; if (p) { p.x = m.x; p.y = m.y; } }
@@ -30,7 +72,12 @@
     else if (m.t === 'chat') {
       var e = { id: m.id, name: m.name, c: m.c | 0, text: m.text, ts: m.ts, me: m.id === me };
       N.chat.push(e); if (N.chat.length > 40) N.chat.shift(); if (C && C.onChat) try { C.onChat(e); } catch (x) {}
-    } else if (m.t === 'err' && C && C.toast) C.toast(m.msg);
+    } else if (m.t === 'host') { var was = N.isHost(); hostId = m.id || null; if (!was && N.isHost()) { hook('onHost'); if (!evOK && !inR()) N.resync(); } }
+    else if (m.t === 'evs') { if (m.bd) N.bossDown = m.bd; if (inR()) return; if (!(m.evs || []).length && N.isHost()) seed(); else snapshot(m.evs); }
+    else if (m.t === 'evadd' && m.e) { mir[m.e.uid] = { x: m.e.x, y: m.e.y }; if (m.e.boss || String(m.e.uid).indexOf('boss_') === 0) delete N.bossDown[m.e.mon]; if (!inR()) hook('evAdd', m.e); }
+    else if (m.t === 'evmv' && m.m) { m.m.forEach(function (t) { var q = mir[t[0]]; if (q) { q.x = t[1]; q.y = t[2]; } }); if (!inR()) hook('evMoves', m.m); }
+    else if (m.t === 'evdel') { delete mir[m.uid]; if (m.bd) N.bossDown = m.bd; if (!inR()) hook('evDel', m.uid); }
+    else if (m.t === 'err' && C && C.toast) C.toast(m.msg);
   }
   function open() {
     if (!N.on || stopped || ws || !C) return;
@@ -44,7 +91,7 @@
     };
     w.onmessage = onMsg;
     w.onclose = function (e) {
-      if (ws === w) ws = null; clearInterval(hbT); N.peers = {};
+      if (ws === w) ws = null; clearInterval(hbT); N.peers = {}; evOK = false; mir = {}; hostId = null;
       if (e && e.code === 4000) { stopped = true; st('off'); if (C.toast) C.toast('Tài khoản đang đăng nhập ở nơi khác — đã ngắt thế giới chung.'); return; }
       st('off'); again();
     };

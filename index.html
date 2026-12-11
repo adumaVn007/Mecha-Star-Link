@@ -147,7 +147,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=20261207"></script>
-<script src="vg-net.js?v=20261211"></script>
+<script src="vg-net.js?v=20261212"></script>
 <script>
 (function(){
 "use strict";
@@ -255,9 +255,10 @@ function ensureBosses(){
  for(const m of world.monsters){
   const b=m.boss&&m.bossMap;if(!b||!(b.x>=0&&b.y>=0&&b.x<zone.w&&b.y<zone.h))continue;
   const uid='boss_'+m.id;if(ST.events.some(e=>e.uid===uid))continue;
-  const dn=ST.bossDown[m.id];
+  if(VG.net.shared()){const bt=VG.net.bossDown[m.id];if(bt&&Date.now()-bt<(b.respawnDays||3)*VG.net.BOSS_MS)continue}
+  else{const dn=ST.bossDown[m.id];
   if(dn&&(ST.day-dn.day<(b.respawnDays||3))&&(ST.kills-dn.kills<(b.respawnKills||25)))continue;
-  delete ST.bossDown[m.id];
+  delete ST.bossDown[m.id]}
   const def=world.events.find(v=>v.tier===(b.tier||'super'))||world.events[world.events.length-1];
   ST.events=ST.events.filter(e=>!(e.x===b.x&&e.y===b.y));
   ST.events.push({uid,id:def.id,mon:m.id,x:b.x,y:b.y,home:{x:b.x,y:b.y},boss:1})}}
@@ -278,14 +279,18 @@ function roamTick(){
   const n=1+(Math.random()<GM.monAngry(m)/100?1:0);
   for(let i=0;i<n;i++){const d=D4[GM.ri(0,3)];if(stepMon(e,m,d[0],d[1]))any=true}}
  return any}
+let netShT=0;
 function roamStep(now){
  if(!ST||modal)return;
- const t=Date.now();
+ const t=Date.now(),sh=VG.net.shared();
+ /* thế giới chung: chỉ host chạy di chuyển + sinh quái/boss; người khác chỉ nhận cập nhật từ server */
+ if(sh&&!VG.net.isHost()){ST.roamT=t;aggroStep(now);return}
+ if(sh&&t>netShT){netShT=t+60000;if(ST.events.length<zone.eventCount){ensureBosses();rebuildEv();spawnEvents();VG.net.push(ST.events,true)}}
  if(!ST.roamT||ST.roamT>t)ST.roamT=t;
  let n=0,any=false;
  while(t-ST.roamT>=ROAM_MS&&n<ROAM_CAP){ST.roamT+=ROAM_MS;n++;if(roamTick())any=true}
  if(n===ROAM_CAP)ST.roamT=t;
- if(any){rebuildEv();moved=true;if(sel)info(sel)}
+ if(any){rebuildEv();moved=true;if(sel)info(sel);if(sh)VG.net.push(ST.events,true)}
  if(n){persist();moved=false}
  aggroStep(now)}
 /* Quái tấn công: người chơi đứng trong phạm vi tấn công (GM.monRange) -> bị tấn công NGAY; ngoài phạm vi một chút -> quái truy đuổi. */
@@ -304,7 +309,7 @@ function aggroStep(now){
   const ddx=ST.pos.x-e.x,ddy=ST.pos.y-e.y,dx=Math.sign(ddx),dy=Math.sign(ddy);
   const opts=Math.abs(ddx)>=Math.abs(ddy)?[[dx,0],[0,dy],[0,-dy]]:[[0,dy],[dx,0],[-dx,0]];
   for(const o of opts){if((o[0]||o[1])&&stepMon(e,m,o[0],o[1])){chase=true;break}}}
- if(chase){rebuildEv();if(sel)info(sel);for(const e of ST.events){const m=monOf(e);if(m&&m.roam!==false&&cheb(e,GM.monFoot(m))<=GM.monRange(m))return ambush(e,m)}}}
+ if(chase){rebuildEv();if(sel)info(sel);if(VG.net.shared())VG.net.push(ST.events,false);for(const e of ST.events){const m=monOf(e);if(m&&m.roam!==false&&cheb(e,GM.monFoot(m))<=GM.monRange(m))return ambush(e,m)}}}
 function ambush(e,m){
  ambushing=true;route=[];mv=null;pv={x:ST.pos.x,y:ST.pos.y};
  ST.pending={uid:e.uid,id:e.id,mon:e.mon,x:e.x,y:e.y,from:{x:ST.pos.x,y:ST.pos.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;persist();
@@ -738,7 +743,7 @@ function enterRealm(id){ensureLib();
 function quitRealmUI(){if(!ST.realm)return closeModal();if(!confirm('Bỏ cuộc và rời bí cảnh? Bạn sẽ không nhận phần thưởng, bí cảnh sẽ được tạo lại khi vào lần sau.'))return;exitRealm('quit');closeModal();toast('Đã bỏ cuộc, quay về worldmap ban đầu.')}
 function exitRealm(type){
  const R=ST.realm;if(!R)return;
- ST.events=(R.stash&&R.stash.events)||[];ST.realm=null;leaveRealmCtx();rebuildEv();
+ ST.events=(R.stash&&R.stash.events)||[];ST.realm=null;leaveRealmCtx();rebuildEv();VG.net.resync();
  const sp=(R.stash&&R.stash.pos&&tiles[R.stash.pos.x]&&tiles[R.stash.pos.x][R.stash.pos.y]!==undefined?R.stash.pos:null)||randSpot(3,6000)||{x:zone.spawn.x,y:zone.spawn.y};
  ST.pos={x:sp.x,y:sp.y};ST.prev=null;ST.pending=null;ST.aggroCd=Date.now()+8000;ST.roamT=Date.now();
  route=[];mv=null;pv={x:sp.x,y:sp.y};sel=null;focusPlayer();select({x:sp.x,y:sp.y});
@@ -1197,7 +1202,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm)VG.net.del(r.uid,r.mon);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
@@ -1226,7 +1231,14 @@ function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N
 function netSend(){const i=$('#netIn');if(!i)return;const t=i.value.trim();if(!t)return;if(VG.net.say(t))i.value='';else toast('Chưa kết nối thế giới chung.')}
 function netAct(a){if(a==='net:chat')openNetChat();else if(a==='net:send')netSend()}
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='netIn'){e.preventDefault();netSend()}});
+const netOkEv=e=>world.events.some(v=>v.id===e.id)&&world.monsters.some(m=>m.id===e.mon)&&tiles[e.x]&&tiles[e.x][e.y]!==undefined&&!blocked(tiles[e.x][e.y]);
 VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,
+ getEvents:()=>ST.events,
+ setEvents:l=>{if(!ST||ST.realm)return;ST.events=l.filter(netOkEv);rebuildEv();if(sel)info(sel)},
+ evAdd:e=>{if(!ST||ST.realm||!netOkEv(e)||ST.events.some(v=>v.uid===e.uid))return;ST.events.push(e);addEv(e)},
+ evMoves:L=>{if(!ST||ST.realm)return;for(const t of L){const e=ST.events.find(v=>v.uid===t[0]);if(e){e.x=t[1];e.y=t[2]}}rebuildEv();if(sel)info(sel)},
+ evDel:uid=>{if(!ST||ST.realm)return;ST.events=ST.events.filter(e=>e.uid!==uid);rebuildEv()},
+ onHost:()=>{if(ST)ST.roamT=Date.now()},
  onState:s=>{const b=$('#bNet'),n=$('#netN'),N=VG.net;if(b)b.style.opacity=s==='on'?'1':'.55';if(n){if(s==='on'){n.textContent=N.count();n.style.display='block'}else n.style.display='none'}},
  onChat:e=>{const l=$('#netLog');if(l){l.innerHTML=netLog();l.scrollTop=l.scrollHeight}else if(!e.me)toast('💬 '+e.name+': '+e.text)}});
 $('#pNet').onclick=()=>{if(!modal)openNetChat()};
