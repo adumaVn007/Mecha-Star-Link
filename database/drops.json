@@ -1,0 +1,9 @@
+{
+ "v": 1,
+ "note": "Vật phẩm rơi khi thắng trận (vg-loot.js, chạy trong battle.html). Số là % (0–100). Bản vẽ Skill rơi ngẫu nhiên đều trong toàn bộ skill có bản vẽ (database/skill-items.json, hiện 400). Rơi từ sự kiện: drops[] trong world-events.json. Rơi riêng theo quái (xác quái): thêm drops:[{id,q,chance}] vào con quái trong monsters.json. Chế độ luyện tập không rơi đồ.",
+ "monster": {
+  "blueprintChance": 20,
+  "bossBlueprintChance": 20,
+  "blueprintQty": 1
+ }
+}

@@ -57,6 +57,7 @@ Mở trực tiếp (raw):
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/mecha-studio.json
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/worldmap.json
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/world-events.json
+- https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/drops.json — tỉ lệ rơi đồ khi thắng trận (bản vẽ Skill 20%)
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/monsters.json
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/quests.json
 - https://raw.githubusercontent.com/adumaVn007/Mecha-Star-Link/main/database/npc.json

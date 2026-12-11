@@ -111,12 +111,13 @@
 <script src="vg-skillrun.js?v=20261210pas"></script>
 <script src="vg-passive.js?v=20261210"></script>
 <script src="vg-bag.js?v=20261207"></script>
+<script src="vg-loot.js?v=20261211"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
 <script src="js/battle-ui.js?v=20261207"></script>
 <script>
-const GM=VG.game;let SV,EV,PRACTICE=false;
+const GM=VG.game;let SV,EV,PRACTICE=false,LOOT=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -342,12 +343,13 @@ function endAct(){VG.ap.endTurn(G);if(VG.skillrun&&G.sk)VG.skillrun.endAct(G);G.
  else if(d&&!G.over){G.lock=true;renderAll();setTimeout(()=>{G.lock=false;if(!G.over&&G.drone===d)compAct(d)},350/G.spdX)}
  else renderAll()}
 function endTurn(){if(!G.turn||G.modal)return;const c=VG.stats.coolAmount(G.S.mecha,true);setHeat(G.heat-c);say(`Kết lượt: nghỉ ngơi, tản thêm ${c} nhiệt.`);endAct()}
-function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.passive){VG.passive.emit(BR,"kill");if(!PRACTICE)VG.passive.drops(G).forEach(id=>{if(VG.bag.add(SV,id,1).ok)loot.push((VG.skillitem.meta.items[id]||{}).name||id)})}}const e=G.e,d=EV.def,g=Math.max(1,Math.round((EV.mon.xp||d.xp||40)*GM.xpScale(e.lv)));G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
+function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.passive){VG.passive.emit(BR,"kill");if(!PRACTICE)VG.passive.drops(G).forEach(id=>{if(VG.bag.add(SV,id,1).ok)loot.push((VG.skillitem.meta.items[id]||{}).name||id)})}}if(!PRACTICE&&VG.loot){LOOT=VG.loot.grant(SV,VG.loot.roll({ev:EV.def,mon:EV.mon,boss:!!EV.mon.boss||String(EV.uid||'').indexOf('boss_')===0}));LOOT.got.forEach(x=>loot.push(x.q+'× '+x.name))}
+ const e=G.e,d=EV.def,g=Math.max(1,Math.round((EV.mon.xp||d.xp||40)*GM.xpScale(e.lv)));G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
  while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
  finish("win",g,st);G.over=true;G.turn=false;renderAll();
  const nm={thuong:"Hạ",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");
- box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${loot.length?"<br>Rơi: "+loot.join(", "):""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
+ box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${loot.length?"<br>Rơi: "+loot.join(", "):""}${LOOT&&LOOT.lost.length?"<br>Túi đầy, bỏ lại: "+VG.loot.text(LOOT.lost):""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
  Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),en:Math.round(G.en),gear:G.gear});
@@ -356,7 +358,7 @@ function finish(type,xp,st){
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
  if(type==="lose"){p.hp=Math.round(G.max);p.en=Math.round(G.enMax);SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
- SV.result={type,uid:EV.uid,id:(EV.def&&EV.def.id)||'',mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};SV.pending=null;GM.save(SV)}
+ SV.result={type,uid:EV.uid,id:(EV.def&&EV.def.id)||'',mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};if(type==='win'&&LOOT)SV.result.loot=LOOT;SV.pending=null;GM.save(SV)}
 function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
 function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! +${VG.stats.CFG.pointsPerRank} điểm để cộng vào Str/Agi/Int (mở bảng Nhân vật).`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
@@ -525,7 +527,7 @@ GM.loadWorld().then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().th
  if(!def||!mon){PRACTICE=true;def=GM.rnd(w.events);mon=w.monsters.find(m=>m.id===GM.rnd(def.monsters))||w.monsters[0]}
  EV={def,mon,tier:w.tiers[def.tier]||{name:"?"},uid:pd&&pd.uid,from:pd&&pd.from,spawn:z.spawn};
  SCENE=new URLSearchParams(location.search).get("scene")||(pd&&pd.ter)||"grass";
- return Promise.all([GM.loadLib().catch(()=>null),loadScenes(),VG.skillitem?VG.skillitem.load().catch(()=>0):0]).then(([l])=>consDefs(l).then(()=>l)).then(l=>{LIB=l;if(VG.skillitem){const eqs={};((l&&l.equips)||[]).forEach(e=>{if(e&&e.id)eqs[e.id]=e});VG.skillitem.setEquipLookup(id=>eqs[id]||null)}if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();setInterval(tick,100)})}).catch(e=>{document.body.innerHTML='<p style="padding:20px;color:#fff">Không tải được dữ liệu: '+e.message+' <a href="index.html" style="color:#5eead4">Về bản đồ</a></p>'});
+ return Promise.all([GM.loadLib().catch(()=>null),loadScenes(),VG.skillitem?VG.skillitem.load().catch(()=>0):0,VG.loot?VG.loot.load():0]).then(([l])=>consDefs(l).then(()=>l)).then(l=>{LIB=l;if(VG.skillitem){const eqs={};((l&&l.equips)||[]).forEach(e=>{if(e&&e.id)eqs[e.id]=e});VG.skillitem.setEquipLookup(id=>eqs[id]||null)}if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();setInterval(tick,100)})}).catch(e=>{document.body.innerHTML='<p style="padding:20px;color:#fff">Không tải được dữ liệu: '+e.message+' <a href="index.html" style="color:#5eead4">Về bản đồ</a></p>'});
 </script>
 </body>
 </html>
