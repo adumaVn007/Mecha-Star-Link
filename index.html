@@ -147,7 +147,9 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=20261207"></script>
-<script src="vg-net.js?v=20261212"></script>
+<script src="vg-net.js?v=20261214"></script>
+<script src="vg-account.js?v=20261214"></script>
+<script src="vg-market.js?v=20261214"></script>
 <script>
 (function(){
 "use strict";
@@ -1020,6 +1022,8 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
   <div class="cs">MÀN HÌNH</div>
   <div class="cr"><span>Hướng màn hình</span>${seg('orient',[['auto','Tự động'],['landscape','Khóa ngang']],CFG.orient)}</div>
   <div class="cr"><span>Toàn màn hình</span><div class="seg"><button data-a="cfg:fs" class="${fsEl()?'on':''}">${fsEl()?'Đang bật':'Bật / Tắt'}</button></div></div>
+  <div class="cs">TÀI KHOẢN</div>
+  ${VG.acct.on()?`<p style="margin:2px 0;font-size:12px">Đăng nhập: <b style="color:var(--gold)">${esc(VG.acct.user())}</b> · bản đám mây v${VG.acct.ver()}</p><div class="g2"><button class="btn" data-a="acct:up">☁ Lưu lên máy chủ<small>Kiểm tra xung đột phiên bản</small></button><button class="btn" data-a="acct:down">☁ Tải từ máy chủ<small>Thay bản trên máy này</small></button></div><button class="btn" data-a="mk:open">🏪 Chợ &amp; Kho máy chủ<small>Gửi, bán, mua đồ với người chơi khác</small></button><button class="btn" data-a="acct:out">Đăng xuất</button>`:`<div class="g2"><button class="btn" data-a="acct:form:login">🔑 Đăng nhập</button><button class="btn" data-a="acct:form:reg">📝 Đăng ký</button></div><p style="font-size:11px">Tài khoản giúp lưu tiến trình lên máy chủ và xác thực trong thế giới chung. Không dùng tài khoản vẫn chơi bình thường.</p>`}
   <div class="cs">THẾ GIỚI CHUNG</div>
   <div class="cr"><span>Thấy người chơi khác</span>${seg('net',[[1,'Bật'],[0,'Tắt']],VG.net.on?1:0)}</div>
   <div class="g2"><button class="btn" data-a="net:chat">💬 Chat thế giới<small>${VG.net.state==='on'?'Trực tuyến '+VG.net.count()+'/'+VG.net.max:VG.net.on?'Đang kết nối…':'Đang tắt'}</small></button></div>
@@ -1080,6 +1084,8 @@ $('#ov').addEventListener('click',e=>{
    if(q[1]==='info')return statInfo(q[2]);if(q[1]==='reset')return statReset();
    if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();q[3]==='m'?statInfo(q[1]):openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('net:')===0){netAct(a);return}
+  if(a.indexOf('acct:')===0){acctAct(a);return}
+  if(a.indexOf('mk:')===0){VG.market.act(a);return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}
@@ -1202,7 +1208,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm)VG.net.del(r.uid,r.mon);ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
@@ -1232,7 +1238,32 @@ function netSend(){const i=$('#netIn');if(!i)return;const t=i.value.trim();if(!t
 function netAct(a){if(a==='net:chat')openNetChat();else if(a==='net:send')netSend()}
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='netIn'){e.preventDefault();netSend()}});
 const netOkEv=e=>world.events.some(v=>v.id===e.id)&&world.monsters.some(m=>m.id===e.mon)&&tiles[e.x]&&tiles[e.x][e.y]!==undefined&&!blocked(tiles[e.x][e.y]);
-VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,
+/* ===== Tài khoản + lưu lên máy chủ (vg-account.js) ===== */
+const INP='min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text;width:100%;margin-bottom:8px';
+const when=t=>t?new Date(t).toLocaleString('vi-VN'):'—';
+function acctForm(mode,msg){const reg=mode==='reg';openModal(reg?'📝 Đăng ký':'🔑 Đăng nhập',`${msg?'<div class="note" style="margin:0 0 8px;color:var(--gold)">'+esc(msg)+'</div>':''}<input id="acU" type="text" maxlength="20" autocomplete="username" placeholder="Tên đăng nhập (3–20 ký tự: chữ, số, _ . -)" style="${INP}"><input id="acP" type="password" maxlength="100" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mật khẩu (từ 8 ký tự)" style="${INP}">${reg?`<input id="acP2" type="password" maxlength="100" autocomplete="new-password" placeholder="Nhập lại mật khẩu" style="${INP}"><div class="note">Chưa có khôi phục mật khẩu qua email: quên mật khẩu sẽ mất bản lưu trên máy chủ (bản trên máy bạn vẫn còn).</div>`:''}<button class="btn pri" data-a="acct:go:${mode}">${reg?'Tạo tài khoản':'Đăng nhập'}</button><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`)}
+function acctChoose(m,why){const l=ST.p.lv;openModal('☁ Chọn bản tiến trình',`${why?'<p>'+esc(why)+'</p>':''}<div class="row"><span>Trên máy chủ (v${m.ver})</span><span>${esc(m.name||'?')} · ${esc(GM.rankName(m.lv|0))}</span></div><div class="row"><span>Cập nhật</span><span>${esc(when(m.updated))}</span></div><div class="row"><span>Trên máy này</span><span>${esc((ST.char&&ST.char.name)||'?')} · ${esc(GM.rankName(l))}</span></div><button class="btn pri" data-a="acct:usecloud">Dùng bản máy chủ<small>Thay bản trên máy này (bản hiện tại được sao lưu tự động)</small></button><button class="btn" data-a="acct:uselocal">Giữ bản trên máy này<small>Ghi đè bản trên máy chủ</small></button><button class="btn" data-a="cfg:tab:gen">Để sau</button>`)}
+function afterLogin(){VG.net.reconnect();VG.acct.me().then(m=>{if(!m||!m.ok){toast((m&&m.err)||'Không lấy được thông tin tài khoản.');return openCfg('gen')}
+ if(m.ver>0)return acctChoose(m,'Tài khoản này đã có tiến trình trên máy chủ. Chọn bản muốn dùng:');
+ VG.acct.upload(true).then(j=>{toast(j.ok?'Đã lưu tiến trình lên máy chủ.':(j.err||'Lưu thất bại.'));openCfg('gen')})})}
+function acctAct(a){const p=a.split(':'),A=VG.acct,v=id=>{const e=$('#'+id);return e?e.value:''};
+ if(p[1]==='form')return acctForm(p[2]);
+ if(p[1]==='go'){const u=v('acU').trim(),pw=v('acP'),reg=p[2]==='reg';
+  if(reg&&pw!==v('acP2'))return acctForm('reg','Hai mật khẩu không khớp.');
+  toast('Đang xử lý…');return(reg?A.register(u,pw):A.login(u,pw)).then(j=>{if(!j.token)return acctForm(p[2],j.err||'Thất bại.');toast((reg?'Đã tạo tài khoản ':'Đã đăng nhập ')+j.user);afterLogin()})}
+ if(p[1]==='out'){if(!confirm('Đăng xuất? Tiến trình trên máy này được giữ nguyên.'))return;return A.logout().then(()=>{VG.net.reconnect();openCfg('gen')})}
+ if(p[1]==='up')return A.upload(false).then(j=>{if(j.ok){toast('Đã lưu lên máy chủ (v'+j.ver+').');openCfg('gen')}else if(j._s===409)A.me().then(m=>m&&m.ok?acctChoose(m,'Bản trên máy chủ mới hơn bản bạn đã tải về lần trước (có thể đã chơi trên máy khác). Chọn bản muốn dùng:'):toast('Xung đột phiên bản.'));else toast(j.err||'Lưu thất bại.')});
+ if(p[1]==='uselocal')return A.upload(true).then(j=>{toast(j.ok?'Đã ghi đè bản trên máy chủ bằng bản của máy này.':(j.err||'Thất bại.'));openCfg('gen')});
+ if(p[1]==='down'||p[1]==='usecloud'){if(p[1]==='down'&&!confirm('Tải bản từ máy chủ sẽ thay tiến trình trên máy này (bản hiện tại được sao lưu tự động). Tiếp tục?'))return;
+  return A.download().then(j=>{if(!j.ok||!j.save)return toast(j.err||'Không tải được bản lưu.');A.adopt(j);GM.setSave(j.save);location.reload()})}}
+VG.acct.init({ST:()=>ST,persist,onExpire:()=>{toast('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.');VG.net.reconnect()},onConflict:()=>toast('Bản trên máy chủ mới hơn: vào Cấu hình → Tài khoản → Lưu lên máy chủ để chọn bản.')});
+VG.acct.autoStart();
+VG.market.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
+/* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
+{const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
+ Q.claim=function(id,ci){const r=c0.apply(this,arguments);if(r&&r.ok)VG.acct.report('quest',{id,ci:ci|0});return r};
+ Q.achClaim=function(id){const r=a0.apply(this,arguments);if(r&&r.ok)VG.acct.report('ach',{id});return r}}
+VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,token:()=>VG.acct.token(),onAuthFail:()=>VG.acct.expire(),
  getEvents:()=>ST.events,
  setEvents:l=>{if(!ST||ST.realm)return;ST.events=l.filter(netOkEv);rebuildEv();if(sel)info(sel)},
  evAdd:e=>{if(!ST||ST.realm||!netOkEv(e)||ST.events.some(v=>v.uid===e.uid))return;ST.events.push(e);addEv(e)},
