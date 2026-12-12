@@ -24,7 +24,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_huyen",
@@ -49,7 +86,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_dia",
@@ -74,7 +148,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_thien",
@@ -99,7 +210,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t1",
@@ -124,7 +272,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t2",
@@ -149,7 +334,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t3",
@@ -174,7 +396,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t4",
@@ -199,7 +458,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t5",
@@ -224,7 +520,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t6",
@@ -249,7 +582,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t7",
@@ -274,7 +644,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t8",
@@ -299,7 +706,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t9",
@@ -324,7 +768,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t10",
@@ -349,7 +830,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t11",
@@ -374,7 +892,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_xich_lang_t12",
@@ -399,7 +954,44 @@
    "img": "",
    "desc": "Sói cơ giới săn mồi theo bầy, di chuyển nhanh.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_long",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_xl_nanh",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy",
@@ -424,7 +1016,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_huyen",
@@ -449,7 +1073,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_dia",
@@ -474,7 +1130,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_thien",
@@ -499,7 +1187,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t1",
@@ -524,7 +1244,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t2",
@@ -549,7 +1301,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t3",
@@ -574,7 +1358,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t4",
@@ -599,7 +1415,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t5",
@@ -624,7 +1472,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t6",
@@ -649,7 +1529,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t7",
@@ -674,7 +1586,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t8",
@@ -699,7 +1643,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t9",
@@ -724,7 +1700,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t10",
@@ -749,7 +1757,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t11",
@@ -774,7 +1814,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_quy_t12",
@@ -799,7 +1871,39 @@
    "img": "assets/monsters/thiet_giap_quy.png",
    "desc": "Rùa giáp sắt, chậm chạp nhưng vỏ cứng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_bun",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho",
@@ -824,7 +1928,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_huyen",
@@ -849,7 +1990,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_dia",
@@ -874,7 +2052,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_thien",
@@ -899,7 +2114,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t1",
@@ -924,7 +2176,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t2",
@@ -949,7 +2238,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t3",
@@ -974,7 +2300,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t4",
@@ -999,7 +2362,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t5",
@@ -1024,7 +2424,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t6",
@@ -1049,7 +2486,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t7",
@@ -1074,7 +2548,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t8",
@@ -1099,7 +2610,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t9",
@@ -1124,7 +2672,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t10",
@@ -1149,7 +2734,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t11",
@@ -1174,7 +2796,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hu_anh_ho_t12",
@@ -1199,7 +2858,44 @@
    "img": "assets/monsters/hu_anh_ho.png",
    "desc": "Hổ ảnh hư ảo, tấn công bất ngờ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_rau",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_cot",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa",
@@ -1224,7 +2920,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_huyen",
@@ -1249,7 +2987,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_dia",
@@ -1274,7 +3054,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_thien",
@@ -1299,7 +3121,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t1",
@@ -1324,7 +3188,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t2",
@@ -1349,7 +3255,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t3",
@@ -1374,7 +3322,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t4",
@@ -1399,7 +3389,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t5",
@@ -1424,7 +3456,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t6",
@@ -1449,7 +3523,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t7",
@@ -1474,7 +3590,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t8",
@@ -1499,7 +3657,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t9",
@@ -1524,7 +3724,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t10",
@@ -1549,7 +3791,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t11",
@@ -1574,7 +3858,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_xa_t12",
@@ -1599,7 +3925,49 @@
    "img": "",
    "desc": "Rắn cơ giới ẩn trong đầm lầy và rừng rậm.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_bi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hx_doc",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung",
@@ -1624,7 +3992,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_huyen",
@@ -1649,7 +4059,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_dia",
@@ -1674,7 +4126,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_thien",
@@ -1699,7 +4193,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t1",
@@ -1724,7 +4260,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t2",
@@ -1749,7 +4327,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t3",
@@ -1774,7 +4394,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t4",
@@ -1799,7 +4461,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t5",
@@ -1824,7 +4528,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t6",
@@ -1849,7 +4595,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t7",
@@ -1874,7 +4662,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t8",
@@ -1899,7 +4729,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t9",
@@ -1924,7 +4796,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t10",
@@ -1949,7 +4863,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t11",
@@ -1974,7 +4930,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_loi_ung_t12",
@@ -1999,7 +4997,49 @@
    "img": "",
    "desc": "Ưng cơ giới lao xuống từ trên cao, mang điện lôi.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang",
@@ -2024,7 +5064,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_huyen",
@@ -2049,7 +5131,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_dia",
@@ -2074,7 +5198,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_thien",
@@ -2099,7 +5265,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t1",
@@ -2124,7 +5332,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t2",
@@ -2149,7 +5399,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t3",
@@ -2174,7 +5466,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t4",
@@ -2199,7 +5533,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t5",
@@ -2224,7 +5600,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t6",
@@ -2249,7 +5667,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t7",
@@ -2274,7 +5734,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t8",
@@ -2299,7 +5801,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t9",
@@ -2324,7 +5868,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t10",
@@ -2349,7 +5935,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t11",
@@ -2374,7 +6002,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_lang_t12",
@@ -2399,7 +6069,49 @@
    "img": "assets/monsters/thien_lang_ma_anh.png",
    "desc": "Sói ma ảnh giáp đen, lửa tím phủ thân, săn mồi trong bóng tối.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_tro",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son",
@@ -2424,7 +6136,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_huyen",
@@ -2449,7 +6198,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_dia",
@@ -2474,7 +6260,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_thien",
@@ -2499,7 +6322,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t1",
@@ -2524,7 +6384,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t2",
@@ -2549,7 +6446,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t3",
@@ -2574,7 +6508,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t4",
@@ -2599,7 +6570,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t5",
@@ -2624,7 +6632,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t6",
@@ -2649,7 +6694,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t7",
@@ -2674,7 +6756,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t8",
@@ -2699,7 +6818,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t9",
@@ -2724,7 +6880,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t10",
@@ -2749,7 +6942,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t11",
@@ -2774,7 +7004,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hoa_son_t12",
@@ -2799,7 +7066,44 @@
    "img": "assets/monsters/hoa_son_cu_nhan.png",
    "desc": "Cự nhân đá nham thạch, chậm chạp nhưng một đòn nặng như núi lở.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_xi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hs_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh",
@@ -2824,7 +7128,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_huyen",
@@ -2849,7 +7185,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_dia",
@@ -2874,7 +7242,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_thien",
@@ -2899,7 +7299,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t1",
@@ -2924,7 +7356,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t2",
@@ -2949,7 +7413,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t3",
@@ -2974,7 +7470,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t4",
@@ -2999,7 +7527,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t5",
@@ -3024,7 +7584,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t6",
@@ -3049,7 +7641,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t7",
@@ -3074,7 +7698,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t8",
@@ -3099,7 +7755,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t9",
@@ -3124,7 +7812,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t10",
@@ -3149,7 +7869,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t11",
@@ -3174,7 +7926,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_huyen_linh_t12",
@@ -3199,7 +7983,39 @@
    "img": "assets/monsters/huyen_linh_ma_quy.png",
    "desc": "Ma quỷ hư linh trôi dạt, thân như khói tím, đánh lén rồi biến mất.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_vai",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap",
@@ -3224,7 +8040,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_huyen",
@@ -3249,7 +8107,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_dia",
@@ -3274,7 +8174,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_thien",
@@ -3299,7 +8241,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t1",
@@ -3324,7 +8308,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t2",
@@ -3349,7 +8375,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t3",
@@ -3374,7 +8442,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t4",
@@ -3399,7 +8509,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t5",
@@ -3424,7 +8576,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t6",
@@ -3449,7 +8643,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t7",
@@ -3474,7 +8710,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t8",
@@ -3499,7 +8777,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t9",
@@ -3524,7 +8844,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t10",
@@ -3549,7 +8911,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t11",
@@ -3574,7 +8978,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thiet_cap_t12",
@@ -3599,7 +9045,49 @@
    "img": "assets/monsters/thiet_giap_bo_cap.png",
    "desc": "Bọ cạp giáp sắt, càng sắc như lưỡi đao, đuôi mang độc tím.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_vo",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tc_cham",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu",
@@ -3624,7 +9112,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_huyen",
@@ -3649,7 +9184,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_dia",
@@ -3674,7 +9256,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_thien",
@@ -3699,7 +9328,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t1",
@@ -3724,7 +9400,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t2",
@@ -3749,7 +9472,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t3",
@@ -3774,7 +9544,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t4",
@@ -3799,7 +9616,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t5",
@@ -3824,7 +9688,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t6",
@@ -3849,7 +9760,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t7",
@@ -3874,7 +9832,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t8",
@@ -3899,7 +9904,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t9",
@@ -3924,7 +9976,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t10",
@@ -3949,7 +10048,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t11",
@@ -3974,7 +10120,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_than_dieu_t12",
@@ -3999,7 +10192,54 @@
    "img": "assets/monsters/than_dieu_quang_minh.png",
    "desc": "Thần điểu cánh lông thép, lao xuống từ trên cao như tia sáng.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_to",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_tam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap",
@@ -4024,7 +10264,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_huyen",
@@ -4049,7 +10331,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_dia",
@@ -4074,7 +10398,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_thien",
@@ -4099,7 +10465,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t1",
@@ -4124,7 +10532,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t2",
@@ -4149,7 +10599,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t3",
@@ -4174,7 +10666,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t4",
@@ -4199,7 +10733,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t5",
@@ -4224,7 +10800,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t6",
@@ -4249,7 +10867,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t7",
@@ -4274,7 +10934,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t8",
@@ -4299,7 +11001,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t9",
@@ -4324,7 +11068,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t10",
@@ -4349,7 +11135,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t11",
@@ -4374,7 +11202,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_ma_giap_t12",
@@ -4399,7 +11269,49 @@
    "img": "assets/monsters/ma_giap_chien_tuong.png",
    "desc": "Chiến tướng khoác ma giáp, hai lưỡi kiếm đỏ rực, quen đánh trực diện.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_dinh",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_hon",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien",
@@ -4424,7 +11336,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_huyen",
@@ -4449,7 +11398,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_dia",
@@ -4474,7 +11460,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_thien",
@@ -4499,7 +11522,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t1",
@@ -4524,7 +11584,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t2",
@@ -4549,7 +11646,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t3",
@@ -4574,7 +11708,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t4",
@@ -4599,7 +11770,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t5",
@@ -4624,7 +11832,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t6",
@@ -4649,7 +11894,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t7",
@@ -4674,7 +11956,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t8",
@@ -4699,7 +12018,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t9",
@@ -4724,7 +12080,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t10",
@@ -4749,7 +12142,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t11",
@@ -4774,7 +12204,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_hac_dien_t12",
@@ -4799,7 +12266,44 @@
    "img": "assets/monsters/hac_dien_di_ma.png",
    "desc": "Hồ ly dị ma nhiều đuôi, mặt đen mắt đỏ, giỏi mê hoặc và tập kích.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_mao",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_chau",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_bang_long",
@@ -4824,7 +12328,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_bang_long_huyen",
@@ -4849,7 +12400,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_bang_long_dia",
@@ -4874,7 +12472,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_bang_long_thien",
@@ -4899,7 +12544,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t1",
@@ -4924,7 +12616,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t2",
@@ -4949,7 +12688,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t3",
@@ -4974,7 +12760,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t4",
@@ -4999,7 +12832,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t5",
@@ -5024,7 +12904,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t6",
@@ -5049,7 +12976,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t7",
@@ -5074,7 +13048,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t8",
@@ -5099,7 +13120,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t9",
@@ -5124,7 +13192,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t10",
@@ -5149,7 +13264,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t11",
@@ -5174,7 +13336,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_bang_long_t12",
@@ -5199,7 +13408,54 @@
    "img": "assets/monsters/bang_phach_long_vuong.png",
    "desc": "Long xà vảy đen viền băng, thở ra hàn khí đóng băng mọi thứ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_suong",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_phach",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc",
@@ -5224,7 +13480,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_huyen",
@@ -5249,7 +13542,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_dia",
@@ -5274,7 +13604,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_thien",
@@ -5299,7 +13666,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t1",
@@ -5324,7 +13728,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t2",
@@ -5349,7 +13790,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t3",
@@ -5374,7 +13852,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t4",
@@ -5399,7 +13914,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t5",
@@ -5424,7 +13976,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t6",
@@ -5449,7 +14038,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t7",
@@ -5474,7 +14100,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t8",
@@ -5499,7 +14162,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t9",
@@ -5524,7 +14224,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t10",
@@ -5549,7 +14286,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t11",
@@ -5574,7 +14348,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thanh_moc_t12",
@@ -5599,7 +14410,44 @@
    "img": "assets/monsters/thanh_moc_linh_thu.png",
    "desc": "Linh thú thân gỗ cành tím, bén rễ giữ đất, hồi phục rất bền.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_la",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tm_can",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_co",
@@ -5624,7 +14472,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_hoang",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 0.5
+    }
+   ]
   },
   {
    "id": "mon_thien_co_huyen",
@@ -5649,7 +14539,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_huyen",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 1,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 1
+    }
+   ]
   },
   {
    "id": "mon_thien_co_dia",
@@ -5674,7 +14606,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_dia",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 1.5
+    }
+   ]
   },
   {
    "id": "mon_thien_co_thien",
@@ -5699,7 +14673,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thien",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 2,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 2
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t1",
@@ -5724,7 +14740,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t2",
@@ -5749,7 +14807,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t3",
@@ -5774,7 +14874,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t4",
@@ -5799,7 +14941,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 3,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t5",
@@ -5824,7 +15008,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t6",
@@ -5849,7 +15075,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t7",
@@ -5874,7 +15142,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t8",
@@ -5899,7 +15209,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 4,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t9",
@@ -5924,7 +15276,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t10",
@@ -5949,7 +15343,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t11",
@@ -5974,7 +15410,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   },
   {
    "id": "mon_thien_co_t12",
@@ -5999,7 +15477,49 @@
    "img": "assets/monsters/thien_co_phap_tuong.png",
    "desc": "Pháp tướng áo choàng tím, vầng pháp ấn sau lưng, điều khiển thiên cơ.",
    "xp": 0,
-   "bossMap": null
+   "bossMap": null,
+   "drops": [
+    {
+     "id": "ythu_hach_thanh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_soi",
+     "q": 5,
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_luan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
+    }
+   ]
   }
  ]
 }

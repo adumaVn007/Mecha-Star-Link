@@ -24,9 +24,9 @@
     if (num(m.blueprintQty) >= 1) C.blueprintQty = Math.floor(num(m.blueprintQty));
   };
   L.load = function () {
-    return Promise.all([getJSON('database/drops.json'), getJSON('database/linh-duoc.json')]).then(function (a) {
+    return Promise.all([getJSON('database/drops.json'), getJSON('database/linh-duoc.json'), getJSON('database/city-items.json')]).then(function (a) {
       L.setConfig(a[0]);
-      ((a[1] && a[1].materials) || []).forEach(function (e) { if (e && e.id) LD[e.id] = e.name || e.id; });
+      [a[1], a[2]].forEach(function (j) { ['materials', 'items'].forEach(function (k) { ((j && j[k]) || []).forEach(function (e) { if (e && e.id && !LD[e.id]) LD[e.id] = e.name || e.id; }); }); });
       L.ready = true; return true;
     }).catch(function () { return false; });
   };
