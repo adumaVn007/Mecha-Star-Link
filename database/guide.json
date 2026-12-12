@@ -72,6 +72,16 @@
     "Trang bị chỉ cộng chỉ số cho Mecha.",
     "Muốn gắn Cánh, Drone hay Pet thì phải mặc Ba lô trước."
    ]
+  },
+  {
+   "id": "yeu_thu",
+   "name": "Nguyên liệu yêu thú",
+   "steps": [
+    "Hạ yêu thú sẽ rơi nguyên liệu: Yêu Hạch và các bộ phận như da, vảy, vuốt, nanh. Mỗi loài có 5–8 loại bộ phận riêng.",
+    "Mỗi món được tung riêng, nên một trận có thể nhận nhiều món. Yêu thú bậc càng cao rơi càng nhiều và càng dễ ra món hiếm.",
+    "Màu viền cho biết phẩm chất: từ Hoàng phẩm (xám) tới Thánh phẩm (vàng). Nguyên liệu dùng để chế tạo theo bản vẽ hoặc đem bán.",
+    "Muốn biết món nào rơi từ đâu: mở Túi đồ, chạm vào nguyên liệu rồi bấm \"Xem yêu thú nào rơi món này\" để mở Bách khoa yêu thú."
+   ]
   }
  ]
 }

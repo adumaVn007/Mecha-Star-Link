@@ -1423,6 +1423,7 @@
       '<div><div class="insp-hd"><div class="insp-title"><h4>' + esc(d.name || it.id) + '</h4>' +
       '<div class="insp-sub">' + esc(sub) + (it.q > 1 ? ' · Đang có: ×' + fmt(it.q) : '') + '</div>' + stars + '</div></div>' +
       (d.desc ? '<p class="insp-desc">' + esc(d.desc) + '</p>' : '') +
+      (/^ythu_/.test(String(it.id)) ? '<p class="insp-desc"><a href="bach-khoa-yeu-thu.html#' + esc(it.id) + '" style="color:var(--gold,#e4c27b)">Xem yêu thú nào rơi món này ›</a></p>' : '') +
       bodyHtml +
       (footHtml && !modal ? '<div class="insp-foot">' + footHtml + '</div>' : '') +
       '</div></div>';
