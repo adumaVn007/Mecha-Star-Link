@@ -146,7 +146,8 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261212"></script>
-<script src="vg-market.js?v=20261214"></script>
+<script src="vg-market.js?v=20261215"></script>
+<script src="vg-pmarket.js?v=20261215"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=20261207"></script>
@@ -1090,7 +1091,7 @@ $('#ov').addEventListener('click',e=>{
    if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();q[3]==='m'?statInfo(q[1]):openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('net:')===0){netAct(a);return}
   if(a.indexOf('acct:')===0){acctAct(a);return}
-  if(a.indexOf('mk:')===0){VG.market.act(a);return}
+  if(a.indexOf('mk:')===0){VG.pmarket.act(a);return}
   if(a.indexOf('tp:')===0){VG.transport.act(a);return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
@@ -1215,7 +1216,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id,mon:r.mon,st:r.stone,it:((r.loot&&r.loot.got)||[]).map(x=>({id:x.id,q:x.q}))})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
@@ -1274,7 +1275,7 @@ VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wma
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
 VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
-VG.market.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
+VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
 {const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
  Q.claim=function(id,ci){const r=c0.apply(this,arguments);if(r&&r.ok)VG.acct.report('quest',{id,ci:ci|0});return r};
