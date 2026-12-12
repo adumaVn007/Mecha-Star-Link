@@ -141,7 +141,9 @@ renderBands();renderLegend();
 Promise.all([getJSON('database/monsters.json'),getJSON('database/city-items.json')]).then(function(a){
   build(a[0],a[1]);
   var h=decodeURIComponent(location.hash.slice(1));
-  if(h&&MAT[h]){mark=h;query=MAT[h].name;document.getElementById('q').value=query}
+  if(h&&MAT[h]){mark=h;query=MAT[h].name;document.getElementById('q').value=query;
+    var has=function(B){return SPECIES.some(function(s){var m=s.list.filter(function(m){return m.rank>=B[1]&&m.rank<=B[2]})[0];return m&&m.drops.some(function(d){return d.id===h})})};
+    if(!has(BANDS[band])){for(var i=0;i<BANDS.length;i++)if(has(BANDS[i])){band=i;renderBands();break}}}
   render();
   if(mark){var el=document.getElementById(mark);if(el){el.classList.add('open');el.scrollIntoView({block:'center'})}}
 }).catch(function(err){document.getElementById('grid').innerHTML='<div class="empty">Không tải được dữ liệu ('+esc(err.message)+'). Thử tải lại trang.</div>'});
