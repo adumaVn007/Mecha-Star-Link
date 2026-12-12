@@ -529,5 +529,6 @@ GM.loadWorld().then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().th
  SCENE=new URLSearchParams(location.search).get("scene")||(pd&&pd.ter)||"grass";
  return Promise.all([GM.loadLib().catch(()=>null),loadScenes(),VG.skillitem?VG.skillitem.load().catch(()=>0):0,VG.loot?VG.loot.load():0]).then(([l])=>consDefs(l).then(()=>l)).then(l=>{LIB=l;if(VG.skillitem){const eqs={};((l&&l.equips)||[]).forEach(e=>{if(e&&e.id)eqs[e.id]=e});VG.skillitem.setEquipLookup(id=>eqs[id]||null)}if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();setInterval(tick,100)})}).catch(e=>{document.body.innerHTML='<p style="padding:20px;color:#fff">Không tải được dữ liệu: '+e.message+' <a href="index.html" style="color:#5eead4">Về bản đồ</a></p>'});
 </script>
+<script src="vg-guide.js?v=20261212"></script>
 </body>
 </html>

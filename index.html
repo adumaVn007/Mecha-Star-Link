@@ -142,7 +142,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261207"></script>
+<script src="vg-quest.js?v=20261212"></script>
 <script src="vg-market.js?v=20261207"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -466,7 +466,7 @@ function drawNpc(o,now){
  const n=o.npc,z=zoom,cx=o.px,cy=o.py+TH/2*z,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
  g.fillStyle='#e4c27b33';g.beginPath();g.ellipse(cx,cy,12*z,5*z,0,0,7);g.fill();
  g.fillStyle='#2f7d6f';g.beginPath();g.arc(cx,by,r,0,7);g.fill();g.lineWidth=2*z;g.strokeStyle='#e4c27b';g.stroke();
- const im=n.img&&/^data:image\//.test(n.img)?getImg(n.img):null;
+ const im=n.img&&/^(data:image\/|assets\/npc\/[\w-]+\.(webp|png|jpe?g)$)/.test(n.img)?getImg(n.img):null;
  if(im){g.save();g.beginPath();g.arc(cx,by,r-1,0,7);g.clip();g.drawImage(im,cx-r,by-r,r*2,r*2);g.restore()}
  else{g.font=Math.max(10,r*1.2)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(NPC_ICON[n.role]||'🧑',cx,by+.5*z)}
  if(mk){g.font='bold '+Math.max(13,15*Math.min(z,1.3))+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#0a1117';const my2=by-r-4*z-2*pulse*z;g.strokeText(mk,cx,my2);g.fillStyle=mk==='!'?'#ffd34d':'#7fe0ff';g.fillText(mk,cx,my2)}
@@ -1288,5 +1288,6 @@ window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap
 </script>
 <script src="js/hud.js?v=5"></script>
 <script src="js/rotate-lock.js?v=2"></script>
+<script src="vg-guide.js?v=20261212"></script>
 </body>
 </html>

@@ -423,7 +423,7 @@
   Q.render = function () {
     var n = Q.npc(V && V.npc); if (!n) return Q.C.closeModal();
     var S = ST(), dlg = n.dialog && n.dialog.nodes, node = V.node && dlg ? dlg[V.node] : null, h = '', lv = Q.repLevel(n.faction || ''), C = Q.C;
-    var av = n.img && /^data:image\//.test(n.img) ? '<img src="' + esc(n.img) + '" style="width:100%;height:100%;object-fit:cover" alt="">' : (ICON[n.role] || '🧑');
+    var av = n.img && /^(data:image\/|assets\/npc\/[\w-]+\.(webp|png|jpe?g)$)/.test(n.img) ? '<img src="' + esc(n.img) + '" style="width:100%;height:100%;object-fit:cover" alt="">' : (ICON[n.role] || '🧑');
     h += '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="av" style="width:46px;height:46px;font-size:24px">' + av + '</div><div class="nm"><b style="font-size:14px">' + esc(n.name) + '</b><small>' + esc(n.title || '') + (n.faction ? ' · ' + esc(n.faction) + ' (' + esc(lv.name) + ')' : '') + '</small></div></div>';
     if (V.msg) h += '<div class="note" style="margin:0 0 8px;color:var(--gold)">' + esc(V.msg) + '</div>';
     if (V.view === 'shop') h += shopHtml(n);
