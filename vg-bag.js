@@ -1469,6 +1469,7 @@
     h += '<div class="dv" aria-hidden="true"><i class="dv-a"></i><i class="dv-l"></i><i class="dv-m"></i><i class="dv-l"></i><i class="dv-b"></i></div>';
     h += '<section class="col-bag">' +
       '<div class="bag-pn"><div class="bag-top">';
+    if (VG.wallet) h += VG.wallet.stripHtml(ST);
     if (!LIB) {
       h += '<div class="ban">' + (libP ? 'Đang đọc database/mecha-studio.json…' : 'Không đọc được database/mecha-studio.json. Dữ liệu trong túi vẫn được giữ nguyên.') + '</div>';
     }
