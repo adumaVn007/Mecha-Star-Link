@@ -27,6 +27,12 @@
   A.register = function (u, p) { return call('/register', 'POST', { user: u, pass: p }).then(got); };
   A.login = function (u, p) { return call('/login', 'POST', { user: u, pass: p }).then(got); };
   A.logout = function () { var p = A.on() ? call('/logout', 'POST', null, true) : Promise.resolve(); return p.then(function () { S = null; store(); conflict = false; }); };
+  /* đổi mật khẩu: cần máy chủ có POST /api/password {user, old, pass} */
+  A.changePassword = function (u, oldp, newp) { return call('/password', 'POST', { user: u, old: oldp, pass: newp }, true); };
+  A.health = function () {
+    var ac = typeof AbortController != 'undefined' ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 8000);
+    return fetch(API.replace(/\/api$/, '') + '/health', { signal: ac ? ac.signal : undefined }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { if (t) clearTimeout(t); return j; });
+  };
   A.me = function () { return call('/me', 'GET', null, true); };
   /* bản chụp tiến trình để gửi lên: bỏ danh sách quái (thế giới chung tự đồng bộ lại) */
   function snap() { C.persist(); var o = Object.assign({}, C.ST()); delete o.events; return o; }

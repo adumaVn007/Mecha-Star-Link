@@ -87,7 +87,7 @@
     var w = ws;
     w.onopen = function () {
       var S2 = C.ST(), pos = S2.pos || { x: 0, y: 0 };
-      send({ t: 'hi', pid: pid(), name: S2.char.name, c: S2.char.country | 0, x: pos.x, y: pos.y });
+      send({ t: 'hi', pid: pid(), tok: (C.token && C.token()) || '', name: S2.char.name, c: S2.char.country | 0, x: pos.x, y: pos.y });
     };
     w.onmessage = onMsg;
     w.onclose = function (e) {
@@ -117,6 +117,12 @@
   N.say = function (t) {
     t = String(t || '').trim(); if (!t || N.state !== 'on') return false;
     send({ t: 'chat', text: t.slice(0, 120) }); return true;
+  };
+  /* đăng nhập / đăng xuất / hết hạn phiên: đóng kết nối cũ và mở lại (gửi token mới) */
+  N.reconnect = function () {
+    clearTimeout(tmr); stopped = false; tries = 0; var w = ws; ws = null; N.peers = {};
+    try { w && w.close(); } catch (e) {}
+    if (started && N.on) open();
   };
   N.count = count;
   N.tries = function () { return tries; };
