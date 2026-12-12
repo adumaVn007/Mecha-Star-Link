@@ -1310,6 +1310,356 @@
    "he": "Đạo",
    "cat": "thao",
    "branch": "herb"
+  },
+  {
+   "id": "ythu_hach_hoang",
+   "name": "Yêu Hạch Hoàng Giai",
+   "rarity": 1,
+   "desc": "Lõi năng lượng ngưng tụ trong thân dị thú cơ giáp Hoàng Giai. Rơi từ mọi loài cùng giai; dùng làm lõi cho bản vẽ, đan dược, pháp khí.",
+   "price": 30,
+   "he": "Thổ",
+   "cat": "yeuhach",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hach_huyen",
+   "name": "Yêu Hạch Huyền Giai",
+   "rarity": 2,
+   "desc": "Lõi năng lượng ngưng tụ trong thân dị thú cơ giáp Huyền Giai. Rơi từ mọi loài cùng giai; dùng làm lõi cho bản vẽ, đan dược, pháp khí.",
+   "price": 200,
+   "he": "Thủy",
+   "cat": "yeuhach",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hach_dia",
+   "name": "Yêu Hạch Địa Giai",
+   "rarity": 3,
+   "desc": "Lõi năng lượng ngưng tụ trong thân dị thú cơ giáp Địa Giai. Rơi từ mọi loài cùng giai; dùng làm lõi cho bản vẽ, đan dược, pháp khí.",
+   "price": 900,
+   "he": "Thổ",
+   "cat": "yeuhach",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hach_thien",
+   "name": "Yêu Hạch Thiên Giai",
+   "rarity": 4,
+   "desc": "Lõi năng lượng ngưng tụ trong thân dị thú cơ giáp Thiên Giai. Rơi từ mọi loài cùng giai; dùng làm lõi cho bản vẽ, đan dược, pháp khí.",
+   "price": 3500,
+   "he": "Kim",
+   "cat": "yeuhach",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hach_thanh",
+   "name": "Yêu Hạch Thánh Giai",
+   "rarity": 5,
+   "desc": "Lõi năng lượng ngưng tụ trong thân dị thú cơ giáp Thánh Giai. Rơi từ mọi loài cùng giai; dùng làm lõi cho bản vẽ, đan dược, pháp khí.",
+   "price": 18000,
+   "he": "Hỏa",
+   "cat": "yeuhach",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_xl_da",
+   "name": "Da Giáp Xích Lang",
+   "rarity": 2,
+   "desc": "Tấm da phủ vảy thép đỏ, mềm mà dai, hợp may giáp nhẹ. Rơi từ Xích Lang Cơ.",
+   "price": 150,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_xl_nanh",
+   "name": "Nanh Xích Lang",
+   "rarity": 4,
+   "desc": "Nanh hợp kim nóng rực, mài thành mũi giáo hay lưỡi dao găm. Hiếm, rơi từ Xích Lang Cơ.",
+   "price": 3000,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hx_vay",
+   "name": "Vảy Huyền Xà",
+   "rarity": 2,
+   "desc": "Vảy đen ánh lam, chống ăn mòn tốt. Rơi từ Huyền Xà Cơ.",
+   "price": 150,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hx_doc",
+   "name": "Độc Nang Huyền Xà",
+   "rarity": 4,
+   "desc": "Túi độc còn nguyên, luyện độc đan hoặc tẩm vũ khí. Hiếm, rơi từ Huyền Xà Cơ.",
+   "price": 3000,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_lu_long",
+   "name": "Lông Thép Lôi Ưng",
+   "rarity": 2,
+   "desc": "Lông vũ kim loại tích điện nhẹ, làm cánh và tên. Rơi từ Lôi Ưng Cơ.",
+   "price": 150,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_lu_nhan",
+   "name": "Lôi Tâm Ưng Nhãn",
+   "rarity": 4,
+   "desc": "Mắt ưng chứa lôi tinh, khảm vào kính ngắm, radar. Hiếm, rơi từ Lôi Ưng Cơ.",
+   "price": 3000,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_ha_da",
+   "name": "Da Hổ Hư Ảnh",
+   "rarity": 2,
+   "desc": "Da vằn mờ ảo, hấp thụ ánh sáng, dùng cho áo ẩn thân. Rơi từ Hư Ảnh Hổ.",
+   "price": 150,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_ha_cot",
+   "name": "Hổ Cốt Hư Ảnh",
+   "rarity": 4,
+   "desc": "Xương hổ lõi bạc, luyện cốt khí hoặc đan cường thân. Hiếm, rơi từ Hư Ảnh Hổ.",
+   "price": 3000,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tq_mai",
+   "name": "Mảnh Mai Thiết Giáp",
+   "rarity": 2,
+   "desc": "Mảnh mai rùa cứng như thép, làm khiên và giáp nặng. Rơi từ Thiết Giáp Quy.",
+   "price": 150,
+   "he": "Thổ",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tq_tam",
+   "name": "Quy Giáp Huyền Tâm",
+   "rarity": 4,
+   "desc": "Tâm mai rùa ngàn năm, khắc trận phòng ngự. Hiếm, rơi từ Thiết Giáp Quy.",
+   "price": 3000,
+   "he": "Thổ",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tl_mao",
+   "name": "Ma Lang Hắc Mao",
+   "rarity": 2,
+   "desc": "Lông sói đen nhuốm ma hỏa tím, dệt áo choàng. Rơi từ Thiên Lang Ma Ảnh.",
+   "price": 150,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tl_trao",
+   "name": "Ma Ảnh Lang Trảo",
+   "rarity": 4,
+   "desc": "Vuốt sói ma, xé được giáp mỏng, làm găng chiến. Hiếm, rơi từ Thiên Lang Ma Ảnh.",
+   "price": 3000,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hs_nham",
+   "name": "Nham Thạch Cự Phiến",
+   "rarity": 2,
+   "desc": "Phiến đá nham còn ấm, nấu chảy làm giáp chịu nhiệt. Rơi từ Hỏa Sơn Cự Nhân.",
+   "price": 150,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hs_tam",
+   "name": "Hỏa Sơn Tâm Hạch",
+   "rarity": 4,
+   "desc": "Tim dung nham của cự nhân, nguồn nhiệt cho lò luyện. Hiếm, rơi từ Hỏa Sơn Cự Nhân.",
+   "price": 3000,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hl_sa",
+   "name": "Âm Linh Sa",
+   "rarity": 2,
+   "desc": "Cát âm khí đọng lại khi ma quỷ tan, vẽ phù chú. Rơi từ Huyền Linh Ma Quỷ.",
+   "price": 150,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hl_phach",
+   "name": "Quỷ Hỏa Tinh Phách",
+   "rarity": 4,
+   "desc": "Đốm quỷ hỏa kết tinh, dùng cho pháp khí hồn. Hiếm, rơi từ Huyền Linh Ma Quỷ.",
+   "price": 3000,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tc_xac",
+   "name": "Giáp Xác Bọ Cạp",
+   "rarity": 2,
+   "desc": "Mảnh giáp xác đen, nhẹ mà cứng, làm giáp vai. Rơi từ Thiết Giáp Bọ Cạp.",
+   "price": 150,
+   "he": "Thổ",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tc_cham",
+   "name": "Độc Châm Hạt Vĩ",
+   "rarity": 4,
+   "desc": "Kim độc đuôi bọ cạp, luyện ám khí và độc đan. Hiếm, rơi từ Thiết Giáp Bọ Cạp.",
+   "price": 3000,
+   "he": "Thổ",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_td_vu",
+   "name": "Quang Minh Vũ",
+   "rarity": 2,
+   "desc": "Lông vũ phát sáng nhẹ, làm cánh mecha và bùa quang. Rơi từ Thần Điểu Quang Minh.",
+   "price": 150,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_td_tam",
+   "name": "Thần Điểu Linh Tâm",
+   "rarity": 4,
+   "desc": "Tâm thần điểu chứa quang tinh, luyện đan phá tà. Hiếm, rơi từ Thần Điểu Quang Minh.",
+   "price": 3000,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_mg_manh",
+   "name": "Mảnh Ma Giáp",
+   "rarity": 2,
+   "desc": "Mảnh giáp ma hóa, rèn lại thành giáp ngực. Rơi từ Ma Giáp Chiến Tướng.",
+   "price": 150,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_mg_hon",
+   "name": "Ma Tướng Kiếm Hồn",
+   "rarity": 4,
+   "desc": "Kiếm hồn còn sót chiến ý, khảm vào vũ khí chính. Hiếm, rơi từ Ma Giáp Chiến Tướng.",
+   "price": 3000,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hd_vi",
+   "name": "Hồ Vĩ Hắc Mao",
+   "rarity": 2,
+   "desc": "Lông đuôi hồ ly đen, dệt bùa mê và áo nhẹ. Rơi từ Hắc Diện Dị Ma.",
+   "price": 150,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_hd_chau",
+   "name": "Dị Ma Mị Châu",
+   "rarity": 4,
+   "desc": "Viên châu mê hoặc, luyện pháp khí ảo thuật. Hiếm, rơi từ Hắc Diện Dị Ma.",
+   "price": 3000,
+   "he": "Hỏa",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_bl_lan",
+   "name": "Băng Long Lân",
+   "rarity": 2,
+   "desc": "Vảy rồng băng, giữ lạnh vĩnh viễn, làm giáp kháng hỏa. Rơi từ Băng Phách Long Vương.",
+   "price": 150,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_bl_phach",
+   "name": "Long Vương Băng Phách",
+   "rarity": 4,
+   "desc": "Băng phách trong tim long vương, lõi cho vũ khí hàn băng. Hiếm, rơi từ Băng Phách Long Vương.",
+   "price": 3000,
+   "he": "Thủy",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tm_chi",
+   "name": "Linh Mộc Chi",
+   "rarity": 2,
+   "desc": "Cành gỗ linh thú, dẻo và bền, làm cán và khung. Rơi từ Thanh Mộc Linh Thú.",
+   "price": 150,
+   "he": "Mộc",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tm_can",
+   "name": "Thanh Mộc Linh Căn",
+   "rarity": 4,
+   "desc": "Rễ linh căn tràn sinh khí, luyện đan hồi phục. Hiếm, rơi từ Thanh Mộc Linh Thú.",
+   "price": 3000,
+   "he": "Mộc",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tco_phu",
+   "name": "Thiên Cơ Phù Văn",
+   "rarity": 2,
+   "desc": "Mảnh phù văn khắc trên áo pháp tướng, gia trì trận pháp. Rơi từ Thiên Cơ Pháp Tướng.",
+   "price": 150,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
+  },
+  {
+   "id": "ythu_tco_luan",
+   "name": "Pháp Tướng Thiên Cơ Luân",
+   "rarity": 4,
+   "desc": "Vầng pháp luân sau lưng pháp tướng, lõi cho pháp khí cao cấp. Hiếm, rơi từ Thiên Cơ Pháp Tướng.",
+   "price": 3000,
+   "he": "Kim",
+   "cat": "yeuthu",
+   "branch": "monster"
   }
  ],
  "items": [
