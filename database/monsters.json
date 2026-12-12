@@ -32,14 +32,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_xl_long",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_xl_da",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -74,14 +94,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_xl_long",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_xl_da",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -116,14 +156,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -158,14 +218,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -200,14 +280,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -242,14 +342,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -284,14 +404,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -326,14 +466,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -368,14 +528,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -410,14 +590,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -452,14 +652,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -494,14 +714,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -536,14 +776,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -578,14 +838,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -620,14 +900,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -662,14 +962,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_xl_da",
+     "id": "ythu_xl_long",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_xl_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_gan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_xl_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_xl_nanh",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_xl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -704,14 +1024,29 @@
      "chance": 25
     },
     {
+     "id": "ythu_tq_bun",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tq_mai",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -746,14 +1081,29 @@
      "chance": 25
     },
     {
+     "id": "ythu_tq_bun",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tq_mai",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -788,14 +1138,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -830,14 +1195,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 1,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -872,14 +1252,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -914,14 +1309,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -956,14 +1366,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -998,14 +1423,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -1040,14 +1480,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1082,14 +1537,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1124,14 +1594,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1166,14 +1651,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 2,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1208,14 +1708,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1250,14 +1765,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1292,14 +1822,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1334,14 +1879,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_tq_mai",
+     "id": "ythu_tq_bun",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tq_mai",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tq_gan",
+     "q": 3,
+     "chance": 25
     },
     {
      "id": "ythu_tq_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tq_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1376,14 +1936,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_ha_rau",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_ha_da",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -1418,14 +1998,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_ha_rau",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_ha_da",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -1460,14 +2060,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -1502,14 +2122,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -1544,14 +2184,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -1586,14 +2246,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -1628,14 +2308,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -1670,14 +2370,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -1712,14 +2432,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1754,14 +2494,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1796,14 +2556,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1838,14 +2618,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -1880,14 +2680,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1922,14 +2742,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -1964,14 +2804,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2006,14 +2866,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_ha_da",
+     "id": "ythu_ha_rau",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_ha_da",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_ha_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_ha_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_ha_cot",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_ha_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2048,14 +2928,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_hx_bi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hx_vay",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -2090,14 +2995,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_hx_bi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hx_vay",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -2132,14 +3062,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -2174,14 +3129,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -2216,14 +3196,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2258,14 +3263,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2300,14 +3330,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2342,14 +3397,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2384,14 +3464,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -2426,14 +3531,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -2468,14 +3598,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -2510,14 +3665,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -2552,14 +3732,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2594,14 +3799,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2636,14 +3866,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2678,14 +3933,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_hx_vay",
+     "id": "ythu_hx_bi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hx_vay",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hx_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hx_doc",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hx_dam",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_hx_chau",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -2720,14 +4000,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_lu_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_lu_long",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -2762,14 +4067,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_lu_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_lu_long",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -2804,14 +4134,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -2846,14 +4201,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -2888,14 +4268,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2930,14 +4335,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -2972,14 +4402,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3014,14 +4469,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3056,14 +4536,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3098,14 +4603,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3140,14 +4670,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3182,14 +4737,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3224,14 +4804,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3266,14 +4871,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3308,14 +4938,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3350,14 +5005,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_lu_long",
+     "id": "ythu_lu_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_lu_long",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_canh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_lu_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_lu_trao",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_lu_nhan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_lu_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3392,14 +5072,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tl_tro",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tl_mao",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -3434,14 +5139,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tl_tro",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tl_mao",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -3476,14 +5206,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -3518,14 +5273,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -3560,14 +5340,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3602,14 +5407,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3644,14 +5474,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3686,14 +5541,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -3728,14 +5608,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3770,14 +5675,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3812,14 +5742,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3854,14 +5809,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -3896,14 +5876,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3938,14 +5943,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -3980,14 +6010,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4022,14 +6077,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tl_mao",
+     "id": "ythu_tl_tro",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tl_mao",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_cot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tl_nanh",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tl_trao",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tl_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4064,14 +6144,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_hs_xi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hs_nham",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -4106,14 +6206,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_hs_xi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hs_nham",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -4148,14 +6268,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -4190,14 +6330,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -4232,14 +6392,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4274,14 +6454,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4316,14 +6516,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4358,14 +6578,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4400,14 +6640,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -4442,14 +6702,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -4484,14 +6764,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -4526,14 +6826,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -4568,14 +6888,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4610,14 +6950,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4652,14 +7012,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4694,14 +7074,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hs_nham",
+     "id": "ythu_hs_xi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hs_nham",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_luu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hs_quyen",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hs_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hs_tinh",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -4736,14 +7136,29 @@
      "chance": 25
     },
     {
+     "id": "ythu_hl_vai",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hl_sa",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -4778,14 +7193,29 @@
      "chance": 25
     },
     {
+     "id": "ythu_hl_vai",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hl_sa",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -4820,14 +7250,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -4862,14 +7307,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -4904,14 +7364,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4946,14 +7421,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -4988,14 +7478,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5030,14 +7535,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5072,14 +7592,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5114,14 +7649,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5156,14 +7706,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5198,14 +7763,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5240,14 +7820,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5282,14 +7877,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5324,14 +7934,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5366,14 +7991,29 @@
      "chance": 25
     },
     {
-     "id": "ythu_hl_sa",
+     "id": "ythu_hl_vai",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hl_sa",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hl_le",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hl_hon",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5408,14 +8048,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tc_vo",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tc_xac",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -5450,14 +8115,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tc_vo",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tc_xac",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -5492,14 +8182,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -5534,14 +8249,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -5576,14 +8316,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5618,14 +8383,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5660,14 +8450,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5702,14 +8517,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -5744,14 +8584,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5786,14 +8651,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5828,14 +8718,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5870,14 +8785,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -5912,14 +8852,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5954,14 +8919,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -5996,14 +8986,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6038,14 +9053,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tc_xac",
+     "id": "ythu_tc_vo",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tc_xac",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_chan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tc_cang",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tc_cham",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tc_dich",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tc_hach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6080,14 +9120,44 @@
      "chance": 25
     },
     {
+     "id": "ythu_td_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_td_vu",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -6122,14 +9192,44 @@
      "chance": 25
     },
     {
+     "id": "ythu_td_to",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_td_vu",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -6164,14 +9264,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -6206,14 +9336,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -6248,14 +9408,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -6290,14 +9480,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -6332,14 +9552,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -6374,14 +9624,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -6416,14 +9696,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -6458,14 +9768,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -6500,14 +9840,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -6542,14 +9912,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -6584,14 +9984,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6626,14 +10056,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6668,14 +10128,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6710,14 +10200,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_td_vu",
+     "id": "ythu_td_to",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_td_vu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_vuot",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_td_mo",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_td_duoi",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_td_tam",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_td_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_td_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -6752,14 +10272,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_mg_dinh",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_mg_manh",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -6794,14 +10339,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_mg_dinh",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_mg_manh",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -6836,14 +10406,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -6878,14 +10473,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -6920,14 +10540,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -6962,14 +10607,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7004,14 +10674,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7046,14 +10741,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7088,14 +10808,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7130,14 +10875,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7172,14 +10942,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7214,14 +11009,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7256,14 +11076,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -7298,14 +11143,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -7340,14 +11210,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -7382,14 +11277,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_mg_manh",
+     "id": "ythu_mg_dinh",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_mg_manh",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_xich",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_mg_kiem",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_mg_mu",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_mg_hon",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_mg_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -7424,14 +11344,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_hd_mao",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hd_vi",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -7466,14 +11406,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_hd_mao",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_hd_vi",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -7508,14 +11468,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -7550,14 +11530,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -7592,14 +11592,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7634,14 +11654,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7676,14 +11716,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7718,14 +11778,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -7760,14 +11840,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7802,14 +11902,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7844,14 +11964,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7886,14 +12026,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -7928,14 +12088,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -7970,14 +12150,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8012,14 +12212,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8054,14 +12274,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_hd_vi",
+     "id": "ythu_hd_mao",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_hd_vi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_hd_trao",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_hd_nhan",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_hd_chau",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_hd_phach",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8096,14 +12336,44 @@
      "chance": 25
     },
     {
+     "id": "ythu_bl_suong",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_bl_lan",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 2
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -8138,14 +12408,44 @@
      "chance": 25
     },
     {
+     "id": "ythu_bl_suong",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_bl_lan",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 4
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -8180,14 +12480,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -8222,14 +12552,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -8264,14 +12624,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -8306,14 +12696,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -8348,14 +12768,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -8390,14 +12840,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -8432,14 +12912,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -8474,14 +12984,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -8516,14 +13056,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -8558,14 +13128,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -8600,14 +13200,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8642,14 +13272,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8684,14 +13344,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8726,14 +13416,44 @@
      "chance": 25
     },
     {
-     "id": "ythu_bl_lan",
+     "id": "ythu_bl_suong",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_bl_lan",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_tu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_bl_cot",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_giac",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_bl_trao",
+     "q": 1,
+     "chance": 15
     },
     {
      "id": "ythu_bl_phach",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_bl_huyet",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -8768,14 +13488,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_tm_la",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tm_chi",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -8810,14 +13550,34 @@
      "chance": 25
     },
     {
+     "id": "ythu_tm_la",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tm_chi",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -8852,14 +13612,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -8894,14 +13674,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -8936,14 +13736,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -8978,14 +13798,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9020,14 +13860,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9062,14 +13922,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9104,14 +13984,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9146,14 +14046,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9188,14 +14108,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9230,14 +14170,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9272,14 +14232,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -9314,14 +14294,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -9356,14 +14356,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -9398,14 +14418,34 @@
      "chance": 25
     },
     {
-     "id": "ythu_tm_chi",
+     "id": "ythu_tm_la",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tm_chi",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_nhua",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tm_vo",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tm_can",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tm_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -9440,14 +14480,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tco_soi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tco_phu",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 6
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 2
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 2
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 0.5
     }
    ]
   },
@@ -9482,14 +14547,39 @@
      "chance": 25
     },
     {
+     "id": "ythu_tco_soi",
+     "q": 1,
+     "chance": 35
+    },
+    {
      "id": "ythu_tco_phu",
      "q": 1,
-     "chance": 40
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 8
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 4
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 4
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 1
     }
    ]
   },
@@ -9524,14 +14614,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 10
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 6
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 6
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 1.5
     }
    ]
   },
@@ -9566,14 +14681,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 2,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 1,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 12
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 8
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 8
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 2
     }
    ]
   },
@@ -9608,14 +14748,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9650,14 +14815,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9692,14 +14882,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9734,14 +14949,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 3,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 14
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 14
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 10
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 10
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 3
     }
    ]
   },
@@ -9776,14 +15016,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9818,14 +15083,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9860,14 +15150,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9902,14 +15217,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 4,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 2,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 16
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 16
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 12
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 12
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 4
     }
    ]
   },
@@ -9944,14 +15284,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -9986,14 +15351,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -10028,14 +15418,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   },
@@ -10070,14 +15485,39 @@
      "chance": 25
     },
     {
-     "id": "ythu_tco_phu",
+     "id": "ythu_tco_soi",
      "q": 5,
-     "chance": 40
+     "chance": 35
+    },
+    {
+     "id": "ythu_tco_phu",
+     "q": 3,
+     "chance": 25
+    },
+    {
+     "id": "ythu_tco_an",
+     "q": 1,
+     "chance": 18
+    },
+    {
+     "id": "ythu_tco_ngoc",
+     "q": 1,
+     "chance": 18
     },
     {
      "id": "ythu_tco_luan",
      "q": 1,
      "chance": 15
+    },
+    {
+     "id": "ythu_tco_nhan",
+     "q": 1,
+     "chance": 15
+    },
+    {
+     "id": "ythu_tco_tam",
+     "q": 1,
+     "chance": 5
     }
    ]
   }

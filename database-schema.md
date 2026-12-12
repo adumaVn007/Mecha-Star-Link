@@ -145,7 +145,7 @@ Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bá
 - Save: `ST.result.loot = {got:[{id,q,name,src}], lost:[…]}` để bản đồ ghi nhật ký "Nhặt được …". Kết quả cũ không có `loot` → bản đồ tự tung `drops[]` của sự kiện như trước.
 
 ### Nguyên liệu yêu thú (MỚI) — `database/city-items.json` · `branch:"monster"`
-35 nguyên liệu `ythu_*`: 5 Yêu Hạch theo giai (`cat:"yeuhach"`, phẩm 1–5) + mỗi loài 1 bộ phận thường (phẩm 2) và 1 bộ phận hiếm (phẩm 4) (`cat:"yeuthu"`).
-Rơi qua `drops[]` của từng con trong `monsters.json`: Yêu Hạch 25%, bộ phận thường 40% (×1→×5 theo bậc), bộ phận hiếm 2%→15% theo bậc.
-AdminEditBlueprint đọc `database/city-items.json` nên 35 món này hiện ở nhóm "Tài liệu từ quái vật" khi chọn Tinh hạch / Vật liệu yêu thú cho bản vẽ.
-
+103 nguyên liệu `ythu_*`: 5 Yêu Hạch theo giai (`cat:"yeuhach"`, phẩm 1–5) + 98 bộ phận (`cat:"yeuthu"`), **mỗi loài 5–8 bộ phận** phẩm 1–5.
+Rơi qua `drops[]` của từng con trong `monsters.json` (tung riêng từng dòng):
+Yêu Hạch 25% · phẩm 1: 35% (×1→×5 theo bậc) · phẩm 2: 25% (×1→×3) · phẩm 3: 6→18% · phẩm 4: 2→15% · phẩm 5: 0,5→5% (Hoàng → Thánh T9–T12).
+AdminEditBlueprint đọc `database/city-items.json` nên các món này hiện ở nhóm "Tài liệu từ quái vật" khi chọn Tinh hạch / Vật liệu yêu thú cho bản vẽ.
