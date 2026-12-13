@@ -147,10 +147,10 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261212"></script>
 <script src="vg-market.js?v=20261215"></script>
-<script src="vg-pmarket.js?v=20261215"></script>
+<script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
-<script src="city-ui.js?v=20261207"></script>
+<script src="city-ui.js?v=20261213pm"></script>
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
@@ -1283,7 +1283,7 @@ VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wma
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
 VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
-VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
+VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
 VG.social.init({openModal,toast});
 VG.clan.init({openModal,toast});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
