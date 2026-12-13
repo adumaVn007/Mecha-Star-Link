@@ -85,6 +85,10 @@
   /* ===== Chế tạo từ bản vẽ (bản vẽ trong túi → Skill Item Lv1) ===== */
   function takeOne(ST, id) { var ok = false; ['inv', 'petBag'].forEach(function (k) { if (!ok && ST[k] && num(ST[k][id]) > 0) { ST[k][id] = num(ST[k][id]) - 1; if (ST[k][id] <= 0) delete ST[k][id]; ok = true; } }); return ok; }
   function haveBp(ST, id) { return num(ST.inv && ST.inv[id]) + num(ST.petBag && ST.petBag[id]); }
+  /* Nguyên liệu của bản vẽ (cores + monmats + extra) gộp theo id: {id: số lượng}. Dùng chung cho Luyện Kỹ Đài (vg-skillforge.js). */
+  SM.mats = function (bp) { var m = {}; ['cores', 'monmats', 'extra'].forEach(function (k) { (bp && Array.isArray(bp[k]) ? bp[k] : []).forEach(function (x) { if (x && x.id && num(x.q) > 0) m[x.id] = (m[x.id] || 0) + Math.floor(num(x.q)); }); }); return m; };
+  SM.have = haveBp;
+  function takeN(ST, id, n) { ['inv', 'petBag'].forEach(function (k) { if (n > 0 && ST[k] && num(ST[k][id]) > 0) { var d = Math.min(n, num(ST[k][id])); ST[k][id] = num(ST[k][id]) - d; n -= d; if (ST[k][id] <= 0) delete ST[k][id]; } }); }
   SM.craft = function (bid) {
     var ST = state(), SKI = VG.skillitem, BG = VG.bag, x = SKI && SKI.BP && SKI.BP[bid];
     if (!ST || !x) return { ok: false, msg: 'Không tìm thấy bản vẽ trong database.' };
@@ -96,8 +100,11 @@
     if (haveBp(ST, bid) < 1) return { ok: false, msg: 'Bạn không có bản vẽ này trong túi.' };
     var st = bp.stones || {}, lack = Object.keys(STN).filter(function (k) { return num(ST.stones && ST.stones[k]) < num(st[k]); });
     if (lack.length) return { ok: false, msg: 'Không đủ linh thạch: ' + lack.map(function (k) { return 'cần ' + num(st[k]) + ' ' + STN[k]; }).join(', ') + '.' };
+    var mt = SM.mats(bp), lackM = Object.keys(mt).filter(function (i) { return haveBp(ST, i) < mt[i]; });
+    if (lackM.length) return { ok: false, msg: 'Thiếu nguyên liệu: ' + lackM.map(function (i) { return ((BG.nameOf && BG.nameOf(i)) || i) + ' ' + haveBp(ST, i) + '/' + mt[i]; }).join(', ') + '.' };
     var snap = JSON.stringify({ inv: ST.inv, petBag: ST.petBag, stones: ST.stones, skI: ST.skI, jobs: ST.jobs });
     Object.keys(STN).forEach(function (k) { if (num(st[k]) > 0) ST.stones[k] = num(ST.stones[k]) - Math.floor(num(st[k])); });
+    Object.keys(mt).forEach(function (i) { takeN(ST, i, mt[i]); });
     takeOne(ST, bid);
     var r = BG.add(ST, x.sid, 1);
     if (!r || !r.ok) { var o = JSON.parse(snap); ST.inv = o.inv; ST.petBag = o.petBag; ST.stones = o.stones; ST.skI = o.skI; ST.jobs = o.jobs; return { ok: false, msg: 'Chế tạo thất bại, không mất nguyên liệu: ' + ((r && r.msg) || 'túi đầy.') }; }

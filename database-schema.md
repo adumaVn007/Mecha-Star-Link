@@ -149,3 +149,11 @@ Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bá
 Rơi qua `drops[]` của từng con trong `monsters.json` (tung riêng từng dòng):
 Yêu Hạch 25% · phẩm 1: 35% (×1→×5 theo bậc) · phẩm 2: 25% (×1→×3) · phẩm 3: 6→18% · phẩm 4: 2→15% · phẩm 5: 0,5→5% (Hoàng → Thánh T9–T12).
 AdminEditBlueprint đọc `database/city-items.json` nên các món này hiện ở nhóm "Tài liệu từ quái vật" khi chọn Tinh hạch / Vật liệu yêu thú cho bản vẽ.
+
+## Luyện Kỹ Đài & Prime Hangar (MỚI) · `vg-forge-common.js`, `vg-skillforge.js`, `vg-prime.js`
+Mở từ **Túi đồ** (2 nút cạnh "Gỡ tất cả"); script tự nạp khi bấm nên `index.html` không cần thẻ `<script>`. Muốn đặt nút ở chỗ khác: nạp 2 file rồi gọi `VG.skillforge.open()` / `VG.prime.open()`.
+- **Bản vẽ Skill** (`skill-items.json` → `skills[i].blueprint`): thêm `cores` (Yêu Hạch ×2) + `monmats` (2 bộ phận yêu thú theo hệ/nhánh). Nhánh thường dùng Hoàng Giai, Cơ giáp/Hỗ trợ dùng Huyền Giai, Tuyệt kỹ dùng Địa Giai. `VG.skillmarket.craft` giờ trừ cả nguyên liệu. Bản sao `bp_*` trong `blueprints.json` có cùng số liệu (bảng Nghề dùng) — **sửa giá skill thì sửa ở `skill-items.json`** (Luyện Kỹ Đài đọc chỗ này).
+- **Bản vẽ Prime** `bp_sol_<mẫu>_<slot>` (`blueprints.json`): Yêu Hạch Huyền ×6 (+ Địa ×2 cho Thân/Vũ khí/Ba lô), 2 loài yêu thú theo mẫu: phẩm 1 ×15 + ×15, phẩm 2 ×8 + ×8, phẩm 3 ×3 (+ phẩm 4 ×1 cho Thân/Vũ khí/Ba lô). Sửa bằng AdminEditBlueprint.
+- **Cộng hưởng Prime** (`vg-solomon.js` → `S.SET`, cộng trong `VG.bag.calc` nên vào cả trận đấu): mặc nhiều bộ phận cùng mẫu → cộng % trên tổng chỉ số của chính các bộ phận đó: 2 món +5% HP · 4 +5% Công · 6 +8% Tốc · 8 +8% HP & Lá chắn · 11 +12% tất cả (cộng dồn).
+- Ảnh lớn Prime: `assets/prime/<mẫu>.webp` (lấy từ ảnh preview có sẵn trong `msl-solomon-embed.js`).
+
