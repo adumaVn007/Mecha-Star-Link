@@ -5,10 +5,14 @@
    Nguồn rơi:
      1) drops[] của sự kiện (database/world-events.json, sửa bằng EditEvent.html) — như trước
      2) drops[] của từng con quái nếu có (database/monsters.json, cùng dạng {id,q,chance})
-     3) Bản vẽ Skill: blueprintChance % rơi 1 bản vẽ ngẫu nhiên trong toàn bộ skill có bản vẽ (400) */
+     3) Bản vẽ Skill: blueprintChance % rơi 1 bản vẽ ngẫu nhiên trong toàn bộ skill có bản vẽ (400)
+     4) Đồ Prime (drops.json → prime): "hên thì ra luôn, xui thì bản vẽ về chế" — itemChance % rơi thẳng 1 bộ phận Prime,
+        nếu không thì bpChance % rơi bản vẽ của 1 bộ phận. Prime + ô chọn ngẫu nhiên; BẬC theo cảnh giới quái
+        (Hoàng → 1 … Thiên → 4, Thánh T1–T8 → 5, Thánh T9–T12 → 6). Boss nhân bossMul. 10 Prime × 72 món × (đồ + bản vẽ) = 1440 thứ có thể rơi. */
 (function (g) {
   var VG = g.VG = g.VG || {}, L = VG.loot = {};
-  L.CFG = { blueprintChance: 20, bossBlueprintChance: 20, blueprintQty: 1 };
+  L.CFG = { blueprintChance: 20, bossBlueprintChance: 20, blueprintQty: 1, prime: { itemChance: 0.5, bpChance: 3, bossMul: 5, tiers: [[4, 1], [7, 2], [10, 3], [13, 4], [37, 5], [999, 6]] } };
+  var PCAT = null;
   var LD = {};
   L.ready = false;
   function num(v) { v = +v; return isFinite(v) ? v : 0; }
@@ -22,8 +26,12 @@
     if (m.blueprintChance != null && m.blueprintChance !== '') C.blueprintChance = Math.max(0, Math.min(100, num(m.blueprintChance)));
     if (m.bossBlueprintChance != null && m.bossBlueprintChance !== '') C.bossBlueprintChance = Math.max(0, Math.min(100, num(m.bossBlueprintChance)));
     if (num(m.blueprintQty) >= 1) C.blueprintQty = Math.floor(num(m.blueprintQty));
+    var p = (j && j.prime) || {};
+    ['itemChance', 'bpChance', 'bossMul'].forEach(function (k) { if (p[k] != null && p[k] !== '') C.prime[k] = Math.max(0, num(p[k])); });
+    if (Array.isArray(p.tiers) && p.tiers.length) C.prime.tiers = p.tiers;
   };
   L.load = function () {
+    if (VG.solomon && VG.solomon.load) VG.solomon.load().then(function (c) { PCAT = c; }).catch(function () {});
     return Promise.all([getJSON('database/drops.json'), getJSON('database/linh-duoc.json'), getJSON('database/city-items.json')]).then(function (a) {
       L.setConfig(a[0]);
       [a[1], a[2]].forEach(function (j) { ['materials', 'items'].forEach(function (k) { ((j && j[k]) || []).forEach(function (e) { if (e && e.id && !LD[e.id]) LD[e.id] = e.name || e.id; }); }); });
@@ -31,6 +39,7 @@
     }).catch(function () { return false; });
   };
   L.name = function (id) {
+    var pn = primeName(id); if (pn) return pn;
     var SKI = VG.skillitem, n = VG.bag && VG.bag.nameOf ? VG.bag.nameOf(id) : null;
     if (n) return n;
     if (SKI && SKI.BP && SKI.BP[id]) { var x = SKI.BP[id], d = SKI.def(x.sid); return x.bp.name || ('Bản vẽ ' + (d ? d.name : x.sid)); }
@@ -49,6 +58,22 @@
     var SKI = VG.skillitem;
     return SKI && SKI.list ? SKI.list.filter(function (s) { return s && s.blueprint && s.blueprint.id; }) : [];
   };
+  /* ===== Đồ Prime ===== */
+  var SLOTS = ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing', 'drone', 'pet'];
+  function primeName(id) {
+    var S = VG.solomon, m = /^(bp_)?sol_([a-z0-9]+)_([a-z]+)(?:_t([1-6]))?$/.exec(String(id || '')); if (!m || !S || !PCAT) return '';
+    var md = (PCAT.models || []).filter(function (x) { return x.id === m[2]; })[0]; if (!md) return '';
+    return (m[1] ? 'Bản vẽ ' : '') + md.name + ' – ' + ((S.LABEL && S.LABEL[m[3]]) || m[3]) + ' · ' + ((S.TIER && S.TIER[+m[4] || 3]) || '');
+  }
+  L.primeTier = function (rank) { var t = L.CFG.prime.tiers, r = num(rank); for (var i = 0; i < t.length; i++) if (r < num(t[i][0])) return num(t[i][1]) || 1; return 6; };
+  L.rollPrime = function (mon, boss) {
+    var P = L.CFG.prime, S = VG.solomon; if (!S || !S.equipId || !PCAT || !(PCAT.models || []).length) return null;
+    var k = boss ? Math.max(1, num(P.bossMul)) : 1, r = Math.random() * 100, kind = r < P.itemChance * k ? 'item' : r < (P.itemChance + P.bpChance) * k ? 'bp' : '';
+    if (!kind) return null;
+    var md = PCAT.models[Math.floor(Math.random() * PCAT.models.length)], sl = SLOTS[Math.floor(Math.random() * SLOTS.length)];
+    var id = S.equipId(md.id, sl, L.primeTier(mon && mon.rank));
+    return { id: kind === 'bp' ? 'bp_' + id : id, q: 1, src: kind === 'bp' ? 'primebp' : 'prime' };
+  };
   /* o = { ev: định nghĩa sự kiện, mon: định nghĩa quái, boss: true/false } -> [{id,q,src}] */
   L.roll = function (o) {
     o = o || {}; var out = [];
@@ -59,6 +84,7 @@
       var s = pool[Math.floor(Math.random() * pool.length)];
       out.push({ id: s.blueprint.id, q: L.CFG.blueprintQty, src: 'bp', sid: s.id });
     }
+    var pr = L.rollPrime(o.mon, o.boss); if (pr) out.push(pr);
     return out;
   };
   /* Cho vào túi từng món; món nào túi đầy thì bỏ lại (không làm mất các món khác). */

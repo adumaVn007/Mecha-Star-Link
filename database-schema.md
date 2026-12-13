@@ -149,3 +149,12 @@ Không thêm trường save. Vật phẩm đang mặc không thuộc nguồn bá
 Rơi qua `drops[]` của từng con trong `monsters.json` (tung riêng từng dòng):
 Yêu Hạch 25% · phẩm 1: 35% (×1→×5 theo bậc) · phẩm 2: 25% (×1→×3) · phẩm 3: 6→18% · phẩm 4: 2→15% · phẩm 5: 0,5→5% (Hoàng → Thánh T9–T12).
 AdminEditBlueprint đọc `database/city-items.json` nên các món này hiện ở nhóm "Tài liệu từ quái vật" khi chọn Tinh hạch / Vật liệu yêu thú cho bản vẽ.
+
+## Luyện Kỹ Đài & Prime Hangar (MỚI) · `vg-forge-common.js`, `vg-skillforge.js`, `vg-prime.js`
+Mở từ **Túi đồ** (2 nút cạnh "Gỡ tất cả"); script tự nạp khi bấm nên `index.html` không cần thẻ `<script>`. Muốn đặt nút ở chỗ khác: nạp 2 file rồi gọi `VG.skillforge.open()` / `VG.prime.open()`.
+- **Bản vẽ Skill** (`skill-items.json` → `skills[i].blueprint`): thêm `cores` (Yêu Hạch ×2) + `monmats` (2 bộ phận yêu thú theo hệ/nhánh). Nhánh thường dùng Hoàng Giai, Cơ giáp/Hỗ trợ dùng Huyền Giai, Tuyệt kỹ dùng Địa Giai. `VG.skillmarket.craft` giờ trừ cả nguyên liệu. Bản sao `bp_*` trong `blueprints.json` có cùng số liệu (bảng Nghề dùng) — **sửa giá skill thì sửa ở `skill-items.json`** (Luyện Kỹ Đài đọc chỗ này).
+- **Bộ phận Prime: 12 ô × 6 bậc = 72 món mỗi Prime** (`vg-solomon.js` sinh lúc chạy): 12 ô như Túi đồ (Đầu, Thân, Vai, Tay, Găng, Chân, Giày, Vũ khí, Ba lô, Cánh, Drone, Pet). Bậc 1→6 = Hoàng/Huyền/Địa/Thiên/Thánh/Thần Giai = **1→6 ô khảm Skill**. Id `sol_<mẫu>_<ô>_t<bậc>`; riêng bậc 3 giữ id cũ `sol_<mẫu>_<ô>` để save cũ không mất đồ. Chỉ số = mẫu Utopia × 0,5 / 0,75 / 1 / 1,5 / 2,2 / 3,2. Mặc Thân của Prime nào thì nhân vật trên bản đồ hiện hình Prime đó (`solomonId`).
+- **720 bản vẽ Prime** `bp_<id bộ phận>` (`blueprints.json`), mỗi bậc chế riêng. Nguyên liệu theo bậc từ 2 loài yêu thú hợp mẫu: bậc 1 Yêu Hạch Hoàng ×3 + phẩm 1 ×8+8 + phẩm 2 ×3+3 … bậc 6 Yêu Hạch Thánh ×12 + phẩm 3 ×20+20 + phẩm 4 ×8+8 + phẩm 5 ×3+3; Thân/Vũ khí/Ba lô thêm 1–2 món. Linh thạch 2 Trung → 3 Cao + 1 Siêu. Bậc 1–2 cần Luyện khí cấp 1, bậc 3+ cấp 2. Sửa bằng AdminEditBlueprint.
+- **Cộng hưởng Prime** (`vg-solomon.js` → `S.SET`, cộng trong `VG.bag.calc` nên vào cả trận đấu): mặc nhiều ô cùng một Prime (bậc nào cũng tính) → cộng % trên tổng chỉ số của chính các bộ phận đó: 2 món +5% HP · 4 +5% Công · 6 +8% Tốc · 8 +8% HP & Lá chắn · 12 +12% tất cả (cộng dồn).
+- Ảnh lớn Prime: `assets/prime/<mẫu>.webp` (lấy từ ảnh preview có sẵn trong `msl-solomon-embed.js`).
+

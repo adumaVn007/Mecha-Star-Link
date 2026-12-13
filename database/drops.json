@@ -1,9 +1,40 @@
 {
  "v": 1,
- "note": "Vật phẩm rơi khi thắng trận (vg-loot.js, chạy trong battle.html). Số là % (0–100). Bản vẽ Skill rơi ngẫu nhiên đều trong toàn bộ skill có bản vẽ (database/skill-items.json, hiện 400). Rơi từ sự kiện: drops[] trong world-events.json. Rơi riêng theo quái (xác quái): thêm drops:[{id,q,chance}] vào con quái trong monsters.json. Chế độ luyện tập không rơi đồ.",
+ "note": "Vật phẩm rơi khi thắng trận (vg-loot.js, chạy trong battle.html). Số là % (0–100). Bản vẽ Skill rơi ngẫu nhiên đều trong toàn bộ skill có bản vẽ (database/skill-items.json, hiện 400). Rơi từ sự kiện: drops[] trong world-events.json. Rơi riêng theo quái (xác quái): thêm drops:[{id,q,chance}] vào con quái trong monsters.json. Chế độ luyện tập không rơi đồ. Đồ Prime (prime): itemChance % rơi thẳng 1 bộ phận Prime, nếu không thì bpChance % rơi bản vẽ 1 bộ phận; Prime và ô ngẫu nhiên, bậc theo cảnh giới quái (tiers: [[rank nhỏ hơn, bậc], …]); boss nhân bossMul.",
  "monster": {
   "blueprintChance": 20,
   "bossBlueprintChance": 20,
   "blueprintQty": 1
+ },
+ "prime": {
+  "itemChance": 0.5,
+  "bpChance": 3,
+  "bossMul": 5,
+  "tiers": [
+   [
+    4,
+    1
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    37,
+    5
+   ],
+   [
+    999,
+    6
+   ]
+  ]
  }
 }
