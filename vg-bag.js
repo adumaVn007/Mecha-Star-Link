@@ -1423,6 +1423,7 @@
       '<div><div class="insp-hd"><div class="insp-title"><h4>' + esc(d.name || it.id) + '</h4>' +
       '<div class="insp-sub">' + esc(sub) + (it.q > 1 ? ' · Đang có: ×' + fmt(it.q) : '') + '</div>' + stars + '</div></div>' +
       (d.desc ? '<p class="insp-desc">' + esc(d.desc) + '</p>' : '') +
+      (/^ythu_/.test(String(it.id)) ? '<p class="insp-desc"><a href="bach-khoa-yeu-thu.html#' + esc(it.id) + '" style="color:var(--gold,#e4c27b)">Xem yêu thú nào rơi món này ›</a></p>' : '') +
       bodyHtml +
       (footHtml && !modal ? '<div class="insp-foot">' + footHtml + '</div>' : '') +
       '</div></div>';
@@ -1469,6 +1470,7 @@
     h += '<div class="dv" aria-hidden="true"><i class="dv-a"></i><i class="dv-l"></i><i class="dv-m"></i><i class="dv-l"></i><i class="dv-b"></i></div>';
     h += '<section class="col-bag">' +
       '<div class="bag-pn"><div class="bag-top">';
+    if (VG.wallet) h += VG.wallet.stripHtml(ST);
     if (!LIB) {
       h += '<div class="ban">' + (libP ? 'Đang đọc database/mecha-studio.json…' : 'Không đọc được database/mecha-studio.json. Dữ liệu trong túi vẫn được giữ nguyên.') + '</div>';
     }

@@ -1,6 +1,7 @@
 /* msl-world.js — Cloudflare Worker + Durable Object cho Vân Giáp.
    (1) World: thế giới chung tối đa 50 người, đồng bộ vị trí + tên + quốc gia, chat thế giới (giữ nguyên, không lưu đĩa).
    (2) Accounts: tài khoản + lưu tiến trình (/api/register, login, logout, password, me, save). Mật khẩu băm PBKDF2, không lưu mật khẩu thô. */
+import { econ, econInit } from './msl-econ.js';
 const MAX = 50, W = 300, H = 600;
 const MV_MIN_MS = 90, CHAT_MIN_MS = 1500, CHAT_MAX = 120;
 const ORIGINS = ['https://mecha-star-link.pages.dev', 'https://adumavn007.github.io'];
@@ -129,7 +130,7 @@ function same(a, b) { if (a.length !== b.length) return false; let d = 0; for (l
 
 export class Accounts {
   constructor(state, env) {
-    this.sql = state.storage.sql; this.fails = new Map(); this.regs = new Map();
+    this.env = env; this.sql = state.storage.sql; econInit(this.sql); this.fails = new Map(); this.regs = new Map();
     const q = s => this.sql.exec(s);
     q('CREATE TABLE IF NOT EXISTS users (k TEXT PRIMARY KEY, name TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, iters INTEGER NOT NULL, created INTEGER NOT NULL)');
     q('CREATE TABLE IF NOT EXISTS sessions (h TEXT PRIMARY KEY, k TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER NOT NULL)');
@@ -236,8 +237,8 @@ export class Accounts {
       return J({ ok: true, ver: nv });
     }
 
-    /* Kho & Chợ (hạn mức tài sản): CHƯA có trong máy chủ. Trả 501 để client GIỮ hàng đợi và thử lại sau, không mất dữ liệu. */
-    if (M === 'POST' && p.indexOf('/api/econ/') === 0) return J({ err: 'Máy chủ chưa hỗ trợ Kho & Chợ.' }, 501);
+    /* Kho & Chợ */
+    if (p === '/api/econ' || p.indexOf('/api/econ/') === 0 || p === '/api/market' || p.indexOf('/api/market/') === 0) return econ(this, this.env, a, M, p, b);
 
     return J({ err: 'Không tìm thấy.' }, 404);
   }

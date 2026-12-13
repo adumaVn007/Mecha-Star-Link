@@ -1,0 +1,87 @@
+{
+ "v": 1,
+ "name": "Lam Nguyệt",
+ "title": "Người dẫn đường",
+ "face": "assets/npc/guide-face.webp",
+ "full": "assets/npc/guide-full.webp",
+ "welcome": "Ta là Lam Nguyệt, sẽ đồng hành cùng ngươi. Muốn học gì cứ chạm vào ta.",
+ "topics": [
+  {
+   "id": "di_chuyen",
+   "name": "Di chuyển",
+   "steps": [
+    "Chạm một ô trên bản đồ, nhân vật sẽ tự đi tới đó.",
+    "Kéo để xem bản đồ. Chụm hai ngón hoặc bấm + và − để phóng to, thu nhỏ.",
+    "Bấm ◎ để đưa camera về nhân vật.",
+    "Đi vào thành để mở các hoạt động trong thành. Đứng cạnh NPC rồi chạm vào họ để trò chuyện."
+   ]
+  },
+  {
+   "id": "chien_dau",
+   "name": "Chiến đấu",
+   "steps": [
+    "Đi vào ô có dị thú hoặc sự kiện rồi chọn Giao chiến. Coi chừng: đứng trong tầm của quái là bị tấn công ngay.",
+    "Đánh theo lượt. Mỗi hành động tốn AP, còn AP thì ngươi vẫn giữ lượt.",
+    "Theo dõi nhiệt của Mecha. Nhiệt cao sẽ Quá tải, vượt giới hạn Overheat thì phát nổ và thua.",
+    "Nút Auto cho Mecha tự đánh. Bag dùng vật phẩm hồi phục, làm mát; Summon gọi drone; Run để bỏ chạy."
+   ]
+  },
+  {
+   "id": "mua_ban",
+   "name": "Mua bán",
+   "steps": [
+    "Đi tới thành, thị hoặc làng để vào bên trong.",
+    "Mở Marketplace · Phường thị để mua bán. Chợ Skill làm mới mỗi 3 giờ.",
+    "Đại hội đấu giá là nơi tranh giá vật phẩm theo phiên.",
+    "Mọi giao dịch dùng linh thạch. Nhớ chừa ô trống trong túi."
+   ]
+  },
+  {
+   "id": "linh_dien",
+   "name": "Trồng trọt",
+   "steps": [
+    "Đi tới một ô Linh điền trên bản đồ.",
+    "Thuê ruộng bằng linh thạch. Ban đầu có 2 ô trồng, mở thêm được tới 10.",
+    "Gieo 1 linh dược, khi chín thu được từ 2 trở lên. Thời gian tính theo giờ thật, kể cả lúc thoát game.",
+    "Hết hạn thuê thì cây vẫn còn, thuê lại mới thu hoạch được."
+   ]
+  },
+  {
+   "id": "che_tao",
+   "name": "Nghề và chế tạo",
+   "steps": [
+    "Học nghề tại NPC dạy nghề.",
+    "Chế tạo cần có bản vẽ trong túi, đủ cấp nghề, linh thạch và nguyên liệu. Bản vẽ không bị mất.",
+    "Mở nút Nghề để xem công thức. Đan dược chế ở Lò luyện đan trong thành (Phân hội Vạn Bảo)."
+   ]
+  },
+  {
+   "id": "nhiem_vu",
+   "name": "Nhiệm vụ",
+   "steps": [
+    "NPC có dấu ! đang có việc cho ngươi, dấu ? là chờ trả nhiệm vụ.",
+    "Mở nút Nhiệm vụ để xem tiến độ và bấm theo dõi.",
+    "Đủ mục tiêu thì quay lại nơi trả để nhận thưởng."
+   ]
+  },
+  {
+   "id": "tui_do",
+   "name": "Túi đồ và trang bị",
+   "steps": [
+    "Mở Túi đồ để mặc, tháo và so sánh trang bị.",
+    "Trang bị chỉ cộng chỉ số cho Mecha.",
+    "Muốn gắn Cánh, Drone hay Pet thì phải mặc Ba lô trước."
+   ]
+  },
+  {
+   "id": "yeu_thu",
+   "name": "Nguyên liệu yêu thú",
+   "steps": [
+    "Hạ yêu thú sẽ rơi nguyên liệu: Yêu Hạch và các bộ phận như da, vảy, vuốt, nanh. Mỗi loài có 5–8 loại bộ phận riêng.",
+    "Mỗi món được tung riêng, nên một trận có thể nhận nhiều món. Yêu thú bậc càng cao rơi càng nhiều và càng dễ ra món hiếm.",
+    "Màu viền cho biết phẩm chất: từ Hoàng phẩm (xám) tới Thánh phẩm (vàng). Nguyên liệu dùng để chế tạo theo bản vẽ hoặc đem bán.",
+    "Muốn biết món nào rơi từ đâu: mở Túi đồ, chạm vào nguyên liệu rồi bấm \"Xem yêu thú nào rơi món này\" để mở Bách khoa yêu thú."
+   ]
+  }
+ ]
+}

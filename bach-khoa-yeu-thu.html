@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bách khoa yêu thú · Mecha Star Link</title>
+<script src="vg-grade.js?v=20261207"></script>
+<style>
+:root{--bg:#0a1117;--p1:#263e47;--p2:#14242d;--p3:#1b2f38;--gold:#e4c27b;--bronze:#98794b;--txt:#f3e7c9;--mut:#aab8b7;--jade:#77c5a6;--line:#2b4450}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0d1a21 0%,#0a1117 100%);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.row1{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}
+.back{flex:none;border:1px solid var(--bronze);background:var(--p2);color:var(--gold);border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;white-space:nowrap}
+h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.3px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:0 1 300px;min-width:0;border:1px solid var(--line);background:var(--p2);border-radius:8px;padding:7px 12px}
+.search::placeholder{color:#7e8f90}
+.bands{display:flex;gap:6px;overflow-x:auto;max-width:1180px;margin:10px auto 0;padding-bottom:2px;scrollbar-width:none}
+.bands::-webkit-scrollbar{display:none}
+.bands button{flex:none;border:1px solid var(--line);background:var(--p2);border-radius:999px;padding:5px 13px;cursor:pointer;white-space:nowrap}
+.bands button.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 0}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:14px}
+.tip{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--mut);font-size:14px}
+.tip b{color:var(--txt)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mut);margin:0 0 12px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:linear-gradient(180deg,var(--p3),var(--p2));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card.hit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ch{display:flex;gap:12px;align-items:center;padding:12px 12px 8px}
+.av{width:64px;height:64px;flex:none;border-radius:10px;background:#0f1c23;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:34px}
+.av img{width:100%;height:100%;object-fit:contain}
+.ch h2{margin:0;font-size:17px;color:var(--gold);line-height:1.25}
+.ch .sub{color:var(--mut);font-size:13px}
+.he{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px;color:var(--txt);font-size:12px}
+ul{list-style:none;margin:0;padding:0 8px 10px}
+li{border-radius:8px}
+li+li{margin-top:2px}
+.it{display:grid;grid-template-columns:6px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:7px 6px;cursor:pointer;border-radius:8px}
+.it:hover,.it:focus-visible{background:rgba(255,255,255,.04);outline:none}
+.bar{width:6px;align-self:stretch;border-radius:3px}
+.nm{min-width:0}
+.nm b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{color:var(--mut);font-size:12px}
+.rt{text-align:right;white-space:nowrap}
+.rt .pc{font-variant-numeric:tabular-nums;font-weight:700}
+.rt .q{color:var(--mut);font-size:12px;margin-left:4px}
+.lab{display:block;font-size:11.5px;color:var(--mut)}
+.lab.e{color:#8fd19e}.lab.c{color:#cfd9a0}.lab.r{color:#8fb7ff}.lab.v{color:#e09bff}
+li.mark{background:rgba(228,194,123,.13)}
+.desc{display:none;margin:0 6px 6px 22px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mut);font-size:13px}
+li.open .desc{display:block}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+.foot{color:var(--mut);font-size:13px;margin:16px 0 0;text-align:center}
+@media (max-width:560px){h1{font-size:17px}.row1{flex-wrap:wrap}.search{flex:1 1 100%;order:3}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row1">
+    <a class="back" href="index.html">← Về game</a>
+    <h1>Bách khoa yêu thú</h1>
+    <input class="search" id="q" type="search" placeholder="Tìm nguyên liệu hoặc yêu thú…" autocomplete="off" aria-label="Tìm nguyên liệu hoặc yêu thú">
+  </div>
+  <nav class="bands" id="bands" aria-label="Chọn bậc yêu thú"></nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div class="tip"><b>Hạ yêu thú là có nguyên liệu.</b> Mỗi món trong thẻ được tung <b>riêng</b>, nên một lần có thể rơi nhiều món.</div>
+    <div class="tip"><b>Yêu thú bậc càng cao</b> rơi càng nhiều và càng dễ ra món hiếm. Bấm bậc ở trên để xem tỉ lệ đúng bậc đó.</div>
+    <div class="tip"><b>Mọi trận thắng</b> còn có 20% rơi Bản vẽ Skill và đồ riêng của sự kiện. Túi đầy thì món rơi bị bỏ lại.</div>
+  </section>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"><div class="empty">Đang tải dữ liệu…</div></div>
+  <p class="foot">Chạm vào một nguyên liệu để xem công dụng. Số liệu đọc trực tiếp từ dữ liệu game nên luôn khớp với bản đang chơi.</p>
+</main>
+<script>
+(function(){
+var G=window.VG&&VG.grade||{name:function(r){return 'Phẩm '+r},color:function(){return '#aaa'}};
+var BANDS=[['Hoàng Giai',1,3],['Huyền Giai',4,6],['Địa Giai',7,9],['Thiên Giai',10,12],['Thánh T1–T4',13,24],['Thánh T5–T8',25,36],['Thánh T9–T12',37,99]];
+var ICON={wolf:'🐺',serpent:'🐍',eagle:'🦅',tiger:'🐯',turtle:'🐢'};
+var SPECIES=[],MAT={},band=0,query='',mark='';
+try{var b=+localStorage.getItem('vg_bk_band');if(b>=0&&b<BANDS.length)band=b}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
+function getJSON(p){return fetch(p+'?t='+Date.now()).then(function(r){if(!r.ok)throw new Error(p+': '+r.status);return r.json()})}
+function label(c){return c>=30?['Dễ gặp','e']:c>=15?['Thường gặp','c']:c>=5?['Hiếm','r']:['Rất hiếm','v']}
+function pct(c){return (Math.round(c*10)/10).toString().replace('.',',')+'%'}
+function speciesName(m){return String(m.name||m.id).split(' · ')[0]}
+function build(mons,city){
+  (city.materials||[]).concat(city.items||[]).forEach(function(x){if(x&&x.id)MAT[x.id]=x});
+  var by={};
+  (mons.monsters||[]).forEach(function(m){
+    if(!m||!Array.isArray(m.drops)||!m.drops.length)return;
+    var k=speciesName(m);(by[k]=by[k]||{name:k,img:m.img||'',shape:m.shape,list:[]}).list.push(m);
+  });
+  SPECIES=Object.keys(by).map(function(k){var s=by[k];s.list.sort(function(a,b){return a.rank-b.rank});
+    var ids={};s.list.forEach(function(m){m.drops.forEach(function(d){ids[d.id]=1})});s.all=Object.keys(ids);
+    s.he=(s.all.map(function(i){return MAT[i]}).filter(function(x){return x&&x.cat!=='yeuhach'})[0]||{}).he||'';
+    s.parts=s.all.filter(function(i){return !(MAT[i]&&MAT[i].cat==='yeuhach')}).length;
+    s.key=fold(s.name+' '+s.all.map(function(i){return MAT[i]?MAT[i].name:i}).join(' '));return s});
+}
+function monFor(s){var B=BANDS[band];return s.list.filter(function(m){return m.rank>=B[1]&&m.rank<=B[2]})[0]||null}
+function renderBands(){
+  document.getElementById('bands').innerHTML=BANDS.map(function(b,i){return '<button type="button" data-b="'+i+'" class="'+(i===band?'on':'')+'" aria-pressed="'+(i===band)+'">'+esc(b[0])+'</button>'}).join('');
+}
+function renderLegend(){
+  var h='';for(var r=1;r<=5;r++)h+='<span class="k"><span class="dot" style="background:'+G.color(r)+'"></span>'+esc(G.name(r))+'</span>';
+  document.getElementById('legend').innerHTML='Màu = phẩm chất: '+h;
+}
+function render(){
+  var q=fold(query.trim()),out=[];
+  SPECIES.forEach(function(s){
+    if(q&&s.key.indexOf(q)<0)return;
+    var m=monFor(s);if(!m)return;
+    var rows=m.drops.slice().sort(function(a,b){var ra=(MAT[a.id]||{}).rarity||1,rb=(MAT[b.id]||{}).rarity||1;return ra-rb||b.chance-a.chance});
+    var hit=false;
+    var lis=rows.map(function(d){
+      var x=MAT[d.id]||{name:d.id,rarity:1},c=+d.chance||0,L=label(c),
+          on=(mark&&d.id===mark)||(q&&fold(x.name).indexOf(q)>=0);if(on)hit=true;
+      var sub=x.cat==='yeuhach'?'Yêu Hạch · rơi từ mọi yêu thú cùng giai':G.name(x.rarity);
+      return '<li class="'+(on?'mark':'')+'" id="'+esc(d.id)+'"><button type="button" class="it" aria-expanded="false">'+
+        '<span class="bar" style="background:'+G.color(x.rarity)+'"></span>'+
+        '<span class="nm"><b>'+esc(x.name)+'</b><small>'+esc(sub)+'</small></span>'+
+        '<span class="rt"><span class="pc">'+pct(c)+'</span>'+(d.q>1?'<span class="q">×'+d.q+'</span>':'')+'<span class="lab '+L[1]+'">'+L[0]+'</span></span>'+
+        '</button><div class="desc">'+esc(x.desc||'')+(x.price?' · Giá gốc '+Number(x.price).toLocaleString('vi-VN')+' linh thạch':'')+'</div></li>';
+    }).join('');
+    var av=s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+(ICON[s.shape]||'👾')+'\'">':(ICON[s.shape]||'👾');
+    out.push('<article class="card'+(hit?' hit':'')+'"><div class="ch"><div class="av">'+av+'</div><div><h2>'+esc(m.name)+'</h2><div class="sub">'+(s.he?'<span class="he">'+esc(s.he)+'</span>':'')+s.parts+' bộ phận · '+rows.length+' món có thể rơi</div></div></div><ul>'+lis+'</ul></article>');
+  });
+  document.getElementById('grid').innerHTML=out.length?out.join(''):'<div class="empty">Không tìm thấy nguyên liệu hay yêu thú nào khớp “'+esc(query)+'”.</div>';
+}
+document.getElementById('bands').addEventListener('click',function(e){var b=e.target.closest('button[data-b]');if(!b)return;band=+b.dataset.b;try{localStorage.setItem('vg_bk_band',band)}catch(_){}renderBands();render()});
+document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;var li=b.parentNode,o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.getElementById('q').addEventListener('input',function(e){query=e.target.value;mark='';render()});
+renderBands();renderLegend();
+Promise.all([getJSON('database/monsters.json'),getJSON('database/city-items.json')]).then(function(a){
+  build(a[0],a[1]);
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(h&&MAT[h]){mark=h;query=MAT[h].name;document.getElementById('q').value=query;
+    var has=function(B){return SPECIES.some(function(s){var m=s.list.filter(function(m){return m.rank>=B[1]&&m.rank<=B[2]})[0];return m&&m.drops.some(function(d){return d.id===h})})};
+    if(!has(BANDS[band])){for(var i=0;i<BANDS.length;i++)if(has(BANDS[i])){band=i;renderBands();break}}}
+  render();
+  if(mark){var el=document.getElementById(mark);if(el){el.classList.add('open');el.scrollIntoView({block:'center'})}}
+}).catch(function(err){document.getElementById('grid').innerHTML='<div class="empty">Không tải được dữ liệu ('+esc(err.message)+'). Thử tải lại trang.</div>'});
+})();
+</script>
+</body>
+</html>

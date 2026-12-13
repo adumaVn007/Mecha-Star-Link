@@ -102,6 +102,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
   <div class="hr" id="hbtns"></div>
 </header>
 <div class="hud card" id="qtrack"></div>
+<span class="pill" id="pSta" style="display:none;position:fixed;z-index:5;right:calc(8px + var(--sar));top:calc(var(--H,56px) + 8px)"></span>
 <div class="hud zm" id="zm"><button id="zIn" aria-label="Phóng to">+</button><button id="zOut" aria-label="Thu nhỏ">−</button><button id="zMe" aria-label="Về nhân vật">◎</button></div>
 <footer id="bar" class="hud">
   <div class="barart" aria-hidden="true"><i class="cl"></i><i class="fl"></i><i class="cm"></i><i class="fr"></i><i class="cr"></i></div>
@@ -134,7 +135,9 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-char.js?v=20261206"></script>
 <script src="vg-skillitem.js?v=20261210"></script>
 <script src="vg-skillmarket.js?v=20261207"></script>
-<script src="vg-bag.js?v=20261207"></script>
+<script src="vg-wallet.js?v=20261213"></script>
+<script src="vg-transport.js?v=20261213"></script>
+<script src="vg-bag.js?v=20261213"></script>
 <script src="vg-pill.js?v=202612011"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
@@ -142,15 +145,15 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261207"></script>
-<script src="vg-market.js?v=20261207"></script>
+<script src="vg-quest.js?v=20261212"></script>
+<script src="vg-market.js?v=20261215"></script>
+<script src="vg-pmarket.js?v=20261215"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="city-ui.js?v=20261207"></script>
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-login.js?v=20261215"></script>
-<script src="vg-market.js?v=20261214"></script>
 <script>
 (function(){
 "use strict";
@@ -500,7 +503,7 @@ function drawNpc(o,now){
  const n=o.npc,z=zoom,cx=o.px,cy=o.py+TH/2*z,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
  g.fillStyle='#e4c27b33';g.beginPath();g.ellipse(cx,cy,12*z,5*z,0,0,7);g.fill();
  g.fillStyle='#2f7d6f';g.beginPath();g.arc(cx,by,r,0,7);g.fill();g.lineWidth=2*z;g.strokeStyle='#e4c27b';g.stroke();
- const im=n.img&&/^data:image\//.test(n.img)?getImg(n.img):null;
+ const im=n.img&&/^(data:image\/|assets\/npc\/[\w-]+\.(webp|png|jpe?g)$)/.test(n.img)?getImg(n.img):null;
  if(im){g.save();g.beginPath();g.arc(cx,by,r-1,0,7);g.clip();g.drawImage(im,cx-r,by-r,r*2,r*2);g.restore()}
  else{g.font=Math.max(10,r*1.2)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(NPC_ICON[n.role]||'🧑',cx,by+.5*z)}
  if(mk){g.font='bold '+Math.max(13,15*Math.min(z,1.3))+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#0a1117';const my2=by-r-4*z-2*pulse*z;g.strokeText(mk,cx,my2);g.fillStyle=mk==='!'?'#ffd34d':'#7fe0ff';g.fillText(mk,cx,my2)}
@@ -617,6 +620,7 @@ function onTap(px,py){
  if(modal||!zone)return;
  const t=hit(px,py);if(!t)return;
  select(t);
+ if(!ST.realm&&!mv&&(t.x!==ST.pos.x||t.y!==ST.pos.y)&&VG.wallet.sta(ST).v<VG.wallet.cfg().stamina.costPerStep){VG.wallet.hud(ST);toast('Hết thể lực: mỗi giờ hồi '+VG.wallet.cfg().stamina.regenPerHour+' điểm.');return}
  {const nn=VG.quest.npcAt(t.x,t.y);if(nn&&!mv&&Math.max(Math.abs(t.x-ST.pos.x),Math.abs(t.y-ST.pos.y))<=1){route=[];VG.quest.openNpc(nn);return}}
  if(blocked(tiles[t.x][t.y])){toast('Địa hình hiểm trở, không thể đi qua.');return}
  const start=mv?{x:mv.tx,y:mv.ty}:ST.pos;
@@ -625,9 +629,10 @@ function onTap(px,py){
  route=r;follow=true}
 function stepUpdate(now){
  if(!ST)return;
+ if(!mv&&route.length&&!modal&&!ST.realm&&!VG.wallet.useSta(ST)){route=[];VG.wallet.hud(ST);toast('Hết thể lực: mỗi giờ hồi '+VG.wallet.cfg().stamina.regenPerHour+' điểm.');persist()}
  if(!mv&&route.length&&!modal){const n=route.shift();mv={fx:ST.pos.x,fy:ST.pos.y,tx:n.x,ty:n.y,t0:now}}
  if(mv){const k=Math.min(1,(now-mv.t0)/150);pv={x:mv.fx+(mv.tx-mv.fx)*k,y:mv.fy+(mv.ty-mv.fy)*k};
-  if(k>=1){ST.prev={x:mv.fx,y:mv.fy};ST.pos={x:mv.tx,y:mv.ty};pv={x:mv.tx,y:mv.ty};mv=null;persist();VG.quest.move();if(!route.length)arrive()}}
+  if(k>=1){ST.prev={x:mv.fx,y:mv.fy};ST.pos={x:mv.tx,y:mv.ty};pv={x:mv.tx,y:mv.ty};mv=null;VG.wallet.hud(ST);persist();VG.quest.move();if(!route.length)arrive()}}
  else pv={x:ST.pos.x,y:ST.pos.y}}
 
 function arrive(){
@@ -694,7 +699,7 @@ function rest(full){
 function openCity(pl){
  if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}
  modal=true;$('#ov').classList.remove('show');
- CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city'})}
+ CityUI.open({name:pl.name,type:pl.kind==='village'?'village':'city',placeId:pl.id})}
 /* ===== Bí cảnh: mini world map riêng (20×20 ở mức nguy hiểm thấp nhất, lớn dần theo mức nguy hiểm). Chỉ rời khi THẮNG (hạ hết dị thú), có bảng thông báo trước khi truyền tống; THUA thì hồi sinh tại điểm vào. ===== */
 const RLM={names:['','Thấp','Trung bình','Cao','Rất cao','Cực hiểm'],tiers:[null,['small'],['small','medium'],['medium','large'],['large'],['large','super']],size:[0,20,26,32,38,44],count:[0,10,24,46,79,126]};
 let RCFG=null;
@@ -1154,7 +1159,8 @@ $('#ov').addEventListener('click',e=>{
    if(VG.stats.alloc(ST,q[1],+q[2]||1)){persist();renderHUD();q[3]==='m'?statInfo(q[1]):openPanel('char')}else toast('Không đủ điểm tiềm năng.');return}
   if(a.indexOf('net:')===0){netAct(a);return}
   if(a.indexOf('acct:')===0){acctAct(a);return}
-  if(a.indexOf('mk:')===0){VG.market.act(a);return}
+  if(a.indexOf('mk:')===0){VG.pmarket.act(a);return}
+  if(a.indexOf('tp:')===0){VG.transport.act(a);return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a.indexOf('kc:')===0)kChoose(+a.slice(3));else if(a==='restfull'){rest(true);closeModal()}
@@ -1185,7 +1191,7 @@ function renderHUD(){
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
  const S=ST.stones;$('#cur').innerHTML=[['thuong','Hạ'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']].map(c=>`<div data-k="${c[0]}" class="${c[0]==='sieu'&&!S.sieu?'off':''}" title="Linh Thạch ${c[1]}"><i class="lt"></i><span class="fr"><small>${c[1]}</small><b>${nf(S[c[0]])}</b></span></div>`).join('');
  const sn=['Xuân','Hạ','Thu','Đông'][Math.floor((ST.day-1)/30)%4];
- $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;
+ $('#pDay').textContent='Ngày '+(((ST.day-1)%30)+1)+' · Mùa '+sn;VG.wallet.hud(ST);
  document.querySelectorAll('#tb button[data-sk]').forEach(b=>{const s=SKILLS.find(x=>x.id===b.dataset.sk),lk=p.lv<s.lv;b.classList.toggle('lock',lk);b.classList.toggle('rd',!lk&&s.id!=='item');b.querySelector('em').textContent=lk?'🔒':s.ic});
  const au=$('#bAuto');if(au){au.classList.toggle('act',!!ST.auto);au.querySelector('em').textContent=ST.auto?'●':'○'}
  const rl=realmLabel();$('#pZone').textContent=rl||zone.name;const rq=$('#rQuit');if(rq)rq.style.display=ST.realm&&!ST.realm.paid?'inline-block':'none'}
@@ -1243,8 +1249,8 @@ function init(w){
  world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(p=>{pmap[p.x*1000+p.y]=p});
  tiles=[];for(let x=0;x<zone.w;x++){tiles[x]=[];for(let y=0;y<zone.h;y++)tiles[x][y]=typ(x,y)}
  ST=GM.load(zone);
- if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt','skI','sock','bpUse'].forEach(x=>{if(k[x])ST[x]=k[x]})}
- VG.quest.ensure(ST);VG.pill.ensure(ST);
+ if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt','skI','sock','bpUse','sta','cur'].forEach(x=>{if(k[x])ST[x]=k[x]})}
+ VG.quest.ensure(ST);VG.pill.ensure(ST);VG.wallet.init(ST);
  VG.login.gate();
  if(ST.realm){if(realmOK(ST.realm))useRealm(ST.realm);else{const R=ST.realm;ST.events=(R.stash&&R.stash.events)||[];if(R.stash&&R.stash.pos)ST.pos=R.stash.pos;ST.realm=null}}
  if(VG.bag.grantStarter(ST))GM.save(ST);
@@ -1278,7 +1284,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){{const k=ST.events.findIndex(e=>e.uid===r.uid&&(!r.id||e.id===r.id));if(k>=0)ST.events.splice(k,1)}if(String(r.uid||'').indexOf('boss_')!==0)markDone(r.id||(ST.pending&&ST.pending.id));if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){{const k=ST.events.findIndex(e=>e.uid===r.uid&&(!r.id||e.id===r.id));if(k>=0)ST.events.splice(k,1)}if(String(r.uid||'').indexOf('boss_')!==0)markDone(r.id||(ST.pending&&ST.pending.id));if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id,mon:r.mon,st:r.stone,it:((r.loot&&r.loot.got)||[]).map(x=>({id:x.id,q:x.q}))})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
@@ -1330,8 +1336,15 @@ function acctAct(a){const p=a.split(':'),A=VG.acct,v=id=>{const e=$('#'+id);retu
   return A.download().then(j=>{if(!j.ok||!j.save)return toast(j.err||'Không tải được bản lưu.');A.adopt(j);GM.setSave(j.save);location.reload()})}}
 VG.acct.init({ST:()=>ST,persist,onExpire:()=>{toast('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.');VG.net.reconnect()},onConflict:()=>toast('Bản trên máy chủ mới hơn: vào Cấu hình → Tài khoản → Lưu lên máy chủ để chọn bản.')});
 VG.acct.autoStart();
+/* Tiền quốc gia + thể lực + phi thuyền / truyền tống */
+VG.wallet.bind({ST:()=>ST,persist,renderHUD,toast});
+VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal,closeModal,
+ relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
+ enter:()=>{closeModal();arrive()}});VG.transport.load();
+CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
+VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
-VG.market.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
+VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,openModal,ensureLib});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
 {const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
  Q.claim=function(id,ci){const r=c0.apply(this,arguments);if(r&&r.ok)VG.acct.report('quest',{id,ci:ci|0});return r};
@@ -1357,5 +1370,6 @@ window.__vg={area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap
 </script>
 <script src="js/hud.js?v=5"></script>
 <script src="js/rotate-lock.js?v=2"></script>
+<script src="vg-guide.js?v=20261212"></script>
 </body>
 </html>
