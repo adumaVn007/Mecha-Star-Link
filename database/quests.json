@@ -648,6 +648,373 @@
     "days": 1
    },
    "onDone": "Cảm ơn. Linh dược này rất hữu ích."
+  },
+  {
+   "id": "sq_nhapmon",
+   "name": "Khảo hạch nhập môn",
+   "type": "chain",
+   "scope": "sect",
+   "grade": 1,
+   "desc": "Chứng tỏ thực lực với tông môn.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "kill",
+     "target": "*",
+     "n": 3,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 60,
+    "stones": {
+     "thuong": 50
+    }
+   },
+   "choices": [],
+   "next": [
+    "sq_vantieu"
+   ]
+  },
+  {
+   "id": "sq_vantieu",
+   "name": "Bái sơn Vân Tiêu",
+   "type": "chain",
+   "scope": "sect",
+   "grade": 2,
+   "desc": "Mang thiệp đến Vân Tiêu Tông.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ],
+    "quest": [
+     "sq_nhapmon"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "explore",
+     "x": 52,
+     "y": 509,
+     "r": 3,
+     "text": "Đến Vân Tiêu Tông"
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "stones": {
+     "thuong": 120
+    }
+   },
+   "choices": [],
+   "next": [
+    "sq_thaihu"
+   ]
+  },
+  {
+   "id": "sq_thaihu",
+   "name": "Luận đạo Thái Hư",
+   "type": "chain",
+   "scope": "sect",
+   "grade": 2,
+   "desc": "Ghé Thái Hư Môn rồi dọn yêu thú trên đường về.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ],
+    "quest": [
+     "sq_vantieu"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "explore",
+     "x": 63,
+     "y": 288,
+     "r": 3,
+     "text": "Đến Thái Hư Môn"
+    },
+    {
+     "t": "kill",
+     "target": "*",
+     "n": 5,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "stones": {
+     "thuong": 150,
+     "trung": 1
+    }
+   },
+   "choices": [],
+   "next": [
+    "sq_hacphong"
+   ]
+  },
+  {
+   "id": "sq_hacphong",
+   "name": "Gió đen dưới động",
+   "type": "chain",
+   "scope": "sect",
+   "grade": 3,
+   "desc": "Thăm dò Hắc Phong Động và thanh trừ yêu khí.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ],
+    "quest": [
+     "sq_thaihu"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "explore",
+     "x": 217,
+     "y": 286,
+     "r": 3,
+     "text": "Đến Hắc Phong Động"
+    },
+    {
+     "t": "kill",
+     "target": "*",
+     "n": 8,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "stones": {
+     "trung": 3
+    }
+   },
+   "choices": [],
+   "next": [
+    "sq_tinhha"
+   ]
+  },
+  {
+   "id": "sq_tinhha",
+   "name": "Sao rơi Tinh Hà",
+   "type": "chain",
+   "scope": "sect",
+   "grade": 4,
+   "desc": "Hộ pháp cho Tinh Hà Điện.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ],
+    "quest": [
+     "sq_hacphong"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "explore",
+     "x": 283,
+     "y": 192,
+     "r": 3,
+     "text": "Đến Tinh Hà Điện"
+    },
+    {
+     "t": "kill",
+     "target": "boss",
+     "n": 1,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "stones": {
+     "trung": 6
+    }
+   },
+   "choices": [],
+   "next": []
+  },
+  {
+   "id": "sq_uminh",
+   "name": "Dò xét U Minh",
+   "type": "side",
+   "scope": "sect",
+   "grade": 3,
+   "desc": "Vẽ lại địa đồ U Minh Động.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "explore",
+     "x": 121,
+     "y": 196,
+     "r": 3,
+     "text": "Đến U Minh Động"
+    }
+   ],
+   "rewards": {
+    "xp": 200,
+    "stones": {
+     "trung": 2
+    }
+   },
+   "choices": [],
+   "next": []
+  },
+  {
+   "id": "sq_d_san",
+   "name": "Tuần sơn hằng ngày",
+   "type": "daily",
+   "scope": "sect",
+   "grade": 1,
+   "desc": "Giữ yên sơn môn.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "kill",
+     "target": "*",
+     "n": 8,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 80,
+    "stones": {
+     "thuong": 80
+    }
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   }
+  },
+  {
+   "id": "sq_d_thanh",
+   "name": "Đưa tin hằng ngày",
+   "type": "daily",
+   "scope": "sect",
+   "grade": 1,
+   "desc": "Ghé hai thành trì để truyền tin.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "visit",
+     "target": "",
+     "n": 2,
+     "repeat": true,
+     "text": "Ghé thành trì {n} lần"
+    }
+   ],
+   "rewards": {
+    "xp": 60,
+    "stones": {
+     "thuong": 60
+    }
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 1
+   }
+  },
+  {
+   "id": "sq_w_diethu",
+   "name": "Đại hội diệt thú",
+   "type": "repeat",
+   "scope": "sect",
+   "grade": 3,
+   "desc": "Chỉ tiêu cống hiến mỗi 7 ngày.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "kill",
+     "target": "*",
+     "n": 40,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 500,
+    "stones": {
+     "trung": 5
+    }
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 7
+   }
+  },
+  {
+   "id": "sq_w_boss",
+   "name": "Trảm yêu lệnh",
+   "type": "repeat",
+   "scope": "sect",
+   "grade": 4,
+   "desc": "Hạ các đầu lĩnh yêu thú, làm mới mỗi 7 ngày.",
+   "giver": "",
+   "turnIn": "",
+   "req": {
+    "flag": [
+     "sect"
+    ]
+   },
+   "objectives": [
+    {
+     "t": "kill",
+     "target": "boss",
+     "n": 3,
+     "text": ""
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "stones": {
+     "cao": 1
+    }
+   },
+   "choices": [],
+   "next": [],
+   "repeat": {
+    "days": 7
+   }
   }
  ],
  "achievements": [
