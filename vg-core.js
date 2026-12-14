@@ -11,6 +11,20 @@
   GM.RK.push('Thần Giai'); GM.RS.push('Thần Giai');
   GM.rankName = function (i) { return GM.RK[i] || ('Cảnh giới ' + i); };
   GM.rankShort = function (i) { return GM.RS[i] || ('Cảnh giới ' + i); };
+  /* ===== Đột phá (bình cảnh) =====
+     Lên tiểu cảnh giới (Sơ → Trung → Hậu kỳ) vẫn tự động khi đủ EXP. Riêng 6 mốc dưới đây là BÌNH CẢNH: EXP dừng ở mức đầy,
+     phải dùng đúng Tiên Đan (database/pills.json, type "brk", gate = khóa bên dưới) mới lên được cảnh giới kế:
+       Hoàng Hậu kỳ → Huyền (Hoàng Tiên Đan) · Huyền → Địa (Huyền) · Địa → Thiên (Địa) · Thiên → Thánh (Thiên)
+       · mỗi Tầng Thánh Giai → Tầng kế, 11 lần (Thánh Tiên Đan) · Thánh T12 Hậu kỳ → Thần Giai (Thần Quang Tiên Đan). */
+  GM.BRK = { hoang: 'pill_021', huyen: 'pill_022', dia: 'pill_023', thien: 'pill_024', thanh: 'pill_025', than: 'pill_026' };
+  GM.gateKey = function (lv) {
+    lv = Math.floor(+lv) || 0; if (lv < 0 || lv >= GM.MAXR) return '';
+    if (lv === GM.MAXR - 1) return 'than';
+    if (lv < 12) return lv % 3 === 2 ? ['hoang', 'huyen', 'dia', 'thien'][Math.floor(lv / 3)] : '';
+    return (lv - 12) % 3 === 2 ? 'thanh' : '';
+  };
+  GM.gate = function (lv) { var k = GM.gateKey(lv); return k ? GM.BRK[k] : ''; };   /* id Tiên Đan cần để đi từ lv lên lv+1, '' = tự động */
+  GM.atGate = function (p) { return !!(p && GM.gate(p.lv) && +p.xp >= GM.need(p.lv)); };
   /* ===== Công thức EXP (nguồn DUY NHẤT, chỉnh ở GM.EXP rồi gọi GM.buildExp()) =====
      Cảnh giới 0 (Hoàng Giai Sơ kỳ) cần EXP.first. Hoàng/Huyền/Địa ×hdd mỗi cấp, Thiên ×thien mỗi cấp.
      Từ Thánh Giai trở lên: MỘT hệ số chung cho mọi cấp (chia đều), tự tính sao cho cấp đột phá cuối cùng (47 → Thần Giai) cần ≈ EXP.top. */

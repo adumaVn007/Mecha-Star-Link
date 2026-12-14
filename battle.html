@@ -103,7 +103,7 @@
 
 <script src="vg-grade.js?v=20261207"></script><script src="vg-github.js?v=202611254"></script>
 <script src="vg-stats.js?v=20261207"></script>
-<script src="vg-core.js?v=20261212"></script>
+<script src="vg-core.js?v=20261214"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261207ap"></script>
 <script src="vg-ap.js?v=20261208cd"></script>
@@ -111,8 +111,8 @@
 <script src="vg-skillrun.js?v=20261210pas"></script>
 <script src="vg-passive.js?v=20261210"></script>
 <script src="vg-bag.js?v=20261207"></script>
-<script src="vg-loot.js?v=20261213"></script>
-<script src="vg-pill.js?v=202612011"></script>
+<script src="vg-loot.js?v=20261214"></script>
+<script src="vg-pill.js?v=20261214"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
 <script src="js/battle-ui.js?v=20261207"></script>
@@ -343,9 +343,9 @@ function endAct(){VG.ap.endTurn(G);if(VG.skillrun&&G.sk)VG.skillrun.endAct(G);G.
  else if(d&&!G.over){G.lock=true;renderAll();setTimeout(()=>{G.lock=false;if(!G.over&&G.drone===d)compAct(d)},350/G.spdX)}
  else renderAll()}
 function endTurn(){if(!G.turn||G.modal)return;const c=VG.stats.coolAmount(G.S.mecha,true);setHeat(G.heat-c);say(`Kết lượt: nghỉ ngơi, tản thêm ${c} nhiệt.`);endAct()}
-function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.passive){VG.passive.emit(BR,"kill");if(!PRACTICE)VG.passive.drops(G).forEach(id=>{if(VG.bag.add(SV,id,1).ok)loot.push((VG.skillitem.meta.items[id]||{}).name||id)})}}if(!PRACTICE&&VG.loot){LOOT=VG.loot.grant(SV,VG.loot.roll({ev:EV.def,mon:EV.mon,boss:!!EV.mon.boss||String(EV.uid||'').indexOf('boss_')===0}));LOOT.got.forEach(x=>loot.push(x.q+'× '+x.name))}
+function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.passive){VG.passive.emit(BR,"kill");if(!PRACTICE)VG.passive.drops(G).forEach(id=>{if(VG.bag.add(SV,id,1).ok)loot.push((VG.skillitem.meta.items[id]||{}).name||id)})}}if(!PRACTICE&&VG.loot){LOOT=VG.loot.grant(SV,VG.loot.roll({ev:EV.def,mon:EV.mon,lv:G.lv,boss:!!EV.mon.boss||String(EV.uid||'').indexOf('boss_')===0}));LOOT.got.forEach(x=>loot.push(x.q+'× '+x.name))}
  const e=G.e,d=EV.def,g=Math.max(1,Math.round((EV.mon.xp||d.xp||40)*GM.xpScale(e.lv)));G.xp+=g;say(`${e.name} bị hạ. +${g} kinh nghiệm.`);
- while(G.lv<MAXR&&G.xp>=need()){G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
+ while(G.lv<MAXR&&G.xp>=need()){if(GM.gate&&GM.gate(G.lv)){G.xp=need();say(`BÌNH CẢNH: kinh nghiệm đã đầy. Dùng ${(VG.pill&&VG.pill.by[GM.gate(G.lv)]||{}).name||'Tiên Đan'} trong Túi đồ để đột phá lên ${rankName(G.lv+1)}.`);break}G.xp-=need();lvUp()}if(G.lv>=MAXR)G.xp=0;
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
  finish("win",g,st);G.over=true;G.turn=false;renderAll();
  const nm={thuong:"Hạ",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");

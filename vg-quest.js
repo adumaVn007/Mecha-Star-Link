@@ -249,6 +249,7 @@
   function levelUp(S) {
     var p = S.p, G = Q.C.GM;
     while (p.lv < G.MAXR && p.xp >= G.need(p.lv)) {
+      if (G.gate && G.gate(p.lv)) { p.xp = G.need(p.lv); break; }   /* bình cảnh: phải dùng Tiên Đan (vg-pill.js) */
       p.xp -= G.need(p.lv); p.lv++;
       if (VG.stats) { VG.stats.rankUp(p); VG.stats.sync(S); p.hp = Math.min(p.max, p.hp + Math.round(p.max * .4)); }
       else { p.max = Math.round(p.max * 1.1); p.hp = Math.min(p.max, p.hp + Math.round(p.max * .4)); p.atk = Math.round(p.atk * 1.08); p.enMax += 8; p.reg += 1; p.soulMax += 4; p.spd += 8; }

@@ -1,6 +1,6 @@
 /* vg-pill.js — Đan dược cho Vân Giáp. Định nghĩa: database/pills.json (items[] + craft{} + combat{}), sửa bằng AdminEditPill.html.
    Trạng thái người chơi nằm trong save: ST.pill = { used:{<id>:số viên đã dùng}, buff:[{id,name,battles,fx:[{stat,pct}],el:[…]}] }.
-   Loại (type): exp +% EXP lên cấp · stat tăng chỉ số vĩnh viễn (giới hạn lim) · bat buff chiến đấu theo số trận · brk đột phá (CHƯA nối)
+   Loại (type): exp +% EXP lên cấp · stat tăng chỉ số vĩnh viễn (giới hạn lim) · bat buff chiến đấu theo số trận · brk Tiên Đan đột phá bình cảnh (vg-core.js GM.gate: 6 loại Hoàng → Thần Quang)
    · nano/cell/tonic: hồi HP%/năng lượng/hồn lực — do vg-bag.js và battle.html xử lý sẵn. */
 (function (g) {
   var VG = g.VG = g.VG || {}, P = VG.pill = { DB: null, items: [], by: {} };
@@ -26,18 +26,42 @@
   /* Mô tả hiệu ứng (hiển thị trong túi đồ) */
   P.label = function (d) {
     if (d.type === 'exp') return '+' + num(d.val) + '% EXP lên cảnh giới kế';
-    if (d.type === 'brk') return '+' + num(d.val) + '% tỉ lệ đột phá (chưa dùng được)';
+    if (d.type === 'brk') return P.brkText(d);
     if (d.type === 'stat') return Object.keys(d.stats || {}).map(function (k) { return (SN[k] || k) + ' +' + d.stats[k]; }).join(', ') + ' (vĩnh viễn, tối đa ' + (d.lim | 0 || 1) + ' viên)';
     if (d.type === 'bat') return (d.buff || []).map(function (b) { return (BN[b.stat] || b.stat) + ' +' + b.pct + '%'; }).join(', ') + ' · ' + (d.battles | 0 || 1) + ' trận';
     return '';
   };
 
+  /* Tiên Đan đột phá: mô tả mốc dùng được (theo GM.BRK trong vg-core.js) */
+  P.brkText = function (d) {
+    var GM = VG.game, k = ''; if (!GM || !GM.BRK) return 'Đột phá bình cảnh';
+    Object.keys(GM.BRK).forEach(function (x) { if (GM.BRK[x] === d.id) k = x; });
+    if (!k) return 'Đột phá bình cảnh';
+    var lvs = []; for (var i = 0; i < GM.MAXR; i++) if (GM.gateKey(i) === k) lvs.push(i);
+    if (!lvs.length) return 'Đột phá bình cảnh';
+    if (lvs.length === 1) return 'Đột phá ' + GM.rankName(lvs[0]) + ' → ' + GM.rankName(lvs[0] + 1);
+    return 'Đột phá mỗi tầng ' + GM.rankName(lvs[0]).replace(/ Tầng \d+.*$/, '') + ' lên tầng kế (' + lvs.length + ' lần)';
+  };
+  P.nextGate = function (lv) { var GM = VG.game; for (var i = Math.max(0, lv | 0); i < GM.MAXR; i++) if (GM.gate(i)) return i; return -1; };
   /* Dùng đan ngoài bản đồ. Trả {ok, msg, used}. used = số viên bị trừ khỏi túi. Không trừ khi ok=false. */
   P.use = function (ST, d, n) {
     var p = ST.p, S = P.ensure(ST), GM = VG.game, id = d.id;
     n = Math.max(1, Math.floor(num(n) || 1));
     var min = d.minLv | 0; if (min && p.lv < min) return { ok: false, msg: 'Cần cảnh giới ' + GM.rankName(min) + ' trở lên để dùng ' + d.name + '.' };
-    if (d.type === 'brk') return { ok: false, msg: d.name + ' hỗ trợ đột phá — game chưa có hệ đột phá nên chưa dùng được (không bị trừ).' };
+    if (d.type === 'brk') {
+      if (p.lv >= GM.MAXR) return { ok: false, msg: 'Đã đạt cảnh giới tối cao.' };
+      var gk = GM.gate ? GM.gate(p.lv) : '', ng = P.nextGate(p.lv);
+      if (!gk) return { ok: false, msg: 'Chưa tới bình cảnh: lên ' + GM.rankName(p.lv + 1) + ' tự động khi đủ kinh nghiệm.' + (ng >= 0 ? ' Bình cảnh kế ở ' + GM.rankName(ng) + ', cần ' + ((P.by[GM.gate(ng)] || {}).name || 'Tiên Đan') + '.' : '') + ' (Không bị trừ.)' };
+      if (gk !== id) return { ok: false, msg: 'Bình cảnh ' + GM.rankName(p.lv) + ' → ' + GM.rankName(p.lv + 1) + ' cần ' + ((P.by[gk] || {}).name || gk) + ', không phải ' + d.name + '. (Không bị trừ.)' };
+      var nd = GM.need(p.lv);
+      if (num(p.xp) < nd) return { ok: false, msg: 'Kinh nghiệm chưa đầy (' + GM.fmt(p.xp) + ' / ' + GM.fmt(nd) + '). Tu luyện tới khi đầy thanh EXP rồi mới đột phá. (Không bị trừ.)' };
+      p.xp = Math.max(0, num(p.xp) - nd); p.lv++;
+      if (VG.stats) { VG.stats.rankUp(p); VG.stats.sync(ST); p.hp = p.max; p.en = p.enMax; }
+      if (VG.quest && VG.quest.levelUp) VG.quest.levelUp(ST);
+      if (p.lv >= GM.MAXR) p.xp = 0;
+      return { ok: true, used: 1, msg: 'ĐỘT PHÁ THÀNH CÔNG: ' + GM.rankName(p.lv) + '!' + (VG.stats ? ' +' + VG.stats.CFG.pointsPerRank + ' điểm tiềm năng (mở bảng Nhân vật để cộng).' : '') };
+    }
+    if (d.type === 'exp' && GM.atGate && GM.atGate(p)) return { ok: false, msg: 'Đang ở bình cảnh, kinh nghiệm đã đầy: dùng ' + ((P.by[GM.gate(p.lv)] || {}).name || 'Tiên Đan') + ' để đột phá trước. (Không bị trừ.)' };
     if (d.type === 'exp') {
       if (p.lv >= GM.MAXR) return { ok: false, msg: 'Đã đạt cảnh giới tối cao, không cần thêm kinh nghiệm.' };
       var tot = 0, c = 0, lv0 = p.lv;

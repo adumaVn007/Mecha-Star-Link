@@ -912,7 +912,7 @@
   },
   {
    "id": "bp_pill_021",
-   "name": "Bản vẽ Phá Cảnh Đan",
+   "name": "Bản vẽ Hoàng Tiên Đan",
    "target": "pill_021",
    "job": "luyendan",
    "reqLv": 1,
@@ -936,18 +936,18 @@
      "q": 3
     }
    ],
-   "desc": "Bản vẽ luyện Phá Cảnh Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Hoàng Tiên Đan (Tiên Đan đột phá Hoàng Giai Hậu kỳ → Huyền Giai Sơ kỳ)."
   },
   {
    "id": "bp_pill_022",
-   "name": "Bản vẽ Trúc Cơ Đan",
+   "name": "Bản vẽ Huyền Tiên Đan",
    "target": "pill_022",
    "job": "luyendan",
-   "reqLv": 2,
-   "exp": 20,
-   "rarity": 1,
+   "reqLv": 3,
+   "exp": 45,
+   "rarity": 2,
    "stones": {
-    "thuong": 30,
+    "thuong": 150,
     "trung": 0,
     "cao": 0,
     "sieu": 0
@@ -956,27 +956,31 @@
    "monmats": [],
    "extra": [
     {
-     "id": "ld_duong_viem_thao",
-     "q": 4
+     "id": "ld_am_duong_lien",
+     "q": 3
     },
     {
-     "id": "ld_lo_thuy_lien",
-     "q": 3
+     "id": "ld_that_tinh_thao",
+     "q": 2
+    },
+    {
+     "id": "ld_duong_viem_thao",
+     "q": 1
     }
    ],
-   "desc": "Bản vẽ luyện Trúc Cơ Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Huyền Tiên Đan (Tiên Đan đột phá Huyền Giai Hậu kỳ → Địa Giai Sơ kỳ)."
   },
   {
    "id": "bp_pill_023",
-   "name": "Bản vẽ Ngưng Đan Đan",
+   "name": "Bản vẽ Địa Tiên Đan",
    "target": "pill_023",
    "job": "luyendan",
-   "reqLv": 1,
-   "exp": 20,
-   "rarity": 1,
+   "reqLv": 5,
+   "exp": 90,
+   "rarity": 3,
    "stones": {
-    "thuong": 30,
-    "trung": 0,
+    "thuong": 0,
+    "trung": 20,
     "cao": 0,
     "sieu": 0
    },
@@ -984,27 +988,31 @@
    "monmats": [],
    "extra": [
     {
-     "id": "ld_duong_viem_thao",
-     "q": 4
+     "id": "ld_tu_loi_qua",
+     "q": 3
     },
     {
-     "id": "ld_bang_tam_thao",
-     "q": 3
+     "id": "ld_thien_hon_hoa",
+     "q": 2
+    },
+    {
+     "id": "ld_am_duong_lien",
+     "q": 1
     }
    ],
-   "desc": "Bản vẽ luyện Ngưng Đan Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Địa Tiên Đan (Tiên Đan đột phá Địa Giai Hậu kỳ → Thiên Giai Sơ kỳ)."
   },
   {
    "id": "bp_pill_024",
-   "name": "Bản vẽ Kết Anh Đan",
+   "name": "Bản vẽ Thiên Tiên Đan",
    "target": "pill_024",
    "job": "luyendan",
-   "reqLv": 2,
-   "exp": 20,
-   "rarity": 1,
+   "reqLv": 7,
+   "exp": 160,
+   "rarity": 4,
    "stones": {
-    "thuong": 30,
-    "trung": 0,
+    "thuong": 0,
+    "trung": 150,
     "cao": 0,
     "sieu": 0
    },
@@ -1012,504 +1020,60 @@
    "monmats": [],
    "extra": [
     {
-     "id": "ld_duong_viem_thao",
-     "q": 4
+     "id": "ld_ngo_dao_tra_diep",
+     "q": 2
     },
     {
-     "id": "ld_lo_thuy_lien",
-     "q": 3
+     "id": "ld_kim_o_than_thao",
+     "q": 1
+    },
+    {
+     "id": "ld_tinh_than_sa_qua",
+     "q": 1
     }
    ],
-   "desc": "Bản vẽ luyện Kết Anh Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Thiên Tiên Đan (Tiên Đan đột phá Thiên Giai Hậu kỳ → Thánh Giai Tầng 1 Sơ kỳ)."
   },
   {
    "id": "bp_pill_025",
-   "name": "Bản vẽ Hóa Thần Đan",
+   "name": "Bản vẽ Thánh Tiên Đan",
    "target": "pill_025",
    "job": "luyendan",
-   "reqLv": 3,
-   "exp": 45,
-   "rarity": 2,
+   "reqLv": 9,
+   "exp": 260,
+   "rarity": 5,
    "stones": {
-    "thuong": 150,
+    "thuong": 0,
     "trung": 0,
-    "cao": 0,
+    "cao": 15,
     "sieu": 0
    },
    "cores": [],
    "monmats": [],
    "extra": [
     {
-     "id": "ld_am_duong_lien",
-     "q": 3
-    },
-    {
-     "id": "ld_that_tinh_thao",
+     "id": "ld_vo_cuc_dao_qua",
      "q": 2
     },
     {
-     "id": "ld_duong_viem_thao",
+     "id": "ld_hoa_than_qua",
+     "q": 1
+    },
+    {
+     "id": "ld_ngo_dao_tra_diep",
      "q": 1
     }
    ],
-   "desc": "Bản vẽ luyện Hóa Thần Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Thánh Tiên Đan (Tiên Đan đột phá Hậu kỳ mỗi Tầng Thánh Giai → Sơ kỳ Tầng kế tiếp (11 lần, Tầng 1 → Tầng 12))."
   },
   {
    "id": "bp_pill_026",
-   "name": "Bản vẽ Thông Mạch Đan",
+   "name": "Bản vẽ Thần Quang Tiên Đan",
    "target": "pill_026",
-   "job": "luyendan",
-   "reqLv": 4,
-   "exp": 45,
-   "rarity": 2,
-   "stones": {
-    "thuong": 150,
-    "trung": 0,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_mong_yem_hoa",
-     "q": 3
-    },
-    {
-     "id": "ld_loi_kich_moc",
-     "q": 2
-    },
-    {
-     "id": "ld_duong_viem_thao",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Thông Mạch Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_027",
-   "name": "Bản vẽ Cố Nguyên Đan",
-   "target": "pill_027",
-   "job": "luyendan",
-   "reqLv": 3,
-   "exp": 45,
-   "rarity": 2,
-   "stones": {
-    "thuong": 150,
-    "trung": 0,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_am_duong_lien",
-     "q": 3
-    },
-    {
-     "id": "ld_duong_hon_moc",
-     "q": 2
-    },
-    {
-     "id": "ld_duong_viem_thao",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Cố Nguyên Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_028",
-   "name": "Bản vẽ Trấn Tâm Đan",
-   "target": "pill_028",
-   "job": "luyendan",
-   "reqLv": 4,
-   "exp": 45,
-   "rarity": 2,
-   "stones": {
-    "thuong": 150,
-    "trung": 0,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_loi_kich_moc",
-     "q": 3
-    },
-    {
-     "id": "ld_mong_yem_hoa",
-     "q": 2
-    },
-    {
-     "id": "ld_duong_viem_thao",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Trấn Tâm Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_029",
-   "name": "Bản vẽ Thanh Tâm Đan",
-   "target": "pill_029",
-   "job": "luyendan",
-   "reqLv": 5,
-   "exp": 90,
-   "rarity": 3,
-   "stones": {
-    "thuong": 0,
-    "trung": 20,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_tu_loi_qua",
-     "q": 3
-    },
-    {
-     "id": "ld_thien_hon_hoa",
-     "q": 2
-    },
-    {
-     "id": "ld_am_duong_lien",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Thanh Tâm Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_030",
-   "name": "Bản vẽ Định Hồn Đan",
-   "target": "pill_030",
-   "job": "luyendan",
-   "reqLv": 6,
-   "exp": 90,
-   "rarity": 3,
-   "stones": {
-    "thuong": 0,
-    "trung": 20,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_khai_khieu_qua",
-     "q": 3
-    },
-    {
-     "id": "ld_thien_hon_hoa",
-     "q": 2
-    },
-    {
-     "id": "ld_that_tinh_thao",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Định Hồn Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_031",
-   "name": "Bản vẽ Hộ Mạch Đan",
-   "target": "pill_031",
-   "job": "luyendan",
-   "reqLv": 5,
-   "exp": 90,
-   "rarity": 3,
-   "stones": {
-    "thuong": 0,
-    "trung": 20,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_tu_loi_qua",
-     "q": 3
-    },
-    {
-     "id": "ld_thien_hon_hoa",
-     "q": 2
-    },
-    {
-     "id": "ld_duong_hon_moc",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Hộ Mạch Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_032",
-   "name": "Bản vẽ Dưỡng Căn Đan",
-   "target": "pill_032",
-   "job": "luyendan",
-   "reqLv": 6,
-   "exp": 90,
-   "rarity": 3,
-   "stones": {
-    "thuong": 0,
-    "trung": 20,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_thien_hon_hoa",
-     "q": 3
-    },
-    {
-     "id": "ld_pha_chuong_qua",
-     "q": 2
-    },
-    {
-     "id": "ld_mong_yem_hoa",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Dưỡng Căn Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_033",
-   "name": "Bản vẽ Tẩy Tủy Đan",
-   "target": "pill_033",
-   "job": "luyendan",
-   "reqLv": 7,
-   "exp": 160,
-   "rarity": 4,
-   "stones": {
-    "thuong": 0,
-    "trung": 150,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_ngo_dao_tra_diep",
-     "q": 2
-    },
-    {
-     "id": "ld_kim_o_than_thao",
-     "q": 1
-    },
-    {
-     "id": "ld_tinh_than_sa_qua",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Tẩy Tủy Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_034",
-   "name": "Bản vẽ Hoán Cốt Đan",
-   "target": "pill_034",
-   "job": "luyendan",
-   "reqLv": 8,
-   "exp": 160,
-   "rarity": 4,
-   "stones": {
-    "thuong": 0,
-    "trung": 150,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_cuu_u_hoang_tuyen_thao",
-     "q": 2
-    },
-    {
-     "id": "ld_thien_loi_truc",
-     "q": 1
-    },
-    {
-     "id": "ld_tu_loi_qua",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Hoán Cốt Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_035",
-   "name": "Bản vẽ Thông Khiếu Đan",
-   "target": "pill_035",
-   "job": "luyendan",
-   "reqLv": 7,
-   "exp": 160,
-   "rarity": 4,
-   "stones": {
-    "thuong": 0,
-    "trung": 150,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_cuu_chuyen_hoan_hon_thao",
-     "q": 2
-    },
-    {
-     "id": "ld_cuu_u_hoang_tuyen_thao",
-     "q": 1
-    },
-    {
-     "id": "ld_tinh_than_sa_qua",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Thông Khiếu Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_036",
-   "name": "Bản vẽ Thiên Kiếp Hộ Thể Đan",
-   "target": "pill_036",
-   "job": "luyendan",
-   "reqLv": 8,
-   "exp": 160,
-   "rarity": 4,
-   "stones": {
-    "thuong": 0,
-    "trung": 150,
-    "cao": 0,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_thien_loi_truc",
-     "q": 2
-    },
-    {
-     "id": "ld_cuu_chuyen_hoan_hon_thao",
-     "q": 1
-    },
-    {
-     "id": "ld_tu_loi_qua",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Thiên Kiếp Hộ Thể Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_037",
-   "name": "Bản vẽ Lôi Kiếp Đan",
-   "target": "pill_037",
-   "job": "luyendan",
-   "reqLv": 9,
-   "exp": 260,
-   "rarity": 5,
-   "stones": {
-    "thuong": 0,
-    "trung": 0,
-    "cao": 15,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_vo_cuc_dao_qua",
-     "q": 2
-    },
-    {
-     "id": "ld_hoa_than_qua",
-     "q": 1
-    },
-    {
-     "id": "ld_ngo_dao_tra_diep",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Lôi Kiếp Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_038",
-   "name": "Bản vẽ Nghịch Mệnh Đan",
-   "target": "pill_038",
-   "job": "luyendan",
-   "reqLv": 9,
-   "exp": 260,
-   "rarity": 5,
-   "stones": {
-    "thuong": 0,
-    "trung": 0,
-    "cao": 15,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_hoa_than_qua",
-     "q": 2
-    },
-    {
-     "id": "ld_chan_long_nghich_lan_thao",
-     "q": 1
-    },
-    {
-     "id": "ld_that_khieu_linh_lung_qua",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Nghịch Mệnh Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_039",
-   "name": "Bản vẽ Cửu Chuyển Phá Cảnh Đan",
-   "target": "pill_039",
-   "job": "luyendan",
-   "reqLv": 9,
-   "exp": 260,
-   "rarity": 5,
-   "stones": {
-    "thuong": 0,
-    "trung": 0,
-    "cao": 15,
-    "sieu": 0
-   },
-   "cores": [],
-   "monmats": [],
-   "extra": [
-    {
-     "id": "ld_vo_cuc_dao_qua",
-     "q": 2
-    },
-    {
-     "id": "ld_luan_hoi_hoa",
-     "q": 1
-    },
-    {
-     "id": "ld_kim_o_than_thao",
-     "q": 1
-    }
-   ],
-   "desc": "Bản vẽ luyện Cửu Chuyển Phá Cảnh Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
-  },
-  {
-   "id": "bp_pill_040",
-   "name": "Bản vẽ Đại Đạo Chân Đan",
-   "target": "pill_040",
    "job": "luyendan",
    "reqLv": 10,
    "exp": 400,
-   "rarity": 5,
+   "rarity": 6,
    "stones": {
     "thuong": 0,
     "trung": 0,
@@ -1532,7 +1096,7 @@
      "q": 1
     }
    ],
-   "desc": "Bản vẽ luyện Đại Đạo Chân Đan (Hỗ trợ đột phá). Chỉnh nguyên liệu bằng AdminEditBlueprint.html."
+   "desc": "Luyện Thần Quang Tiên Đan (Tiên Đan đột phá Thánh Giai Tầng 12 Hậu kỳ → Thần Giai)."
   },
   {
    "id": "bp_pill_041",
