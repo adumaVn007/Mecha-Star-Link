@@ -351,6 +351,7 @@
   };
   Q.panel = function (scope) {
     scope = scope || 'country';
+    if (scope === 'sect' && VG.clan && VG.clan.panel && VG.clan.ready) return VG.clan.panel();
     var tabs = '<div class="tabs"><button data-a="q:tab:country"' + (scope === 'country' ? ' class="on"' : '') + '>Quốc gia</button><button data-a="q:tab:sect"' + (scope === 'sect' ? ' class="on"' : '') + '>Tông môn</button><button data-a="q:tab:system"' + (scope === 'system' ? ' class="on"' : '') + '>Hệ thống</button></div>';
     var has = Q.D.quests.some(function (q) { return (q.scope || 'system') === scope; }), body = '';
     if (has) tabs += '<div class="tabs" style="flex-wrap:wrap"><button data-a="q:fg:' + scope + ':0"' + (!Q.fg ? ' class="on"' : '') + '>Mọi phẩm cấp</button>' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<button data-a="q:fg:' + scope + ':' + i + '"' + (Q.fg === i ? ' class="on"' : '') + ' style="border-left:4px solid ' + Q.GC[i] + '">' + Q.GN[i] + '</button>'; }).join('') + '</div>';

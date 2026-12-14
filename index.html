@@ -145,7 +145,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261212"></script>
+<script src="vg-quest.js?v=20261214"></script>
 <script src="vg-market.js?v=20261215"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
@@ -154,7 +154,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
-<script src="vg-clan.js?v=1"></script>
+<script src="vg-clan.js?v=20261214"></script>
 <script src="vg-login.js?v=20261215"></script>
 <script>
 (function(){
@@ -904,7 +904,7 @@ function panel(k){
   `<button class="btn" data-a="savefile">💾 Xuất file save<small>Tải bản sao tiến trình về máy để dự phòng.</small></button>`+
   `<button class="btn" data-a="loadfile">📂 Nạp file save<small>Khôi phục từ file đã xuất (ghi đè bản hiện tại).</small></button>`];}
  if(k==='tinhchu')return['Hệ thống Tinh Chủ',soon('Star General System: chỉ điểm yếu, dẫn đường, auto battle. Dành cho người ủng hộ (donate / nạp).')];
- if(k==='sect')return['Tông môn',soon('Gia nhập tông môn, nhiệm vụ tông môn, cống hiến.')];
+ if(k==='sect')return VG.clan.panel();
  if(k==='craft'){ensureLib();return['Nghề',jobPanel()]}
  if(k==='quest')return VG.quest.panel('country');
  if(k==='ach')return VG.quest.achPanel('combat');
@@ -1137,12 +1137,12 @@ function buildTaskbar(){
   fn=k=>FUNCS.find(f=>f[0]===k),
   B=k=>{const f=fn(k);return `<button data-f="${f[0]}" title="${f[2]}"><i class="ic ic-${IC[k]||'blank'}"></i><small>${f[2]}</small></button>`};
  L.innerHTML=['tinhchu','char','bag'].map(B).join('')+
-   [['clan','🛡','Clan'],['friend','🤝','Giao hữu'],['pmkt','🏪','Phường thị']].map(x=>`<button data-f="${x[0]}" title="${x[2]}"><i class="ic ic-blank"><em style="font-style:normal;font-size:calc(var(--bh)*.26)">${x[1]}</em></i><small>${x[2]}</small></button>`).join('');
+   [['friend','🤝','Giao hữu'],['pmkt','🏪','Phường thị']].map(x=>`<button data-f="${x[0]}" title="${x[2]}"><i class="ic ic-blank"><em style="font-style:normal;font-size:calc(var(--bh)*.26)">${x[1]}</em></i><small>${x[2]}</small></button>`).join('');
  R.innerHTML=['sect','craft','quest','ach'].map(B).join('')+
   `<button id="bAuto" title="Tự động chiến đấu (áp dụng khi giao chiến)"><i class="ic ic-ring"><em>○</em></i><small>AUTO</small></button><button class="pri" id="bRest" title="Nghỉ ngơi"><i class="ic ic-ythuat"></i><small>Nghỉ ngơi</small></button>`;
  hb.innerHTML=`<button id="bNet" title="Chat thế giới" style="position:relative;opacity:.55"><em>💬</em><b id="netN" style="position:absolute;right:-3px;bottom:-3px;min-width:14px;padding:0 3px;border-radius:8px;background:#2e8a4a;color:#fff;font:bold 9px/14px system-ui;display:none"></b></button><button data-f="setting" title="Cấu hình"><em>⚙</em></button><button id="bFs" title="Toàn màn hình"><em>⛶</em></button>`;
  const onTb=e=>{const b=e.target.closest('button');if(!b||modal||!ST)return;
-  if(b.dataset.f==='clan')VG.clan.open();
+  if(b.dataset.f==='sect')VG.clan.open();
   else if(b.dataset.f==='friend')VG.social.open();
    else if(b.dataset.f==='pmkt')VG.pmarket.open('market');
    else if(b.dataset.f)openPanel(b.dataset.f);
