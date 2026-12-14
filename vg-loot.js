@@ -8,10 +8,12 @@
      3) Bản vẽ Skill: blueprintChance % rơi 1 bản vẽ ngẫu nhiên trong toàn bộ skill có bản vẽ (400)
      4) Đồ Prime (drops.json → prime): "hên thì ra luôn, xui thì bản vẽ về chế" — itemChance % rơi thẳng 1 bộ phận Prime,
         nếu không thì bpChance % rơi bản vẽ của 1 bộ phận. Prime + ô chọn ngẫu nhiên; BẬC theo cảnh giới quái
-        (Hoàng → 1 … Thiên → 4, Thánh T1–T8 → 5, Thánh T9–T12 → 6). Boss nhân bossMul. 10 Prime × 72 món × (đồ + bản vẽ) = 1440 thứ có thể rơi. */
+        (Hoàng → 1 … Thiên → 4, Thánh T1–T8 → 5, Thánh T9–T12 → 6). Boss nhân bossMul. 10 Prime × 72 món × (đồ + bản vẽ) = 1440 thứ có thể rơi.
+     5) Tiên Đan đột phá (drops.json → brk): khi người chơi đang ở cảnh giới bình cảnh (VG.game.gate(lv)), chance % rơi đúng
+        Tiên Đan cần cho bình cảnh đó (boss: bossChance %) — để không bị kẹt nếu chưa luyện được đan. */
 (function (g) {
   var VG = g.VG = g.VG || {}, L = VG.loot = {};
-  L.CFG = { blueprintChance: 20, bossBlueprintChance: 20, blueprintQty: 1, prime: { itemChance: 0.5, bpChance: 3, bossMul: 5, tiers: [[4, 1], [7, 2], [10, 3], [13, 4], [37, 5], [999, 6]] } };
+  L.CFG = { blueprintChance: 20, bossBlueprintChance: 20, blueprintQty: 1, brk: { chance: 8, bossChance: 40 }, prime: { itemChance: 0.5, bpChance: 3, bossMul: 5, tiers: [[4, 1], [7, 2], [10, 3], [13, 4], [37, 5], [999, 6]] } };
   var PCAT = null;
   var LD = {};
   L.ready = false;
@@ -29,6 +31,7 @@
     var p = (j && j.prime) || {};
     ['itemChance', 'bpChance', 'bossMul'].forEach(function (k) { if (p[k] != null && p[k] !== '') C.prime[k] = Math.max(0, num(p[k])); });
     if (Array.isArray(p.tiers) && p.tiers.length) C.prime.tiers = p.tiers;
+    var bk = (j && j.brk) || {}; ['chance', 'bossChance'].forEach(function (k) { if (bk[k] != null && bk[k] !== '') C.brk[k] = Math.max(0, Math.min(100, num(bk[k]))); });
   };
   L.load = function () {
     if (VG.solomon && VG.solomon.load) VG.solomon.load().then(function (c) { PCAT = c; }).catch(function () {});
@@ -40,6 +43,7 @@
   };
   L.name = function (id) {
     var pn = primeName(id); if (pn) return pn;
+    if (VG.pill && VG.pill.by && VG.pill.by[id]) return VG.pill.by[id].name;
     var SKI = VG.skillitem, n = VG.bag && VG.bag.nameOf ? VG.bag.nameOf(id) : null;
     if (n) return n;
     if (SKI && SKI.BP && SKI.BP[id]) { var x = SKI.BP[id], d = SKI.def(x.sid); return x.bp.name || ('Bản vẽ ' + (d ? d.name : x.sid)); }
@@ -85,6 +89,8 @@
       out.push({ id: s.blueprint.id, q: L.CFG.blueprintQty, src: 'bp', sid: s.id });
     }
     var pr = L.rollPrime(o.mon, o.boss); if (pr) out.push(pr);
+    var gk = o.lv != null && VG.game && VG.game.gate ? VG.game.gate(o.lv) : '';
+    if (gk && Math.random() * 100 < (o.boss ? L.CFG.brk.bossChance : L.CFG.brk.chance)) out.push({ id: gk, q: 1, src: 'brk' });
     return out;
   };
   /* Cho vào túi từng món; món nào túi đầy thì bỏ lại (không làm mất các món khác). */

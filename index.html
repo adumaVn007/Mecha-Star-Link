@@ -128,7 +128,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 
 <script src="vg-grade.js?v=20261207"></script><script src="vg-github.js?v=202611302"></script>
 <script src="vg-stats.js?v=20261207"></script>
-<script src="vg-core.js?v=20261207"></script>
+<script src="vg-core.js?v=20261214"></script>
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261205a"></script>
 <script src="vg-char-presets.js?v=202611301"></script>
@@ -138,14 +138,14 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-wallet.js?v=20261213"></script>
 <script src="vg-transport.js?v=20261213"></script>
 <script src="vg-bag.js?v=20261213"></script>
-<script src="vg-pill.js?v=202612011"></script>
+<script src="vg-pill.js?v=20261214"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261214"></script>
+<script src="vg-quest.js?v=20261214b"></script>
 <script src="vg-market.js?v=20261215"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
@@ -907,10 +907,14 @@ function charPassivesHtml(){
  const list=pas.length?pas.map(s=>`<div class="row"><span>${esc(s.ic)} <b>${esc(s.name)}</b> <small style="color:var(--mut)">(${esc(s.src)})</small></span><span style="color:#77c5a6;text-align:right">${esc(VG.skill.effText(s))}</span></div>`).join(''):`<div class="note">Chưa có nội tại hoặc bị động nào từ trang bị đang mặc.</div>`;
  return`<h2 style="font-size:13px;margin:10px 0 4px">Nội tại &amp; Bị động đang kích hoạt</h2>`+list;
 }
+/* Đột phá: bình cảnh + Tiên Đan (vg-core.js GM.gate, vg-pill.js) */
+function brkNote(){const p=ST.p;if(!GM.gate||p.lv>=GM.MAXR)return'';const g=GM.gate(p.lv),hv=x=>((ST.inv||{})[x]|0)+((ST.petBag||{})[x]|0),nm=x=>(VG.pill.by[x]||{}).name||x;
+ if(g){const full=p.xp>=GM.need(p.lv);return`<div class="note">${full?'⚡ <b>Bình cảnh</b>: kinh nghiệm đã đầy.':'Cảnh giới này là <b>bình cảnh</b>: đầy kinh nghiệm sẽ dừng lại.'} Cần <b>${esc(nm(g))}</b> (đang có ${hv(g)}) — mở Túi đồ, chạm đan → Dùng để đột phá lên <b>${esc(GM.rankName(p.lv+1))}</b>. Tiên Đan luyện ở Lò luyện đan, hoặc rơi khi hạ quái trong lúc đang ở bình cảnh.</div>`}
+ let n=p.lv;while(n<GM.MAXR&&!GM.gate(n))n++;return`<div class="note">Lên ${esc(GM.rankName(p.lv+1))} tự động khi đủ kinh nghiệm.${n<GM.MAXR?` Bình cảnh kế: <b>${esc(GM.rankName(n))}</b> → cần <b>${esc(nm(GM.gate(n)))}</b> (đang có ${hv(GM.gate(n))}).`:''}</div>`}
 function panel(k){
  const p=ST.p;
  if(k==='char'){ensureLib();return['Nhân vật',charIdentityHtml()+charStatsHtml()+charPassivesHtml()+
-  `<div class="note">Điều kiện đột phá theo nghề / đan dược chưa được nối: hiện cảnh giới tăng khi đủ kinh nghiệm (hệ thống chiến đấu gốc).</div>`+
+  brkNote()+
   `<button class="btn pri" data-a="equip">🛡 Trang bị &amp; Túi đồ<small>Lắp ráp Mecha modular, so sánh chỉ số &amp; quản lý kho đồ.</small></button>`+
   `<button class="btn" data-a="savefile">💾 Xuất file save<small>Tải bản sao tiến trình về máy để dự phòng.</small></button>`+
   `<button class="btn" data-a="loadfile">📂 Nạp file save<small>Khôi phục từ file đã xuất (ghi đè bản hiện tại).</small></button>`];}
@@ -1133,7 +1137,7 @@ function renderHUD(){
    const pi=$('#pop img');if(pi.getAttribute('src')!==art.img)pi.src=art.img;document.body.classList.add('has-pop')}
   else{document.body.classList.remove('has-pop');if(!av.querySelector('img'))av.textContent=VG.char.avatar(ST.char)}}
  const need=GM.need(p.lv),xpv=p.lv>=GM.MAXR?1:p.xp/need;
- $('#bXp').style.width=Math.min(100,xpv*100)+'%';$('#tXp').textContent=p.lv>=GM.MAXR?'MAX':GM.abbr(p.xp)+'/'+GM.abbr(need);
+ $('#bXp').style.width=Math.min(100,xpv*100)+'%';$('#tXp').textContent=p.lv>=GM.MAXR?'MAX':GM.atGate&&GM.atGate(p)?'Bình cảnh':GM.abbr(p.xp)+'/'+GM.abbr(need);
  $('#bHp').style.width=Math.min(100,p.hp/EM()*100)+'%';$('#tHp').textContent=Math.round(p.hp)+'/'+EM();
  $('#bLl').style.width=Math.min(100,p.en/p.enMax*100)+'%';$('#tLl').textContent=Math.round(p.en)+'/'+p.enMax;
  const S=ST.stones;$('#cur').innerHTML=[['thuong','Hạ'],['trung','Trung'],['cao','Cao'],['sieu','Siêu']].map(c=>`<div data-k="${c[0]}" class="${c[0]==='sieu'&&!S.sieu?'off':''}" title="Linh Thạch ${c[1]}"><i class="lt"></i><span class="fr"><small>${c[1]}</small><b>${nf(S[c[0]])}</b></span></div>`).join('');

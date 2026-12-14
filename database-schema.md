@@ -158,3 +158,11 @@ Mở từ **Túi đồ** (2 nút cạnh "Gỡ tất cả"); script tự nạp kh
 - **Cộng hưởng Prime** (`vg-solomon.js` → `S.SET`, cộng trong `VG.bag.calc` nên vào cả trận đấu): mặc nhiều ô cùng một Prime (bậc nào cũng tính) → cộng % trên tổng chỉ số của chính các bộ phận đó: 2 món +5% HP · 4 +5% Công · 6 +8% Tốc · 8 +8% HP & Lá chắn · 12 +12% tất cả (cộng dồn).
 - Ảnh lớn Prime: `assets/prime/<mẫu>.webp` (lấy từ ảnh preview có sẵn trong `msl-solomon-embed.js`).
 
+## Đột phá (bình cảnh) & 6 Tiên Đan (MỚI) · `vg-core.js` GM.gate, `vg-pill.js`, `database/pills.json`
+- Lên tiểu cảnh giới (Sơ → Trung → Hậu kỳ, các kỳ trong một Tầng Thánh) vẫn **tự động** khi đủ EXP.
+- **16 bình cảnh** — EXP dừng ở mức đầy (HUD ghi "Bình cảnh"), phải dùng đúng Tiên Đan trong Túi đồ:
+  Hoàng Hậu kỳ → Huyền (**Hoàng Tiên Đan** `pill_021`) · Huyền → Địa (**Huyền** `pill_022`) · Địa → Thiên (**Địa** `pill_023`) · Thiên → Thánh T1 (**Thiên** `pill_024`) · mỗi Tầng Thánh → Tầng kế, 11 lần (**Thánh** `pill_025`) · Thánh T12 Hậu kỳ → Thần Giai (**Thần Quang** `pill_026`).
+- Đổi mốc / đan: `GM.BRK` và `GM.gateKey` trong `vg-core.js`. Dùng sai đan, chưa tới bình cảnh hoặc chưa đầy EXP → báo lý do, **không trừ đan**. Đột phá thành công: +1 cảnh giới, +10 điểm tiềm năng, hồi đầy HP/MP.
+- Có Tiên Đan: luyện ở **Lò luyện đan** (`bp_pill_021…026`, Luyện đan cấp 1/3/5/7/9/10), hoặc **rơi khi hạ quái lúc đang ở bình cảnh** (`drops.json` → `brk.chance` 8%, boss `bossChance` 40%).
+- 20 đan "Hỗ trợ đột phá" cũ (`pill_021…040`) được thay bằng 6 Tiên Đan; bản vẽ `bp_pill_027…040` bị bỏ.
+
