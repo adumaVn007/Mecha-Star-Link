@@ -29,7 +29,7 @@ function move(b, g, sign) {
 
 /* ===== Đọc database của game (nhớ 10 phút) ===== */
 const cache = new Map();
-async function data(env, name) {
+export async function data(env, name) {
   const c = cache.get(name); if (c && Date.now() - c.t < 6e5) return c.v;
   const r = await fetch((env.DATA_URL || 'https://mecha-star-link.pages.dev') + '/database/' + name + '.json');
   if (!r.ok) throw new Error('data ' + r.status);
@@ -46,6 +46,16 @@ function fromReward(r, g) {
   (r.items || []).forEach(i => { if (i && okId(i.id)) g.it[i.id] = (own(g.it, i.id) ? g.it[i.id] : 0) + (int(i.q) || 1); });
 }
 
+/* Quà thử nghiệm: mỗi tài khoản (cũ và mới) nhận 1 lần 10 linh thạch siêu cấp vào Kho. */
+export function gift(db, k) {
+  const sql = db.sql;
+  if (db.rows("SELECT 1 AS n FROM once WHERE k = ? AND id = 'gift:sieu10'", k)[0]) return;
+  const r = db.rows('SELECT s, c, lk FROM econ WHERE k = ?', k)[0], s = r ? JSON.parse(r.s) : bag();
+  s.st.sieu = (s.st.sieu || 0) + 10;
+  sql.exec('INSERT OR REPLACE INTO econ (k, s, c, lk) VALUES (?, ?, ?, ?)', k, JSON.stringify(s), r ? r.c : JSON.stringify(bag()), r ? r.lk : 0);
+  sql.exec("INSERT INTO once (k, id, ts) VALUES (?, 'gift:sieu10', ?)", k, Date.now());
+}
+
 export function econInit(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS econ (k TEXT PRIMARY KEY, s TEXT NOT NULL, c TEXT NOT NULL, lk INTEGER NOT NULL)');
   sql.exec('CREATE TABLE IF NOT EXISTS once (k TEXT NOT NULL, id TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (k, id))');
@@ -54,6 +64,7 @@ export function econInit(sql) {
 
 export async function econ(db, env, a, M, p, b) {
   const sql = db.sql;
+  gift(db, a.k);
   const load = k => {
     const r = db.rows('SELECT s, c, lk FROM econ WHERE k = ?', k)[0];
     return r ? { s: JSON.parse(r.s), c: JSON.parse(r.c), lk: r.lk } : { s: bag(), c: bag(), lk: 0 };
