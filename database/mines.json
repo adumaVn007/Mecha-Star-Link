@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "note": "Vị trí 12 mỏ tông môn (id khớp bảng mine trên máy chủ).",
+ "mines": [
+  {
+   "id": 1,
+   "name": "Mỏ Thanh Khê",
+   "x": 56,
+   "y": 177
+  },
+  {
+   "id": 2,
+   "name": "Mỏ Bích Lạc",
+   "x": 96,
+   "y": 194
+  },
+  {
+   "id": 3,
+   "name": "Mỏ Hàn Ngọc",
+   "x": 77,
+   "y": 66
+  },
+  {
+   "id": 4,
+   "name": "Mỏ Kim Sa",
+   "x": 211,
+   "y": 337
+  },
+  {
+   "id": 5,
+   "name": "Mỏ Long Tích",
+   "x": 93,
+   "y": 312
+  },
+  {
+   "id": 6,
+   "name": "Mỏ Thiên Quang",
+   "x": 201,
+   "y": 272
+  },
+  {
+   "id": 7,
+   "name": "Mỏ Xích Nham",
+   "x": 191,
+   "y": 464
+  },
+  {
+   "id": 8,
+   "name": "Mỏ Hỏa Vân",
+   "x": 220,
+   "y": 543
+  },
+  {
+   "id": 9,
+   "name": "Mỏ Huyết Thạch",
+   "x": 245,
+   "y": 417
+  },
+  {
+   "id": 10,
+   "name": "Mỏ Cổ Hoang",
+   "x": 252,
+   "y": 221
+  },
+  {
+   "id": 11,
+   "name": "Mỏ Vô Danh",
+   "x": 127,
+   "y": 573
+  },
+  {
+   "id": 12,
+   "name": "Mỏ U Cốc",
+   "x": 13,
+   "y": 406
+  }
+ ]
+}
