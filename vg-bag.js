@@ -1298,7 +1298,7 @@
     else if (it.k === 'm') sub = 'Nguyên liệu (' + (BRANCH_NAMES[d.branch] || 'Khác') + ') · Bậc ' + it.r + ' - ' + RN[it.r];
     else sub = 'Vật phẩm · ID ' + it.id;
 
-    var stars = isE ? '<div class="insp-stars">' + '★'.repeat(it.r) + '☆'.repeat(5 - it.r) + '</div>' : '';
+    var stars = isE ? '<div class="insp-stars">' + '★'.repeat(Math.max(0, it.r | 0)) + '☆'.repeat(Math.max(0, 5 - (it.r | 0))) + '</div>' : '';
     var bodyHtml = '';
     var footHtml = '';
 
