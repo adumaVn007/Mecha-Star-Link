@@ -154,7 +154,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
-<script src="vg-clan.js?v=20261214"></script>
+<script src="vg-clan.js?v=202612142"></script>
 <script src="vg-login.js?v=20261215"></script>
 <script>
 (function(){
@@ -407,10 +407,12 @@ function draw(now){
  if(sel){const px=toSX(wx(sel.x,sel.y)),py=toSY(wy(sel.x,sel.y));dia(px,py,0);g.lineWidth=3;g.strokeStyle=blocked(tiles[sel.x][sel.y])?'#ff7d70':'#ffe08b';g.stroke()}
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  if(VG.net)for(const q of VG.net.list()){const px=toSX(wx(q.rx,q.ry)),py=toSY(wy(q.rx,q.ry));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:q.rx+q.ry+.49,peer:q,px,py})}
+ for(const m of VG.clan.spots()){const px=toSX(wx(m.x,m.y)),py=toSY(wy(m.x,m.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:m.x+m.y+.2,mine:m,px,py})}
  objs.push({k:pv.x+pv.y+.5,me:true});
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
+  if(o.mine){const cx=o.px,cy=o.py+TH/2*z,zz=Math.max(z,.4),A2=VG.art;A2.DRAW.boulder(g,cx-8*zz,cy,zz);A2.DRAW.crystal(g,cx+3*zz,cy,zz*1.2);A2.banner(g,cx,cy-30*zz,'⛏ '+o.mine.name,'#e4c27b',.8,false);continue}
   if(o.me){drawMe(now);continue}
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
@@ -583,6 +585,14 @@ function info(t){
  if(ev){const T=tierOf(ev),mm=monOf(ev);n+=' · Sự kiện '+T.name+(mm?' · '+mm.name+' ('+GM.rankShort(GM.monRank(mm))+(GM.monFoot(mm)?' · 3×3 ô':'')+' · tầm '+GM.monRange(mm)+' ô · Angry '+GM.monAngry(mm)+')':'');st+=' · ⚔ '+T.name}
  $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st}
 function select(t){sel=t;info(t)}
+/* Chỉ đường đến mỏ: tự đi theo đường ngắn nhất; bị ngắt (quái tấn công, chạm bản đồ) thì bấm nhãn để đi tiếp. */
+let dest=null,destEl=null;
+function resumeDest(){if(!dest||modal)return;const r=bfs(mv?{x:mv.tx,y:mv.ty}:ST.pos,dest);if(!r)return toast('Không tìm được đường tới '+dest.name+'.');route=r;follow=true;if(!r.length&&!mv)arrive()}
+function destTick(){
+ if(!destEl){destEl=document.createElement('button');destEl.className='pill';destEl.style.cssText='position:fixed;z-index:6;left:50%;top:30%;transform:translateX(-50%);min-height:40px;color:var(--gold);font:inherit;cursor:pointer';destEl.onclick=resumeDest;document.body.appendChild(destEl)}
+ if(dest&&ST.pos.x===dest.x&&ST.pos.y===dest.y)dest=null;
+ destEl.style.display=dest&&!modal?'':'none';
+ if(dest){const t='⛏ '+dest.name+' · '+Math.max(Math.abs(dest.x-ST.pos.x),Math.abs(dest.y-ST.pos.y))+' ô'+(route.length||mv?'':' · bấm để đi tiếp');if(destEl.textContent!==t)destEl.textContent=t}}
 function onTap(px,py){
  if(modal||!zone)return;
  const t=hit(px,py);if(!t)return;
@@ -603,8 +613,9 @@ function stepUpdate(now){
  else pv={x:ST.pos.x,y:ST.pos.y}}
 
 function arrive(){
- const{x,y}=ST.pos,ev=evAt(x,y),pl=placeAt(x,y),nn=VG.quest.npcAt(x,y);
+ const{x,y}=ST.pos,ev=evAt(x,y),pl=placeAt(x,y),nn=VG.quest.npcAt(x,y),mine=VG.clan.mineAt(x,y);
  if(nn)return VG.quest.openNpc(nn);
+ if(mine){route=[];return VG.clan.openMine(mine.id)}
  if(ev)return openEvent(ev);
  if(pl)VG.quest.reach(pl.id);
  if(isTown(pl)){VG.quest.visit(pl.id);return openCity(pl)}
@@ -1180,7 +1191,7 @@ function loop(now){
  requestAnimationFrame(loop);
  if(document.hidden||!zone||!ST||creatingCharacter)return;
  const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
- stepUpdate(now);roamStep(now);VG.net.tick(now);if(now>rtNext){rtNext=now+1000;rtSync()}
+ stepUpdate(now);roamStep(now);destTick();VG.net.tick(now);if(now>rtNext){rtNext=now+1000;rtSync()}
  if(follow){const k=1-Math.pow(.0008,dt);cam.x+=(wx(pv.x,pv.y)-cam.x)*k;cam.y+=(wy(pv.x,pv.y)+TH/2-cam.y)*k}
  if(now-lastDraw<gfx().fr)return;lastDraw=now;draw(now)}
 
@@ -1285,7 +1296,7 @@ VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInt
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
 VG.social.init({openModal,toast});
-VG.clan.init({openModal,toast});
+VG.clan.init({openModal,toast,ST:()=>ST,goTo:(x,y,name)=>{closeModal();dest={x,y,name};resumeDest()}});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
 {const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
  Q.claim=function(id,ci){const r=c0.apply(this,arguments);if(r&&r.ok)VG.acct.report('quest',{id,ci:ci|0});return r};
