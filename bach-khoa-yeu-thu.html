@@ -72,7 +72,7 @@ li.open .desc{display:block}
   <section class="intro">
     <div class="tip"><b>Hạ yêu thú là có nguyên liệu.</b> Mỗi món trong thẻ được tung <b>riêng</b>, nên một lần có thể rơi nhiều món.</div>
     <div class="tip"><b>Yêu thú bậc càng cao</b> rơi càng nhiều và càng dễ ra món hiếm. Bấm bậc ở trên để xem tỉ lệ đúng bậc đó.</div>
-    <div class="tip"><b>Mọi trận thắng</b> còn có 20% rơi Bản vẽ Skill và đồ riêng của sự kiện. Túi đầy thì món rơi bị bỏ lại.</div>
+    <div class="tip" id="tipAll"><b>Mọi trận thắng</b> còn có <b>20%</b> rơi Bản vẽ Skill, <b>3%</b> rơi bản vẽ bộ phận Prime hoặc <b>0,5%</b> rơi thẳng bộ phận Prime (bậc theo cảnh giới quái, boss ×5), cùng đồ riêng của sự kiện. Túi đầy thì món rơi bị bỏ lại.</div>
   </section>
   <div class="legend" id="legend"></div>
   <div class="grid" id="grid"><div class="empty">Đang tải dữ liệu…</div></div>
@@ -138,6 +138,7 @@ document.getElementById('bands').addEventListener('click',function(e){var b=e.ta
 document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;var li=b.parentNode,o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.getElementById('q').addEventListener('input',function(e){query=e.target.value;mark='';render()});
 renderBands();renderLegend();
+getJSON('database/drops.json').then(function(d){var m=d&&d.monster||{},p=d&&d.prime||{},f=function(v){return String(v).replace('.',',')+'%'},el=document.getElementById('tipAll');if(el&&m.blueprintChance!=null&&p.bpChance!=null)el.innerHTML='<b>Mọi trận thắng</b> còn có <b>'+f(m.blueprintChance)+'</b> rơi Bản vẽ Skill, <b>'+f(p.bpChance)+'</b> rơi bản vẽ bộ phận Prime hoặc <b>'+f(p.itemChance)+'</b> rơi thẳng bộ phận Prime (bậc theo cảnh giới quái, boss ×'+(p.bossMul||1)+'), cùng đồ riêng của sự kiện. Túi đầy thì món rơi bị bỏ lại.'}).catch(function(){});
 Promise.all([getJSON('database/monsters.json'),getJSON('database/city-items.json')]).then(function(a){
   build(a[0],a[1]);
   var h=decodeURIComponent(location.hash.slice(1));

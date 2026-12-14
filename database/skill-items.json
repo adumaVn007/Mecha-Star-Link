@@ -648,7 +648,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -722,7 +738,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -796,7 +828,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -870,7 +918,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -948,7 +1012,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1022,7 +1102,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1103,7 +1199,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1182,7 +1294,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1259,7 +1387,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1331,7 +1475,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1412,7 +1572,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1489,7 +1665,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1559,7 +1751,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1631,7 +1839,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1705,7 +1929,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1786,7 +2026,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1865,7 +2121,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -1934,7 +2206,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2005,7 +2293,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2080,7 +2384,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2158,7 +2478,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2241,7 +2577,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2317,7 +2669,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2389,7 +2757,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2470,7 +2854,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2544,7 +2944,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2620,7 +3036,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2694,7 +3126,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2765,7 +3213,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2842,7 +3306,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -2923,7 +3403,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3000,7 +3496,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3067,7 +3579,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3132,7 +3660,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3201,7 +3745,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3281,7 +3841,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3358,7 +3934,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3436,7 +4028,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3513,7 +4121,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3588,7 +4212,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3656,7 +4296,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3731,7 +4387,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3808,7 +4480,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3878,7 +4566,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -3957,7 +4661,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4034,7 +4754,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4104,7 +4840,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4174,7 +4926,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4246,7 +5014,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4323,7 +5107,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4400,7 +5200,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4470,7 +5286,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4546,7 +5378,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4625,7 +5473,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -4699,7 +5563,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -4770,7 +5650,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -4840,7 +5736,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -4911,7 +5823,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -4989,7 +5917,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5062,7 +6006,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5130,7 +6090,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5210,7 +6186,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5277,7 +6269,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5341,7 +6349,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5424,7 +6448,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5498,7 +6538,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5585,7 +6641,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5658,7 +6730,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5737,7 +6825,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5816,7 +6920,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5878,7 +6998,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -5946,7 +7082,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6014,7 +7166,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6084,7 +7252,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6162,7 +7346,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6233,7 +7433,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6306,7 +7522,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6382,7 +7614,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6470,7 +7718,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6547,7 +7811,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6627,7 +7907,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6704,7 +8000,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6776,7 +8088,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6849,7 +8177,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6926,7 +8270,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -6993,7 +8353,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -7065,7 +8441,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -7129,7 +8521,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -7206,7 +8614,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_kiem",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7283,7 +8707,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7360,7 +8800,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7441,7 +8897,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_ngoc",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7520,7 +8992,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_ngoc",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7596,7 +9084,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_ngoc",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7675,7 +9179,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7740,7 +9260,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_lan",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_an",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7814,7 +9350,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_cot",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_nanh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7886,7 +9438,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_kiem",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -7949,7 +9517,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8019,7 +9603,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8087,7 +9687,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_giac",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8167,7 +9783,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8240,7 +9872,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_sa",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_nhan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8314,7 +9962,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_giac",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8392,7 +10056,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8470,7 +10150,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8550,7 +10246,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8632,7 +10344,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8714,7 +10442,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8789,7 +10533,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8862,7 +10622,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -8930,7 +10706,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9007,7 +10799,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9082,7 +10890,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9153,7 +10977,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9235,7 +11075,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9306,7 +11162,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9377,7 +11249,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9457,7 +11345,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9528,7 +11432,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9605,7 +11525,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9674,7 +11610,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9744,7 +11696,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9821,7 +11789,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9892,7 +11876,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -9971,7 +11971,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10058,7 +12074,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10132,7 +12164,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10203,7 +12251,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10280,7 +12344,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10354,7 +12434,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10433,7 +12529,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10511,7 +12623,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10580,7 +12708,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10660,7 +12804,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10731,7 +12891,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10803,7 +12979,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10875,7 +13067,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -10952,7 +13160,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11023,7 +13247,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11106,7 +13346,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11191,7 +13447,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11263,7 +13535,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11334,7 +13622,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11417,7 +13721,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11496,7 +13816,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11569,7 +13905,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11643,7 +13995,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11719,7 +14087,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11798,7 +14182,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11875,7 +14275,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -11952,7 +14368,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12017,7 +14449,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12097,7 +14545,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12163,7 +14627,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12238,7 +14718,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12310,7 +14806,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12387,7 +14899,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12473,7 +15001,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12550,7 +15094,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12614,7 +15174,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12693,7 +15269,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12766,7 +15358,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12837,7 +15445,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12910,7 +15534,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -12978,7 +15618,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13064,7 +15720,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13134,7 +15806,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13203,7 +15891,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13284,7 +15988,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13358,7 +16078,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13426,7 +16162,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_ha_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13492,7 +16244,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13569,7 +16337,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_ha_rau",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -13641,7 +16425,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -13709,7 +16509,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -13774,7 +16590,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -13858,7 +16690,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -13933,7 +16781,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14008,7 +16872,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14079,7 +16959,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14152,7 +17048,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14222,7 +17134,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14304,7 +17232,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14385,7 +17329,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14463,7 +17423,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14539,7 +17515,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14615,7 +17607,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 4
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14684,7 +17692,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14765,7 +17789,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14854,7 +17894,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 4
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14920,7 +17976,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -14986,7 +18058,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15049,7 +18137,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15111,7 +18215,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15178,7 +18298,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15250,7 +18386,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15313,7 +18465,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15377,7 +18545,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15445,7 +18629,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15509,7 +18709,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15576,7 +18792,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15656,7 +18888,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15721,7 +18969,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15788,7 +19052,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15854,7 +19134,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15920,7 +19216,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 4
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -15986,7 +19298,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_huyen",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 4
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 2
+     }
+    ]
    }
   },
   {
@@ -16057,7 +19385,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16128,7 +19472,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_an",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16214,7 +19574,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16286,7 +19662,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16349,7 +19741,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_an",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16414,7 +19822,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_giac",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16506,7 +19930,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_an",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16592,7 +20032,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_giac",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16668,7 +20124,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_lan",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16732,7 +20204,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16804,7 +20292,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_xich",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16874,7 +20378,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_phu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_kiem",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -16950,7 +20470,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_lan",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17041,7 +20577,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_tu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17120,7 +20672,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_manh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_kiem",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17195,7 +20763,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_dia",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_tu",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_mu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17275,7 +20859,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17344,7 +20944,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17412,7 +21028,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17475,7 +21107,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17551,7 +21199,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17616,7 +21280,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17685,7 +21365,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17757,7 +21453,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17822,7 +21534,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17891,7 +21619,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -17957,7 +21701,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18031,7 +21791,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18094,7 +21870,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18167,7 +21959,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18230,7 +22038,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18302,7 +22126,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18368,7 +22208,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18432,7 +22288,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18496,7 +22368,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18562,7 +22450,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18627,7 +22531,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18699,7 +22619,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18764,7 +22700,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18832,7 +22784,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18898,7 +22866,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -18962,7 +22946,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19034,7 +23034,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19100,7 +23116,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19165,7 +23197,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19246,7 +23294,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19312,7 +23376,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19386,7 +23466,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19457,7 +23553,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19529,7 +23641,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19595,7 +23723,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19661,7 +23805,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19726,7 +23886,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19799,7 +23975,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_chi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19870,7 +24062,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tm_nhua",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -19936,7 +24144,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tm_la",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20002,7 +24226,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20076,7 +24316,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20148,7 +24404,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20218,7 +24490,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20292,7 +24580,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20357,7 +24661,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20426,7 +24746,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20492,7 +24828,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20563,7 +24915,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20637,7 +25005,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20709,7 +25093,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20780,7 +25180,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20848,7 +25264,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20912,7 +25344,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -20977,7 +25425,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_xich",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21041,7 +25505,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_mg_dinh",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21115,7 +25595,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21197,7 +25693,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_mg_manh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21271,7 +25783,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21343,7 +25871,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21409,7 +25953,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21479,7 +26039,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_lan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21545,7 +26121,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21610,7 +26202,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21676,7 +26284,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21742,7 +26366,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_bl_suong",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21806,7 +26446,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_bl_tu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21870,7 +26526,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -21942,7 +26614,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22014,7 +26702,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22088,7 +26792,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22153,7 +26873,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tco_phu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22231,7 +26967,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22295,7 +27047,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22368,7 +27136,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tco_soi",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vuot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22442,7 +27226,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22522,7 +27322,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22599,7 +27415,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22678,7 +27510,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22750,7 +27598,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22827,7 +27691,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22892,7 +27772,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_tc_chan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -22965,7 +27861,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tc_xac",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23030,7 +27942,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23105,7 +28033,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tc_vo",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23171,7 +28115,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23243,7 +28203,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23307,7 +28283,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23379,7 +28371,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23451,7 +28459,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23529,7 +28553,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23594,7 +28634,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23667,7 +28723,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23742,7 +28814,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23824,7 +28912,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23896,7 +29000,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -23974,7 +29094,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24053,7 +29189,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24133,7 +29285,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24207,7 +29375,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24272,7 +29456,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24345,7 +29545,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24420,7 +29636,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24488,7 +29720,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24564,7 +29812,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24628,7 +29892,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24701,7 +29981,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_long",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24766,7 +30062,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_lu_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_td_vu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24843,7 +30155,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_td_to",
+      "q": 3
+     },
+     {
+      "id": "ythu_lu_canh",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -24925,7 +30253,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25004,7 +30348,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25083,7 +30443,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25154,7 +30530,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hl_vai",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25227,7 +30619,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25293,7 +30701,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hd_vi",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25358,7 +30782,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25433,7 +30873,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tl_tro",
+      "q": 3
+     },
+     {
+      "id": "ythu_hl_sa",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25516,7 +30972,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25587,7 +31059,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hd_mao",
+      "q": 3
+     },
+     {
+      "id": "ythu_tl_mao",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25670,7 +31158,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25743,7 +31247,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25816,7 +31336,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25890,7 +31426,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -25966,7 +31518,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26033,7 +31601,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26104,7 +31688,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26180,7 +31780,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26258,7 +31874,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26332,7 +31964,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26404,7 +32052,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26469,7 +32133,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26535,7 +32215,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26616,7 +32312,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26690,7 +32402,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26754,7 +32482,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26820,7 +32564,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26890,7 +32650,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -26963,7 +32739,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27039,7 +32831,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27113,7 +32921,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27180,7 +33004,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27254,7 +33094,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27328,7 +33184,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27406,7 +33278,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27487,7 +33375,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27570,7 +33474,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27642,7 +33562,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27718,7 +33654,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27794,7 +33746,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27877,7 +33845,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -27950,7 +33934,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28031,7 +34031,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28104,7 +34120,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28176,7 +34208,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28263,7 +34311,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28345,7 +34409,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28426,7 +34506,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28500,7 +34596,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28573,7 +34685,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28656,7 +34784,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28722,7 +34866,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28805,7 +34965,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_luu",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28872,7 +35048,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -28945,7 +35137,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29018,7 +35226,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29091,7 +35315,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29169,7 +35409,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_tq_bun",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29235,7 +35491,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29300,7 +35572,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29374,7 +35662,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_xl_da",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29439,7 +35743,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_vay",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29504,7 +35824,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29578,7 +35914,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_xl_long",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_mai",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29645,7 +35997,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_tq_gan",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29740,7 +36108,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hs_xi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hx_cot",
+      "q": 1
+     }
+    ]
    }
   },
   {
@@ -29805,7 +36189,23 @@
     },
     "craftLimit": 1,
     "craftMax": 3,
-    "draft": true
+    "draft": true,
+    "cores": [
+     {
+      "id": "ythu_hach_hoang",
+      "q": 2
+     }
+    ],
+    "monmats": [
+     {
+      "id": "ythu_hx_bi",
+      "q": 3
+     },
+     {
+      "id": "ythu_hs_nham",
+      "q": 1
+     }
+    ]
    }
   }
  ]

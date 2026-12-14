@@ -138,6 +138,7 @@ export async function econ(db, env, a, M, p, b) {
       const pay = { st: JSON.parse(l.p), it: {} };
       if (!has(e.s, pay)) return out({ err: 'Linh thạch trong Kho máy chủ không đủ.' }, 409);
       const sel = load(l.k); move(e.s, pay, -1); move(sel.s, pay, 1); save(l.k, sel);
+      sql.exec('INSERT INTO msg (f, t, x, ts) VALUES (?, ?, ?, ?)', '', l.k, a.name + ' đã mua một món bạn rao bán.', Date.now());
     }
     move(e.s, g, 1); save(a.k, e); sql.exec('DELETE FROM market WHERE id = ?', l.id);
     return state(e);

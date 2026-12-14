@@ -436,5 +436,5 @@ function toDB() { // xuất ITEMS hiện có thành format database của game
   ITEMS.forEach(i => { const e = {id:i.id, name:i.name, rarity:i.tier, desc:i.desc, price:i.price, he:i.he, cat:i.type};
     if (use[i.id]) { e.type = use[i.id][0]; e.val = use[i.id][1]; db.items.push(e); } else { e.branch = br[i.type]; db.materials.push(e); } });
   return db; }
-global.CityUI = {setItems, toDB, open, close:() => root && ACT.close(), configure:o => Object.assign(A, o), adapter:A, items:ITEMS, recipes:RECIPES, npcs};
+global.CityUI = {css, setItems, toDB, open, close:() => root && ACT.close(), configure:o => Object.assign(A, o), adapter:A, items:ITEMS, recipes:RECIPES, npcs};
 })(window);

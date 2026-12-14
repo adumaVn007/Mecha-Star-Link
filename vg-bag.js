@@ -210,6 +210,7 @@
         if (sk.type === 3 && bs[sk.stat] != null) b[sk.stat] += Math.round(bs[sk.stat] * num(sk.pct) / 100);
       });
     }
+    if (g.VG.solomon && g.VG.solomon.applySet) g.VG.solomon.applySet(ST, b, BG.findItem); /* Cộng hưởng Prime (vg-solomon.js) */
     return b;
   };
 
@@ -926,6 +927,7 @@
     '#vgb .tabs button.pet-sw{border-color:transparent;color:#f1d58d;background:none}' +
     '#vgb .tabs button.pet-sw:not(.on){border-image:url(assets/ui/bag/btn.webp) 36 fill / 10px stretch}' +
     '#vgb .eq-clr{min-height:34px;border:10px solid transparent;border-image:url(assets/ui/bag/btn.webp) 36 fill / 10px stretch;border-radius:0;background:none;color:#ffc8bb;padding:0 6px}' +
+    '#vgb .eq-clr.eq-ext{border:1px solid #98794b;border-image:none;border-radius:7px;background:linear-gradient(180deg,#1d3440,#122630);color:#e4c27b;padding:0 8px;min-height:30px}' +
     '#vgb .eq-toggle{border:10px solid transparent;border-image:url(assets/ui/bag/btn_dark.webp) 36 fill / 10px stretch;border-radius:0;background:none;color:#b7e8da}' +
     '#vgb .flt select,#vgb .flt input{border-radius:2px;border:1px solid #6d5b37;background:#0c1517;color:#e9e2cc;box-shadow:inset 0 0 0 1px #000a}' +
     '#vgb .chip{border-radius:3px;background:#1a3a33;border-color:#6bd6b4;color:#d9fff2}' +
@@ -1451,7 +1453,9 @@
       '<span>LÁ CHẮN: <b>' + fmt(e.sh) + '</b>' + (p.gear && num(e.b.sh) ? '<i>+' + fmt(e.b.sh) + '</i>' : '') + '</span>' +
       '<span>NĂNG LƯỢNG: <b>' + fmt(p.en) + '/' + fmt(p.enMax) + '</b></span>' +
       '</div></div>' +
-      '<div class="eq-act"><button type="button" class="eq-clr" data-b="unequipall" title="Tháo toàn bộ trang bị về túi"' +
+      '<div class="eq-act"><button type="button" class="eq-clr eq-ext" data-b="ext" data-v="prime" title="Trang bị 10 Prime Mecha">🛡 Prime Hangar</button>' +
+      '<button type="button" class="eq-clr eq-ext" data-b="ext" data-v="skillforge" title="Luyện Skill Item từ bản vẽ">⚒ Luyện Kỹ Đài</button>' +
+      '<button type="button" class="eq-clr" data-b="unequipall" title="Tháo toàn bộ trang bị về túi"' +
       (Object.keys(ST.eq).some(function (k) { return !!ST.eq[k]; }) ? '' : ' disabled') + '>⟲ GỠ TẤT CẢ</button>' +
       '<button type="button" class="eq-toggle" data-b="toggleeq">' + (S.eqCollapsed ? 'Mở rộng Trang bị ▾' : 'Thu gọn ▴') + '</button></div></div>';
 
@@ -1955,6 +1959,24 @@
     if (html) openMenu(ev, html); else closeMenu();
   }
 
+  /* Luyện Kỹ Đài / Prime Hangar: nạp script khi bấm lần đầu (index.html không cần thêm thẻ <script>) */
+  var EXT = { skillforge: ['vg-forge-common.js?v=20261213', 'vg-skillforge.js?v=20261213'], prime: ['vg-forge-common.js?v=20261213', 'vg-prime.js?v=20261213'] };
+  function loadJs(src) {
+    return new Promise(function (ok, no) {
+      var base = src.split('?')[0];
+      if ([].some.call(document.scripts, function (x) { return (x.getAttribute('src') || '').split('?')[0] === base; })) return ok();
+      var el = document.createElement('script'); el.src = src; el.onload = function () { ok(); }; el.onerror = function () { el.remove(); no(new Error(base)); };
+      document.head.appendChild(el);
+    });
+  }
+  function openExt(k) {
+    var files = EXT[k]; if (!files || !X) return;
+    files.reduce(function (p, f) { return p.then(function () { return loadJs(f); }); }, Promise.resolve()).then(function () {
+      var m = g.VG[k]; if (!m || !m.open) throw new Error(k);
+      m.open({ get: X.get, persist: X.persist, toast: function (t) { say(t); }, onClose: function () { if (!root) return; var ST = BG.init(X.get()); sync(ST); render(); try { X.persist(); } catch (e) {} } });
+    }).catch(function (e) { say('Không tải được ' + (e && e.message || k) + ', thử lại sau.'); });
+  }
+
   function onClick(ev) {
     if (S && performance.now() < (S.noClickUntil || 0)) return;
     var b = ev.target.closest('[data-b]');
@@ -1964,6 +1986,7 @@
     if (a === 'ovclose' || (a === 'ovbg' && ev.target === b)) { S.sel = null; S.confirm = ''; render(); return; }
     if (a === 'ovbg') return;
     if (a === 'toggleeq') { S.eqCollapsed = !S.eqCollapsed; render(); return; }
+    if (a === 'ext') return openExt(b.dataset.v);
     if (a === 'btab') {
       S.sub = 'main';
       S.bagTab = b.dataset.v;
