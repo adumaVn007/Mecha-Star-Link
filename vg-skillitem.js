@@ -66,8 +66,8 @@
   };
   SK.load = function () {
     if (loading) return loading;
-    loading = Promise.all([getJSON('database/skill-items.json'), getJSON('database/elements.json')]).then(function (a) {
-      SK.setData(a[0], a[1]); loading = null; return SK.ready;
+    loading = Promise.all([getJSON('database/skill-items.json'), getJSON('database/elements.json'), getJSON(SK.IMG_DIR + 'manifest.json')]).then(function (a) {
+      SK.setData(a[0], a[1]); SK.setImgs(a[2]); loading = null; return SK.ready;
     }).catch(function () { loading = null; return false; });
     return loading;
   };
@@ -110,6 +110,21 @@
     return d ? { id: id, k: 'sd', r: SK.rarity(d), d: { id: id, name: d.name, desc: d.desc, rarity: SK.rarity(d), skill: d, itemType: 'SKILL' } } : null;
   };
   SK.icon = function (def) { return def && def.ic || '✨'; };
+  /* ===== Icon ảnh: assets/skills/<ID>.webp — chỉ dùng khi ID có trong assets/skills/manifest.json,
+     còn lại (hoặc ảnh lỗi) hiện emoji def.ic như cũ. Thêm icon = bỏ file ảnh vào thư mục + thêm ID vào manifest. ===== */
+  SK.IMG_DIR = 'assets/skills/'; SK.IMG = {}; SK.IMG_V = '';
+  SK.setImgs = function (m) {
+    SK.IMG = {}; SK.IMG_V = m && m.v ? String(m.v).replace(/[^\w.-]/g, '') : '';
+    (m && Array.isArray(m.ids) ? m.ids : []).forEach(function (id) { if (/^[A-Z]{3}_\d{3}$/.test(id)) SK.IMG[id] = 1; });
+    return Object.keys(SK.IMG).length;
+  };
+  SK.imgSrc = function (def) { return def && SK.IMG[def.id] ? SK.IMG_DIR + def.id + '.webp' + (SK.IMG_V ? '?v=' + SK.IMG_V : '') : ''; };
+  /* HTML đã escape: <img> nếu có ảnh, không thì emoji. alt = emoji → ảnh lỗi thì tự thay bằng emoji. */
+  SK.iconHtml = function (def) {
+    var src = SK.imgSrc(def), em = esc(SK.icon(def));
+    if (src) SK.injectCSS();
+    return src ? '<img class="sk-ico" alt="' + em + '" draggable="false" src="' + esc(src) + '" onerror="this.replaceWith(this.alt)">' : em;
+  };
   SK.color = function (def) { return (SK.BR[def && def.branch] || SK.BR.PASSIVE)[1]; };
 
   /* ===== 6 phẩm cấp trang bị (Hoàng → Thần) — số Socket tối đa = bậc ===== */
@@ -352,6 +367,7 @@
   SK.CSS = '.sktip{--bc:#c9a24a;width:100%;box-sizing:border-box;background:#0d1a21;border:1px solid #3d3a2c;border-top:2px solid var(--bc);color:#e9e3d0;font:14px/1.5 system-ui,-apple-system,sans-serif;border-radius:3px;box-shadow:0 6px 22px #000b;overflow:hidden;text-align:left}' +
     '.sktip *{box-sizing:border-box}.sktip-hd{display:flex;align-items:stretch;gap:0;background:linear-gradient(90deg,#1b2d36,#12222a)}' +
     '.sktip-ic{flex:0 0 72px;min-height:72px;display:flex;align-items:center;justify-content:center;font-size:38px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 55%,#fff) 0,var(--bc) 38%,#101a20 100%);border-right:1px solid #0008;text-shadow:0 2px 6px #000a}' +
+    '.sk-ico{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;-webkit-user-drag:none;user-select:none}.sk-sock .ss .sk-ico{border-radius:7px}.mk-root .sk-ico{display:inline-block;width:1.5em;height:1.5em;border-radius:8px;vertical-align:middle}.mk-root .mk-detail-art .sk-ico{width:2.1em;height:2.1em;border-radius:12px}' +
     '.sktip-ic img{width:100%;height:100%;object-fit:cover}.sktip-ti{flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}' +
     '.sktip-ti b{font-size:19px;font-weight:700;color:#f6ecd0;line-height:1.2}.sktip-ti small{font-size:12px;color:#9fb0b3;letter-spacing:.2px;margin-top:2px}' +
     '.sktip-lv{align-self:center;margin-right:46px;padding:2px 9px;border-radius:10px;border:1px solid var(--bc);color:#fff;font:700 12px system-ui;background:#0007;white-space:nowrap}' +
@@ -386,7 +402,7 @@
     }
     SK.opTexts(sd).forEach(function (t) { ln.push(t + '.'); });
     var rq = SK.reqText(def); if (rq) ln.push('<span class="rq">Yêu cầu: ' + esc(rq) + '.</span>');
-    h += '<div class="sktip" style="--bc:' + br[1] + '"><div class="sktip-hd"><div class="sktip-ic">' + (def.img && /^data:image\//.test(def.img) ? '<img alt="" src="' + esc(def.img) + '">' : esc(SK.icon(def))) + '</div>' +
+    h += '<div class="sktip" style="--bc:' + br[1] + '"><div class="sktip-hd"><div class="sktip-ic">' + (def.img && /^data:image\//.test(def.img) ? '<img alt="" src="' + esc(def.img) + '">' : SK.iconHtml(def)) + '</div>' +
       '<div class="sktip-ti"><b>' + esc(def.name) + '</b><small>' + esc(br[0]) + ' · ' + esc(SK.typeText(def)) + '</small></div><div class="sktip-lv">Lv ' + lv + (mxLv(def) > 1 ? '/' + mxLv(def) : '') + '</div></div>' +
       '<div class="sktip-bd"><p class="sktip-tx">' + ln.map(function (t) { return '<span class="sktip-ln">' + t + '</span>'; }).join('') + '</p>';
     /* ghi chú nghiêng: mô tả + luật cơ chế mới */

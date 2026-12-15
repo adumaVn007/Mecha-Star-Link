@@ -1,0 +1,5 @@
+{
+  "v": "20261215",
+  "note": "Danh sách skill đã có icon ảnh. Thêm icon: bỏ file <ID>.webp (256×256) vào thư mục này rồi thêm ID vào ids, đổi v để trình duyệt tải ảnh mới. Skill không có trong danh sách sẽ hiện emoji như cũ.",
+  "ids": ["CMB_001", "CMB_002", "PAS_078", "PAS_079"]
+}
