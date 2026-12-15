@@ -48,6 +48,7 @@
   function slotOf(now) { return Math.floor((now == null ? Date.now() : now) / slotLen()); }
   function nextReset(now) { return (slotOf(now) + 1) * slotLen(); }
   function capOf(item, city, slot) {
+    if (item.fixed) return 1; // bản vẽ Tiên Đan: đợt nào cũng có 1 bản
     var c = STOCK[item.tier];
     if (!c) return 0;
     var k = city + '|' + slot + '|' + item.id;
@@ -79,12 +80,13 @@
     var next = Object.create(null), list = [];
     (Array.isArray(items) ? items : []).forEach(function (item) {
       if (!record(item) || typeof item.id !== 'string' || !item.id || own(next, item.id)) return;
-      if (TYPES.indexOf(item.type) < 0 || !Number.isInteger(item.tier) || item.tier < 1 || item.tier > MAXTIER) return;
+      if (TYPES.indexOf(item.type) < 0 || !Number.isInteger(item.tier) || item.tier < 1 || item.tier > (item.fixed ? 6 : MAXTIER)) return;
       if (typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price <= 0 || !resolve(item.id)) return;
       var clean = { id: item.id, name: typeof item.name === 'string' ? item.name : item.id,
         type: item.type, tier: item.tier, price: item.price,
         he: typeof item.he === 'string' ? item.he : '', desc: typeof item.desc === 'string' ? item.desc : '' };
       if (typeof item.img === 'string') clean.img = item.img;
+      if (item.fixed) clean.fixed = true;
       Object.freeze(clean);
       next[clean.id] = clean;
       list.push(clean);

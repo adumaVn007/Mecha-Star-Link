@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-wallet.js?v=20261213"></script>
 <script src="vg-transport.js?v=20261213"></script>
 <script src="vg-bag.js?v=20261213"></script>
-<script src="vg-pill.js?v=20261214"></script>
+<script src="vg-pill.js?v=20261216"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
@@ -146,7 +146,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
-<script src="vg-market.js?v=20261215"></script>
+<script src="vg-market.js?v=20261216"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -909,7 +909,7 @@ function charPassivesHtml(){
 }
 /* Đột phá: bình cảnh + Tiên Đan (vg-core.js GM.gate, vg-pill.js) */
 function brkNote(){const p=ST.p;if(!GM.gate||p.lv>=GM.MAXR)return'';const g=GM.gate(p.lv),hv=x=>((ST.inv||{})[x]|0)+((ST.petBag||{})[x]|0),nm=x=>(VG.pill.by[x]||{}).name||x;
- if(g){const full=p.xp>=GM.need(p.lv);return`<div class="note">${full?'⚡ <b>Bình cảnh</b>: kinh nghiệm đã đầy.':'Cảnh giới này là <b>bình cảnh</b>: đầy kinh nghiệm sẽ dừng lại.'} Cần <b>${esc(nm(g))}</b> (đang có ${hv(g)}) — mở Túi đồ, chạm đan → Dùng để đột phá lên <b>${esc(GM.rankName(p.lv+1))}</b>. Tiên Đan luyện ở Lò luyện đan, hoặc rơi khi hạ quái trong lúc đang ở bình cảnh.</div>`}
+ if(g){const full=p.xp>=GM.need(p.lv);return`<div class="note">${full?'⚡ <b>Bình cảnh</b>: kinh nghiệm đã đầy.':'Cảnh giới này là <b>bình cảnh</b>: đầy kinh nghiệm sẽ dừng lại.'} Cần <b>${esc(nm(g))}</b> (đang có ${hv(g)}) — mở Túi đồ, chạm đan → Dùng để đột phá lên <b>${esc(GM.rankName(p.lv+1))}</b>. Tiên Đan luyện ở Lò luyện đan (bản vẽ mua tại Phường thị, mục Đan Dược), hoặc rơi khi hạ quái trong lúc đang ở bình cảnh.</div>`}
  let n=p.lv;while(n<GM.MAXR&&!GM.gate(n))n++;return`<div class="note">Lên ${esc(GM.rankName(p.lv+1))} tự động khi đủ kinh nghiệm.${n<GM.MAXR?` Bình cảnh kế: <b>${esc(GM.rankName(n))}</b> → cần <b>${esc(nm(GM.gate(n)))}</b> (đang có ${hv(GM.gate(n))}).`:''}</div>`}
 function panel(k){
  const p=ST.p;
@@ -949,7 +949,7 @@ function loadCityItems(){
   .then(j=>{if(!j||!Array.isArray(j.materials)||!Array.isArray(j.items))throw Error('Danh mục Phường thị không hợp lệ.');CityUI.setItems(j);CITY_DATA=j;return j}).finally(()=>{CITY_LOAD=null});return CITY_LOAD;
 }
 loadCityItems().catch(()=>null);
-const libMerged0=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>loadCityItems().catch(()=>null).then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
+const libMerged0=()=>Promise.resolve(GM.loadLib()).catch(()=>null).then(l=>loadCityItems().catch(()=>null).then(j=>{if(!j)return l;l=l||{};const have={};['materials','items'].forEach(k=>(l[k]||[]).forEach(e=>{have[e.id]=1}));const add=k=>(j[k]||[]).filter(e=>!have[e.id]);return Object.assign({},l,{materials:(l.materials||[]).concat(add('materials'),add('blueprints')),items:(l.items||[]).concat(add('items')),recipes:(l.recipes||[]).concat(j.recipes||[])})}));
 const libMerged=()=>libMerged0().then(l=>PILLP.then(()=>{if(!VG.pill.items.length)return l;l=l||{};const have={};(l.items||[]).forEach(e=>{have[e.id]=1});return Object.assign({},l,{items:(l.items||[]).concat(VG.pill.items.filter(e=>!have[e.id]))})}));
 let libSet=false,LIB_CACHE=null;
 const cityDef=q=>{let d=VG.quest.def(q.id);if(!d){d={id:q.id,name:q.name,desc:q.line+' (Giao: '+q.giver[0]+', '+q.giver[1]+')',scope:'country',objectives:q.objectives,rewards:q.rewards,repeat:q.repeat};VG.quest.D.quests.push(d)}return d};
@@ -959,7 +959,7 @@ function loadMarket(){
  MARKET_LOAD=Promise.all([loadCityItems(),libMerged(),VG.skillmarket?VG.skillmarket.load().catch(()=>0):0]).then(([,lib])=>{
   if(!lib||!VG.market||!VG.marketUI)throw Error('Chưa tải được thư viện Marketplace. Vui lòng thử lại.');
   VG.bag.setLib(lib);LIB_CACHE=lib;libSet=true;
-  const items=VG.market.setCatalog(CityUI.items);if(!items.length)throw Error('Chưa có vật phẩm hợp lệ trong Phường thị.');
+  const items=VG.market.setCatalog(CityUI.items.concat((CITY_DATA.blueprints||[]).map(e=>({id:e.id,name:e.name,type:e.cat,tier:e.rarity,price:e.price,he:e.he,desc:e.desc,fixed:e.fixed}))));if(!items.length)throw Error('Chưa có vật phẩm hợp lệ trong Phường thị.');
   MARKET_CATALOG=items;return {ok:true,items};
  }).catch(e=>({ok:false,msg:e.message||'Không tải được Marketplace.'})).finally(()=>{MARKET_LOAD=null});return MARKET_LOAD;
 }

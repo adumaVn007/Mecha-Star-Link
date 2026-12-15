@@ -65,7 +65,7 @@
     if (d.type === 'exp') {
       if (p.lv >= GM.MAXR) return { ok: false, msg: 'Đã đạt cảnh giới tối cao, không cần thêm kinh nghiệm.' };
       var tot = 0, c = 0, lv0 = p.lv;
-      for (; c < n && p.lv < GM.MAXR; c++) { var gain = Math.max(1, Math.round(GM.need(p.lv) * num(d.val) / 100)); p.xp += gain; tot += gain; if (VG.quest && VG.quest.levelUp) VG.quest.levelUp(ST); }
+      for (; c < n && p.lv < GM.MAXR && !(GM.atGate && GM.atGate(p)); c++) { var gain = Math.max(1, Math.round(GM.need(p.lv) * num(d.val) / 100)); p.xp += gain; tot += gain; if (VG.quest && VG.quest.levelUp) VG.quest.levelUp(ST); }
       return { ok: true, used: c, msg: 'Đã dùng ' + d.name + (c > 1 ? ' ×' + c : '') + ': +' + tot + ' KN' + (p.lv > lv0 ? ' · Lên cảnh giới ' + GM.rankName(p.lv) + '!' : '') };
     }
     if (d.type === 'stat') {
