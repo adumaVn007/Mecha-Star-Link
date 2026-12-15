@@ -2549,5 +2549,13 @@
    "fee": 2500,
    "rate": 0.55
   }
+ ],
+ "blueprints": [
+  {"id": "bp_pill_021", "name": "Bản vẽ Hoàng Tiên Đan", "rarity": 1, "desc": "Bản vẽ luyện Hoàng Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 2000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1},
+  {"id": "bp_pill_022", "name": "Bản vẽ Huyền Tiên Đan", "rarity": 2, "desc": "Bản vẽ luyện Huyền Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 10000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1},
+  {"id": "bp_pill_023", "name": "Bản vẽ Địa Tiên Đan", "rarity": 3, "desc": "Bản vẽ luyện Địa Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 50000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1},
+  {"id": "bp_pill_024", "name": "Bản vẽ Thiên Tiên Đan", "rarity": 4, "desc": "Bản vẽ luyện Thiên Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 250000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1},
+  {"id": "bp_pill_025", "name": "Bản vẽ Thánh Tiên Đan", "rarity": 5, "desc": "Bản vẽ luyện Thánh Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 1000000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1},
+  {"id": "bp_pill_026", "name": "Bản vẽ Thần Quang Tiên Đan", "rarity": 6, "desc": "Bản vẽ luyện Thần Quang Tiên Đan (Lò luyện đan). Mua một lần, dùng mãi.", "price": 10000000, "he": "—", "cat": "dan", "branch": "talisman", "fixed": 1}
  ]
 }
