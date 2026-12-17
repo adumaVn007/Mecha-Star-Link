@@ -23,3 +23,6 @@ Mỗi skill có thể có 1 icon ảnh: `assets/skills/<ID>.webp` (vd. `CMB_001.
 
 Skill chưa có trong `manifest.json`, hoặc ảnh lỗi → game hiện emoji như cũ, không vỡ giao diện.
 Thay ảnh cũ: chỉ cần ghi đè file cùng tên + đổi `v`.
+
+## Lưu ý khi nhờ AI vẽ
+Luôn đưa **ID + tên đúng** lấy từ `danh-sach-icon.csv`. Đừng để AI tự đặt tên theo ID: đợt CMB_003–014 trước đó AI tự bịa tên, nên 10/12 ảnh bị lệch ID và phải đổi tên file lại cho khớp game.

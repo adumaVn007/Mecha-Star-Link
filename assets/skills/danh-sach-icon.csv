@@ -1,20 +1,20 @@
 ﻿ID,Tên skill,Tên tiếng Anh,Nhánh,Màu chủ đạo,Mã màu,Mô tả (để viết prompt),Đã có ảnh
 CMB_001,Chém Nặng,Heavy Slash,Chiến đấu,đỏ cam,#e0674f,"Đòn chém vật lý trực diện, tăng xuyên giáp vật lý.",x
 CMB_002,Đâm Kép,Double Jab,Chiến đấu,đỏ cam,#e0674f,"Tấn công 2 nhịp liên tiếp, ưu tiên độ chính xác cận chiến.",x
-CMB_003,Phá Giáp Kích,Armor Breaker,Chiến đấu,đỏ cam,#e0674f,Đập vỡ cấu trúc phòng ngự vật lý của mục tiêu.,
+CMB_003,Phá Giáp Kích,Armor Breaker,Chiến đấu,đỏ cam,#e0674f,Đập vỡ cấu trúc phòng ngự vật lý của mục tiêu.,x
 CMB_004,Xung Kích Năng Lượng,Pulse Shot,Chiến đấu,đỏ cam,#e0674f,Bắn luồng năng lượng tầm xa dựa trên M.ATK.,
-CMB_005,Cú Đập Nghiền Nát,Crushing Blow,Chiến đấu,đỏ cam,#e0674f,"Sát thương đơn mục tiêu lớn, cộng thêm sát thương chí mạng.",
+CMB_005,Cú Đập Nghiền Nát,Crushing Blow,Chiến đấu,đỏ cam,#e0674f,"Sát thương đơn mục tiêu lớn, cộng thêm sát thương chí mạng.",x
 CMB_006,Loạt Đạn Liên Thanh,Rapid Barrage,Chiến đấu,đỏ cam,#e0674f,"Xả 4 đòn liên tục, tích lũy chỉ số sát thương combo.",
-CMB_007,Đòn Nghi Binh,Feint Strike,Chiến đấu,đỏ cam,#e0674f,"Đòn đánh chuẩn xác cao, khắc chế mục tiêu có eva lớn.",
-CMB_008,Phản Kích Phòng Thủ,Guard Counter,Chiến đấu,đỏ cam,#e0674f,Vào thế thủ giảm sát thương nhận vào và phản đòn tính theo P.DEF.,
-CMB_009,Xuyên Yếu Huyệt,Vital Pierce,Chiến đấu,đỏ cam,#e0674f,"Nhắm vào điểm yếu, tăng mạnh tỷ lệ chí mạng và tỷ lệ xuyên giáp.",
-CMB_010,Va Chạm Động Năng,Kinetic Slam,Chiến đấu,đỏ cam,#e0674f,Gây chấn động làm chậm thứ tự lượt (Initiative) của đối phương.,
+CMB_007,Đòn Nghi Binh,Feint Strike,Chiến đấu,đỏ cam,#e0674f,"Đòn đánh chuẩn xác cao, khắc chế mục tiêu có eva lớn.",x
+CMB_008,Phản Kích Phòng Thủ,Guard Counter,Chiến đấu,đỏ cam,#e0674f,Vào thế thủ giảm sát thương nhận vào và phản đòn tính theo P.DEF.,x
+CMB_009,Xuyên Yếu Huyệt,Vital Pierce,Chiến đấu,đỏ cam,#e0674f,"Nhắm vào điểm yếu, tăng mạnh tỷ lệ chí mạng và tỷ lệ xuyên giáp.",x
+CMB_010,Va Chạm Động Năng,Kinetic Slam,Chiến đấu,đỏ cam,#e0674f,Gây chấn động làm chậm thứ tự lượt (Initiative) của đối phương.,x
 CMB_011,Phóng Điện Hồ Quang,Arc Discharge,Chiến đấu,đỏ cam,#e0674f,"Tấn công năng lượng diện hẹp, tăng tỷ lệ kích hoạt hiệu ứng xấu.",
 CMB_012,Hỏa Lực Áp Chế,Suppressing Fire,Chiến đấu,đỏ cam,#e0674f,Bắn ghìm chân khiến đối phương giảm độ chính xác và công vật lý.,
-CMB_013,Vòng Cung Quét Ngang,Cleaving Arc,Chiến đấu,đỏ cam,#e0674f,Quét ngang gây sát thương vật lý lên toàn bộ hàng trước.,
+CMB_013,Vòng Cung Quét Ngang,Cleaving Arc,Chiến đấu,đỏ cam,#e0674f,Quét ngang gây sát thương vật lý lên toàn bộ hàng trước.,x
 CMB_014,Xung Kích Tinh Thần,Mind Spike,Chiến đấu,đỏ cam,#e0674f,"Đánh thẳng vào hệ thống điều khiển, làm suy yếu kháng phép/năng lượng.",
-CMB_015,Truy Kích Không Ngừng,Relentless Assault,Chiến đấu,đỏ cam,#e0674f,Tấn công 2 lần và đẩy nhanh lượt hành động kế tiếp của bản thân.,
-CMB_016,Đập Khiên Xung Kích,Shield Bash,Chiến đấu,đỏ cam,#e0674f,Dùng năng lượng khiên hiện tại để đập mục tiêu..,
+CMB_015,Truy Kích Không Ngừng,Relentless Assault,Chiến đấu,đỏ cam,#e0674f,Tấn công 2 lần và đẩy nhanh lượt hành động kế tiếp của bản thân.,x
+CMB_016,Đập Khiên Xung Kích,Shield Bash,Chiến đấu,đỏ cam,#e0674f,Dùng năng lượng khiên hiện tại để đập mục tiêu..,x
 CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,Chiến đấu,đỏ cam,#e0674f,Tiêu hao 1 lượt ngắm bắn hoặc dùng trực tiếp với độ chính xác cực cao.,
 CMB_018,Đòn Áp Đảo,Overpower Strike,Chiến đấu,đỏ cam,#e0674f,Tận dụng ưu thế str thuần túy để đè bẹp phòng ngự đối phương.,
 ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,Nguyên tố,xanh dương nhạt,#4fb3e0,Kích hoạt thuộc tính nguyên tố trên vũ khí để tung đòn năng lượng.,
@@ -126,7 +126,7 @@ CMB_022,Đòn Trả Đũa Nặng Ký,Payback Slam,Chiến đấu,đỏ cam,#e067
 CMB_023,Quyền Tốc Độ Ánh Sáng,Mach Punch,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Mach Punch*: tung cú đấm cơ khí ưu tiên ra tay trước.,
 CMB_024,Xung Kích Độc Tố,Venoshock Burst,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Venoshock*: khuếch đại sát thương lên mục tiêu đã suy yếu.,
 CMB_025,Khóa Đuổi Mục Tiêu,Pursuit Lock,Chiến đấu,đỏ cam,#e0674f,Chuyên trị các Mecha trinh sát có tốc độ và né tránh cao.,
-CMB_026,Va Chạm Con Quay Tốc Độ,Gyro Ball Impact,Chiến đấu,đỏ cam,#e0674f,"Cảm hứng *Gyro Ball*: cơ giáp càng nặng và chậm, lực va chạm càng lớn.",
+CMB_026,Va Chạm Con Quay Tốc Độ,Gyro Ball Impact,Chiến đấu,đỏ cam,#e0674f,"Cảm hứng *Gyro Ball*: cơ giáp càng nặng và chậm, lực va chạm càng lớn.",x
 CMB_027,Phá Vỡ Kết Giới,Brick Break,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Brick Break*: chuyên dụng để dọn sạch lá chắn năng lượng.,
 CMB_028,Trảm Kích Bóng Đêm,Night Slash,Chiến đấu,đỏ cam,#e0674f,Đòn đánh chớp nhoáng nhắm vào điểm mù cảm biến với tỷ lệ chí mạng cực cao.,
 CMB_029,Cầu Năng Lượng Dẫn Đường,Aura Sphere,Chiến đấu,đỏ cam,#e0674f,"Cảm hứng *Aura Sphere*: luồng năng lượng tự tìm mục tiêu, không thể né.",
@@ -342,8 +342,8 @@ PAS_074,Nội Tại Đồng Điệu Ám Lõi,Umbra Core Affinity,Nội tại,đ�
 PAS_075,Nội Tại Ma Trận Tàng Hình,Stealth Cloak Matrix,Nội tại,đồng xám,#a89f8d,Tăng độ ẩn mình và khả năng né tránh khi cơ giáp mang trang bị thuộc tính Dark.,
 PAS_076,Nội Tại Bản Năng Chớp Thời Cơ,Opportunist Instinct,Nội tại,đồng xám,#a89f8d,Tăng mạnh tỷ lệ chí mạng khi tấn công kẻ địch đang chịu bất kỳ hiệu ứng bất lợi nào.,
 PAS_077,Nội Tại Hộ Vệ Bóng Tối,Shadow Ward,Nội tại,đồng xám,#a89f8d,Giảm sát thương nhận vào từ hai hệ đối nghịch Light và Dark.,
-PAS_078,Nội Tại Thu Kiếm Tĩnh Tâm,Iaido Sheathe Discipline,Nội tại,đồng xám,#a89f8d,"Nếu cơ giáp không tấn công ở lượt trước, đòn kiếm tiếp theo nhận +35% physCritRate và +25% physCritDmg.",x
-PAS_079,Nội Tại Song Kiếm Luân Chuyển,Dual-Edge Blade Rhythm,Nội tại,đồng xám,#a89f8d,"Khi thực hiện kỹ năng kiếm từ 2 hit trở lên, mỗi hit sau gây thêm +12% sát thương cộng dồn.",x
+PAS_078,Nội Tại Thu Kiếm Tĩnh Tâm,Iaido Sheathe Discipline,Nội tại,đồng xám,#a89f8d,"Nếu cơ giáp không tấn công ở lượt trước, đòn kiếm tiếp theo nhận +35% physCritRate và +25% physCritDmg.",
+PAS_079,Nội Tại Song Kiếm Luân Chuyển,Dual-Edge Blade Rhythm,Nội tại,đồng xám,#a89f8d,"Khi thực hiện kỹ năng kiếm từ 2 hit trở lên, mỗi hit sau gây thêm +12% sát thương cộng dồn.",
 PAS_080,Nội Tại Hiệu Chỉnh Gió Đạn Đạo,Ballistic Windage Calculation,Nội tại,đồng xám,#a89f8d,Tăng mạnh độ chính xác vũ khí tầm xa và khả năng xuyên giáp dựa trên chỉ số AGI.,
 PAS_081,Nội Tại Nạp Tiễn Tự Động,Quiver Auto-Loader,Nội tại,đồng xám,#a89f8d,"Sau khi sử dụng kỹ năng thuộc nhóm Cung (Bow), tăng +15 speed cho lượt hành động kế tiếp.",
 PAS_082,Nội Tại Con Quay Quán Tính Búa,Seismic Momentum Gyro,Nội tại,đồng xám,#a89f8d,Chuyển hóa 20% chỉ số STR thành physPen khi trang bị vũ khí nhóm Búa (Hammer).,
