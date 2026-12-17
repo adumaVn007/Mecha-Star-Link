@@ -1,0 +1,1057 @@
+{
+ "v": 1,
+ "note": "20 bí cảnh định kỳ (giờ thật), không có quái. cycleHours = chu kỳ mở lại, openMin = số phút mở, offsetMin = lệch giờ.",
+ "realms": [
+  {
+   "id": "rt_01",
+   "name": "Bí Cảnh Long Hải",
+   "attr": "Thủy / Truyền Thừa Ngao Bính",
+   "rank": "Huyền Giai Đỉnh Phong – Địa Giai Sơ Kỳ",
+   "desc": "Nằm dưới đáy biển Nam Hoang thuộc Long Hải Quốc (Đông Đại Lục). ",
+   "mechanic": "Thử thách người thí luyện (Túc Nhân) qua các đợt thú triều liên hoàn và vượt qua ảo cảnh tâm ma để nhận lấy Ngọc Hạch bí cảnh cùng sự công nhận của Tinh Hồn Tướng Ngao Bính.",
+   "x": 117,
+   "y": 459,
+   "seed": 1000,
+   "size": 36,
+   "layout": "sea",
+   "fx": "bubble",
+   "tint": "#04304a",
+   "center": "gate",
+   "edge": "water",
+   "colors": {
+    "sand": "#5a8f8a",
+    "road": "#8fb8a8",
+    "water": "#0f3f6a",
+    "herb": "#3f8f7a"
+   },
+   "decos": [
+    [
+     "coral",
+     "sand",
+     0.14
+    ],
+    [
+     "coral",
+     "herb",
+     0.5
+    ],
+    [
+     "pagoda",
+     "road",
+     0.03
+    ],
+    [
+     "bone",
+     "sand",
+     0.02
+    ]
+   ],
+   "tn": {
+    "water": "Vực biển Nam Hoang",
+    "sand": "Đáy biển",
+    "road": "Lối vào Long Cung"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 0
+  },
+  {
+   "id": "rt_02",
+   "name": "Bí Cảnh Tinh Chủ",
+   "attr": "Hệ Thống / Không Gian Liên Kết",
+   "rank": "Hoàng Giai (Kích hoạt cơ duyên) / Thiên Giai – Thần Giai (Khai phá toàn phần)",
+   "desc": "Gắn liền với khu vực Tử Vong Sa Mạc, đóng vai trò là điểm giao thoa bí mật giữa Đông Đại Lục và Tây Đại Lục. ",
+   "mechanic": "Yêu cầu thời điểm và cơ duyên đặc thù để kích hoạt. Là nơi khởi nguồn sức mạnh hệ thống của nam chính Tống Vân Tường và hé lộ nguồn gốc của các chủng tộc cổ xưa.",
+   "x": 52,
+   "y": 452,
+   "seed": 1097,
+   "size": 32,
+   "layout": "space",
+   "fx": "code",
+   "tint": "#101040",
+   "center": "gate",
+   "edge": "water",
+   "colors": {
+    "water": "#070a1c",
+    "grass": "#2b3a6a",
+    "rock": "#4a5488",
+    "road": "#4fd0e0"
+   },
+   "decos": [
+    [
+     "crystal",
+     "grass",
+     0.07
+    ],
+    [
+     "obelisk",
+     "grass",
+     0.04
+    ],
+    [
+     "star",
+     "water",
+     0.04
+    ]
+   ],
+   "tn": {
+    "water": "Hư không",
+    "grass": "Nền Tinh Giới",
+    "road": "Cầu dữ liệu"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 60
+  },
+  {
+   "id": "rt_03",
+   "name": "Bí Cảnh Đế Lăng",
+   "attr": "Di Tích Cổ Đại / Công Nghệ Tiền Kỷ Nguyên",
+   "rank": "Địa Giai Hậu Kỳ – Thiên Giai Trung Kỳ",
+   "desc": "Lăng mộ cổ đại quy mô lớn, có mối liên hệ mật thiết với Xuyên Giới Môn và các thế lực ngầm (như Dạ Khôi, Đàn La). ",
+   "mechanic": "Khám phá kiến trúc cổ đại, giải mã công nghệ thất truyền từ thời kỳ trước đại kiếp nạn và đối đầu với các cơ quan phòng vệ cổ xưa.",
+   "x": 222,
+   "y": 79,
+   "seed": 1194,
+   "size": 36,
+   "layout": "tomb",
+   "fx": "dust",
+   "tint": "#241804",
+   "center": "statue",
+   "edge": "wall",
+   "colors": {
+    "sand": "#9a8456",
+    "road": "#b8a478",
+    "wall": "#6a5a40",
+    "ruin": "#7a6848"
+   },
+   "decos": [
+    [
+     "statue",
+     "ruin",
+     0.12
+    ],
+    [
+     "ruinpil",
+     "ruin",
+     0.2
+    ],
+    [
+     "statue",
+     "road",
+     0.03
+    ],
+    [
+     "flame",
+     "road",
+     0.02
+    ],
+    [
+     "bone",
+     "sand",
+     0.02
+    ]
+   ],
+   "tn": {
+    "sand": "Sân lăng",
+    "road": "Thần đạo",
+    "wall": "Tường lăng",
+    "ruin": "Địa cung"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 120
+  },
+  {
+   "id": "rt_04",
+   "name": "Bí Cảnh Tân Bá",
+   "attr": "Phong / Truyền Thừa Can Tương (Cửu Thiên Thanh Phong Điểu)",
+   "rank": "Địa Giai Trung Kỳ – Địa Giai Đỉnh Phong",
+   "desc": "Không gian truyền thừa tách biệt lưu giữ tàn hồn và ý chí chiến đấu của Tinh Hồn Tướng Can Tương. ",
+   "mechanic": "Khảo nghiệm kiếm ý, tốc độ di chuyển và khả năng chịu đựng áp lực từ trường gió bão (Thanh Phong) để mở khóa sức mạnh song kiếm và bộ giáp.",
+   "x": 131,
+   "y": 100,
+   "seed": 1291,
+   "size": 32,
+   "layout": "cave",
+   "fx": "wind",
+   "tint": "#0c3a2c",
+   "center": "sword",
+   "edge": "rock",
+   "colors": {
+    "grass": "#6fa890",
+    "road": "#b8d8c0",
+    "rock": "#5f8878",
+    "swamp": "#4f9880"
+   },
+   "decos": [
+    [
+     "sword",
+     "grass",
+     0.07
+    ],
+    [
+     "pine",
+     "grass",
+     0.06
+    ],
+    [
+     "sword",
+     "road",
+     0.04
+    ]
+   ],
+   "tn": {
+    "grass": "Thảo nguyên gió",
+    "road": "Kiếm đài",
+    "rock": "Vách phong hóa"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 180
+  },
+  {
+   "id": "rt_05",
+   "name": "Bí Cảnh Chiến Trường Cổ",
+   "attr": "Chiến Trường Thượng Cổ / Đa Tướng",
+   "rank": "Địa Giai – Thiên Giai (Tùy thuộc vào từng Tinh Hồn Tướng trấn giữ)",
+   "desc": "Các không gian ảo cảnh tái hiện chiến trường khốc liệt gắn với các Tinh Hồn Tướng thượng cổ. ",
+   "mechanic": "Tái hiện các trận chiến lịch sử để thử thách bản lĩnh, chiến thuật và ý chí sinh tồn của người thí luyện trước khi nhận được sự công nhận của chiến giáp.",
+   "x": 71,
+   "y": 236,
+   "seed": 1388,
+   "size": 40,
+   "layout": "battle",
+   "fx": "dust",
+   "tint": "#2c1c10",
+   "center": "banner",
+   "edge": "rock",
+   "colors": {
+    "grass": "#7a6c48",
+    "sand": "#9a8458",
+    "swamp": "#5a3a30",
+    "road": "#8a7450"
+   },
+   "decos": [
+    [
+     "banner",
+     "grass",
+     0.03
+    ],
+    [
+     "sword",
+     "grass",
+     0.05
+    ],
+    [
+     "bone",
+     "sand",
+     0.12
+    ],
+    [
+     "bone",
+     "swamp",
+     0.2
+    ],
+    [
+     "tent",
+     "ruin",
+     0.15
+    ],
+    [
+     "flame",
+     "ruin",
+     0.08
+    ]
+   ],
+   "tn": {
+    "grass": "Chiến địa",
+    "swamp": "Chiến hào nhuốm máu",
+    "ruin": "Doanh trại đổ"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 240
+  },
+  {
+   "id": "rt_06",
+   "name": "Bí Cảnh Xích Viêm",
+   "attr": "Hỏa",
+   "rank": "Huyền Giai Sơ Kỳ – Hậu Kỳ",
+   "desc": "",
+   "mechanic": "Nằm trong lõi núi lửa đã tắt ở biên giới phía Nam. Người thí luyện phải chịu đựng nhiệt độ cực hạn để thức tỉnh hạch tâm hỏa diễm.",
+   "x": 33,
+   "y": 234,
+   "seed": 1485,
+   "size": 32,
+   "layout": "volcano",
+   "fx": "ember",
+   "tint": "#3a0800",
+   "center": "flame",
+   "edge": "rock",
+   "colors": {
+    "water": "#e8581a",
+    "grass": "#4a302a",
+    "rock": "#2c1c1a",
+    "sand": "#7a3a20"
+   },
+   "decos": [
+    [
+     "flame",
+     "water",
+     0.05
+    ],
+    [
+     "boulder",
+     "grass",
+     0.05
+    ],
+    [
+     "flame",
+     "sand",
+     0.15
+    ],
+    [
+     "peak",
+     "rock",
+     0.2
+    ]
+   ],
+   "tn": {
+    "water": "Dung nham",
+    "grass": "Đá nguội",
+    "sand": "Bờ than hồng"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 300
+  },
+  {
+   "id": "rt_07",
+   "name": "Bí Cảnh Sát Thần",
+   "attr": "Sát Khí",
+   "rank": "Thiên Giai Sơ Kỳ – Đỉnh Phong",
+   "desc": "",
+   "mechanic": "Không gian truyền thừa lấy cảm hứng từ Bạch Khởi. Sát khí ngưng tụ thành thực thể, buộc người vào phải chiến đấu liên tục không ngừng nghỉ.",
+   "x": 222,
+   "y": 155,
+   "seed": 1582,
+   "size": 36,
+   "layout": "battle",
+   "fx": "blood",
+   "tint": "#30000a",
+   "center": "blood",
+   "edge": "rock",
+   "colors": {
+    "grass": "#54282c",
+    "sand": "#6a3a38",
+    "swamp": "#8a1420",
+    "road": "#3a2024",
+    "rock": "#2a1a20"
+   },
+   "decos": [
+    [
+     "sword",
+     "grass",
+     0.09
+    ],
+    [
+     "bone",
+     "sand",
+     0.2
+    ],
+    [
+     "blood",
+     "grass",
+     0.04
+    ],
+    [
+     "banner",
+     "road",
+     0.08
+    ]
+   ],
+   "tn": {
+    "swamp": "Huyết hà",
+    "grass": "Đất sát khí"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 360
+  },
+  {
+   "id": "rt_08",
+   "name": "Bí Cảnh Cửu U",
+   "attr": "U Minh / Tâm Linh",
+   "rank": "Địa Giai Sơ Kỳ – Hậu Kỳ",
+   "desc": "",
+   "mechanic": "Tồn tại ở khe nứt không gian vĩnh dạ, chuyên đánh vào điểm yếu tinh thần, ảo giác và khả năng điều khiển linh hồn của Túc Nhân.",
+   "x": 104,
+   "y": 389,
+   "seed": 1679,
+   "size": 30,
+   "layout": "cave",
+   "fx": "mist",
+   "tint": "#100620",
+   "center": "obelisk",
+   "edge": "rock",
+   "colors": {
+    "grass": "#2c2444",
+    "road": "#4a3c70",
+    "rock": "#181028",
+    "swamp": "#1c3a50"
+   },
+   "decos": [
+    [
+     "mushroom",
+     "grass",
+     0.08
+    ],
+    [
+     "bone",
+     "grass",
+     0.03
+    ],
+    [
+     "flame",
+     "swamp",
+     0.03
+    ],
+    [
+     "obelisk",
+     "road",
+     0.02
+    ]
+   ],
+   "tn": {
+    "grass": "Đất vĩnh dạ",
+    "swamp": "Hồ u linh",
+    "rock": "Khe nứt không gian"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 420
+  },
+  {
+   "id": "rt_09",
+   "name": "Bí Cảnh Thiên Cơ",
+   "attr": "Cơ Quan / Trận Đồ",
+   "rank": "Huyền Giai Đỉnh Phong – Địa Giai",
+   "desc": "",
+   "mechanic": "Một tòa thành cơ giới khổng lồ tự vận hành dưới lòng đất, thử thách trí tuệ giải mã trận đồ và khả năng điều khiển tinh giáp chính xác.",
+   "x": 57,
+   "y": 568,
+   "seed": 1776,
+   "size": 36,
+   "layout": "bagua",
+   "fx": "code",
+   "tint": "#181408",
+   "center": "gear",
+   "edge": "wall",
+   "colors": {
+    "grass": "#5a5a4c",
+    "road": "#a8904c",
+    "wall": "#6a5430",
+    "ruin": "#7a7050"
+   },
+   "decos": [
+    [
+     "gear",
+     "grass",
+     0.07
+    ],
+    [
+     "gear",
+     "ruin",
+     0.1
+    ],
+    [
+     "pylon",
+     "road",
+     0.02
+    ]
+   ],
+   "tn": {
+    "wall": "Vách cơ quan",
+    "road": "Trận tuyến",
+    "grass": "Sàn Bát Quái"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 480
+  },
+  {
+   "id": "rt_10",
+   "name": "Bí Cảnh Lôi Trì",
+   "attr": "Lôi",
+   "rank": "Địa Giai Trung Kỳ – Thiên Giai",
+   "desc": "",
+   "mechanic": "Vùng không gian lơ lửng giữa tầng mây bão vĩnh cửu, nơi các tia sét tự nhiên rèn giũa độ bền của giáp trụ và phản xạ thần kinh.",
+   "x": 193,
+   "y": 314,
+   "seed": 1873,
+   "size": 34,
+   "layout": "space",
+   "fx": "rain",
+   "tint": "#101838",
+   "center": "pylon",
+   "edge": "water",
+   "colors": {
+    "water": "#2a3458",
+    "grass": "#8890a8",
+    "rock": "#5a5e80",
+    "road": "#c8d8ff"
+   },
+   "decos": [
+    [
+     "pylon",
+     "grass",
+     0.06
+    ],
+    [
+     "crystal",
+     "grass",
+     0.04
+    ],
+    [
+     "boulder",
+     "rock",
+     0.2
+    ]
+   ],
+   "tn": {
+    "water": "Biển mây bão",
+    "grass": "Đảo lôi",
+    "road": "Cầu sét"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 540
+  },
+  {
+   "id": "rt_11",
+   "name": "Bí Cảnh Huyền Thiết",
+   "attr": "Kim / Từ Trường",
+   "rank": "Huyền Giai Đỉnh Phong – Địa Giai",
+   "desc": "",
+   "mechanic": "Hang động từ trường cực mạnh làm vô hiệu hóa các vũ khí nhẹ, chỉ những chiến giáp có sức mạnh thể chất và phòng ngự tuyệt đối mới có thể tiến bước.",
+   "x": 161,
+   "y": 545,
+   "seed": 1970,
+   "size": 30,
+   "layout": "cave",
+   "fx": "spark",
+   "tint": "#101418",
+   "center": "obelisk",
+   "edge": "rock",
+   "colors": {
+    "grass": "#3c4248",
+    "road": "#6a7078",
+    "rock": "#1c2026",
+    "swamp": "#2c3848"
+   },
+   "decos": [
+    [
+     "obelisk",
+     "rock",
+     0.08
+    ],
+    [
+     "boulder",
+     "grass",
+     0.06
+    ],
+    [
+     "crystal",
+     "grass",
+     0.03
+    ],
+    [
+     "sword",
+     "road",
+     0.03
+    ]
+   ],
+   "tn": {
+    "grass": "Sàn từ trường",
+    "rock": "Vách huyền thiết",
+    "swamp": "Vũng kim loại"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 600
+  },
+  {
+   "id": "rt_12",
+   "name": "Bí Cảnh Vạn Mộc",
+   "attr": "Mộc",
+   "rank": "Hoàng Giai Đỉnh Phong – Huyền Giai",
+   "desc": "",
+   "mechanic": "Khu rừng cổ thụ khổng lồ có khả năng tự phục hồi và hấp thụ năng lượng cơ giáp, đòi hỏi người thí luyện phải tìm ra quy luật sinh – khắc để phá vây.",
+   "x": 237,
+   "y": 302,
+   "seed": 2067,
+   "size": 36,
+   "layout": "forest",
+   "fx": "spore",
+   "tint": "#06220c",
+   "center": "bigtree",
+   "edge": "forest",
+   "colors": {
+    "grass": "#4f8a48",
+    "forest": "#24542c",
+    "water": "#2a6a60",
+    "road": "#8a7448",
+    "herb": "#7ab050"
+   },
+   "decos": [
+    [
+     "tree",
+     "forest",
+     0.5
+    ],
+    [
+     "flower",
+     "forest",
+     0.12
+    ],
+    [
+     "flower",
+     "herb",
+     0.5
+    ],
+    [
+     "lotus",
+     "water",
+     0.2
+    ],
+    [
+     "mushroom",
+     "grass",
+     0.03
+    ]
+   ],
+   "tn": {
+    "forest": "Rừng vạn niên",
+    "road": "Lối mòn rễ cây",
+    "herb": "Linh thảo viên"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 660
+  },
+  {
+   "id": "rt_13",
+   "name": "Bí Cảnh Băng Phách",
+   "attr": "Băng",
+   "rank": "Địa Giai Sơ Kỳ – Hậu Kỳ",
+   "desc": "",
+   "mechanic": "Vùng cực bắc đóng băng vĩnh cửu, nơi thời gian và dòng chảy năng lượng bên trong lõi cơ giáp bị làm chậm lại đến mức tối đa.",
+   "x": 270,
+   "y": 436,
+   "seed": 2164,
+   "size": 34,
+   "layout": "ice",
+   "fx": "snow",
+   "tint": "#1a3450",
+   "center": "icespike",
+   "edge": "rock",
+   "colors": {
+    "snow": "#d8ecf4",
+    "water": "#5a98c0",
+    "rock": "#8ab0cc",
+    "road": "#b0d8ee",
+    "ruin": "#a0b8d8"
+   },
+   "decos": [
+    [
+     "icespike",
+     "snow",
+     0.06
+    ],
+    [
+     "icespike",
+     "rock",
+     0.3
+    ],
+    [
+     "pine",
+     "snow",
+     0.02
+    ],
+    [
+     "statue",
+     "ruin",
+     0.08
+    ]
+   ],
+   "tn": {
+    "snow": "Tuyết nguyên",
+    "water": "Băng hồ",
+    "road": "Mặt băng",
+    "ruin": "Điện Băng Phách"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 720
+  },
+  {
+   "id": "rt_14",
+   "name": "Bí Cảnh Phá Quân",
+   "attr": "Phòng Ngự / Pháo Đài",
+   "rank": "Thiên Giai Trung Kỳ – Đỉnh Phong",
+   "desc": "",
+   "mechanic": "Tái hiện một pháo đài bất khả xâm phạm từ thời cổ đại; điều kiện vượt ải duy nhất là đánh sập lõi phòng ngự trung tâm trong thời gian giới hạn.",
+   "x": 85,
+   "y": 508,
+   "seed": 2261,
+   "size": 38,
+   "layout": "fort",
+   "fx": "spark",
+   "tint": "#201008",
+   "center": "pylon",
+   "edge": "wall",
+   "colors": {
+    "grass": "#5c5a58",
+    "road": "#8a867c",
+    "wall": "#4a4440",
+    "ruin": "#6a4a38",
+    "rock": "#38343a"
+   },
+   "decos": [
+    [
+     "cannon",
+     "grass",
+     0.05
+    ],
+    [
+     "cannon",
+     "ruin",
+     0.1
+    ],
+    [
+     "pylon",
+     "ruin",
+     0.12
+    ],
+    [
+     "pylon",
+     "rock",
+     0.1
+    ]
+   ],
+   "tn": {
+    "wall": "Thành lũy",
+    "road": "Đại lộ công phá",
+    "ruin": "Lõi phòng ngự"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 780
+  },
+  {
+   "id": "rt_15",
+   "name": "Bí Cảnh Thái Hư",
+   "attr": "Không Gian",
+   "rank": "Thiên Giai Đỉnh Phong – Thánh Giai",
+   "desc": "",
+   "mechanic": "Không gian không trọng lực với các mảnh vỡ thiên thạch trôi nổi, thử thách khả năng chiến đấu đa chiều và định vị bằng radar cảm biến.",
+   "x": 168,
+   "y": 356,
+   "seed": 2358,
+   "size": 36,
+   "layout": "space",
+   "fx": "star",
+   "tint": "#06021c",
+   "center": "star",
+   "edge": "water",
+   "colors": {
+    "water": "#030210",
+    "grass": "#3a3660",
+    "rock": "#5a5488",
+    "road": "#6a48a0"
+   },
+   "decos": [
+    [
+     "star",
+     "water",
+     0.06
+    ],
+    [
+     "star",
+     "grass",
+     0.04
+    ],
+    [
+     "crystal",
+     "grass",
+     0.05
+    ]
+   ],
+   "tn": {
+    "water": "Chân không",
+    "grass": "Mảnh thiên thạch",
+    "road": "Dải tinh vân"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 840
+  },
+  {
+   "id": "rt_16",
+   "name": "Bí Cảnh Thần Binh",
+   "attr": "Kim / Rèn Binh",
+   "rank": "Địa Giai Trung Kỳ – Thiên Giai",
+   "desc": "",
+   "mechanic": "Lò rèn cổ đại của các bậc thầy chế tác cơ giáp, nơi người vượt ải có cơ hội thu phục các món vũ khí chuyên biệt mang linh tính.",
+   "x": 187,
+   "y": 516,
+   "seed": 2455,
+   "size": 32,
+   "layout": "tomb",
+   "fx": "spark",
+   "tint": "#2a1004",
+   "center": "anvil",
+   "edge": "wall",
+   "colors": {
+    "sand": "#6a5444",
+    "road": "#8a7058",
+    "wall": "#3c302c",
+    "ruin": "#7a4830"
+   },
+   "decos": [
+    [
+     "anvil",
+     "sand",
+     0.03
+    ],
+    [
+     "sword",
+     "sand",
+     0.08
+    ],
+    [
+     "flame",
+     "ruin",
+     0.1
+    ],
+    [
+     "anvil",
+     "ruin",
+     0.15
+    ]
+   ],
+   "tn": {
+    "sand": "Xưởng rèn",
+    "road": "Đường dẫn lò",
+    "ruin": "Lò thần hỏa",
+    "wall": "Tường lò"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 900
+  },
+  {
+   "id": "rt_17",
+   "name": "Bí Cảnh Trấn Nhạc",
+   "attr": "Thổ / Trọng Lực",
+   "rank": "Huyền Giai Hậu Kỳ – Địa Giai",
+   "desc": "",
+   "mechanic": "Vùng bình nguyên có trọng lực gấp nhiều lần bình thường, chuyên dùng để rèn luyện khung xương chịu tải của các dòng cơ giáp hạng nặng.",
+   "x": 205,
+   "y": 363,
+   "seed": 2552,
+   "size": 36,
+   "layout": "cave",
+   "fx": "dust",
+   "tint": "#1c1808",
+   "center": "turtle",
+   "edge": "rock",
+   "colors": {
+    "grass": "#8a7c5a",
+    "road": "#a89870",
+    "rock": "#5a5040",
+    "swamp": "#6a5c3c"
+   },
+   "decos": [
+    [
+     "boulder",
+     "grass",
+     0.09
+    ],
+    [
+     "peak",
+     "rock",
+     0.25
+    ],
+    [
+     "statue",
+     "road",
+     0.02
+    ]
+   ],
+   "tn": {
+    "grass": "Bình nguyên trọng lực",
+    "rock": "Sơn nhạc"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 960
+  },
+  {
+   "id": "rt_18",
+   "name": "Bí Cảnh Huyết Nguyệt",
+   "attr": "Huyết / Tiến Hóa",
+   "rank": "Địa Giai Hậu Kỳ – Thiên Giai",
+   "desc": "",
+   "mechanic": "Chỉ mở ra khi trăng máu xuất hiện; quái thú bên trong bí cảnh liên tục tiến hóa theo sức mạnh của kẻ xâm nhập.",
+   "x": 19,
+   "y": 480,
+   "seed": 2649,
+   "size": 36,
+   "layout": "forest",
+   "fx": "blood",
+   "tint": "#3a0010",
+   "center": "moon",
+   "edge": "rock",
+   "colors": {
+    "grass": "#5a2a34",
+    "forest": "#32141e",
+    "water": "#8a1428",
+    "road": "#6a3c40",
+    "herb": "#a02c40"
+   },
+   "decos": [
+    [
+     "pine",
+     "forest",
+     0.4
+    ],
+    [
+     "bone",
+     "grass",
+     0.05
+    ],
+    [
+     "blood",
+     "herb",
+     0.3
+    ],
+    [
+     "bone",
+     "road",
+     0.03
+    ]
+   ],
+   "tn": {
+    "forest": "Huyết lâm",
+    "water": "Sông máu",
+    "herb": "Đàn tế trăng máu"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 1020
+  },
+  {
+   "id": "rt_19",
+   "name": "Bí Cảnh Quy Khư",
+   "attr": "Thủy / Thôn Phệ",
+   "rank": "Thánh Giai Sơ Kỳ – Đỉnh Phong",
+   "desc": "",
+   "mechanic": "Vòng xoáy năng lượng dưới đáy biển sâu chuyên hút cạn nguồn năng lượng dự trữ, buộc người lái phải chiến đấu bằng kỹ năng thuần túy.",
+   "x": 155,
+   "y": 140,
+   "seed": 2746,
+   "size": 38,
+   "layout": "vortex",
+   "fx": "bubble",
+   "tint": "#000c1c",
+   "center": "gate",
+   "edge": "water",
+   "colors": {
+    "water": "#041428",
+    "sand": "#1c4a60",
+    "rock": "#0e2838",
+    "ruin": "#2c5a68"
+   },
+   "decos": [
+    [
+     "coral",
+     "sand",
+     0.08
+    ],
+    [
+     "bone",
+     "sand",
+     0.04
+    ],
+    [
+     "obelisk",
+     "ruin",
+     0.3
+    ],
+    [
+     "star",
+     "water",
+     0.02
+    ]
+   ],
+   "tn": {
+    "water": "Hải uyên",
+    "sand": "Dòng xoáy",
+    "ruin": "Mắt Quy Khư"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 1080
+  },
+  {
+   "id": "rt_20",
+   "name": "Bí Cảnh Vạn Tướng",
+   "attr": "Tinh Hồn Tướng",
+   "rank": "Thánh Giai Đỉnh Phong – Thần Giai",
+   "desc": "",
+   "mechanic": "Bí cảnh cấp cao nhất hội tụ tàn ảnh của nhiều Tinh Hồn Tướng cùng lúc, là nơi kiểm tra tư cách trở thành thủ lĩnh tối cao của các Túc Nhân.",
+   "x": 134,
+   "y": 415,
+   "seed": 2843,
+   "size": 34,
+   "layout": "arena",
+   "fx": "star",
+   "tint": "#241c04",
+   "center": "gate",
+   "edge": "water",
+   "colors": {
+    "grass": "#8a8460",
+    "road": "#d8c078",
+    "ruin": "#e0d0a0",
+    "water": "#10102c"
+   },
+   "decos": [
+    [
+     "banner",
+     "road",
+     0.06
+    ],
+    [
+     "sword",
+     "grass",
+     0.03
+    ],
+    [
+     "crystal",
+     "ruin",
+     0.06
+    ]
+   ],
+   "tn": {
+    "road": "Vòng khảo nghiệm",
+    "ruin": "Đài Vạn Tướng",
+    "water": "Vực sao"
+   },
+   "cycleHours": 20,
+   "openMin": 60,
+   "offsetMin": 1140
+  }
+ ]
+}
