@@ -89,7 +89,7 @@
     if (!L.length) h += '<div class="f-empty">' + (S.mine ? 'Chưa có bản vẽ nào' + (S.br || S.q ? ' khớp bộ lọc' : '') + '.<br><br>Hạ yêu thú có <b>20%</b> rơi bản vẽ Skill, hoặc mua ở Chợ Skill (Phường thị). Bấm "☐ Tất cả" để xem trước nguyên liệu.' : 'Không có bản vẽ khớp.') + '</div>';
     L.slice(0, 160).forEach(function (d) {
       var n = owned(st, d.blueprint.id), br = BR[d.branch] || ['', ''];
-      h += '<button class="f-row' + (sel && d.id === sel.id ? ' f-on' : '') + (n ? '' : ' f-lock') + '" data-a="pick" data-v="' + esc(d.id) + '"><span class="f-ic">' + esc(SK.icon(d)) + '</span><span><b>' + esc(d.name) + '</b><small>' + esc(br[0]) + (n && ready(st, d) ? '<span class="f-rd" title="Đủ nguyên liệu"></span>' : '') + '</small></span><span class="f-bd">' + (n ? '×' + n : 'chưa có') + '</span></button>';
+      h += '<button class="f-row' + (sel && d.id === sel.id ? ' f-on' : '') + (n ? '' : ' f-lock') + '" data-a="pick" data-v="' + esc(d.id) + '"><span class="f-ic">' + SK.iconHtml(d) + '</span><span><b>' + esc(d.name) + '</b><small>' + esc(br[0]) + (n && ready(st, d) ? '<span class="f-rd" title="Đủ nguyên liệu"></span>' : '') + '</small></span><span class="f-bd">' + (n ? '×' + n : 'chưa có') + '</span></button>';
     });
     if (L.length > 160) h += '<div class="f-empty">… còn ' + (L.length - 160) + ' bản vẽ, gõ tên để tìm.</div>';
     h += '</div></section>';
@@ -97,7 +97,7 @@
     h += '<section class="f-mid">';
     if (sel) {
       var need = F.needs(st, sel.blueprint), okN = need.filter(function (x) { return x.ok; }).length, n = need.length;
-      h += '<div class="f-altar"><div class="f-ring f-r1"></div><div class="f-ticks"></div><div class="f-ring f-r2"></div><div class="f-ring f-r3"></div><div class="f-core" id="vgsf-core">' + esc(SK.icon(sel)) + '<small>' + esc(F.gname(1)).toUpperCase() + '</small></div>';
+      h += '<div class="f-altar"><div class="f-ring f-r1"></div><div class="f-ticks"></div><div class="f-ring f-r2"></div><div class="f-ring f-r3"></div><div class="f-core" id="vgsf-core">' + SK.iconHtml(sel) + '<small>' + esc(F.gname(1)).toUpperCase() + '</small></div>';
       need.forEach(function (x, i) {
         var ang = (-90 + (360 / n) * i + (n === 4 ? 45 : 0)) * Math.PI / 180, cx = 50 + 41 * Math.cos(ang), cy = 50 + 41 * Math.sin(ang);
         h += '<div class="f-mat" style="left:' + cx.toFixed(1) + '%;top:' + cy.toFixed(1) + '%" title="' + esc(x.name) + '"><div class="f-m" style="border-color:' + F.color(x.r) + '">' + F.icon(x.id) + '<i class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</i></div><b>' + esc(x.name) + '</b><span class="' + (x.ok ? 'ok' : 'no') + '">' + F.fmt(x.have) + ' / ' + F.fmt(x.need) + '</span></div>';
@@ -120,7 +120,7 @@
         '<div class="f-ph" style="margin-top:10px">Luyện chế</div><dl class="f-kv"><dt>Bản vẽ trong túi</dt><dd class="' + (have ? 'f-ok' : 'f-no') + '">' + have + '</dd>' +
         '<dt>Kinh nghiệm ' + esc(jb.name) + '</dt><dd class="f-ok">+' + num(sel.blueprint.exp) + '</dd><dt>Tỉ lệ thành công</dt><dd>100%</dd></dl>' +
         '<div class="f-bar"><i style="width:' + Math.round(100 * okc / Math.max(1, need2.length)) + '%"></i></div><div class="f-mut" style="font-size:11.5px;margin-top:3px">Đủ ' + okc + '/' + need2.length + ' nguyên liệu · mỗi lần luyện dùng 1 bản vẽ</div>' +
-        '<div class="f-res"><span class="f-ic">' + esc(SK.icon(sel)) + '</span><span>Nhận được<br><b style="color:#f3e7c9">1× ' + esc(sel.name) + '</b> (Skill Item)</span></div>';
+        '<div class="f-res"><span class="f-ic">' + SK.iconHtml(sel) + '</span><span>Nhận được<br><b style="color:#f3e7c9">1× ' + esc(sel.name) + '</b> (Skill Item)</span></div>';
       h += '<div class="f-act">';
       if (!jb.learned) h += '<div class="f-warn">Cần học nghề <b>' + esc(jb.name) + '</b> trước (tìm NPC dạy nghề trong thành).</div>';
       else if (!have) h += '<div class="f-warn">Chưa có bản vẽ này trong túi.</div>';

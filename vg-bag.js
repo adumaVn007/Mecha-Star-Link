@@ -1037,7 +1037,7 @@
     var src = isImgSrc(d.img) ? d.img : (isImgSrc(d.layerImg) ? d.layerImg : '');
     if (src) return '<img alt="" draggable="false" src="' + esc(src) + '">';
     if (it.k === 'e') return SLM[d.slot] ? SLM[d.slot][2] : '⚙';
-    if (it.k === 's' && g.VG.skillitem) return esc(g.VG.skillitem.icon(d.skill));
+    if (it.k === 's' && g.VG.skillitem) return g.VG.skillitem.iconHtml ? g.VG.skillitem.iconHtml(d.skill) : esc(g.VG.skillitem.icon(d.skill));
     var kk = it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch);
     if (ITIMG[kk]) return '<img class="px" alt="" draggable="false" src="' + ITIMG[kk] + '">';
     return KIC[kk] || '📦';
@@ -1208,7 +1208,7 @@
       else if (!x) h += '<button type="button" class="ss em" data-b="skpick" data-eq="' + esc(d.id) + '" data-i="' + i + '" aria-label="Socket trống ' + (i + 1) + '">＋</button>';
       else {
         var ins = SKI.inst(ST, x), df = ins && SKI.def(ins.sid);
-        h += '<button type="button" class="ss on" style="--bc:' + SKI.color(df) + '" data-b="sksock" data-eq="' + esc(d.id) + '" data-i="' + i + '" data-id="' + esc(x) + '" aria-label="' + esc(df ? df.name : 'Skill') + '">' + esc(SKI.icon(df)) + '<i>' + (ins ? ins.lv : 1) + '</i></button>';
+        h += '<button type="button" class="ss on" style="--bc:' + SKI.color(df) + '" data-b="sksock" data-eq="' + esc(d.id) + '" data-i="' + i + '" data-id="' + esc(x) + '" aria-label="' + esc(df ? df.name : 'Skill') + '">' + SKI.iconHtml(df) + '<i>' + (ins ? ins.lv : 1) + '</i></button>';
       }
     });
     return h + '</div>' + (so.tier.auto ? '<div class="sk-note">Trang bị chưa gán bậc Giai: tạm tính ' + esc(so.tier.name) + ' (' + so.max + ' Socket). Gán bậc trong admin.html.</div>' : '') + '</div>';
@@ -1220,7 +1220,7 @@
       Object.keys(ST.inv).forEach(function (id) {
         if (!SKI.isInst(id) || num(ST.inv[id]) < 1) return; var ins = SKI.inst(ST, id), df = ins && SKI.def(ins.sid); if (!df || !ed) return;
         var c = SKI.compat(df, ed); if (!c.ok) return;
-        rows += '<button type="button" class="sk-row" data-b="skput" data-eq="' + esc(sel.pick.eq) + '" data-id="' + esc(id) + '" data-i="' + sel.pick.i + '"><span class="sk-ri" style="--bc:' + SKI.color(df) + '">' + esc(SKI.icon(df)) + '</span><span><b>' + esc(df.name) + '</b> · Lv ' + ins.lv + '<small>' + esc(SKI.typeText(df)) + '</small></span></button>';
+        rows += '<button type="button" class="sk-row" data-b="skput" data-eq="' + esc(sel.pick.eq) + '" data-id="' + esc(id) + '" data-i="' + sel.pick.i + '"><span class="sk-ri" style="--bc:' + SKI.color(df) + '">' + SKI.iconHtml(df) + '</span><span><b>' + esc(df.name) + '</b> · Lv ' + ins.lv + '<small>' + esc(SKI.typeText(df)) + '</small></span></button>';
       });
       if (!rows) rows = '<div class="nil">Không có Skill nào trong túi phù hợp với trang bị này.</div>';
     } else {
@@ -1960,7 +1960,7 @@
   }
 
   /* Luyện Kỹ Đài / Prime Hangar: nạp script khi bấm lần đầu (index.html không cần thêm thẻ <script>) */
-  var EXT = { skillforge: ['vg-forge-common.js?v=20261213', 'vg-skillforge.js?v=20261213'], prime: ['vg-forge-common.js?v=20261213', 'vg-prime.js?v=20261213'] };
+  var EXT = { skillforge: ['vg-forge-common.js?v=20261213', 'vg-skillforge.js?v=20261215'], prime: ['vg-forge-common.js?v=20261213', 'vg-prime.js?v=20261213'] };
   function loadJs(src) {
     return new Promise(function (ok, no) {
       var base = src.split('?')[0];

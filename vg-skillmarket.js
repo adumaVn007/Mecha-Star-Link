@@ -126,7 +126,7 @@
     var S = SM.stock(city), b = bought(ST, S.key), lim = SM.CFG.stock, out = [];
     S.skills.forEach(function (it) {
       var d = SKI.def(it.sid); if (!d) return;
-      out.push({ id: it.id, kind: 's', type: 'skill', sid: it.sid, name: d.name, tier: SKI.rarity(d), price: it.price, he: BRN(d), desc: d.desc || '', left: Math.max(0, lim - Math.floor(num(b[it.id]))), cap: lim, ic: SKI.icon(d), col: SKI.color(d) });
+      out.push({ id: it.id, kind: 's', type: 'skill', sid: it.sid, name: d.name, tier: SKI.rarity(d), price: it.price, he: BRN(d), desc: d.desc || '', left: Math.max(0, lim - Math.floor(num(b[it.id]))), cap: lim, ic: SKI.iconHtml ? SKI.iconHtml(d) : SKI.icon(d), col: SKI.color(d) });
     });
     S.bps.forEach(function (it) {
       var d = SKI.def(it.sid), x = SKI.BP[it.bid]; if (!d || !x) return;
