@@ -1,10 +1,11 @@
 {
-  "v": "20261217",
+  "v": "20261218",
   "note": "Danh sách skill đã có icon ảnh. Thêm icon: bỏ file <ID>.webp (256×256) vào thư mục này rồi thêm ID vào ids, đổi v để trình duyệt tải ảnh mới. Skill không có trong danh sách sẽ hiện emoji như cũ.",
   "ids": [
     "CMB_001",
     "CMB_002",
     "CMB_003",
+    "CMB_004",
     "CMB_005",
     "CMB_007",
     "CMB_008",
@@ -13,6 +14,11 @@
     "CMB_013",
     "CMB_015",
     "CMB_016",
-    "CMB_026"
+    "CMB_017",
+    "CMB_018",
+    "CMB_019",
+    "CMB_023",
+    "CMB_026",
+    "CMB_034"
   ]
 }

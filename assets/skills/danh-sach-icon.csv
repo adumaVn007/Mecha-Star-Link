@@ -2,7 +2,7 @@
 CMB_001,Chém Nặng,Heavy Slash,Chiến đấu,đỏ cam,#e0674f,"Đòn chém vật lý trực diện, tăng xuyên giáp vật lý.",x
 CMB_002,Đâm Kép,Double Jab,Chiến đấu,đỏ cam,#e0674f,"Tấn công 2 nhịp liên tiếp, ưu tiên độ chính xác cận chiến.",x
 CMB_003,Phá Giáp Kích,Armor Breaker,Chiến đấu,đỏ cam,#e0674f,Đập vỡ cấu trúc phòng ngự vật lý của mục tiêu.,x
-CMB_004,Xung Kích Năng Lượng,Pulse Shot,Chiến đấu,đỏ cam,#e0674f,Bắn luồng năng lượng tầm xa dựa trên M.ATK.,
+CMB_004,Xung Kích Năng Lượng,Pulse Shot,Chiến đấu,đỏ cam,#e0674f,Bắn luồng năng lượng tầm xa dựa trên M.ATK.,x
 CMB_005,Cú Đập Nghiền Nát,Crushing Blow,Chiến đấu,đỏ cam,#e0674f,"Sát thương đơn mục tiêu lớn, cộng thêm sát thương chí mạng.",x
 CMB_006,Loạt Đạn Liên Thanh,Rapid Barrage,Chiến đấu,đỏ cam,#e0674f,"Xả 4 đòn liên tục, tích lũy chỉ số sát thương combo.",
 CMB_007,Đòn Nghi Binh,Feint Strike,Chiến đấu,đỏ cam,#e0674f,"Đòn đánh chuẩn xác cao, khắc chế mục tiêu có eva lớn.",x
@@ -15,8 +15,8 @@ CMB_013,Vòng Cung Quét Ngang,Cleaving Arc,Chiến đấu,đỏ cam,#e0674f,Qu�
 CMB_014,Xung Kích Tinh Thần,Mind Spike,Chiến đấu,đỏ cam,#e0674f,"Đánh thẳng vào hệ thống điều khiển, làm suy yếu kháng phép/năng lượng.",
 CMB_015,Truy Kích Không Ngừng,Relentless Assault,Chiến đấu,đỏ cam,#e0674f,Tấn công 2 lần và đẩy nhanh lượt hành động kế tiếp của bản thân.,x
 CMB_016,Đập Khiên Xung Kích,Shield Bash,Chiến đấu,đỏ cam,#e0674f,Dùng năng lượng khiên hiện tại để đập mục tiêu..,x
-CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,Chiến đấu,đỏ cam,#e0674f,Tiêu hao 1 lượt ngắm bắn hoặc dùng trực tiếp với độ chính xác cực cao.,
-CMB_018,Đòn Áp Đảo,Overpower Strike,Chiến đấu,đỏ cam,#e0674f,Tận dụng ưu thế str thuần túy để đè bẹp phòng ngự đối phương.,
+CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,Chiến đấu,đỏ cam,#e0674f,Tiêu hao 1 lượt ngắm bắn hoặc dùng trực tiếp với độ chính xác cực cao.,x
+CMB_018,Đòn Áp Đảo,Overpower Strike,Chiến đấu,đỏ cam,#e0674f,Tận dụng ưu thế str thuần túy để đè bẹp phòng ngự đối phương.,x
 ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,Nguyên tố,xanh dương nhạt,#4fb3e0,Kích hoạt thuộc tính nguyên tố trên vũ khí để tung đòn năng lượng.,
 ELM_002,Quá Tải Thuộc Tính,Attribute Overcharge,Nguyên tố,xanh dương nhạt,#4fb3e0,"Cường hóa tối đa nguyên tố trang bị, đổi lại tăng tải nhiệt Mecha.",
 ELM_003,Kích Nhiệt Bùng Nổ,Thermal Ignition,Nguyên tố,xanh dương nhạt,#4fb3e0,"Kích hoạt hiệu ứng nhiệt từ trang bị hệ fire, rút hp theo lượt.",
@@ -119,11 +119,11 @@ PAS_013,Lõi Kháng Hiệu Ứng,Status Immunity Core,Nội tại,đồng xám,#
 PAS_014,Hậu Cần Hạng Nặng,Heavy Logistics,Nội tại,đồng xám,#a89f8d,Mở rộng tải trọng mang vác và gia cố phần lưng cơ giáp.,
 PAS_015,Mảng Radar Chiến Thuật,Tactical Radar Array,Nội tại,đồng xám,#a89f8d,Tăng tầm quét và độ chính xác cho mọi vũ khí tầm xa.,
 PAS_016,Tối Ưu Hóa Năng Lượng,Energy Efficiency,Nội tại,đồng xám,#a89f8d,Giảm chi phí năng lượng khi vận hành các kỹ năng chủ động.,
-CMB_019,Xung Kích Nghịch Cảnh,Facade Assault,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Facade*: biến trạng thái bất lợi thành sức mạnh bùng nổ.,
+CMB_019,Xung Kích Nghịch Cảnh,Facade Assault,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Facade*: biến trạng thái bất lợi thành sức mạnh bùng nổ.,x
 CMB_020,Giao Thức Đòn Kiềm Chế,False Swipe Protocol,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *False Swipe*: hữu dụng khi khống chế mục tiêu cần bắt/khảo sát.,
 CMB_021,Đòn Liểu Mạng Cân Bằng,Endeavor Strike,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Endeavor*: kéo hp kẻ địch ngang bằng mức hư hại của cơ giáp.,
 CMB_022,Đòn Trả Đũa Nặng Ký,Payback Slam,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Payback*: tận dụng speed thấp để tung cú phản công uy lực.,
-CMB_023,Quyền Tốc Độ Ánh Sáng,Mach Punch,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Mach Punch*: tung cú đấm cơ khí ưu tiên ra tay trước.,
+CMB_023,Quyền Tốc Độ Ánh Sáng,Mach Punch,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Mach Punch*: tung cú đấm cơ khí ưu tiên ra tay trước.,x
 CMB_024,Xung Kích Độc Tố,Venoshock Burst,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Venoshock*: khuếch đại sát thương lên mục tiêu đã suy yếu.,
 CMB_025,Khóa Đuổi Mục Tiêu,Pursuit Lock,Chiến đấu,đỏ cam,#e0674f,Chuyên trị các Mecha trinh sát có tốc độ và né tránh cao.,
 CMB_026,Va Chạm Con Quay Tốc Độ,Gyro Ball Impact,Chiến đấu,đỏ cam,#e0674f,"Cảm hứng *Gyro Ball*: cơ giáp càng nặng và chậm, lực va chạm càng lớn.",x
@@ -134,7 +134,7 @@ CMB_030,Bộc Phát Siêu Lực,Superpower Crash,Chiến đấu,đỏ cam,#e0674
 CMB_031,Loạt Đạn Hạt Nhân Mini,Bullet Seed Volley,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Bullet Seed*: bắn liên thanh từ 2 đến 5 phát đạn mỗi lượt.,
 CMB_032,Quyền Hấp Thụ Năng Lượng,Drain Punch,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Drain Punch*: vừa gây sát thương cận chiến vừa sửa chữa giáp.,
 CMB_033,Đòn Đánh Phủ Đầu,Sucker Punch,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Sucker Punch*: ngắt nhịp tấn công của đối phương.,
-CMB_034,Lưỡi Cắt Tâm Năng,Psycho Cut,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Psycho Cut*: dùng năng lượng tinh thần cắt xuyên giáp vật lý.,
+CMB_034,Lưỡi Cắt Tâm Năng,Psycho Cut,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Psycho Cut*: dùng năng lượng tinh thần cắt xuyên giáp vật lý.,x
 CMB_035,Liên Hoàn Ba Nhịp,Triple Axel,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Triple Axel*: mỗi cú đá sau mạnh hơn cú đá trước nếu trúng liên tiếp.,
 CMB_036,Đè Nén Trọng Lượng,Body Press,Chiến đấu,đỏ cam,#e0674f,Cảm hứng *Body Press*: biến chỉ số phòng ngự khổng lồ thành vũ khí tấn công.,
 ELM_019,Ma Trận Tam Hợp,Tri-Attack Matrix,Nguyên tố,xanh dương nhạt,#4fb3e0,Cảm hứng *Tri Attack*: kết hợp thuộc tính trang bị gây hiệu ứng bất ngờ.,
