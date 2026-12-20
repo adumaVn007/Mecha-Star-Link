@@ -151,7 +151,8 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
-<script src="city-ui.js?v=20261213pm"></script>
+<script src="vg-stall.js?v=20261220"></script>
+<script src="city-ui.js?v=20261219st"></script>
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
@@ -883,7 +884,7 @@ function craftBp(id,quiet){
  if(win){r=VG.bag.add(ST,bp.target,1);
   if(!r.ok){const o=JSON.parse(snap);ST.inv=o.inv;ST.petBag=o.petBag;ST.items=o.items;ST.stones=o.stones;ST.jobs=o.jobs;return out('Chế tạo thất bại, không mất nguyên liệu: '+(r.msg||'túi đầy.'))}}
  if(win&&+bp.craftLimit>0){ST.bpUse=ST.bpUse||{};ST.bpUse[bp.id]=(ST.bpUse[bp.id]|0)+1}
- const full=+bp.exp||0,gain=win?full:(full>0?Math.max(1,Math.round(full*(VG.pill?VG.pill.failExpPct(bp):0)/100)):0);
+ const full=+bp.exp||0,gain1=win?full:(full>0?Math.max(1,Math.round(full*(VG.pill?VG.pill.failExpPct(bp):0)/100)):0),gain=Math.round(gain1*(VG.stall?VG.stall.expMul(job.id):1));
  pr.lv=lv;pr.xp=(pr.xp|0)+gain;
  while(pr.lv<lvs.length&&(+lvs[pr.lv-1].exp>0)&&pr.xp>=+lvs[pr.lv-1].exp){pr.xp-=+lvs[pr.lv-1].exp;pr.lv++}
  if(pr.lv>=lvs.length)pr.xp=0;
@@ -1153,6 +1154,7 @@ $('#ov').addEventListener('click',e=>{
   if(a.indexOf('tp:')===0){VG.transport.act(a);return}
   if(a.indexOf('q:')===0||a.indexOf('n:')===0){VG.quest.act(a);return}
   if(a.indexOf('f:')===0){VG.farm.act(a);return}
+  if(a.indexOf('sl:')===0){VG.stall.act(a);return}
  if(a==='close')closeModal();else if(a==='fight')fight();else if(a==='restfull'){rest(true);closeModal()}
  else if(a.indexOf('use:')===0)useItem(a.slice(4));
   else if(a.indexOf('craft:')===0)craftBp(a.slice(6));
@@ -1335,6 +1337,8 @@ VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wma
  relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
  enter:()=>{closeModal();arrive()}});VG.transport.load();
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
+VG.stall.bind({ST:()=>ST,places:()=>zone?zone.places:[],persist,renderHUD,toast,say,openModal,closeModal,rest,refPrice:id=>{const it=CityUI.items.find(x=>x.id===id);return it?+it.price||0:0},nameOf:id=>VG.bag.nameOf(id)||(CityUI.items.find(x=>x.id===id)||{}).name||'',bagAdd:(S,id,q)=>VG.bag.add(S,id,q),enter:()=>{closeModal();arrive()}});
+CityUI.configure({stallEntry:cfg=>VG.stall.entry(cfg),openStalls:cfg=>{CityUI.close();VG.stall.open(cfg)}});VG.stall.load().catch(()=>0).then(()=>{if(ST)VG.stall.sync()});setInterval(()=>{if(ST)VG.stall.sync()},60000);
 VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
