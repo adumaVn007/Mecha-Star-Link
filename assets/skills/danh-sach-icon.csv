@@ -35,12 +35,12 @@ ELM_015,Chuyển Đổi Thuộc Tính,Element Conversion,Nguyên tố,xanh dươ
 ELM_016,Phản Hồi Nguyên Tố,Elemental Feedback,Nguyên tố,xanh dương nhạt,#4fb3e0,Cường hóa trường kháng nguyên tố dựa trên thuộc tính phòng thủ đang mặc.,
 ELM_017,Bùng Nổ Lăng Kính,Prismatic Burst,Nguyên tố,xanh dương nhạt,#4fb3e0,Giải phóng chuỗi 3 đòn nguyên tố hỗn hợp dựa trên bộ trang bị hiện tại. .,
 ELM_018,Hút Cạn Nguyên Tố,Element Drain,Nguyên tố,xanh dương nhạt,#4fb3e0,Rút năng lượng nguyên tố từ mục tiêu để nạp lại mp cho bản thân.,
-WPN_SWD_001,Kiếm Vũ Liên Hoàn,Sword Dance,Vũ khí,vàng hổ phách,#d9a21b,Đòn múa kiếm 3 hit chuẩn xác theo ví dụ đặc tả gốc của hệ thống.,
-WPN_SWD_002,Trảm Kích Tức Thời,Iaijutsu Flash,Vũ khí,vàng hổ phách,#d9a21b,"Rút kiếm chớp nhoáng, hưởng lợi cực lớn từ chỉ số speed.",
-WPN_SWD_003,Gạt Kiếm Phản Đòn,Blade Parry,Vũ khí,vàng hổ phách,#d9a21b,"Dùng thân kiếm đỡ đòn, tăng né tránh và giảm sát thương vật lý.",
-WPN_SWD_004,Kiếm Khí Bán Nguyệt,Crescent Wave,Vũ khí,vàng hổ phách,#d9a21b,Phóng luồng kiếm khí tầm xa kết hợp cả P.ATK và M.ATK.,
-WPN_SWD_005,Thiên Đao Vạn Trảm,Thousand Cuts,Vũ khí,vàng hổ phách,#d9a21b,Chém 5 nhát liên tiếp bào mòn lớp giáp cứng của mục tiêu.,
-WPN_SWD_006,Lưỡi Kiếm Hành Quyết,Executioner Edge,Vũ khí,vàng hổ phách,#d9a21b,Đòn kết liễu đặc trưng của dòng vũ khí Kiếm.,
+WPN_SWD_001,Kiếm Vũ Liên Hoàn,Sword Dance,Vũ khí,vàng hổ phách,#d9a21b,Đòn múa kiếm 3 hit chuẩn xác theo ví dụ đặc tả gốc của hệ thống.,x
+WPN_SWD_002,Trảm Kích Tức Thời,Iaijutsu Flash,Vũ khí,vàng hổ phách,#d9a21b,"Rút kiếm chớp nhoáng, hưởng lợi cực lớn từ chỉ số speed.",x
+WPN_SWD_003,Gạt Kiếm Phản Đòn,Blade Parry,Vũ khí,vàng hổ phách,#d9a21b,"Dùng thân kiếm đỡ đòn, tăng né tránh và giảm sát thương vật lý.",x
+WPN_SWD_004,Kiếm Khí Bán Nguyệt,Crescent Wave,Vũ khí,vàng hổ phách,#d9a21b,Phóng luồng kiếm khí tầm xa kết hợp cả P.ATK và M.ATK.,x
+WPN_SWD_005,Thiên Đao Vạn Trảm,Thousand Cuts,Vũ khí,vàng hổ phách,#d9a21b,Chém 5 nhát liên tiếp bào mòn lớp giáp cứng của mục tiêu.,x
+WPN_SWD_006,Lưỡi Kiếm Hành Quyết,Executioner Edge,Vũ khí,vàng hổ phách,#d9a21b,Đòn kết liễu đặc trưng của dòng vũ khí Kiếm.,x
 WPN_BOW_001,Mũi Tên Xuyên Thấu,Piercing Arrow,Vũ khí,vàng hổ phách,#d9a21b,Bắn mũi tên năng lượng xuyên qua lớp phòng ngự vật lý.,
 WPN_BOW_002,Mưa Tên Phủ Đầu,Volley Rain,Vũ khí,vàng hổ phách,#d9a21b,Bắn loạt đạn/tên diện rộng lên toàn bộ đội hình địch.,
 WPN_BOW_003,Tiễn Nhãn Ưng,Eagle Eye Shot,Vũ khí,vàng hổ phách,#d9a21b,"Khóa mục tiêu qua hệ thống quang học, gần như không thể trượt.",
@@ -155,7 +155,7 @@ ELM_033,Ngụy Trang Thuộc Tính,Elemental Camouflage,Nguyên tố,xanh dươn
 ELM_034,Khai Mở Tiềm Năng Ẩn,Hidden Power Unlock,Nguyên tố,xanh dương nhạt,#4fb3e0,Cảm hứng *Hidden Power*: điều chỉnh bước sóng nguyên tố phù hợp nhất với chỉ số int.,
 ELM_035,Lõi Hấp Thu Nguyên Tố,Absorption Core,Nguyên tố,xanh dương nhạt,#4fb3e0,Cảm hứng *Water/Volt Absorb*: biến đòn đánh cùng thuộc tính thành năng lượng sửa chữa.,
 ELM_036,Quá Tải Cộng Hưởng,Elemental Overload,Nguyên tố,xanh dương nhạt,#4fb3e0,Cộng hưởng đồng nhất giữa hai món trang bị để nhân bội uy lực nguyên tố.,
-WPN_SWD_007,Thánh Kiếm Phá Giáp,Sacred Sword,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Sacred Sword*: nhát chém chuẩn mực bỏ qua mọi cường hóa phòng thủ địch.,
+WPN_SWD_007,Thánh Kiếm Phá Giáp,Sacred Sword,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Sacred Sword*: nhát chém chuẩn mực bỏ qua mọi cường hóa phòng thủ địch.,x
 WPN_SWD_008,Đao Lá Sắc Bén,Leaf Blade,Vũ khí,vàng hổ phách,#d9a21b,"Cảm hứng *Leaf Blade*: đường kiếm nhẹ, sắc và cực kỳ dễ chí mạng.",
 WPN_SWD_009,Thế Thủ Phản Kiếm,False Guard Riposte,Vũ khí,vàng hổ phách,#d9a21b,Nhử đối phương tấn công trước rồi tung nhát chém phản đòn chí mạng.,
 WPN_SWD_010,Kiếm Khí Xé Gió,Air Slash,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Air Slash*: vung kiếm tạo luồng áp suất không khí sắc như dao.,
