@@ -46,10 +46,10 @@ WPN_BOW_002,Mưa Tên Phủ Đầu,Volley Rain,Vũ khí,vàng hổ phách,#d9a21
 WPN_BOW_003,Tiễn Nhãn Ưng,Eagle Eye Shot,Vũ khí,vàng hổ phách,#d9a21b,"Khóa mục tiêu qua hệ thống quang học, gần như không thể trượt.",
 WPN_BOW_004,Mũi Tên Ghìm Chân,Pinning Shot,Vũ khí,vàng hổ phách,#d9a21b,Bắn vào khớp nối khiến mục tiêu giảm tốc độ lượt và né tránh.,
 WPN_BOW_005,Tiễn Phân Tách,Split Arrow,Vũ khí,vàng hổ phách,#d9a21b,Tách luồng đạn thành 3 mũi công kích liên tiếp.,
-WPN_BOW_006,Quỹ Đạo Đạn Đạo,Ballistic Arc,Vũ khí,vàng hổ phách,#d9a21b,Bắn cầu vồng vượt qua lá chắn phòng ngự trực diện.,
-WPN_HAM_001,Chấn Địa Búa Tạ,Seismic Slam,Vũ khí,vàng hổ phách,#d9a21b,Nện búa tạo sóng xung kích làm tê liệt hệ thống địch. .,
-WPN_HAM_002,Nghiền Nát Giáp Trụ,Armor Crush,Vũ khí,vàng hổ phách,#d9a21b,Chuyên trị các Mecha hạng nặng có chỉ số giáp và khiên cao.,
-WPN_HAM_003,Thiên Thạch Giáng Thế,Meteor Impact,Vũ khí,vàng hổ phách,#d9a21b,Vung búa toàn lực với độ chính xác giảm nhẹ nhưng sát thương bùng nổ.,
+WPN_BOW_006,Quỹ Đạo Đạn Đạo,Ballistic Arc,Vũ khí,vàng hổ phách,#d9a21b,Bắn cầu vồng vượt qua lá chắn phòng ngự trực diện.,x
+WPN_HAM_001,Chấn Địa Búa Tạ,Seismic Slam,Vũ khí,vàng hổ phách,#d9a21b,Nện búa tạo sóng xung kích làm tê liệt hệ thống địch. .,x
+WPN_HAM_002,Nghiền Nát Giáp Trụ,Armor Crush,Vũ khí,vàng hổ phách,#d9a21b,Chuyên trị các Mecha hạng nặng có chỉ số giáp và khiên cao.,x
+WPN_HAM_003,Thiên Thạch Giáng Thế,Meteor Impact,Vũ khí,vàng hổ phách,#d9a21b,Vung búa toàn lực với độ chính xác giảm nhẹ nhưng sát thương bùng nổ.,x
 WPN_HAM_004,Quét Sóng Xung Kích,Shockwave Swing,Vũ khí,vàng hổ phách,#d9a21b,Dư chấn từ cú vung búa làm giảm lực đánh của đối phương.,
 WPN_HAM_005,Tích Tụ Động Năng,Kinetic Charge,Vũ khí,vàng hổ phách,#d9a21b,Nạp năng lượng vào đầu búa để tung đòn hủy diệt ở lượt sau.,
 WPN_HAM_006,Thiết Ý Công Phá,Iron Will Smash,Vũ khí,vàng hổ phách,#d9a21b,Vừa tấn công vừa cường hóa kháng khống chế cho bản thân.,
@@ -161,12 +161,12 @@ WPN_SWD_009,Thế Thủ Phản Kiếm,False Guard Riposte,Vũ khí,vàng hổ ph
 WPN_SWD_010,Kiếm Khí Xé Gió,Air Slash,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Air Slash*: vung kiếm tạo luồng áp suất không khí sắc như dao.,
 WPN_SWD_011,Vũ Điệu Kiếm Khí,Swords Dance Overclock,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Swords Dance*: hy sinh 1 lượt tấn công để khuếch đại tối đa lực chém.,
 WPN_SWD_012,Chém Chữ Thập Nhiễm Độc,Cross Poison Slash,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Cross Poison*: chém chéo hai đường kèm chất ăn mòn lưỡi kiếm.,
-WPN_BOW_007,Mũi Tên Khóa Linh Hồn,Spirit Shackle,Vũ khí,vàng hổ phách,#d9a21b,"Cảm hứng *Spirit Shackle*: bắn ghim bóng mục tiêu, triệt tiêu khả năng cơ động.",
-WPN_BOW_008,Vạn Tiễn Xuyên Tâm,Thousand Arrows,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Thousand Arrows*: bắn hạ ưu thế trên không của các Mecha gắn Wing.,
-WPN_BOW_009,Tập Trung Xạ Thủ,Sniper Focus,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Focus Energy*: hiệu chỉnh kính ngắm để tối ưu sát thương chí mạng tầm xa.,
-WPN_BOW_010,Loạt Đạn Phá Thạch,Rock Blast Volley,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Rock Blast*: nã 3 phát đạn động năng cao làm nứt vỡ giáp trụ.,
-WPN_BOW_011,Pháo Khóa Chết Mục Tiêu,Lock-On Cannon,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Lock-On*: đánh dấu tọa độ chuẩn xác tuyệt đối cho phát bắn kế tiếp.,
-WPN_BOW_012,Đạn Nảy Đổi Hướng,Ricochet Shot,Vũ khí,vàng hổ phách,#d9a21b,Bắn đạn nảy giữa các mục tiêu trên chiến trường.,
+WPN_BOW_007,Mũi Tên Khóa Linh Hồn,Spirit Shackle,Vũ khí,vàng hổ phách,#d9a21b,"Cảm hứng *Spirit Shackle*: bắn ghim bóng mục tiêu, triệt tiêu khả năng cơ động.",x
+WPN_BOW_008,Vạn Tiễn Xuyên Tâm,Thousand Arrows,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Thousand Arrows*: bắn hạ ưu thế trên không của các Mecha gắn Wing.,x
+WPN_BOW_009,Tập Trung Xạ Thủ,Sniper Focus,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Focus Energy*: hiệu chỉnh kính ngắm để tối ưu sát thương chí mạng tầm xa.,x
+WPN_BOW_010,Loạt Đạn Phá Thạch,Rock Blast Volley,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Rock Blast*: nã 3 phát đạn động năng cao làm nứt vỡ giáp trụ.,x
+WPN_BOW_011,Pháo Khóa Chết Mục Tiêu,Lock-On Cannon,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Lock-On*: đánh dấu tọa độ chuẩn xác tuyệt đối cho phát bắn kế tiếp.,x
+WPN_BOW_012,Đạn Nảy Đổi Hướng,Ricochet Shot,Vũ khí,vàng hổ phách,#d9a21b,Bắn đạn nảy giữa các mục tiêu trên chiến trường.,x
 WPN_HAM_007,Búa Tạ Thiên Nhiên,Wood Hammer Impact,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Wood Hammer*: cú đập hủy diệt dồn toàn bộ trọng lực cơ giáp.,
 WPN_HAM_008,Quyền Búa Giáng Hạ,Hammer Arm Slam,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Hammer Arm*: vung búa nặng nề làm giảm nhịp lượt kế tiếp của người dùng.,
 WPN_HAM_009,San Phẳng Địa Hình,Bulldoze Quake,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Bulldoze*: đập búa xuống sàn làm rối loạn nhịp di chuyển toàn đội địch.,
