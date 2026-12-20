@@ -1,5 +1,5 @@
 {
-  "v": "20261218b",
+  "v": "20261220b",
   "note": "Danh sách skill đã có icon ảnh. Thêm icon: bỏ file <ID>.webp (256×256) vào thư mục này rồi thêm ID vào ids, đổi v để trình duyệt tải ảnh mới. Skill không có trong danh sách sẽ hiện emoji như cũ.",
   "ids": [
     "CMB_001",
@@ -37,6 +37,23 @@
     "CMB_033",
     "CMB_034",
     "CMB_035",
-    "CMB_036"
+    "CMB_036",
+    "WPN_BOW_006",
+    "WPN_BOW_007",
+    "WPN_BOW_008",
+    "WPN_BOW_009",
+    "WPN_BOW_010",
+    "WPN_BOW_011",
+    "WPN_BOW_012",
+    "WPN_HAM_001",
+    "WPN_HAM_002",
+    "WPN_HAM_003",
+    "WPN_SWD_001",
+    "WPN_SWD_002",
+    "WPN_SWD_003",
+    "WPN_SWD_004",
+    "WPN_SWD_005",
+    "WPN_SWD_006",
+    "WPN_SWD_007"
   ]
 }

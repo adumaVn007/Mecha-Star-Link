@@ -115,7 +115,7 @@
   SK.IMG_DIR = 'assets/skills/'; SK.IMG = {}; SK.IMG_V = '';
   SK.setImgs = function (m) {
     SK.IMG = {}; SK.IMG_V = m && m.v ? String(m.v).replace(/[^\w.-]/g, '') : '';
-    (m && Array.isArray(m.ids) ? m.ids : []).forEach(function (id) { if (/^[A-Z]{3}_\d{3}$/.test(id)) SK.IMG[id] = 1; });
+    (m && Array.isArray(m.ids) ? m.ids : []).forEach(function (id) { if (/^[A-Z]{3}(_[A-Z]{3})?_\d{3}$/.test(id)) SK.IMG[id] = 1; });
     return Object.keys(SK.IMG).length;
   };
   SK.imgSrc = function (def) { return def && SK.IMG[def.id] ? SK.IMG_DIR + def.id + '.webp' + (SK.IMG_V ? '?v=' + SK.IMG_V : '') : ''; };
