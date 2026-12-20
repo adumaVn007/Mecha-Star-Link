@@ -1,0 +1,137 @@
+{
+ "v": 1,
+ "_note": "Gian hàng cho thuê (vg-stall.js + worker/msl-stall.js). Giá tính bằng Linh thạch Siêu: khởi điểm startBid, mỗi lần ra giá +minStep, maxBid = GIÁ MUA ĐỨT (thắng ngay). service/price tính bằng Hạ. cities[placeId].cut = % thuế nộp chủ thành (tối đa cityCutMaxPct) — ở máy chủ do Tông chủ/Phó tông chủ của Tông môn chủ thành chỉnh.",
+ "tzOffsetMin": 420,
+ "placeKinds": [
+  "capital",
+  "city"
+ ],
+ "slotsPerKind": 4,
+ "startBid": 1,
+ "minStep": 1,
+ "minLeaseDays": 3,
+ "defaultTaxPct": 10,
+ "taxMaxPct": 20,
+ "cityCutDefaultPct": 10,
+ "cityCutMaxPct": 20,
+ "cities": {},
+ "bots": {
+  "chance": 0.55,
+  "maxBids": 3,
+  "maxSteps": 3,
+  "names": [
+   "Thương hội Ngân Thành",
+   "Lý Trúc",
+   "Hàn Phong Tông",
+   "Bích Thủy Môn",
+   "Đan Các",
+   "Mộ Dung Tiểu thư",
+   "Tán tu Vô Ngân",
+   "Huyền Cơ Lão"
+  ]
+ },
+ "kinds": [
+  {
+   "id": "luyenkhi",
+   "name": "Xưởng Luyện khí",
+   "icon": "⚒",
+   "job": "luyenkhi",
+   "desc": "Trạm chế tạo trang bị. Chủ thuê: +% EXP nghề Luyện khí khi chế tạo.",
+   "effect": {
+    "expPct": 10
+   },
+   "service": 20000,
+   "visits": 4,
+   "elasticity": 2
+  },
+  {
+   "id": "luyendan",
+   "name": "Lò Luyện đan",
+   "icon": "⚗",
+   "job": "luyendan",
+   "desc": "Trạm luyện đan. Chủ thuê: +% EXP nghề Luyện đan khi chế tạo.",
+   "effect": {
+    "expPct": 10
+   },
+   "service": 20000,
+   "visits": 4,
+   "elasticity": 2
+  },
+  {
+   "id": "phuluc",
+   "name": "Phù lục đài",
+   "icon": "📜",
+   "job": "phuluc",
+   "desc": "Trạm vẽ phù. Chủ thuê: +% EXP nghề Phù lục khi chế tạo.",
+   "effect": {
+    "expPct": 10
+   },
+   "service": 20000,
+   "visits": 4,
+   "elasticity": 2
+  },
+  {
+   "id": "tranphap",
+   "name": "Trận pháp đài",
+   "icon": "☯",
+   "job": "tranphap",
+   "desc": "Trạm bố trận. Chủ thuê: +% EXP nghề Trận pháp khi chế tạo.",
+   "effect": {
+    "expPct": 10
+   },
+   "service": 20000,
+   "visits": 4,
+   "elasticity": 2
+  },
+  {
+   "id": "sap",
+   "name": "Sạp hàng",
+   "icon": "🏪",
+   "desc": "Niêm yết vật phẩm từ túi; khách NPC mua theo giá tham chiếu (city-items). Không có thuế dịch vụ; nộp phí sạp cho chủ thành.",
+   "sap": {
+    "rate": 2,
+    "maxRatio": 1.5,
+    "feePct": 5,
+    "maxListings": 8
+   }
+  },
+  {
+   "id": "kho",
+   "name": "Kho thuê",
+   "icon": "📦",
+   "desc": "Thêm kho riêng ngoài túi 200 ô (số loại vật phẩm tối đa bên dưới).",
+   "effect": {
+    "capacity": 60
+   },
+   "service": 6000,
+   "visits": 3,
+   "elasticity": 2
+  },
+  {
+   "id": "chuong",
+   "name": "Chuồng Pet / Trạm Drone",
+   "icon": "🐾",
+   "desc": "Chủ thuê: túi Pet có thêm ô chứa trong thời gian thuê.",
+   "effect": {
+    "petCap": 10
+   },
+   "service": 8000,
+   "visits": 3,
+   "elasticity": 2
+  },
+  {
+   "id": "dongphu",
+   "name": "Động phủ",
+   "icon": "⛰",
+   "desc": "Chủ thuê: bế quan hồi đầy HP/linh lực/hồn lực và đầy thể lực (mỗi vài giờ thật).",
+   "effect": {
+    "restStamina": true,
+    "cooldownHours": 6
+   },
+   "service": 10000,
+   "visits": 3,
+   "elasticity": 2
+  }
+ ],
+ "maxBid": 25
+}
