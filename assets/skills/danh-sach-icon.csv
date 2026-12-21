@@ -17,7 +17,7 @@ CMB_015,Truy Kích Không Ngừng,Relentless Assault,Chiến đấu,đỏ cam,#e
 CMB_016,Đập Khiên Xung Kích,Shield Bash,Chiến đấu,đỏ cam,#e0674f,Dùng năng lượng khiên hiện tại để đập mục tiêu..,x
 CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,Chiến đấu,đỏ cam,#e0674f,Tiêu hao 1 lượt ngắm bắn hoặc dùng trực tiếp với độ chính xác cực cao.,x
 CMB_018,Đòn Áp Đảo,Overpower Strike,Chiến đấu,đỏ cam,#e0674f,Tận dụng ưu thế str thuần túy để đè bẹp phòng ngự đối phương.,x
-ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,Nguyên tố,xanh dương nhạt,#4fb3e0,Kích hoạt thuộc tính nguyên tố trên vũ khí để tung đòn năng lượng.,
+ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,Nguyên tố,xanh dương nhạt,#4fb3e0,Kích hoạt thuộc tính nguyên tố trên vũ khí để tung đòn năng lượng.,x
 ELM_002,Quá Tải Thuộc Tính,Attribute Overcharge,Nguyên tố,xanh dương nhạt,#4fb3e0,"Cường hóa tối đa nguyên tố trang bị, đổi lại tăng tải nhiệt Mecha.",
 ELM_003,Kích Nhiệt Bùng Nổ,Thermal Ignition,Nguyên tố,xanh dương nhạt,#4fb3e0,"Kích hoạt hiệu ứng nhiệt từ trang bị hệ fire, rút hp theo lượt.",
 ELM_004,Khóa Đông Lạnh,Cryo Lock,Nguyên tố,xanh dương nhạt,#4fb3e0,Kích hoạt hàn khí từ trang bị hệ ice làm chậm tốc độ lượt địch.,
@@ -50,9 +50,9 @@ WPN_BOW_006,Quỹ Đạo Đạn Đạo,Ballistic Arc,Vũ khí,vàng hổ phách,
 WPN_HAM_001,Chấn Địa Búa Tạ,Seismic Slam,Vũ khí,vàng hổ phách,#d9a21b,Nện búa tạo sóng xung kích làm tê liệt hệ thống địch. .,x
 WPN_HAM_002,Nghiền Nát Giáp Trụ,Armor Crush,Vũ khí,vàng hổ phách,#d9a21b,Chuyên trị các Mecha hạng nặng có chỉ số giáp và khiên cao.,x
 WPN_HAM_003,Thiên Thạch Giáng Thế,Meteor Impact,Vũ khí,vàng hổ phách,#d9a21b,Vung búa toàn lực với độ chính xác giảm nhẹ nhưng sát thương bùng nổ.,x
-WPN_HAM_004,Quét Sóng Xung Kích,Shockwave Swing,Vũ khí,vàng hổ phách,#d9a21b,Dư chấn từ cú vung búa làm giảm lực đánh của đối phương.,
-WPN_HAM_005,Tích Tụ Động Năng,Kinetic Charge,Vũ khí,vàng hổ phách,#d9a21b,Nạp năng lượng vào đầu búa để tung đòn hủy diệt ở lượt sau.,
-WPN_HAM_006,Thiết Ý Công Phá,Iron Will Smash,Vũ khí,vàng hổ phách,#d9a21b,Vừa tấn công vừa cường hóa kháng khống chế cho bản thân.,
+WPN_HAM_004,Quét Sóng Xung Kích,Shockwave Swing,Vũ khí,vàng hổ phách,#d9a21b,Dư chấn từ cú vung búa làm giảm lực đánh của đối phương.,x
+WPN_HAM_005,Tích Tụ Động Năng,Kinetic Charge,Vũ khí,vàng hổ phách,#d9a21b,Nạp năng lượng vào đầu búa để tung đòn hủy diệt ở lượt sau.,x
+WPN_HAM_006,Thiết Ý Công Phá,Iron Will Smash,Vũ khí,vàng hổ phách,#d9a21b,Vừa tấn công vừa cường hóa kháng khống chế cho bản thân.,x
 MCH_001,Drone Bầy Đàn Công Kích,Drone Swarm Strike,Cơ giáp,xanh ngọc,#4fd0bd,Điều khiển phi đội Drone xả hỏa lực dựa trên Điều khiển Drone.,
 MCH_002,Giao Thức Đánh Chặn,Interceptor Protocol,Cơ giáp,xanh ngọc,#4fd0bd,"Drone bay quanh bảo vệ, đánh chặn đạn và hỗ trợ ngắm bắn.",
 MCH_003,Xả Nhiệt Khẩn Cấp,Thermal Venting,Cơ giáp,xanh ngọc,#4fd0bd,Xả toàn bộ nhiệt tích tụ thành luồng hơi nóng gây sát thương xung quanh.,
@@ -70,23 +70,23 @@ MCH_014,Cân Bằng Con Quay Hồi Chuyển,Gyro Stabilizer,Cơ giáp,xanh ngọ
 MCH_015,Thống Trị Không Trung,Aerial Dominance,Cơ giáp,xanh ngọc,#4fd0bd,Tận dụng lợi thế bộ cánh Wing để tấn công từ trên cao và tăng né tránh.,
 MCH_016,Tự Hủy Drone Cảm Tử,Drone Self-Destruct,Cơ giáp,xanh ngọc,#4fd0bd,Hy sinh một Drone lao thẳng vào mục tiêu gây nổ năng lượng lớn. .,
 MCH_017,Tái Chế Năng Lượng,Energy Recycler,Cơ giáp,xanh ngọc,#4fd0bd,Thu hồi nhiệt năng dư thừa để nạp lại mp cho hệ thống.,
-SUP_001,Hồi Phục Nano,Nano-Heal,Hỗ trợ,xanh lá,#5fcf80,Bơm dung dịch nano sửa chữa hư tổn cho một đồng minh.,
-SUP_002,Xung Sửa Chữa Diện Rộng,Mass Repair Pulse,Hỗ trợ,xanh lá,#5fcf80,Phát xung năng lượng phục hồi sinh lực cho cả đội hình.,
-SUP_003,Dẫn Truyền Năng Lượng,Mana Conduit,Hỗ trợ,xanh lá,#5fcf80,Tiếp tế năng lượng vận hành kỹ năng cho đồng đội.,
-SUP_004,Mệnh Lệnh Tác Chiến,Battle Command,Hỗ trợ,xanh lá,#5fcf80,Truyền dữ liệu chiến thuật nâng cao hiệu suất tấn công toàn đội.,
-SUP_005,Củng Cố Phòng Tuyến,Iron Fortification,Hỗ trợ,xanh lá,#5fcf80,Gia cố trường phòng thủ cho tất cả đồng minh.,
-SUP_006,Thanh Lọc Hệ Thống,System Purge,Hỗ trợ,xanh lá,#5fcf80,"Khởi động lại phân vùng lỗi, loại bỏ trạng thái bất lợi.",
-SUP_007,Phóng Chiếu Lá Chắn,Barrier Projection,Hỗ trợ,xanh lá,#5fcf80,Tạo lớp khiên năng lượng bảo vệ cho một đồng minh chỉ định.,
-SUP_008,Ăn Mòn Giáp Trụ,Armor Corrosion,Hỗ trợ,xanh lá,#5fcf80,Phun dung môi làm suy yếu toàn diện khả năng chống chịu của kẻ địch.,
-SUP_009,Vi-rút Làm Suy Yếu,Crippling Virus,Hỗ trợ,xanh lá,#5fcf80,Cấy mã độc làm giảm công suất đầu ra của vũ khí địch.,
-SUP_010,Tiêm Kích Thích Tố,Adrenaline Injection,Hỗ trợ,xanh lá,#5fcf80,Đẩy nhanh tốc độ lượt và tỷ lệ chí mạng cho một đồng minh.,
-SUP_011,Đèn Hiệu Khiêu Khích,Taunt Beacon,Hỗ trợ,xanh lá,#5fcf80,Thu hút hỏa lực bảo vệ đồng đội tuyến sau..,
-SUP_012,Hút Năng Lượng,Energy Siphon,Hỗ trợ,xanh lá,#5fcf80,Rút cạn năng lượng dự trữ của đối phương.,
-SUP_013,Trường Tái Tạo,Regeneration Field,Hỗ trợ,xanh lá,#5fcf80,Thiết lập vùng hồi phục chỉ số tự động mỗi lượt.,
-SUP_014,Ma Trận Giải Trừ,Dispel Matrix,Hỗ trợ,xanh lá,#5fcf80,Vô hiệu hóa các hiệu ứng cường hóa của đối phương..,
-SUP_015,Liên Kết Hộ Vệ,Guardian Link,Hỗ trợ,xanh lá,#5fcf80,Chia sẻ gánh nặng sát thương để cứu đồng đội nguy kịch.  (Share Damage).,
-SUP_016,Xung Câm Lặng,Silence Pulse,Hỗ trợ,xanh lá,#5fcf80,Ngắt kết nối hệ thống kích hoạt kỹ năng của mục tiêu..,
-SUP_017,Nạp Lại Chiến Thuật,Tactical Recharge,Hỗ trợ,xanh lá,#5fcf80,Tối ưu hóa chu kỳ sử dụng kỹ năng của đồng đội.  (CD Reduce).,
+SUP_001,Hồi Phục Nano,Nano-Heal,Hỗ trợ,xanh lá,#5fcf80,Bơm dung dịch nano sửa chữa hư tổn cho một đồng minh.,x
+SUP_002,Xung Sửa Chữa Diện Rộng,Mass Repair Pulse,Hỗ trợ,xanh lá,#5fcf80,Phát xung năng lượng phục hồi sinh lực cho cả đội hình.,x
+SUP_003,Dẫn Truyền Năng Lượng,Mana Conduit,Hỗ trợ,xanh lá,#5fcf80,Tiếp tế năng lượng vận hành kỹ năng cho đồng đội.,x
+SUP_004,Mệnh Lệnh Tác Chiến,Battle Command,Hỗ trợ,xanh lá,#5fcf80,Truyền dữ liệu chiến thuật nâng cao hiệu suất tấn công toàn đội.,x
+SUP_005,Củng Cố Phòng Tuyến,Iron Fortification,Hỗ trợ,xanh lá,#5fcf80,Gia cố trường phòng thủ cho tất cả đồng minh.,x
+SUP_006,Thanh Lọc Hệ Thống,System Purge,Hỗ trợ,xanh lá,#5fcf80,"Khởi động lại phân vùng lỗi, loại bỏ trạng thái bất lợi.",x
+SUP_007,Phóng Chiếu Lá Chắn,Barrier Projection,Hỗ trợ,xanh lá,#5fcf80,Tạo lớp khiên năng lượng bảo vệ cho một đồng minh chỉ định.,x
+SUP_008,Ăn Mòn Giáp Trụ,Armor Corrosion,Hỗ trợ,xanh lá,#5fcf80,Phun dung môi làm suy yếu toàn diện khả năng chống chịu của kẻ địch.,x
+SUP_009,Vi-rút Làm Suy Yếu,Crippling Virus,Hỗ trợ,xanh lá,#5fcf80,Cấy mã độc làm giảm công suất đầu ra của vũ khí địch.,x
+SUP_010,Tiêm Kích Thích Tố,Adrenaline Injection,Hỗ trợ,xanh lá,#5fcf80,Đẩy nhanh tốc độ lượt và tỷ lệ chí mạng cho một đồng minh.,x
+SUP_011,Đèn Hiệu Khiêu Khích,Taunt Beacon,Hỗ trợ,xanh lá,#5fcf80,Thu hút hỏa lực bảo vệ đồng đội tuyến sau..,x
+SUP_012,Hút Năng Lượng,Energy Siphon,Hỗ trợ,xanh lá,#5fcf80,Rút cạn năng lượng dự trữ của đối phương.,x
+SUP_013,Trường Tái Tạo,Regeneration Field,Hỗ trợ,xanh lá,#5fcf80,Thiết lập vùng hồi phục chỉ số tự động mỗi lượt.,x
+SUP_014,Ma Trận Giải Trừ,Dispel Matrix,Hỗ trợ,xanh lá,#5fcf80,Vô hiệu hóa các hiệu ứng cường hóa của đối phương..,x
+SUP_015,Liên Kết Hộ Vệ,Guardian Link,Hỗ trợ,xanh lá,#5fcf80,Chia sẻ gánh nặng sát thương để cứu đồng đội nguy kịch.  (Share Damage).,x
+SUP_016,Xung Câm Lặng,Silence Pulse,Hỗ trợ,xanh lá,#5fcf80,Ngắt kết nối hệ thống kích hoạt kỹ năng của mục tiêu..,x
+SUP_017,Nạp Lại Chiến Thuật,Tactical Recharge,Hỗ trợ,xanh lá,#5fcf80,Tối ưu hóa chu kỳ sử dụng kỹ năng của đồng đội.  (CD Reduce).,x
 SPC_001,Tinh Quang Hủy Diệt,Starlight Annihilation,Tuyệt kỹ,tím,#b46aff,Tuyệt kỹ hội tụ năng lượng sao bắn chùm tia hủy diệt đơn mục tiêu.,
 SPC_002,Bão Kiếm Omega,Omega Blade Storm,Tuyệt kỹ,tím,#b46aff,Chuỗi 6 nhát chém tốc độ cao gây sát thương combo khổng lồ.,
 SPC_003,Pháo Điện Từ Quỹ Đạo,Orbital Railgun,Tuyệt kỹ,tím,#b46aff,Bắn đạn siêu thanh xuyên thủng hoàn toàn lá chắn và một nửa giáp.,
@@ -103,11 +103,11 @@ SPC_013,Đồng Bộ Cơ Giáp: Toàn Hỏa Lực,Mecha Sync: Full Burst,Tuyệt
 SPC_014,Thánh Vực Bất Khả Xâm Phạm,Divine Sanctuary,Tuyệt kỹ,tím,#b46aff,Dựng kết giới phòng thủ tối thượng bảo vệ cả đội qua lượt công kích mạnh của địch.,
 SPC_015,Hư Không Diệt Thế,Void Annihilation,Tuyệt kỹ,tím,#b46aff,Xóa sổ mọi lớp bảo vệ năng lượng trước khi gây sát thương.,
 SPC_016,Màn Hạ Màn Tuyệt Đối,Grand Finale,Tuyệt kỹ,tím,#b46aff,Đòn kết thúc chuỗi liên kích của cả đội hình. .,
-PAS_001,Khung Giáp Khổng Lồ,Titan Frame,Nội tại,đồng xám,#a89f8d,"Gia cường khung xương cơ giáp, tăng trực tiếp sinh lực và sức mạnh.",
-PAS_002,Ép Xung Thần Kinh,Neural Overclock,Nội tại,đồng xám,#a89f8d,Mở rộng băng thông xử lý năng lượng và trí tuệ.,
-PAS_003,Phản Xạ Thủy Lực,Hydraulic Reflex,Nội tại,đồng xám,#a89f8d,Tối ưu hóa khớp nối chân giúp tăng độ linh hoạt và thứ tự lượt.,
-PAS_004,Độ Chuẩn Xác Chết Người,Lethal Precision,Nội tại,đồng xám,#a89f8d,Tinh chỉnh hệ thống ngắm bắn cho các đòn đánh vật lý chí mạng.,
-PAS_005,Khuếch Đại Năng Lượng,Arcane Amplifier,Nội tại,đồng xám,#a89f8d,Tăng cường độ tập trung của các luồng sát thương năng lượng.,
+PAS_001,Khung Giáp Khổng Lồ,Titan Frame,Nội tại,đồng xám,#a89f8d,"Gia cường khung xương cơ giáp, tăng trực tiếp sinh lực và sức mạnh.",x
+PAS_002,Ép Xung Thần Kinh,Neural Overclock,Nội tại,đồng xám,#a89f8d,Mở rộng băng thông xử lý năng lượng và trí tuệ.,x
+PAS_003,Phản Xạ Thủy Lực,Hydraulic Reflex,Nội tại,đồng xám,#a89f8d,Tối ưu hóa khớp nối chân giúp tăng độ linh hoạt và thứ tự lượt.,x
+PAS_004,Độ Chuẩn Xác Chết Người,Lethal Precision,Nội tại,đồng xám,#a89f8d,Tinh chỉnh hệ thống ngắm bắn cho các đòn đánh vật lý chí mạng.,x
+PAS_005,Khuếch Đại Năng Lượng,Arcane Amplifier,Nội tại,đồng xám,#a89f8d,Tăng cường độ tập trung của các luồng sát thương năng lượng.,x
 PAS_006,Tinh Thông Xuyên Giáp,Armor Piercer Mastery,Nội tại,đồng xám,#a89f8d,Tăng khả năng xuyên thủng giáp dày của mọi đòn đánh vật lý.,
 PAS_007,Tái Tạo Nano Tự Động,Nano-Regeneration,Nội tại,đồng xám,#a89f8d,Duy trì hồi phục sinh lực và năng lượng liên tục trong giao tranh.,
 PAS_008,Lá Chắn Phản Ứng,Reactive Shielding,Nội tại,đồng xám,#a89f8d,Tự động kích hoạt lớp khiên bảo vệ ngay khi bước vào chiến đấu.,
@@ -167,12 +167,12 @@ WPN_BOW_009,Tập Trung Xạ Thủ,Sniper Focus,Vũ khí,vàng hổ phách,#d9a2
 WPN_BOW_010,Loạt Đạn Phá Thạch,Rock Blast Volley,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Rock Blast*: nã 3 phát đạn động năng cao làm nứt vỡ giáp trụ.,x
 WPN_BOW_011,Pháo Khóa Chết Mục Tiêu,Lock-On Cannon,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Lock-On*: đánh dấu tọa độ chuẩn xác tuyệt đối cho phát bắn kế tiếp.,x
 WPN_BOW_012,Đạn Nảy Đổi Hướng,Ricochet Shot,Vũ khí,vàng hổ phách,#d9a21b,Bắn đạn nảy giữa các mục tiêu trên chiến trường.,x
-WPN_HAM_007,Búa Tạ Thiên Nhiên,Wood Hammer Impact,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Wood Hammer*: cú đập hủy diệt dồn toàn bộ trọng lực cơ giáp.,
-WPN_HAM_008,Quyền Búa Giáng Hạ,Hammer Arm Slam,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Hammer Arm*: vung búa nặng nề làm giảm nhịp lượt kế tiếp của người dùng.,
-WPN_HAM_009,San Phẳng Địa Hình,Bulldoze Quake,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Bulldoze*: đập búa xuống sàn làm rối loạn nhịp di chuyển toàn đội địch.,
-WPN_HAM_010,Búa Tạ Ngàn Tấn,Gigaton Hammer,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Gigaton Hammer*: đòn búa siêu trọng có thời gian hồi phục cơ học 1 lượt.,
-WPN_HAM_011,Thế Thủ Thiết Bích,Iron Defense Brace,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Iron Defense*: dựng thân búa khổng lồ làm lá chắn che chắn toàn bộ cơ giáp.,
-WPN_HAM_012,Đập Rơi Mục Tiêu,Smack Down,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Smack Down*: cú đập từ trên xuống ép mục tiêu mất thế cân bằng.,
+WPN_HAM_007,Búa Tạ Thiên Nhiên,Wood Hammer Impact,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Wood Hammer*: cú đập hủy diệt dồn toàn bộ trọng lực cơ giáp.,x
+WPN_HAM_008,Quyền Búa Giáng Hạ,Hammer Arm Slam,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Hammer Arm*: vung búa nặng nề làm giảm nhịp lượt kế tiếp của người dùng.,x
+WPN_HAM_009,San Phẳng Địa Hình,Bulldoze Quake,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Bulldoze*: đập búa xuống sàn làm rối loạn nhịp di chuyển toàn đội địch.,x
+WPN_HAM_010,Búa Tạ Ngàn Tấn,Gigaton Hammer,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Gigaton Hammer*: đòn búa siêu trọng có thời gian hồi phục cơ học 1 lượt.,x
+WPN_HAM_011,Thế Thủ Thiết Bích,Iron Defense Brace,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Iron Defense*: dựng thân búa khổng lồ làm lá chắn che chắn toàn bộ cơ giáp.,x
+WPN_HAM_012,Đập Rơi Mục Tiêu,Smack Down,Vũ khí,vàng hổ phách,#d9a21b,Cảm hứng *Smack Down*: cú đập từ trên xuống ép mục tiêu mất thế cân bằng.,x
 MCH_018,Ma Trận Khiên Drone,Drone Shield Matrix,Cơ giáp,xanh ngọc,#4fd0bd,Triển khai các Drone tạo thành lưới năng lượng bảo vệ cả đội hình.,
 MCH_019,Xả Két Tản Nhiệt,Heat Sink Purge,Cơ giáp,xanh ngọc,#4fd0bd,Kích hoạt bình làm mát nitơ lỏng đưa nhiệt độ lò phản ứng về mức an toàn.,
 MCH_020,Kích Nổ Dư Chấn,Aftermath Detonation,Cơ giáp,xanh ngọc,#4fd0bd,Cảm hứng *Aftermath*: hệ thống tự hủy lõi phụ gây tổn thất lớn cho kẻ kết liễu.,
@@ -190,23 +190,23 @@ MCH_031,Kích Nổ Giáp Phản Ứng,Reactive Armor Blast,Cơ giáp,xanh ngọc
 MCH_032,Bộ Chuyển Đổi Nhiên Liệu,Bio-Fuel Converter,Cơ giáp,xanh ngọc,#4fd0bd,Rút năng lượng từ khung giáp phụ để cấp nguồn khẩn cấp cho lò phản ứng.,
 MCH_033,Khoang Tên Lửa Siêu Nhỏ,Micro-Missile Pod,Cơ giáp,xanh ngọc,#4fd0bd,Khai hỏa 6 quả tên lửa dẫn đường tầm ngắn tích hợp trên vai/lưng.,
 MCH_034,Chế Độ Pháo Đài Cố Định,Mecha Fortress Mode,Cơ giáp,xanh ngọc,#4fd0bd,Khóa chặt khớp chân xuống mặt đất để tối ưu độ ổn định và phòng thủ.,
-SUP_018,Tiếng Gầm Uy Hiếp,Intimidating Roar,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Intimidate*: phát sóng âm tần số thấp làm suy giảm nhuệ khí và lực đánh địch.,
-SUP_019,Luồng Gió Thuận Chiều,Tailwind Surge,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Tailwind*: tạo luồng khí động học đẩy nhanh thứ tự lượt của cả đội.,
-SUP_020,Đảo Ngược Không Gian,Trick Room Inversion,Hỗ trợ,xanh lá,#5fcf80,"Cảm hứng *Trick Room*: bẻ cong trường thời gian chiến thuật, cực mạnh cho đội hình giáp nặng.",
-SUP_021,Sương Mù Trung Hòa,Haze Neutralizer,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Haze*: đưa mọi thông số chiến đấu của hai phe về vạch xuất phát.,
-SUP_022,Tiếp Sức Đồng Đội,Helping Hand Link,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Helping Hand*: truyền trực tiếp năng lượng hỗ trợ cho đồng đội dồn sát thương.,
-SUP_023,Ma Trận Bảo Hộ Toàn Diện,Safeguard Matrix,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Safeguard*: thiết lập tường lửa ngăn chặn mọi hiệu ứng khống chế.,
-SUP_024,Vòng Lặp Cưỡng Bức,Encore Loop,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Encore*: khóa cứng bộ nhớ lệnh của kẻ địch.,
-SUP_025,Cân Bằng Tổn Thất,Pain Split Equalizer,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Pain Split*: thuật toán san sẻ sinh lực đầy tính đột biến.,
-SUP_026,Sóng Âm Chói Tai,Screech Resonance,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Screech*: phát tần số cộng hưởng làm rạn nứt kết cấu giáp địch.,
-SUP_027,Giao Thức Nghi Binh Cảm Xúc,Fake Tears Protocol,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Fake Tears*: đánh lừa hệ thống phòng ngự năng lượng của đối phương.,
-SUP_028,Đèn Hiệu Cầu Nguyện,Wish Beacon,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Wish*: gửi gói tiếp tế hồi phục kích hoạt trễ sau 1 lượt.,
-SUP_029,Làn Sương Phục Hồi,Aromatic Mist,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Aromatic Mist*: tỏa hạt nano ổn định hệ thống điện tử toàn đội.,
-SUP_030,Đèn Dẫn Hỏa Lực,Follow Me Beacon,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Follow Me*: bảo vệ tuyệt đối cho các đồng minh máu giấy.,
-SUP_031,Đánh Cắp Cường Hóa,Snatch Protocol,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Snatch*: chiếm đoạt gói dữ liệu cường hóa của đối phương.,
-SUP_032,Xung Hồi Phục Tập Trung,Heal Pulse,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Heal Pulse*: tập trung toàn bộ năng lượng sửa chữa vào một mục tiêu.,
-SUP_033,Hoán Đổi Công Suất,Power Swap,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Power Swap*: đảo ngược lợi thế tấn công của kẻ địch.,
-SUP_034,Hoán Đổi Phòng Ngự,Guard Swap,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Guard Swap*: tước đoạt khả năng chống chịu vừa được buff của địch.,
+SUP_018,Tiếng Gầm Uy Hiếp,Intimidating Roar,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Intimidate*: phát sóng âm tần số thấp làm suy giảm nhuệ khí và lực đánh địch.,x
+SUP_019,Luồng Gió Thuận Chiều,Tailwind Surge,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Tailwind*: tạo luồng khí động học đẩy nhanh thứ tự lượt của cả đội.,x
+SUP_020,Đảo Ngược Không Gian,Trick Room Inversion,Hỗ trợ,xanh lá,#5fcf80,"Cảm hứng *Trick Room*: bẻ cong trường thời gian chiến thuật, cực mạnh cho đội hình giáp nặng.",x
+SUP_021,Sương Mù Trung Hòa,Haze Neutralizer,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Haze*: đưa mọi thông số chiến đấu của hai phe về vạch xuất phát.,x
+SUP_022,Tiếp Sức Đồng Đội,Helping Hand Link,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Helping Hand*: truyền trực tiếp năng lượng hỗ trợ cho đồng đội dồn sát thương.,x
+SUP_023,Ma Trận Bảo Hộ Toàn Diện,Safeguard Matrix,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Safeguard*: thiết lập tường lửa ngăn chặn mọi hiệu ứng khống chế.,x
+SUP_024,Vòng Lặp Cưỡng Bức,Encore Loop,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Encore*: khóa cứng bộ nhớ lệnh của kẻ địch.,x
+SUP_025,Cân Bằng Tổn Thất,Pain Split Equalizer,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Pain Split*: thuật toán san sẻ sinh lực đầy tính đột biến.,x
+SUP_026,Sóng Âm Chói Tai,Screech Resonance,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Screech*: phát tần số cộng hưởng làm rạn nứt kết cấu giáp địch.,x
+SUP_027,Giao Thức Nghi Binh Cảm Xúc,Fake Tears Protocol,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Fake Tears*: đánh lừa hệ thống phòng ngự năng lượng của đối phương.,x
+SUP_028,Đèn Hiệu Cầu Nguyện,Wish Beacon,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Wish*: gửi gói tiếp tế hồi phục kích hoạt trễ sau 1 lượt.,x
+SUP_029,Làn Sương Phục Hồi,Aromatic Mist,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Aromatic Mist*: tỏa hạt nano ổn định hệ thống điện tử toàn đội.,x
+SUP_030,Đèn Dẫn Hỏa Lực,Follow Me Beacon,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Follow Me*: bảo vệ tuyệt đối cho các đồng minh máu giấy.,x
+SUP_031,Đánh Cắp Cường Hóa,Snatch Protocol,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Snatch*: chiếm đoạt gói dữ liệu cường hóa của đối phương.,x
+SUP_032,Xung Hồi Phục Tập Trung,Heal Pulse,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Heal Pulse*: tập trung toàn bộ năng lượng sửa chữa vào một mục tiêu.,x
+SUP_033,Hoán Đổi Công Suất,Power Swap,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Power Swap*: đảo ngược lợi thế tấn công của kẻ địch.,x
+SUP_034,Hoán Đổi Phòng Ngự,Guard Swap,Hỗ trợ,xanh lá,#5fcf80,Cảm hứng *Guard Swap*: tước đoạt khả năng chống chịu vừa được buff của địch.,x
 SPC_017,Đại Pháo Siêu Năng Lượng,Hyper Beam Cannon,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Hyper Beam*: hỏa lực hủy diệt tối thượng nhưng gây quá tải 1 lượt.,
 SPC_018,Xung Kích Khổng Lồ,Giga Impact Rush,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Giga Impact*: phiên bản vật lý của đại pháo siêu năng lượng.,
 SPC_019,Cận Chiến Cuồng Bạo,Close Combat Fury,Tuyệt kỹ,tím,#b46aff,"Cảm hứng *Close Combat*: dồn toàn lực áp sát tấn công, bỏ qua phòng thủ bản thân.",
@@ -222,7 +222,7 @@ SPC_028,Máy Chém Tuyệt Mệnh,Guillotine Sever,Tuyệt kỹ,tím,#b46aff,C�
 SPC_029,Ma Trận Hàn Băng Tuyệt Đối,Sheer Cold Matrix,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Sheer Cold*: đóng băng hoàn toàn lõi năng lượng đối phương.,
 SPC_030,Siêu Xung Kích Chữ V,V-Create Overdrive,Tuyệt kỹ,tím,#b46aff,Cảm hứng *V-create*: đòn lao công phá bùng nổ nhiệt năng cực đại.,
 SPC_031,Loạt Đạn Tinh Vân,Astral Barrage,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Astral Barrage*: cơn bão năng lượng càng đánh càng mạnh.,
-SPC_032,Thánh Kiếm Cự Thú,Behemoth Blade,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Behemoth Blade*: khắc tinh của các đơn vị khổng lồ hoặc đang bật khiên.,
+SPC_032,Thánh Kiếm Cự Thú,Behemoth Blade,Tuyệt kỹ,tím,#b46aff,Cảm hứng *Behemoth Blade*: khắc tinh của các đơn vị khổng lồ hoặc đang bật khiên.,x
 PAS_017,Quang Học Mắt Ưng,Keen Eye Optics,Nội tại,đồng xám,#a89f8d,Cảm hứng *Keen Eye*: hệ thống khóa mục tiêu không bao giờ bị làm mù hay giảm chuẩn xác.,
 PAS_018,Khung Gầm Kiên Cố,Sturdy Chassis,Nội tại,đồng xám,#a89f8d,Cảm hứng *Sturdy*: bảo vệ phi công khỏi các đòn sát thương sốc chết người.,
 PAS_019,Tinh Chỉnh Kỹ Thuật Viên,Technician Tuning,Nội tại,đồng xám,#a89f8d,Cảm hứng *Technician*: cường hóa cực mạnh các kỹ năng đa hit hoặc chiêu thức nhẹ.,
