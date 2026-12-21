@@ -339,7 +339,7 @@ function menuHtml() {
   const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
   return '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>' +
     f.filter(k => FEAT[k]).map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
-    ((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'; }
+    ((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + ((A.miniEntry && A.miniEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'; }
 function css() { if (document.getElementById('cu-css')) return; const s = document.createElement('style'); s.id = 'cu-css'; s.textContent = `
 .cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:"VGVi",Georgia,'Times New Roman',serif}
 .cu-box{width:min(96vw,560px);max-height:94vh;display:flex;flex-direction:column;background:linear-gradient(#1b3a4a,#14283a);border:2px solid #c9a24d;border-radius:18px;color:#d9d2bd;padding:14px;box-sizing:border-box}
@@ -385,6 +385,7 @@ function go(s) { note = ''; stack.push(s); render(); }
 const ACT = {
   tpx(d) { A.openTransport && A.openTransport(cfg, d.v); },
   stlx() { A.openStalls && A.openStalls(cfg); },
+  minix() { A.openMini && A.openMini(cfg); },
   nclose() { note = ''; render(true); },
   close() { unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },

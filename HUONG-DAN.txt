@@ -1,4 +1,7 @@
-Giải nén đè lên thư mục gốc repo Mecha-Star-Link (giữ nguyên cấu trúc thư mục), rồi commit.
-Mới: vg-solomon.js, database/solomon-images.json, database/solomon-mecha.json, database/prime-mecha.json
-Sửa: vg-core.js, index.html, battle.html, bag-test.html, AdminEditBlueprint.html, database/blueprints.json (+110 bản vẽ)
-Không đụng: database/mecha-studio.json, save người chơi.
+Giải nén rồi upload ĐÈ lên gốc repo Mecha-Star-Link (giữ nguyên thư mục database/):
+- index.html
+- city-ui.js
+- vg-minigame.js
+- vg-minigame2.js
+- database/minigames.json
+Sau đó mở game, vào một thành trì, chọn 'Du Hí Quán'.

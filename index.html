@@ -152,7 +152,9 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
 <script src="vg-stall.js?v=20261220"></script>
-<script src="city-ui.js?v=20261219st"></script>
+<script src="vg-minigame.js?v=20261221mg2"></script>
+<script src="vg-minigame2.js?v=20261221mg2"></script>
+<script src="city-ui.js?v=20261220mg"></script>
 <script src="vg-net.js?v=20261215"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
@@ -1245,7 +1247,7 @@ function init(w){
  world=w;monById=new Map((w.monsters||[]).map(m=>[m.id,m]));zone=wmap?wmap.zone:w.zones[0];zone.eventCount=Math.round((zone.eventCount||0)*MCFG.mult);pmap={};zone.places.forEach(p=>{const f=p.fp;if(f&&f.w>0&&f.h>0){for(let dx=0;dx<f.w;dx++)for(let dy=0;dy<f.h;dy++)pmap[(f.x+dx)*1000+(f.y+dy)]=p}pmap[p.x*1000+p.y]=p});
  tiles=[];for(let x=0;x<zone.w;x++){tiles[x]=[];for(let y=0;y<zone.h;y++)tiles[x][y]=typ(x,y)}
  ST=GM.load(zone);
- if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt','skI','sock','bpUse','sta','cur'].forEach(x=>{if(k[x])ST[x]=k[x]})}
+ if(ST.zone!==zone.id){const k=ST;ST=GM.defaults(zone);ST.char=k.char;ST.p=k.p;ST.items=k.items;ST.stones=k.stones;ST.auto=k.auto;ST.autoSet=k.autoSet;ST.day=k.day;ST.kills=k.kills;ST.cleared=k.cleared;if(k.jobs)ST.jobs=k.jobs;['inv','eq','petBag','eqB','q','city','starter','pill','rt','skI','sock','bpUse','sta','cur','mini'].forEach(x=>{if(k[x])ST[x]=k[x]})}
  VG.quest.ensure(ST);VG.pill.ensure(ST);VG.wallet.init(ST);
  VG.login.gate();
  if(ST.realm){if(realmOK(ST.realm))useRealm(ST.realm);else{const R=ST.realm;ST.events=(R.stash&&R.stash.events)||[];if(R.stash&&R.stash.pos)ST.pos=R.stash.pos;ST.realm=null}}
@@ -1339,6 +1341,12 @@ VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wma
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
 VG.stall.bind({ST:()=>ST,places:()=>zone?zone.places:[],persist,renderHUD,toast,say,openModal,closeModal,rest,refPrice:id=>{const it=CityUI.items.find(x=>x.id===id);return it?+it.price||0:0},nameOf:id=>VG.bag.nameOf(id)||(CityUI.items.find(x=>x.id===id)||{}).name||'',bagAdd:(S,id,q)=>VG.bag.add(S,id,q),enter:()=>{closeModal();arrive()}});
 CityUI.configure({stallEntry:cfg=>VG.stall.entry(cfg),openStalls:cfg=>{CityUI.close();VG.stall.open(cfg)}});VG.stall.load().catch(()=>0).then(()=>{if(ST)VG.stall.sync()});setInterval(()=>{if(ST)VG.stall.sync()},60000);
+VG.mini.bind({ST:()=>ST,persist,renderHUD,toast,lock:v=>{modal=v},enter:()=>{closeModal();arrive()},wealth:CTY_WEALTH,pay:n=>CityUI.adapter.pay(n),earn:n=>CityUI.adapter.earn(n),bagFree:()=>CityUI.adapter.bagFree(),bagAdd:(id,q)=>CityUI.adapter.addItem(id,q),items:()=>CityUI.items,
+ jobInfo:id=>{const j=JOBS&&JOBS.jobs&&JOBS.jobs.find(v=>v.id===id);if(!j)return null;const pr=(ST.jobs||{})[id];return{name:j.name,learned:!!pr,lv:pr?Math.max(1,pr.lv|0||1):0}},
+ jobExp:(id,n)=>{const j=JOBS&&JOBS.jobs&&JOBS.jobs.find(v=>v.id===id),pr=ST.jobs&&ST.jobs[id];if(!j||!pr)return null;const lvs=j.levels||[],l0=Math.max(1,Math.min(lvs.length||1,pr.lv|0||1));pr.lv=l0;pr.xp=(pr.xp|0)+Math.max(0,n|0);while(pr.lv<lvs.length&&(+lvs[pr.lv-1].exp>0)&&pr.xp>=+lvs[pr.lv-1].exp){pr.xp-=+lvs[pr.lv-1].exp;pr.lv++}if(pr.lv>=lvs.length)pr.xp=0;persist();return{lv:pr.lv,up:pr.lv>l0,name:j.name}},
+ power:()=>{const E=VG.bag.eff(ST);return{hp:E.max+(ST.p.gear?E.sh:0),atk:E.atk,spd:E.spd,lv:ST.p.lv}},
+ quiz:()=>({places:zone?zone.places:[],countries:wmap?wmap.names.slice(1).map((n,i)=>({id:i+1,name:n})):[],mons:world?world.monsters:[],jobs:JOBS?JOBS.jobs:[]})});
+CityUI.configure({miniEntry:cfg=>VG.mini.entry(cfg),openMini:cfg=>{CityUI.close();VG.mini.open(cfg)}});VG.mini.load();
 VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
