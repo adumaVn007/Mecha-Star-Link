@@ -1,0 +1,218 @@
+{
+ "v": 1,
+ "_note": "Cấu hình minigame trong thành trì (vg-minigame.js). Số liệu cân bằng: sửa tại đây, không cần sửa code. Lượt/ngày tính theo ngày thật của thiết bị (nghỉ ngơi trong game không làm mới lượt).",
+ "daily": {
+  "gb": 8,
+  "gn": 5,
+  "dv": 3,
+  "cf": 6,
+  "gl": 4,
+  "dt": 4,
+  "co": 3
+ },
+ "gb": {
+  "stone": "thuong",
+  "fee": 200,
+  "pity": 4,
+  "weights": {
+   "0": 0.3166,
+   "1": 0.34,
+   "2": 0.26,
+   "3": 0.075,
+   "4": 0.008,
+   "5": 0.0004
+  },
+  "_note": "weights = xác suất ra vật phẩm theo phẩm chất (0 = hộp rỗng). Phải có tổng ≈ 1. Giá trị kỳ vọng nên thấp hơn phí giám bảo để là nơi tiêu linh thạch."
+ },
+ "gn": {
+  "job": "luyenkhi",
+  "strikes": 5,
+  "maxExp": 10,
+  "tipPerPoint": 6,
+  "zones": {
+   "perfect": 0.1,
+   "good": 0.24,
+   "ok": 0.42
+  },
+  "speed": [
+   1.0,
+   1.2,
+   1.4,
+   1.6,
+   1.85
+  ]
+ },
+ "dv": {
+  "questions": 5,
+  "seconds": 15,
+  "perCorrect": 12,
+  "perfectBonus": 30
+ },
+ "cf": {
+  "wait": [
+   1.6,
+   4.2
+  ],
+  "bite": 0.95,
+  "reel": {
+   "need": 100,
+   "tap": 9,
+   "drain": 22,
+   "time": 9
+  },
+  "itemChance": 0.04,
+  "itemMaxTier": 2,
+  "seasons": [
+   {
+    "fish": [
+     {
+      "n": "Cá Chép Linh",
+      "v": 8,
+      "w": 55
+     },
+     {
+      "n": "Cá Vảy Bạc",
+      "v": 18,
+      "w": 30
+     },
+     {
+      "n": "Cá Ngọc Lam",
+      "v": 55,
+      "w": 13
+     },
+     {
+      "n": "Giao Long Nhỏ",
+      "v": 220,
+      "w": 2
+     }
+    ]
+   },
+   {
+    "fish": [
+     {
+      "n": "Cá Diếc Lửa",
+      "v": 8,
+      "w": 55
+     },
+     {
+      "n": "Cá Hồng Dương",
+      "v": 18,
+      "w": 30
+     },
+     {
+      "n": "Cá Kim Lân",
+      "v": 55,
+      "w": 13
+     },
+     {
+      "n": "Viêm Long Nhỏ",
+      "v": 220,
+      "w": 2
+     }
+    ]
+   },
+   {
+    "fish": [
+     {
+      "n": "Cá Trích Thu",
+      "v": 8,
+      "w": 55
+     },
+     {
+      "n": "Cá Lá Vàng",
+      "v": 18,
+      "w": 30
+     },
+     {
+      "n": "Cá Nguyệt Quang",
+      "v": 55,
+      "w": 13
+     },
+     {
+      "n": "Nguyệt Long Nhỏ",
+      "v": 220,
+      "w": 2
+     }
+    ]
+   },
+   {
+    "fish": [
+     {
+      "n": "Cá Băng Tuyết",
+      "v": 8,
+      "w": 55
+     },
+     {
+      "n": "Cá Sương Mai",
+      "v": 18,
+      "w": 30
+     },
+     {
+      "n": "Cá Huyền Băng",
+      "v": 55,
+      "w": 13
+     },
+     {
+      "n": "Hàn Long Nhỏ",
+      "v": 220,
+      "w": 2
+     }
+    ]
+   }
+  ],
+  "_note": "Tên cá chỉ để trang trí; phần thưởng là Hạ (v) và hiếm khi một vật phẩm thật từ database. Mùa tính theo ngày trong game."
+ },
+ "gl": {
+  "pairs": 6,
+  "seconds": 60,
+  "perPair": 3,
+  "timeBonusPerSec": 0.5,
+  "perfectMoves": 9,
+  "perfectBonus": 15,
+  "itemChance": 0.12,
+  "itemMaxTier": 2
+ },
+ "dt": {
+  "round": 1.2,
+  "ultCd": 4,
+  "ultMult": 2.5,
+  "crit": 0.12,
+  "base": 20,
+  "perRank": 3,
+  "stance": {
+   "atk": [
+    1.25,
+    1.2
+   ],
+   "bal": [
+    1,
+    1
+   ],
+   "def": [
+    0.75,
+    0.7
+   ]
+  }
+ },
+ "co": {
+  "win": 25,
+  "draw": 8,
+  "levels": {
+   "easy": {
+    "depth": 1,
+    "mult": 1,
+    "rand": 0.35
+   },
+   "normal": {
+    "depth": 3,
+    "mult": 2,
+    "rand": 0.08
+   },
+   "hard": {
+    "depth": 5,
+    "mult": 3,
+    "rand": 0
+   }
+  }
+ }
+}
