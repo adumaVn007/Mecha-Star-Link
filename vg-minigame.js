@@ -153,7 +153,7 @@
     head('Du Hí Quán', false); var c = M.cfg, bd = $('.bd');
     var card = function (k, col, desc, meta) {
       var l = left(k);
-      return '<button class="cd' + (l ? '' : ' off') + '" style="--c:' + col + '" data-m="play" data-v="' + k + '"><span class="art">' + SVG[k] + '</span><span class="ct"><b>' + GAMES[k] + '</b><em>' + desc + '</em><i>' + meta + '</i></span><span class="lf">Còn ' + l + '/' + (+c.daily[k] || 0) + '</span></button>';
+      return '<button class="cd' + (l || !c.daily[k] ? '' : ' off') + '" style="--c:' + col + '" data-m="play" data-v="' + k + '"><span class="art">' + SVG[k] + '</span><span class="ct"><b>' + GAMES[k] + '</b><em>' + desc + '</em><i>' + meta + '</i></span><span class="lf">' + (c.daily[k] ? 'Còn ' + l + '/' + +c.daily[k] : 'Tự do') + '</span></button>';
     };
     var jn = X.jobInfo(c.gn.job);
     bd.innerHTML = '<p class="lead">Nơi tu sĩ giải trí giữa hai lần xuất hành. Lượt chơi làm mới mỗi ngày thật.</p>' +

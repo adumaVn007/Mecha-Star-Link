@@ -63,6 +63,7 @@
     if (ev.data === 'pong') { lastPong = Date.now(); return; }
     var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (!m) return;
+    if (m.t === 'pm' || m.t === 'pwait' || m.t === 'pmv' || m.t === 'pleft') { if (N.onPvp) N.onPvp(m); return; }
     if (m.t === 'welcome') {
       me = m.id; N.peers = {}; (m.players || []).forEach(addPeer); N.max = m.max || 50; tries = 0; lastPong = Date.now(); st('on'); sent.t = 0; sent.x = -1; evWelcome(m);
     } else if (m.t === 'join' && m.p) { if (m.p.id !== me) addPeer(m.p); st(N.state); }
@@ -107,6 +108,7 @@
     tmr = setTimeout(open, Math.min(60000, 3000 * Math.pow(2, Math.min(tries++, 5))));
   }
   /* ctx: {ST:()=>ST, inRealm:()=>bool, toast:fn, onChat:fn, onState:fn} */
+  N.send = send;
   N.init = function (ctx) { C = ctx; };
   N.start = function () { if (started) return; started = true; open(); };
   N.setOn = function (b) {
