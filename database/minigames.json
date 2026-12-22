@@ -1,4 +1,5 @@
 {
+ "xq": {}, "cw": {}, "mj": {},
  "v": 1,
  "_note": "Cấu hình minigame trong thành trì (vg-minigame.js). Số liệu cân bằng: sửa tại đây, không cần sửa code. Lượt/ngày tính theo ngày thật của thiết bị (nghỉ ngơi trong game không làm mới lượt).",
  "daily": {
