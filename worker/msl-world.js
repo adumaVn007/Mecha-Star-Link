@@ -76,6 +76,18 @@ export class World {
     s.serializeAttachment({ joined: false });
     return new Response(null, { status: 101, webSocket: c });
   }
+  /* ===== Du Hí Quán: ghép phòng và chuyển tiếp nước đi ===== */
+  pvpMatch(g, force) {
+    const need = g === 'mj' ? 4 : 2, L = this.peers().filter(p => p.a.q === g).slice(0, need);
+    if (L.length < need && !(force && L.length > 1)) return L.forEach(p => p.ws.send(JSON.stringify({ t: 'pwait', n: L.length })));
+    const room = crypto.randomUUID().slice(0, 8), seed = crypto.getRandomValues(new Uint32Array(1))[0], names = L.map(p => p.a.name);
+    L.forEach((p, seat) => { p.ws.serializeAttachment(Object.assign(p.a, { q: null, room, seat })); p.ws.send(JSON.stringify({ t: 'pm', room, seat, seed, names })); });
+  }
+  pvpLeave(ws) {
+    const a = ws.deserializeAttachment(); if (!a || (!a.q && !a.room)) return;
+    if (a.room) this.peers().forEach(p => { if (p.ws !== ws && p.a.room === a.room) { try { p.ws.send(JSON.stringify({ t: 'pleft', seat: a.seat })); } catch (e) {} } });
+    a.q = a.room = null; ws.serializeAttachment(a);
+  }
   webSocketMessage(ws, raw) {
     if (typeof raw !== 'string' || raw.length > 400) return;
     let m; try { m = JSON.parse(raw); } catch (e) { return; }
@@ -94,6 +106,18 @@ export class World {
       return;
     }
     if (!a.joined) return;
+    if (m.t === 'pq') {
+      if (['xq', 'cw', 'mj'].indexOf(m.g) < 0) return;
+      this.pvpLeave(ws); a = ws.deserializeAttachment(); a.q = m.g; ws.serializeAttachment(a); return this.pvpMatch(m.g, false);
+    }
+    if (m.t === 'pgo') { if (a.q) this.pvpMatch(a.q, true); return; }
+    if (m.t === 'px') return this.pvpLeave(ws);
+    if (m.t === 'pmv') {
+      if (!a.room) return;
+      const s = JSON.stringify({ t: 'pmv', seat: a.seat, d: m.d });
+      this.peers().forEach(p => { if (p.a.room === a.room) { try { p.ws.send(s); } catch (e) {} } });
+      return;
+    }
     if (m.t === 'mv') {
       if (now - a.lm < MV_MIN_MS) return;
       const x = ci(m.x, 0, W - 1), y = ci(m.y, 0, H - 1);
@@ -112,6 +136,7 @@ export class World {
     }
   }
   webSocketClose(ws) {
+    this.pvpLeave(ws);
     const a = ws.deserializeAttachment();
     try { ws.close(1000, 'bye'); } catch (e) {}
     if (a && a.joined) this.bcast({ t: 'leave', id: a.id }, ws);
