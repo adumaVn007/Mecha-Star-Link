@@ -108,16 +108,16 @@ PAS_002,Ép Xung Thần Kinh,Neural Overclock,Nội tại,vuông bo góc,,sáng 
 PAS_003,Phản Xạ Thủy Lực,Hydraulic Reflex,Nội tại,vuông bo góc,,sáng đỏ,#f09494,Tối ưu hóa khớp nối chân giúp tăng độ linh hoạt và thứ tự lượt.,x
 PAS_004,Độ Chuẩn Xác Chết Người,Lethal Precision,Nội tại,vuông bo góc,,xanh lá nhạt màu,#47d16c,Tinh chỉnh hệ thống ngắm bắn cho các đòn đánh vật lý chí mạng.,x
 PAS_005,Khuếch Đại Năng Lượng,Arcane Amplifier,Nội tại,vuông bo góc,,tím,#9a31f6,Tăng cường độ tập trung của các luồng sát thương năng lượng.,x
-PAS_006,Tinh Thông Xuyên Giáp,Armor Piercer Mastery,Nội tại,vuông bo góc,,vàng,#dfc416,Tăng khả năng xuyên thủng giáp dày của mọi đòn đánh vật lý.,
-PAS_007,Tái Tạo Nano Tự Động,Nano-Regeneration,Nội tại,vuông bo góc,,xanh lơ,#66e2f5,Duy trì hồi phục sinh lực và năng lượng liên tục trong giao tranh.,
-PAS_008,Lá Chắn Phản Ứng,Reactive Shielding,Nội tại,vuông bo góc,,đậm tím hồng,#c20a78,Tự động kích hoạt lớp khiên bảo vệ ngay khi bước vào chiến đấu.,
-PAS_009,Nhịp Điệu Liên Kích,Combo Rhythm,Nội tại,vuông bo góc,,sáng xanh lá,#acf094,Tối ưu hóa chuỗi đòn đánh nhiều hit và tốc độ ra đòn.,
-PAS_010,Bộ Tản Nhiệt Cao Cấp,Thermal Sink,Nội tại,vuông bo góc,,chàm nhạt màu,#4747d1,"Kiểm soát nhiệt độ lò phản ứng, ngăn ngừa tình trạng quá tải.",
-PAS_011,Trí Tuệ Nhân Tạo Điều Khiển Drone,Drone Command AI,Nội tại,vuông bo góc,,cam,#f67331,Nâng cao hiệu suất chiến đấu và số lượng Drone mang theo.,
-PAS_012,Pháo Đài Kiên Cố,Fortified Bastion,Nội tại,vuông bo góc,,xanh ngọc,#16df8e,Giảm thiểu toàn diện mọi nguồn sát thương trực tiếp và chí mạng.,
-PAS_013,Lõi Kháng Hiệu Ứng,Status Immunity Core,Nội tại,vuông bo góc,,tím hồng,#e266f5,Bảo vệ hệ thống điều khiển khỏi các trạng thái bất lợi và suy giảm.,
-PAS_014,Hậu Cần Hạng Nặng,Heavy Logistics,Nội tại,vuông bo góc,,đậm vàng chanh,#9dc20a,Mở rộng tải trọng mang vác và gia cố phần lưng cơ giáp.,
-PAS_015,Mảng Radar Chiến Thuật,Tactical Radar Array,Nội tại,vuông bo góc,,sáng xanh dương,#94c5f0,Tăng tầm quét và độ chính xác cho mọi vũ khí tầm xa.,
+PAS_006,Tinh Thông Xuyên Giáp,Armor Piercer Mastery,Nội tại,vuông bo góc,,vàng,#dfc416,Tăng khả năng xuyên thủng giáp dày của mọi đòn đánh vật lý.,x
+PAS_007,Tái Tạo Nano Tự Động,Nano-Regeneration,Nội tại,vuông bo góc,,xanh lơ,#66e2f5,Duy trì hồi phục sinh lực và năng lượng liên tục trong giao tranh.,x
+PAS_008,Lá Chắn Phản Ứng,Reactive Shielding,Nội tại,vuông bo góc,,đậm tím hồng,#c20a78,Tự động kích hoạt lớp khiên bảo vệ ngay khi bước vào chiến đấu.,x
+PAS_009,Nhịp Điệu Liên Kích,Combo Rhythm,Nội tại,vuông bo góc,,sáng xanh lá,#acf094,Tối ưu hóa chuỗi đòn đánh nhiều hit và tốc độ ra đòn.,x
+PAS_010,Bộ Tản Nhiệt Cao Cấp,Thermal Sink,Nội tại,vuông bo góc,,chàm nhạt màu,#4747d1,"Kiểm soát nhiệt độ lò phản ứng, ngăn ngừa tình trạng quá tải.",x
+PAS_011,Trí Tuệ Nhân Tạo Điều Khiển Drone,Drone Command AI,Nội tại,vuông bo góc,,cam,#f67331,Nâng cao hiệu suất chiến đấu và số lượng Drone mang theo.,x
+PAS_012,Pháo Đài Kiên Cố,Fortified Bastion,Nội tại,vuông bo góc,,xanh ngọc,#16df8e,Giảm thiểu toàn diện mọi nguồn sát thương trực tiếp và chí mạng.,x
+PAS_013,Lõi Kháng Hiệu Ứng,Status Immunity Core,Nội tại,vuông bo góc,,tím hồng,#e266f5,Bảo vệ hệ thống điều khiển khỏi các trạng thái bất lợi và suy giảm.,x
+PAS_014,Hậu Cần Hạng Nặng,Heavy Logistics,Nội tại,vuông bo góc,,đậm vàng chanh,#9dc20a,Mở rộng tải trọng mang vác và gia cố phần lưng cơ giáp.,x
+PAS_015,Mảng Radar Chiến Thuật,Tactical Radar Array,Nội tại,vuông bo góc,,sáng xanh dương,#94c5f0,Tăng tầm quét và độ chính xác cho mọi vũ khí tầm xa.,x
 PAS_016,Tối Ưu Hóa Năng Lượng,Energy Efficiency,Nội tại,vuông bo góc,,hồng nhạt màu,#d1476c,Giảm chi phí năng lượng khi vận hành các kỹ năng chủ động.,
 CMB_019,Xung Kích Nghịch Cảnh,Facade Assault,Chiến đấu,bát giác,,xanh lá,#31f63f,Cảm hứng *Facade*: biến trạng thái bất lợi thành sức mạnh bùng nổ.,x
 CMB_020,Giao Thức Đòn Kiềm Chế,False Swipe Protocol,Chiến đấu,bát giác,,chàm,#5916df,Cảm hứng *False Swipe*: hữu dụng khi khống chế mục tiêu cần bắt/khảo sát.,x
