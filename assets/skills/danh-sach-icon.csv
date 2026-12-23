@@ -118,7 +118,7 @@ PAS_012,Pháo Đài Kiên Cố,Fortified Bastion,Nội tại,vuông bo góc,,xan
 PAS_013,Lõi Kháng Hiệu Ứng,Status Immunity Core,Nội tại,vuông bo góc,,tím hồng,#e266f5,Bảo vệ hệ thống điều khiển khỏi các trạng thái bất lợi và suy giảm.,x
 PAS_014,Hậu Cần Hạng Nặng,Heavy Logistics,Nội tại,vuông bo góc,,đậm vàng chanh,#9dc20a,Mở rộng tải trọng mang vác và gia cố phần lưng cơ giáp.,x
 PAS_015,Mảng Radar Chiến Thuật,Tactical Radar Array,Nội tại,vuông bo góc,,sáng xanh dương,#94c5f0,Tăng tầm quét và độ chính xác cho mọi vũ khí tầm xa.,x
-PAS_016,Tối Ưu Hóa Năng Lượng,Energy Efficiency,Nội tại,vuông bo góc,,hồng nhạt màu,#d1476c,Giảm chi phí năng lượng khi vận hành các kỹ năng chủ động.,
+PAS_016,Tối Ưu Hóa Năng Lượng,Energy Efficiency,Nội tại,vuông bo góc,,hồng nhạt màu,#d1476c,Giảm chi phí năng lượng khi vận hành các kỹ năng chủ động.,x
 CMB_019,Xung Kích Nghịch Cảnh,Facade Assault,Chiến đấu,bát giác,,xanh lá,#31f63f,Cảm hứng *Facade*: biến trạng thái bất lợi thành sức mạnh bùng nổ.,x
 CMB_020,Giao Thức Đòn Kiềm Chế,False Swipe Protocol,Chiến đấu,bát giác,,chàm,#5916df,Cảm hứng *False Swipe*: hữu dụng khi khống chế mục tiêu cần bắt/khảo sát.,x
 CMB_021,Đòn Liểu Mạng Cân Bằng,Endeavor Strike,Chiến đấu,bát giác,,cam,#f5c566,Cảm hứng *Endeavor*: kéo hp kẻ địch ngang bằng mức hư hại của cơ giáp.,x
@@ -223,15 +223,15 @@ SPC_029,Ma Trận Hàn Băng Tuyệt Đối,Sheer Cold Matrix,Tuyệt kỹ,sao 8
 SPC_030,Siêu Xung Kích Chữ V,V-Create Overdrive,Tuyệt kỹ,sao 8 cánh,,hồng,#f63166,Cảm hứng *V-create*: đòn lao công phá bùng nổ nhiệt năng cực đại.,
 SPC_031,Loạt Đạn Tinh Vân,Astral Barrage,Tuyệt kỹ,sao 8 cánh,,xanh lá,#31f631,Cảm hứng *Astral Barrage*: cơn bão năng lượng càng đánh càng mạnh.,
 SPC_032,Thánh Kiếm Cự Thú,Behemoth Blade,Tuyệt kỹ,sao 8 cánh,,chàm,#9566f5,Cảm hứng *Behemoth Blade*: khắc tinh của các đơn vị khổng lồ hoặc đang bật khiên.,x
-PAS_017,Quang Học Mắt Ưng,Keen Eye Optics,Nội tại,vuông bo góc,,cam,#f5bc66,Cảm hứng *Keen Eye*: hệ thống khóa mục tiêu không bao giờ bị làm mù hay giảm chuẩn xác.,
-PAS_018,Khung Gầm Kiên Cố,Sturdy Chassis,Nội tại,vuông bo góc,,sáng xanh lơ,#94f0ea,Cảm hứng *Sturdy*: bảo vệ phi công khỏi các đòn sát thương sốc chết người.,
-PAS_019,Tinh Chỉnh Kỹ Thuật Viên,Technician Tuning,Nội tại,vuông bo góc,,tím hồng nhạt màu,#d147b6,Cảm hứng *Technician*: cường hóa cực mạnh các kỹ năng đa hit hoặc chiêu thức nhẹ.,
-PAS_020,Lõi Sức Mạnh Thuần Túy,Sheer Force Core,Nội tại,vuông bo góc,,vàng chanh nhạt màu,#91d147,Cảm hứng *Sheer Force*: đánh đổi hiệu ứng khống chế để lấy sát thương thô tối đa.,
-PAS_021,Bản Lĩnh Vượt Ngưỡng,Guts Overdrive,Nội tại,vuông bo góc,,xanh dương,#163edf,Cảm hứng *Guts*: cơ giáp càng hư hại/nhiễm lỗi càng đánh mạnh hơn.,
-PAS_022,Đồng Bộ Thích Nghi,Adaptability Sync,Nội tại,vuông bo góc,,đỏ,#f56f66,Cảm hứng *Adaptability*: tối đa hóa sức mạnh đồng điệu giữa kỹ năng và trang bị.,
-PAS_023,Tua-bin Gia Tốc Liên Tục,Speed Boost Turbine,Nội tại,vuông bo góc,,xanh lá,#66f595,"Cảm hứng *Speed Boost*: càng đánh lâu, thứ tự lượt hành động càng áp đảo.",
-PAS_024,Lớp Phủ Kháng Suy Giảm,Clear Body Coating,Nội tại,vuông bo góc,,sáng tím,#d194f0,Cảm hứng *Clear Body*: bảo vệ các thông số chuẩn của Mecha trước mọi kỹ năng Debuff.,
-PAS_025,Giao Thức Thay Vỏ Lỗi,Shed Skin Protocol,Nội tại,vuông bo góc,,vàng nhạt màu,#d1c847,Cảm hứng *Shed Skin*: tự động khởi động lại phân vùng nhiễm lỗi định kỳ.,
+PAS_017,Quang Học Mắt Ưng,Keen Eye Optics,Nội tại,vuông bo góc,,cam,#f5bc66,Cảm hứng *Keen Eye*: hệ thống khóa mục tiêu không bao giờ bị làm mù hay giảm chuẩn xác.,x
+PAS_018,Khung Gầm Kiên Cố,Sturdy Chassis,Nội tại,vuông bo góc,,sáng xanh lơ,#94f0ea,Cảm hứng *Sturdy*: bảo vệ phi công khỏi các đòn sát thương sốc chết người.,x
+PAS_019,Tinh Chỉnh Kỹ Thuật Viên,Technician Tuning,Nội tại,vuông bo góc,,tím hồng nhạt màu,#d147b6,Cảm hứng *Technician*: cường hóa cực mạnh các kỹ năng đa hit hoặc chiêu thức nhẹ.,x
+PAS_020,Lõi Sức Mạnh Thuần Túy,Sheer Force Core,Nội tại,vuông bo góc,,vàng chanh nhạt màu,#91d147,Cảm hứng *Sheer Force*: đánh đổi hiệu ứng khống chế để lấy sát thương thô tối đa.,x
+PAS_021,Bản Lĩnh Vượt Ngưỡng,Guts Overdrive,Nội tại,vuông bo góc,,xanh dương,#163edf,Cảm hứng *Guts*: cơ giáp càng hư hại/nhiễm lỗi càng đánh mạnh hơn.,x
+PAS_022,Đồng Bộ Thích Nghi,Adaptability Sync,Nội tại,vuông bo góc,,đỏ,#f56f66,Cảm hứng *Adaptability*: tối đa hóa sức mạnh đồng điệu giữa kỹ năng và trang bị.,x
+PAS_023,Tua-bin Gia Tốc Liên Tục,Speed Boost Turbine,Nội tại,vuông bo góc,,xanh lá,#66f595,"Cảm hứng *Speed Boost*: càng đánh lâu, thứ tự lượt hành động càng áp đảo.",x
+PAS_024,Lớp Phủ Kháng Suy Giảm,Clear Body Coating,Nội tại,vuông bo góc,,sáng tím,#d194f0,Cảm hứng *Clear Body*: bảo vệ các thông số chuẩn của Mecha trước mọi kỹ năng Debuff.,x
+PAS_025,Giao Thức Thay Vỏ Lỗi,Shed Skin Protocol,Nội tại,vuông bo góc,,vàng nhạt màu,#d1c847,Cảm hứng *Shed Skin*: tự động khởi động lại phân vùng nhiễm lỗi định kỳ.,x
 PAS_026,Động Cơ Hưng Phấn,Moxie Thruster,Nội tại,vuông bo góc,,xanh lơ,#31c2f6,Cảm hứng *Moxie*: cỗ máy chiến đấu càng tiêu diệt nhiều càng trở nên đáng sợ.,
 PAS_027,Lõi Tâm Hồn Cộng Hưởng,Soul-Heart Core,Nội tại,vuông bo góc,,hồng,#df1674,Cảm hứng *Soul-Heart*: thu thập năng lượng dư thừa từ chiến trường để cường hóa mAtk.,
 PAS_028,Bộ Đẩy Lơ Lửng,Levitate Thrusters,Nội tại,vuông bo góc,,xanh lá,#3edf16,Cảm hứng *Levitate*: giữ cơ giáp lơ lửng cách mặt đất để tránh chấn động địa tầng.,
