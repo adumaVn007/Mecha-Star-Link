@@ -6,3 +6,15 @@
   src: local("Cambria"), local("Times New Roman"), local("Noto Serif"), local("Droid Serif"), local("DejaVu Serif");
   unicode-range: U+1EA0-1EF9;
 }
+
+/* Chỗ nào ghi thẳng "Georgia" mà quên "VGVi" (tên vẽ trên bản đồ, màn đăng nhập, mini game, thông báo, tông môn…) cũng đủ dấu:
+   khai báo lại Georgia = Georgia của máy + vùng chữ Việt lấy từ Cambria. Chỉ Windows có Cambria nên máy khác hiển thị y như cũ;
+   máy không có Georgia thì các dòng này tự bỏ qua, dùng font kế tiếp trong danh sách. */
+@font-face { font-family: "Georgia"; font-weight: 400; font-style: normal; src: local("Georgia"); }
+@font-face { font-family: "Georgia"; font-weight: 700; font-style: normal; src: local("Georgia Bold"), local("Georgia-Bold"); }
+@font-face { font-family: "Georgia"; font-weight: 400; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); }
+@font-face { font-family: "Georgia"; font-weight: 700; font-style: italic; src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"); }
+@font-face { font-family: "Georgia"; font-weight: 400; font-style: normal; src: local("Cambria"); unicode-range: U+1EA0-1EF9; }
+@font-face { font-family: "Georgia"; font-weight: 700; font-style: normal; src: local("Cambria Bold"), local("Cambria-Bold"); unicode-range: U+1EA0-1EF9; }
+@font-face { font-family: "Georgia"; font-weight: 400; font-style: italic; src: local("Cambria Italic"), local("Cambria-Italic"); unicode-range: U+1EA0-1EF9; }
+@font-face { font-family: "Georgia"; font-weight: 700; font-style: italic; src: local("Cambria Bold Italic"), local("Cambria-BoldItalic"); unicode-range: U+1EA0-1EF9; }
