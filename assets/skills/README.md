@@ -1,28 +1,30 @@
 # Icon skill
 
-Mỗi skill có thể có 1 icon ảnh: `assets/skills/<ID>.webp` (vd. `CMB_001.webp`).
+Mỗi skill có 1 icon ảnh: `assets/skills/<ID>.webp` (ví dụ `CMB_001.webp`, `WPN_SWD_001.webp`).
 
-- Kích thước: 256×256, vuông, nền tối, không chữ. Game tự thu nhỏ còn 32–48px.
-- Kiểu: theo bản mẫu A (vẽ có tia/chuyển động), **màu chủ đạo theo nhánh** để nhìn là biết nhánh:
+## Quy tắc vẽ
+- 256×256, vuông, nền tối, **không chữ, không khung**. Game tự thu nhỏ còn 32–48px.
+- **Mỗi skill một màu riêng** ("400 skill 400 màu"): màu chủ đạo lấy cột *Màu riêng / Mã màu* trong `danh-sach-icon.csv`.
+- **Game tự vẽ khung theo nhánh** quanh icon, nên ảnh không cần khung:
 
-| Nhánh | Màu | Mã |
+| Nhánh | ID | Khung |
 |---|---|---|
-| Chiến đấu (CMB) | đỏ cam | #e0674f |
-| Nguyên tố (ELM) | xanh dương nhạt | #4fb3e0 |
-| Vũ khí (WPN) | vàng hổ phách | #d9a21b |
-| Cơ giáp (MCH) | xanh ngọc | #4fd0bd |
-| Hỗ trợ (SUP) | xanh lá | #5fcf80 |
-| Tuyệt kỹ (SPC) | tím | #b46aff |
-| Nội tại (PAS) | đồng xám | #a89f8d |
+| Chiến đấu | CMB | bát giác |
+| Vũ khí | WPN_SWD / WPN_BOW / WPN_HAM | khiên |
+| Nguyên tố | ELM | tròn |
+| Cơ giáp | MCH | lục giác |
+| Hỗ trợ | SUP | hình thoi (phần giữa ảnh hiện rõ nhất) |
+| Tuyệt kỹ | SPC | sao 8 cánh (phần giữa ảnh hiện rõ nhất) |
+| Nội tại | PAS | vuông bo góc |
 
-- `danh-sach-icon.csv`: đủ 400 skill (ID, tên, nhánh, màu, mô tả) — dán từng dòng cho AI vẽ để **hình đúng tên skill**.
+## `danh-sach-icon.csv` — nguồn chuẩn duy nhất
+Đủ 400 skill: ID, tên, nhánh, khung, hệ, màu riêng, mô tả, cột **Đã có ảnh** (x = đã có trong game).
+Khi nhờ AI vẽ: dán đúng dòng ID + tên + mô tả + mã màu, dặn **không tự đặt tên**, và chỉ vẽ ID chưa có dấu x.
 
 ## Thêm icon mới
 1. Bỏ file `<ID>.webp` vào thư mục này (đúng ID, viết hoa).
-2. Thêm ID vào `ids` trong `manifest.json`, đổi `v` (vd. ngày hôm nay) để máy người chơi tải ảnh mới.
+2. Thêm ID vào `ids` trong `manifest.json`, đổi `v` để máy người chơi tải ảnh mới.
+3. Đánh dấu x ở cột *Đã có ảnh* trong `danh-sach-icon.csv`.
 
-Skill chưa có trong `manifest.json`, hoặc ảnh lỗi → game hiện emoji như cũ, không vỡ giao diện.
-Thay ảnh cũ: chỉ cần ghi đè file cùng tên + đổi `v`.
-
-## Lưu ý khi nhờ AI vẽ
-Luôn đưa **ID + tên đúng** lấy từ `danh-sach-icon.csv`. Đừng để AI tự đặt tên theo ID: đợt CMB_003–014 trước đó AI tự bịa tên, nên 10/12 ảnh bị lệch ID và phải đổi tên file lại cho khớp game.
+Skill chưa có trong `manifest.json`, hoặc ảnh lỗi → game hiện emoji như cũ.
+Muốn tắt khung: thêm `"frame": false` vào `manifest.json`.

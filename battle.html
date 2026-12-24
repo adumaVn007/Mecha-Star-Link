@@ -107,7 +107,7 @@
 <script src="vg-solomon.js?v=202611291"></script>
 <script src="vg-skill.js?v=20261207ap"></script>
 <script src="vg-ap.js?v=20261208cd"></script>
-<script src="vg-skillitem.js?v=20261220"></script>
+<script src="vg-skillitem.js?v=20261223"></script>
 <script src="vg-pixel50.js?v=20261222b"></script>
 <script src="vg-skillrun.js?v=20261210pas"></script>
 <script src="vg-passive.js?v=20261210"></script>
@@ -473,7 +473,8 @@ function handSkills(){
  /* Bài quạt chỉ hiện skill sao. Skill cơ bản (r=0) chỉ bị ẩn khi người chơi đã có ít nhất 1 skill sao SÁT THƯƠNG;
     nếu chưa có thì vẫn hiện để còn đường đánh (đổi cờ này ở HIDE_BASIC_ALWAYS). */
  const HIDE_BASIC_ALWAYS=false,hideB=HIDE_BASIC_ALWAYS||SK.some(s=>s.r>0&&s.eff==="dmg");
- return SK.map((s,i)=>({n:s.name,ic:s.ic,eff:s.eff,r:s.r,nl:mpc(s),hl:heatc(s),i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
+ const SKI=VG.skillitem,skImg=s=>s.item&&SKI&&SKI.imgSrc?SKI.imgSrc(s.def||SKI.def(s.sid)):'';
+ return SK.map((s,i)=>({n:s.name,ic:s.ic,img:skImg(s),eff:s.eff,r:s.r,nl:mpc(s),hl:heatc(s),i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
   d:(G.lv<(s.lv||0)?"Mở khóa ở "+rankName(s.lv)+". ":"")+s.d+" · 1 AP"+(!s.item&&s.cd>0?" · Hồi chiêu "+s.cd+" lượt":"")+(!s.item&&VG.ap.cdLeft(G,s)>0?" (còn "+VG.ap.cdLeft(G,s)+")":"")+(s.item&&G.sk&&G.sk.cd[s.iid]>0?" · Hồi chiêu còn "+G.sk.cd[s.iid]+" lượt":"")})).map(s=>(s._i=s.i,s));
 }
 function deadOnce(id){const u=UI.units.get(id);if(u&&!u.dead)UI.markDead(id)}
