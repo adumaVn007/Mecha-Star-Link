@@ -67,7 +67,7 @@ function draw(c,id,t,P,E,party=[P],element='',release=false){
  const [x,y]=P,[X,Y]=E,M=(x+X)/2,N=(y+Y)/2;
  const a=t*tau,b=sin(t*Math.PI),h=cl((t-.36)/.64),r=cl(t/.36),q=1-(1-r)**3;
  const W='#fffde6',D='#10152e',R='#ff4666',B='#57dcff',G='#6bffaf',O='#ffd065';
- const C=k===0?({fire:R,water:B,grass:G,ice:'#c4ffff',electric:O,dark:'#bb73ff',light:W,ground:'#eba45e',steel:'#bfccff',radiation:'#baff42',plasma:'#ff84da',void:'#996dff'}[String(element).toLowerCase()]||'#'+palette[k]):'#'+palette[k];
+ const C=k===0?({fire:R,water:B,grass:G,ice:'#c4ffff',electric:O,dark:'#bb73ff',light:W,ground:'#eba45e',steel:'#bfccff',radiation:'#baff42',plasma:'#ff84da',void:'#996dff'}[String(element).toLowerCase()]||'#ffc93a'):'#'+palette[k];
  const repeat=(n,f)=>{for(let i=0;i<n;i++)f(i,i/n)};
  // Local pixel art primitives. All moving details are deterministic for frame stepping.
  const A='#ffdd88',ink='#080c20',pi=Math.PI,abs=Math.abs;
@@ -120,6 +120,22 @@ function draw(c,id,t,P,E,party=[P],element='',release=false){
     if(i%9===0)flare(U,V,w*2,col)
    })
   })
+ }
+ // Vụ nổ nguyên tố (theo video mẫu ELM_001): lõi sáng, vòng tròn, sét tỏa 6 hướng, hai lớp mảnh tinh thể bắn ra, vài tia dài.
+ function nova(u,v,p,col=C,z=1){
+  if(p<=0||p>=1)return;
+  const o=out(p*1.9);
+  layer(1-ramp(.42,1,p),()=>{
+   glow(u,v+60*z,125*z*o,col,.26,.75);glow(u,v,(128-26*p)*z,col,1,.9);glow(u,v,(80-30*p)*z,'#ffe9b0',1,.62);glow(u,v,(52-24*p)*z,W,1,1-p*.5);
+   circle(u,v,61*z*o,.95,col,3);circle(u,v,61*z*o+3,.95,W,1.2);
+   repeat(6,i=>{let j=-pi/2+i*tau/6+.25*sin(i*5),l=(74+30*rng(i+2))*z*o,cj=cos(j),sj=sin(j)*.96;
+    path(W,4.5*(1-p),u,v,u+l*.42*cj,v+l*.42*sj);bolt(u+8*cj,v+8*sj,u+l*cj,v+l*sj,col,9,i*7)});
+   repeat(5,i=>{let j=i*2.61+.5,l=(118+44*rng(i+11))*z*o;path(i%2?W:col,1.6,u+cos(j)*l*.62,v+sin(j)*l*.6,u+cos(j)*l,v+sin(j)*l*.96)});
+   repeat(44,i=>{
+    let far=i%2,j=i*2.4+.35*rng(i),l=((far?76+44*rng(i+4):48+20*rng(i+4))*(.3+.7*o)+30*p*p)*z,m=(far?12+10*rng(i+9):8+6*rng(i+9))*z*(1-.45*p),w=m*.24,cj=cos(j),sj=sin(j)*.96;
+    pack(i%5?col:W,u+cj*(l-m),v+sj*(l-m),u+cj*(l+m*.35)-sj*w,v+sj*(l+m*.35)+cj*w,u+cj*(l+m),v+sj*(l+m),u+cj*(l+m*.35)+sj*w,v+sj*(l+m*.35)-cj*w)})
+  });
+  layer(1-p*3.4,()=>flare(u,v,92*z*(1-p),col,.85))
  }
  function dust(u,v,z,col=C,dir=-1,n=30){
   repeat(n,i=>{let p=(rng(i)+t*(.6+rng(i+3)))%1,m=u+(rng(2*i)-.5)*z*2+9*sin(a+i),l=v+dir*z*(p*1.75-.72),f=sin(pi*p);
@@ -354,9 +370,8 @@ function draw(c,id,t,P,E,party=[P],element='',release=false){
    case 0:{
     let u=x+53,v=y-16;
     layer(1-ramp(.5,.9),()=>{sword(u-22,v+23,.82,.67,C);cyclone(u,v,62*wind);flare(u,v,28*wind)});
-    let p=ramp(.27,.59);flow(u,v,X,Y,p*1.2,0,C);
-    if(p&&p<1)bolt(u,v,mix(u,X,p),mix(v,Y,p),C,14);
-    burst(X,Y,ramp(.55,1));break
+    let p=ramp(.27,.55);layer(1-ramp(.53,.6),()=>{flow(u,v,X,Y,p,0,C);if(p&&p<1)bolt(u,v,mix(u,X,p),mix(v,Y,p),C,14)});
+    nova(X,Y,ramp(.54,1));break
    }
    case 10:{
     let u=x+11,v=y-4;
@@ -517,6 +532,12 @@ function draw(c,id,t,P,E,party=[P],element='',release=false){
  c.restore()
 }
 const active=new Set();
+/* Thời lượng 1 hiệu ứng (ms). Tốc độ trận càng cao càng ngắn, nhưng không ngắn hơn một nửa: ở x5 (mặc định) còn 0,64 giây.
+   Trước đây chia thẳng tới 3 lần (0,43 giây) nên chỉ thấy chớp một cái. Người chơi ở x5 ra đòn khoảng 1,1 giây/lần nên hai hiệu ứng không đè lên nhau. */
+const span=(id,spd)=>(id.startsWith('PAS')?880:1280)/Math.min(2,1+(Math.max(1,spd||1)-1)*.25);
+/* Mốc chạm mục tiêu (phần của thời lượng) với các skill có gây sát thương; battle.html dùng để cho số sát thương nhảy đúng lúc. */
+const HIT={0:.55,1:.64,3:.43,4:.43,5:.43,6:.43,7:.43,9:.43,17:.45,18:.39,21:.3,23:.43,25:.48,49:.41};
+function hitMs(id,spd){const f=HIT[key(id)];return f?Math.round(f*span(id,spd)):0}
 function play(id,ui,g,release=false){
  try{
   if(key(id)<0)return false;
@@ -529,7 +550,7 @@ function play(id,ui,g,release=false){
   const ctx=el.getContext('2d');ctx.scale(.75,.75);
   if(active.size>=3)active.values().next().value.remove();
   active.add(el);root.prepend(el);
-  const start=performance.now(),duration=(id.startsWith('PAS')?880:1280)/Math.min(3,Math.max(1,g.spdX||1));
+  const start=performance.now(),duration=span(id,g.spdX);
   let last=-1;
   function frame(now){
    const t=Math.max(0,(now-start)/duration);
@@ -544,5 +565,5 @@ function play(id,ui,g,release=false){
   requestAnimationFrame(frame);return true
  }catch(err){console.warn('MSL FX',err);return false}
 }
-window.Pixel50={draw,play,key};
+window.Pixel50={draw,play,key,hitMs};
 })();

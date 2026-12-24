@@ -109,7 +109,7 @@
 <script src="vg-skill.js?v=20261207ap"></script>
 <script src="vg-ap.js?v=20261208cd"></script>
 <script src="vg-skillitem.js?v=20261224"></script>
-<script src="vg-pixel50.js?v=20261222b"></script>
+<script src="vg-pixel50.js?v=20261224"></script>
 <script src="vg-skillrun.js?v=20261210pas"></script>
 <script src="vg-passive.js?v=20261210"></script>
 <script src="vg-bag.js?v=20261224"></script>
@@ -265,8 +265,14 @@ function spawn(){
 function say(t){G.log.push(t);if(G.log.length>60)G.log.shift();UI.log(t)}
 
 /* ===== COMBAT JUICE: gọi hiệu ứng của BattleUI (id DOM cũ → id đơn vị) ===== */
-function pop(t,side,kind){UI.fx.pop(side==="p"?"pm":"em",t,kind===1||kind==="heal"?"heal":(kind==="sh"?"shield":"dmg"))}
-function flash(id){UI.fx.hit(uid(id));UI.fx.shake()}
+/* Skill có hiệu ứng pixel (vg-pixel50.js): số sát thương, rung, thanh máu quái chờ tới đúng lúc hiệu ứng chạm quái.
+   Chỉ dời phần NHÌN; kết quả trận vẫn tính và lưu ngay như cũ.
+   fxLate = số ms phải chờ (0 = hiện ngay) · HOLD = đòn đang bay: es là trạng thái quái còn hiện trên màn hình, at là lúc chạm. */
+let fxLate=0,HOLD=null;
+const late=f=>fxLate>0?setTimeout(f,fxLate):f();
+const afterFx=f=>HOLD?setTimeout(f,HOLD.at-performance.now()+320):f();   /* bảng thắng/thua: đợi nổ xong mới che màn hình */
+function pop(t,side,kind){late(()=>UI.fx.pop(side==="p"?"pm":"em",t,kind===1||kind==="heal"?"heal":(kind==="sh"?"shield":"dmg")))}
+function flash(id){late(()=>{UI.fx.hit(uid(id));UI.fx.shake()})}
 /* viền nháy báo lượt: người chơi sáng suốt lượt; quái/đồng hành sáng ~0,6s lúc ra đòn (code trận chạy gần như tức thời) */
 let actId=null,actUntil=0,actTimer=0;
 const baseActive=()=>G&&G.turn&&!G.over?"pm":null;
@@ -334,8 +340,9 @@ const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=mpc(s)&&VG.ap.ok(
 const BR={get G(){return G},say,pop,vfx:(a,b,c,k)=>vfxBurst(a,b,c,k),lunge:(id,d)=>lunge(id,d),hitE:(d,n,c,ig)=>hitE(d,n,c,ig),heal,setHeat,refresh:refreshStats,pace,render:()=>renderAll(),hitP:d=>hitP(d),lose:()=>{G.hp=0;pace();renderAll();lose()}};
 function use(i){const s=SK[i];if(!s)return;if(G.turn&&!G.over&&!G.modal){const w=VG.ap.reason(G,s)||(s.item&&VG.skillrun.reason(G,s));if(w){say(w);renderAll();return}}if(!can(s))return;hideTip();clearArmed();
  const h=heatc(s);if(!G.auto&&G.heat+h>G.S.mecha.ohCap&&!confirm(`Dùng "${s.name}" (+${h} nhiệt) sẽ vượt Overheat Capital (${G.heat+h}/${G.S.mecha.ohCap}): Mecha PHÁT NỔ và thua ngay. Vẫn dùng?`))return;
- VG.ap.spend(G,s);G.en-=mpc(s);if(setHeat(G.heat+h)==="explode")return explode();if(s.item){const pixel=window.Pixel50?.play(s.sid||s.def?.id,UI,G);
- VG.skillrun.cast(s,pixel?Object.create(BR,{vfx:{value:()=>{}}}):BR);if(!G.over&&VG.skillrun.takeExtra(G)){VG.ap.refund(G);G.combo=0;renderAll();return}}else runSk(s);afterSpend()}
+ VG.ap.spend(G,s);G.en-=mpc(s);if(setHeat(G.heat+h)==="explode")return explode();if(s.item){const id=s.sid||s.def?.id,pixel=window.Pixel50?.play(id,UI,G);
+ fxLate=pixel&&Pixel50.hitMs?Pixel50.hitMs(id,G.spdX):0;if(fxLate){const hold=HOLD={es:eState(),at:performance.now()+fxLate};setTimeout(()=>{if(HOLD===hold){HOLD=null;renderAll()}},fxLate)}
+ try{VG.skillrun.cast(s,pixel?Object.create(BR,{vfx:{value:()=>{}}}):BR)}finally{fxLate=0}if(!G.over&&VG.skillrun.takeExtra(G)){VG.ap.refund(G);G.combo=0;renderAll();return}}else runSk(s);afterSpend()}
 /* Sau mỗi lần tiêu AP: còn AP thì giữ lượt (auto tự đánh tiếp); hết AP / trận kết thúc thì kết lượt */
 function afterSpend(){if(G.over||G.hp<=0||G.e.dead||G.ap<=0)return endAct();G.combo=0;renderAll();autoNext()}
 function autoNext(){if(!G.auto)return;const go=()=>{if(!G.auto||!G.turn||G.over)return;if(G.lock||G.modal)return setTimeout(go,150);autoAct()};setTimeout(go,600/G.spdX)}
@@ -352,7 +359,7 @@ function win(){const loot=[];if(VG.skillrun&&G.sk){VG.skillrun.onWin(BR);if(VG.p
  const st={};["thuong","trung","cao","sieu"].forEach(k=>{const r=d.stone&&d.stone[k];if(r)st[k]=ri(r[0],r[1])});
  finish("win",g,st);G.over=true;G.turn=false;renderAll();
  const nm={thuong:"Hạ",trung:"Trung",cao:"Cao",sieu:"Siêu"},ls=Object.keys(st).map(k=>`+${st[k]} Linh Thạch ${nm[k]}`).join(", ");
- box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${loot.length?"<br>Rơi: "+loot.join(", "):""}${LOOT&&LOOT.lost.length?"<br>Túi đầy, bỏ lại: "+VG.loot.text(LOOT.lost):""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ")}
+ afterFx(()=>box("Chiến thắng",`${e.name} đã bị hạ.<br>+${g} kinh nghiệm${ls?"<br>"+ls:""}${loot.length?"<br>Rơi: "+loot.join(", "):""}${LOOT&&LOOT.lost.length?"<br>Túi đầy, bỏ lại: "+VG.loot.text(LOOT.lost):""}${PRACTICE?"<br>(luyện tập: không lưu)":""}`,"Về bản đồ"))}
 function finish(type,xp,st){
  if(PRACTICE)return;const p=SV.p;
  Object.assign(p,{lv:G.lv,xp:G.xp,hp:Math.max(1,Math.round(G.hp)),en:Math.round(G.en),gear:G.gear});
@@ -365,7 +372,7 @@ function finish(type,xp,st){
 function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
 function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! +${VG.stats.CFG.pointsPerRank} điểm để cộng vào Str/Agi/Int (mở bảng Nhân vật).`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
-function lose(){G.over=true;finish("lose");box("Mecha bị hạ gục","Bạn giữ nguyên cấp và kinh nghiệm. Hồi sinh tại điểm xuất phát.","Hồi sinh &amp; về bản đồ")}
+function lose(){G.over=true;finish("lose");afterFx(()=>box("Mecha bị hạ gục","Bạn giữ nguyên cấp và kinh nghiệm. Hồi sinh tại điểm xuất phát.","Hồi sinh &amp; về bản đồ"))}
 function pace(){G.lock=true;setTimeout(()=>{G.lock=false},420/G.spdX)}
 function startTurn(){G.turn=true;G.round++;G.combo=0;VG.ap.startTurn(G);const cb=G.S.comb;G.en=Math.min(G.enMax,G.en+cb.mpRegen);G.hp=Math.min(G.max,G.hp+cb.hpRegen);setHeat(G.heat-VG.stats.coolAmount(G.S.mecha,false));const wishDue=G.sk?.wish?.t===1;const sk5=VG.skillrun&&G.sk?VG.skillrun.startTurn(BR):'';if(wishDue&&!G.sk.wish)window.Pixel50?.play('SUP_028',UI,G,true);if(G.over||sk5==='over'){renderAll();return}PAS.filter(s=>s.type===6).forEach(s=>supEff(s,s.name));renderAll();if(sk5==='skip'){setTimeout(()=>{if(!G.over&&G.turn)endAct()},800/G.spdX);return}if(G.auto)setTimeout(autoAct,600/G.spdX)}
 function enemyAct(){const e=G.e;e.atb-=1000;e.en=Math.min(e.enMax,e.en+6);
@@ -483,10 +490,10 @@ function renderAll(){
  const e=G.e,cs=comps();
  syncCompActors();
  if(G.round!==lastRound){lastRound=G.round;UI.setRound(Math.max(1,G.round))}
- UI.updateUnit("pm",pState());UI.updateUnit("em",eState());
+ UI.updateUnit("pm",pState());UI.updateUnit("em",HOLD?HOLD.es:eState());   /* đòn đang bay: máu quái chưa tụt */
  if(G.drone)UI.updateUnit("dm",cState(G.drone));
  if(G.pet)UI.updateUnit("pet",cState(G.pet));
- if(e.dead)deadOnce("em");
+ if(e.dead&&!HOLD)deadOnce("em");
  if(G.hp<=0)deadOnce("pm");
  UI.setActive(performance.now()<actUntil?actId:baseActive());
  $("#dp").style.display=cs.length?"":"none";
@@ -496,7 +503,7 @@ function renderAll(){
  UI.setResources(G.en,0);UI.setCanAct(act);renderAP();
  ["bBag","bSum","bRun"].forEach(id=>$("#"+id).disabled=!act);
 
- if((G.over||G.hp<=0)&&!lastOver){lastOver=true;UI.banner(e.dead?"CHIẾN THẮNG":(G.hp<=0?"THẤT BẠI":"RÚT LUI"))}
+ if((G.over||G.hp<=0)&&!lastOver&&!HOLD){lastOver=true;UI.banner(e.dead?"CHIẾN THẮNG":(G.hp<=0?"THẤT BẠI":"RÚT LUI"))}
  tickUI()}
 
 function renderAP(){const el=$("#ppAp");if(!el)return;const t=VG.ap.base(G.lv),n=G.turn?G.ap:0;el.innerHTML=Array.from({length:t},(_,i)=>`<i class="${i<n?"":"off"}"></i>`).join("")+`<b style="font:700 8px system-ui;color:#ffd15c;margin-left:2px">${n}/${t}</b>`}
