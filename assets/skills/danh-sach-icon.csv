@@ -270,26 +270,26 @@ ELM_053,Lũy Đất Phòng Hộ,Earthen Bulwark,Nguyên tố,tròn,đất,đậm
 ELM_054,Trọng Lực Neo Giữ,Gravity Anchor Slam,Nguyên tố,tròn,đất,cam nhạt màu,#d18847,"Tăng trọng trường cục bộ từ lõi hệ Ground, kìm hãm mạnh nhịp lượt của mục tiêu.",
 PAS_044,Nội Tại Đồng Điệu Địa Lõi,Terra Core Affinity,Nội tại,vuông bo góc,đất,cam nhạt màu,#d19147,Tăng 20% hiệu quả sát thương và lá chắn từ các trang bị mang thuộc tính Ground.,x
 PAS_045,Nội Tại Mạch Nối Đất,Grounding Circuit,Nội tại,vuông bo góc,đất,cam,#f6a831,Dẫn truyền và tiêu tán năng lượng khi chịu đòn thuộc tính Electric nhờ lõi Ground.,x
-PAS_046,Nội Tại Ổn Định Trọng Tâm,Seismic Stability,Nội tại,vuông bo góc,đất,cam,#df6616,Tăng mạnh khả năng chống chí mạng và chống choáng khi trang bị hệ Ground.,
-PAS_047,Nội Tại Khoáng Hóa Lớp Giáp,Mineral Hardening,Nội tại,vuông bo góc,đất,cam,#f59f66,Tăng chỉ số phòng thủ cơ bản mỗi khi kích hoạt kỹ năng tương tác hệ Ground.,
+PAS_046,Nội Tại Ổn Định Trọng Tâm,Seismic Stability,Nội tại,vuông bo góc,đất,cam,#df6616,Tăng mạnh khả năng chống chí mạng và chống choáng khi trang bị hệ Ground.,x
+PAS_047,Nội Tại Khoáng Hóa Lớp Giáp,Mineral Hardening,Nội tại,vuông bo góc,đất,cam,#f59f66,Tăng chỉ số phòng thủ cơ bản mỗi khi kích hoạt kỹ năng tương tác hệ Ground.,x
 ELM_055,Trảm Hợp Kim Siêu Cứng,Alloy Edge Cleave,Nguyên tố,tròn,thép,đậm xanh dương,#0a60c2,"Cường hóa lưỡi cắt bằng thuộc tính Steel trên vũ khí, xuyên thủng giáp nặng.",
 ELM_056,Pháo Từ Tính Hợp Kim,Ferromagnetic Railshot,Nguyên tố,tròn,thép,sáng xanh dương,#94b9f0,Bắn đầu đạn kim loại gia tốc từ lõi hệ Steel với độ chính xác cực cao.,
 ELM_057,Giáp Gương Phản Chiếu,Chrome Mirror Guard,Nguyên tố,tròn,thép,xanh dương nhạt màu,#4791d1,Đánh bóng bề mặt năng lượng hệ Steel trên giáp để giảm sát thương vật lý và phép.,
 ELM_058,Giao Thức Pháo Đài Thép,Iron Fortress Protocol,Nguyên tố,tròn,thép,xanh dương,#319af6,Kích hoạt cấu trúc khóa liên động từ trang bị hệ Steel để tăng mạnh pDef.,
 ELM_059,Mảnh Vỡ Hợp Kim Bùng Nổ,Shrapnel Burst,Nguyên tố,tròn,thép,xanh dương,#1681df,Phóng thích mảnh kim loại năng lượng từ trang bị hệ Steel tấn công 3 đợt.,
-PAS_048,Nội Tại Đồng Điệu Kim Lõi,Steel Core Affinity,Nội tại,vuông bo góc,thép,xanh dương,#66b2f5,Tăng 20% hiệu quả tấn công và phòng thủ của các trang bị mang thuộc tính Steel.,
-PAS_049,Nội Tại Vách Ngăn Titan,Titanium Bulkhead,Nội tại,vuông bo góc,thép,đậm xanh dương,#0a54c2,Gia cố khung sườn bằng hợp kim Steel giúp giảm đáng kể sát thương vật lý.,
-PAS_050,Nội Tại Lệch Hướng Từ Trường,Magnetic Field Deflection,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#477ed1,Tạo trường từ nhẹ quanh cơ giáp khi mang trang bị thuộc tính Steel.,
-PAS_051,Nội Tại Rèn Đúc Chuẩn Xác,Precision Forging,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#479ad1,Tối ưu hóa độ cân bằng vũ khí mang thuộc tính Steel.,
+PAS_048,Nội Tại Đồng Điệu Kim Lõi,Steel Core Affinity,Nội tại,vuông bo góc,thép,xanh dương,#66b2f5,Tăng 20% hiệu quả tấn công và phòng thủ của các trang bị mang thuộc tính Steel.,x
+PAS_049,Nội Tại Vách Ngăn Titan,Titanium Bulkhead,Nội tại,vuông bo góc,thép,đậm xanh dương,#0a54c2,Gia cố khung sườn bằng hợp kim Steel giúp giảm đáng kể sát thương vật lý.,x
+PAS_050,Nội Tại Lệch Hướng Từ Trường,Magnetic Field Deflection,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#477ed1,Tạo trường từ nhẹ quanh cơ giáp khi mang trang bị thuộc tính Steel.,x
+PAS_051,Nội Tại Rèn Đúc Chuẩn Xác,Precision Forging,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#479ad1,Tối ưu hóa độ cân bằng vũ khí mang thuộc tính Steel.,x
 ELM_060,Thương Băng Xuyên Thấu,Cryo Lance Pierce,Nguyên tố,tròn,băng,xanh lơ,#31cff6,Ngưng tụ hàn khí từ trang bị hệ Ice thành mũi thương xuyên qua hàng thủ địch.,
 ELM_061,Bão Tuyết Đóng Băng,Blizzard Field,Nguyên tố,tròn,băng,xanh lơ,#16b7df,"Giải phóng luồng khí lạnh diện rộng từ lõi hệ Ice, giảm mạnh tốc độ kẻ địch.",
 ELM_062,Phá Vỡ Băng Giá,Glacial Shatter,Nguyên tố,tròn,băng,xanh lơ nhạt màu,#47b6d1,Đập tan lớp băng tích tụ trên mục tiêu đang bị giảm speed hoặc Đóng băng.,
 ELM_063,Kết Giới Băng Vĩnh Cửu,Permafrost Barrier,Nguyên tố,tròn,băng,đậm xanh lơ,#0ab6c2,Đóng băng lớp năng lượng ngoài giáp hệ Ice tạo khiên bảo vệ cơ giáp.,
 ELM_064,Xả Hàn Khí Làm Mát,Sub-Zero Coolant Vent,Nguyên tố,tròn,băng,sáng xanh lơ,#94eaf0,Dùng năng lượng hệ Ice làm nguội khẩn cấp lò phản ứng của cơ giáp.,
-PAS_052,Nội Tại Đồng Điệu Băng Lõi,Cryo Core Affinity,Nội tại,vuông bo góc,băng,xanh lơ,#16d1df,Tăng 20% hiệu quả sát thương và khống chế từ các trang bị mang thuộc tính Ice.,
-PAS_053,Nội Tại Tản Nhiệt Âm Độ,Cryogenic Thermal Sink,Nội tại,vuông bo góc,băng,xanh lơ,#16a9df,Tăng ngưỡng chịu nhiệt tối đa cho cơ giáp khi lắp trang bị thuộc tính Ice.,
-PAS_054,Nội Tại Hàn Khí Lan Tỏa,Frostbite Aura,Nội tại,vuông bo góc,băng,xanh lơ,#66ecf5,Mọi đòn đánh từ vũ khí hệ Ice có thêm tỷ lệ giảm 10 speed của mục tiêu.,
-PAS_055,Nội Tại Khúc Xạ Giáp Băng,Ice Armor Refraction,Nội tại,vuông bo góc,băng,xanh lơ,#66cff5,Giảm sát thương nguyên tố nhận vào nhờ lớp tinh thể băng bao phủ giáp.,
+PAS_052,Nội Tại Đồng Điệu Băng Lõi,Cryo Core Affinity,Nội tại,vuông bo góc,băng,xanh lơ,#16d1df,Tăng 20% hiệu quả sát thương và khống chế từ các trang bị mang thuộc tính Ice.,x
+PAS_053,Nội Tại Tản Nhiệt Âm Độ,Cryogenic Thermal Sink,Nội tại,vuông bo góc,băng,xanh lơ,#16a9df,Tăng ngưỡng chịu nhiệt tối đa cho cơ giáp khi lắp trang bị thuộc tính Ice.,x
+PAS_054,Nội Tại Hàn Khí Lan Tỏa,Frostbite Aura,Nội tại,vuông bo góc,băng,xanh lơ,#66ecf5,Mọi đòn đánh từ vũ khí hệ Ice có thêm tỷ lệ giảm 10 speed của mục tiêu.,x
+PAS_055,Nội Tại Khúc Xạ Giáp Băng,Ice Armor Refraction,Nội tại,vuông bo góc,băng,xanh lơ,#66cff5,Giảm sát thương nguyên tố nhận vào nhờ lớp tinh thể băng bao phủ giáp.,x
 ELM_065,Loạt Tia Quang Tử,Photon Beam Volley,Nguyên tố,tròn,ánh sáng,vàng,#f5d866,Bắn hai tia ánh sáng hội tụ từ vũ khí hệ Light với độ chính xác vượt trội.,
 ELM_066,Lóa Sáng Thái Dương,Solar Flare Blind,Nguyên tố,tròn,ánh sáng,sáng vàng,#f0d794,Phát chớp sáng cường độ cao từ lõi hệ Light làm giảm độ chính xác toàn bộ địch.,
 ELM_067,Thanh Tẩy Quang Minh,Radiant Purification,Nguyên tố,tròn,ánh sáng,vàng nhạt màu,#d1ac47,Chiếu luồng sáng phục hồi từ trang bị hệ Light lên đồng minh chỉ định.,
