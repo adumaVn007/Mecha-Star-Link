@@ -232,44 +232,44 @@ PAS_022,Đồng Bộ Thích Nghi,Adaptability Sync,Nội tại,vuông bo góc,,�
 PAS_023,Tua-bin Gia Tốc Liên Tục,Speed Boost Turbine,Nội tại,vuông bo góc,,xanh lá,#66f595,"Cảm hứng *Speed Boost*: càng đánh lâu, thứ tự lượt hành động càng áp đảo.",x
 PAS_024,Lớp Phủ Kháng Suy Giảm,Clear Body Coating,Nội tại,vuông bo góc,,sáng tím,#d194f0,Cảm hứng *Clear Body*: bảo vệ các thông số chuẩn của Mecha trước mọi kỹ năng Debuff.,x
 PAS_025,Giao Thức Thay Vỏ Lỗi,Shed Skin Protocol,Nội tại,vuông bo góc,,vàng nhạt màu,#d1c847,Cảm hứng *Shed Skin*: tự động khởi động lại phân vùng nhiễm lỗi định kỳ.,x
-PAS_026,Động Cơ Hưng Phấn,Moxie Thruster,Nội tại,vuông bo góc,,xanh lơ,#31c2f6,Cảm hứng *Moxie*: cỗ máy chiến đấu càng tiêu diệt nhiều càng trở nên đáng sợ.,
-PAS_027,Lõi Tâm Hồn Cộng Hưởng,Soul-Heart Core,Nội tại,vuông bo góc,,hồng,#df1674,Cảm hứng *Soul-Heart*: thu thập năng lượng dư thừa từ chiến trường để cường hóa mAtk.,
-PAS_028,Bộ Đẩy Lơ Lửng,Levitate Thrusters,Nội tại,vuông bo góc,,xanh lá,#3edf16,Cảm hứng *Levitate*: giữ cơ giáp lơ lửng cách mặt đất để tránh chấn động địa tầng.,
-PAS_029,Giáp Đa Lớp Bảo Vệ,Multiscale Armor,Nội tại,vuông bo góc,,đậm chàm,#230ac2,Cảm hứng *Multiscale*: lớp giáp nguyên vẹn có khả năng hấp thụ xung lực cực tốt.,
-PAS_030,Kính Ngắm Xạ Thủ,Sniper Optics,Nội tại,vuông bo góc,,sáng cam,#f0b994,Cảm hứng *Sniper*: biến mỗi phát bắn chí mạng thành đòn kết liễu thực sự.,
-PAS_031,Bộ Phát Áp Suất,Pressure Emitter,Nội tại,vuông bo góc,,sáng xanh ngọc,#94f0d1,Cảm hứng *Pressure*: làm tiêu hao nhanh nguồn năng lượng dự trữ của đối phương.,
-PAS_032,Mô-đun Tái Tạo Dự Phòng,Regenerator Module,Nội tại,vuông bo góc,,đậm tím hồng,#c20ac2,Cảm hứng *Regenerator*: duy trì khả năng sinh tồn bền bỉ qua nhiều đợt đụng độ liên tiếp.,
+PAS_026,Động Cơ Hưng Phấn,Moxie Thruster,Nội tại,vuông bo góc,,xanh lơ,#31c2f6,Cảm hứng *Moxie*: cỗ máy chiến đấu càng tiêu diệt nhiều càng trở nên đáng sợ.,x
+PAS_027,Lõi Tâm Hồn Cộng Hưởng,Soul-Heart Core,Nội tại,vuông bo góc,,hồng,#df1674,Cảm hứng *Soul-Heart*: thu thập năng lượng dư thừa từ chiến trường để cường hóa mAtk.,x
+PAS_028,Bộ Đẩy Lơ Lửng,Levitate Thrusters,Nội tại,vuông bo góc,,xanh lá,#3edf16,Cảm hứng *Levitate*: giữ cơ giáp lơ lửng cách mặt đất để tránh chấn động địa tầng.,x
+PAS_029,Giáp Đa Lớp Bảo Vệ,Multiscale Armor,Nội tại,vuông bo góc,,đậm chàm,#230ac2,Cảm hứng *Multiscale*: lớp giáp nguyên vẹn có khả năng hấp thụ xung lực cực tốt.,x
+PAS_030,Kính Ngắm Xạ Thủ,Sniper Optics,Nội tại,vuông bo góc,,sáng cam,#f0b994,Cảm hứng *Sniper*: biến mỗi phát bắn chí mạng thành đòn kết liễu thực sự.,x
+PAS_031,Bộ Phát Áp Suất,Pressure Emitter,Nội tại,vuông bo góc,,sáng xanh ngọc,#94f0d1,Cảm hứng *Pressure*: làm tiêu hao nhanh nguồn năng lượng dự trữ của đối phương.,x
+PAS_032,Mô-đun Tái Tạo Dự Phòng,Regenerator Module,Nội tại,vuông bo góc,,đậm tím hồng,#c20ac2,Cảm hứng *Regenerator*: duy trì khả năng sinh tồn bền bỉ qua nhiều đợt đụng độ liên tiếp.,x
 ELM_037,Trảm Kích Bùng Cháy,Thermal Ignition Slash,Nguyên tố,tròn,lửa,đỏ,#df3116,"Kích hoạt thuộc tính Fire trên vũ khí, chém rực lửa kèm 35% tỷ lệ gây Thiêu đốt.",
 ELM_038,Xung Cộng Hưởng Hỏa Lực,Blaze Resonance Pulse,Nguyên tố,tròn,lửa,đỏ nhạt màu,#d15a47,"Giải phóng sóng nhiệt từ lõi trang bị hệ Fire, tăng 20% sát thương Fire trong 2 lượt.",
 ELM_039,Phun Trào Nhiệt Áp,Magma Vent Eruption,Nguyên tố,tròn,lửa,đỏ,#f58266,"Xả nhiệt lượng từ trang bị hệ Fire lên toàn bộ hàng trước, tăng +15 Overheat Load.",
 ELM_040,Xúc Tác Thiêu Đốt,Scorch Catalyst,Nguyên tố,tròn,lửa,đậm đỏ,#c2160a,"Nếu mục tiêu đang chịu hiệu ứng từ hệ Fire, kích nổ gây thêm 35% sát thương chuẩn.",
-PAS_033,Nội Tại Đồng Điệu Hỏa Lõi,Pyro Core Affinity,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d15147,Tăng 20% hiệu quả kích hoạt và sát thương cộng thêm từ mọi trang bị mang thuộc tính Fire.,
-PAS_034,Nội Tại Hấp Nhiệt Phục Hồi,Cinder Regeneration,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d16347,"Mỗi khi kích hoạt kỹ năng tương tác hệ Fire, hồi phục HP bằng 1.5x hpRegen.",
-PAS_035,Nội Tại Giáp Kháng Hỏa,Flame Guard Plating,Nội tại,vuông bo góc,lửa,đỏ,#f63f31,Giảm 25% sát thương nhận vào từ thuộc tính Fire và tăng +20% kháng hiệu ứng Thiêu đốt.,
-PAS_036,Nội Tại Lửa Cháy Lan,Wildfire Momentum,Nội tại,vuông bo góc,lửa,đậm đỏ,#c22f0a,Tăng 25% tỷ lệ gây trạng thái bất lợi khi tấn công bằng vũ khí có thuộc tính Fire.,
+PAS_033,Nội Tại Đồng Điệu Hỏa Lõi,Pyro Core Affinity,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d15147,Tăng 20% hiệu quả kích hoạt và sát thương cộng thêm từ mọi trang bị mang thuộc tính Fire.,x
+PAS_034,Nội Tại Hấp Nhiệt Phục Hồi,Cinder Regeneration,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d16347,"Mỗi khi kích hoạt kỹ năng tương tác hệ Fire, hồi phục HP bằng 1.5x hpRegen.",x
+PAS_035,Nội Tại Giáp Kháng Hỏa,Flame Guard Plating,Nội tại,vuông bo góc,lửa,đỏ,#f63f31,Giảm 25% sát thương nhận vào từ thuộc tính Fire và tăng +20% kháng hiệu ứng Thiêu đốt.,x
+PAS_036,Nội Tại Lửa Cháy Lan,Wildfire Momentum,Nội tại,vuông bo góc,lửa,đậm đỏ,#c22f0a,Tăng 25% tỷ lệ gây trạng thái bất lợi khi tấn công bằng vũ khí có thuộc tính Fire.,x
 ELM_041,Thương Áp Suất Thủy Lưu,Hydro Pressure Lance,Nguyên tố,tròn,nước,xanh dương,#668cf5,Nén dòng năng lượng từ trang bị hệ Water thành mũi thương xuyên qua 20% phòng thủ mục tiêu.,
 ELM_042,Sóng Triều Xung Kích,Tidal Surge Wave,Nguyên tố,tròn,nước,xanh dương nhạt màu,#4775d1,"Quét sóng năng lượng hệ Water lên toàn đội hình địch, giảm 15 speed của chúng trong 2 lượt.",
 ELM_043,Dòng Chảy Thanh Lọc,Aqua Purification Flow,Nguyên tố,tròn,nước,xanh dương,#3173f6,Kích hoạt thuộc tính Water trên giáp để rửa trôi mã độc và phục hồi cấu trúc cơ giáp.,
 ELM_044,Xoáy Nước Kìm Hãm,Whirlpool Anchor,Nguyên tố,tròn,nước,xanh dương,#3166f6,"Tạo trường xoáy áp suất từ trang bị hệ Water, giảm 25% eva của mục tiêu trong 2 lượt.",
-PAS_037,Nội Tại Đồng Điệu Thủy Lõi,Hydro Core Affinity,Nội tại,vuông bo góc,nước,xanh dương,#1659df,Tăng 20% sát thương và hiệu ứng khi vũ khí hoặc giáp mang thuộc tính Water.,
-PAS_038,Nội Tại Thân Pháp Lưu Thủy,Fluid Evasion Matrix,Nội tại,vuông bo góc,nước,xanh dương,#164cdf,Tăng +15% eva và +10 speed khi cơ giáp trang bị ít nhất một món thuộc tính Water.,
-PAS_039,Nội Tại Tuần Hoàn Làm Mát,Liquid Cooling Loop,Nội tại,vuông bo góc,nước,xanh dương,#669ff5,Giảm 20% lượng nhiệt tích tụ mỗi lượt nhờ hệ thống dẫn truyền thuộc tính Water.,
+PAS_037,Nội Tại Đồng Điệu Thủy Lõi,Hydro Core Affinity,Nội tại,vuông bo góc,nước,xanh dương,#1659df,Tăng 20% sát thương và hiệu ứng khi vũ khí hoặc giáp mang thuộc tính Water.,x
+PAS_038,Nội Tại Thân Pháp Lưu Thủy,Fluid Evasion Matrix,Nội tại,vuông bo góc,nước,xanh dương,#164cdf,Tăng +15% eva và +10 speed khi cơ giáp trang bị ít nhất một món thuộc tính Water.,x
+PAS_039,Nội Tại Tuần Hoàn Làm Mát,Liquid Cooling Loop,Nội tại,vuông bo góc,nước,xanh dương,#669ff5,Giảm 20% lượng nhiệt tích tụ mỗi lượt nhờ hệ thống dẫn truyền thuộc tính Water.,x
 ELM_045,Dây Leo Sinh Học Trói Buộc,Bio-Vine Entangle,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac216,Kích hoạt thuộc tính Grass trên trang bị tạo mạng lưới sợi nano kìm hãm tốc độ địch.,
 ELM_046,Hút Sinh Lực Lõi Thực Vật,Leech Core Siphon,Nguyên tố,tròn,cỏ,xanh lá,#16df23,Chuyển hóa năng lượng từ trang bị hệ Grass để rút sinh lực địch sửa chữa giáp bản thân.,
 ELM_047,Màn Bào Tử Gây Nhiễu,Spore Cloud Interference,Nguyên tố,tròn,cỏ,xanh lá nhạt màu,#47d15a,Phát tán hạt nano sinh học từ lõi hệ Grass làm nhiễu cảm biến toàn bộ kẻ địch.,
 ELM_048,Loạt Phiến Lá Sắc Bén,Razor Leaf Barrage,Nguyên tố,tròn,cỏ,xanh lá,#66f579,Phóng hai đợt lưỡi cắt năng lượng hệ Grass với +20% physCritRate.,
 ELM_049,Quang Hợp Tái Tạo,Synthesis Overgrowth,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac223,Hấp thụ năng lượng môi trường thông qua giáp hệ Grass để tái tạo cấu trúc cơ giáp.,
-PAS_040,Nội Tại Đồng Điệu Mộc Lõi,Verdant Core Affinity,Nội tại,vuông bo góc,cỏ,sáng xanh lá,#94f0a0,Tăng 20% hiệu quả sát thương và hồi phục từ các trang bị mang thuộc tính Grass.,
-PAS_041,Nội Tại Tế Bào Quang Năng,Photosynthesis Cell,Nội tại,vuông bo góc,cỏ,xanh lá nhạt màu,#47d147,Tự động hồi MP và HP mỗi cuối lượt khi cơ giáp mang trang bị thuộc tính Grass.,
-PAS_042,Nội Tại Giáp Vỏ Bọc Sinh Học,Bark Armor Reinforcement,Nội tại,vuông bo góc,cỏ,xanh lá,#16df16,Tăng phòng thủ vật lý và kháng hiệu ứng cho cơ giáp sử dụng lõi phòng ngự hệ Grass.,
-PAS_043,Nội Tại Màn Chắn Bào Tử,Pollen Shielding,Nội tại,vuông bo góc,cỏ,xanh lá,#66f566,Giảm nguy cơ dính debuff khi hệ thống trang bị kích hoạt thuộc tính Grass.,
+PAS_040,Nội Tại Đồng Điệu Mộc Lõi,Verdant Core Affinity,Nội tại,vuông bo góc,cỏ,sáng xanh lá,#94f0a0,Tăng 20% hiệu quả sát thương và hồi phục từ các trang bị mang thuộc tính Grass.,x
+PAS_041,Nội Tại Tế Bào Quang Năng,Photosynthesis Cell,Nội tại,vuông bo góc,cỏ,xanh lá nhạt màu,#47d147,Tự động hồi MP và HP mỗi cuối lượt khi cơ giáp mang trang bị thuộc tính Grass.,x
+PAS_042,Nội Tại Giáp Vỏ Bọc Sinh Học,Bark Armor Reinforcement,Nội tại,vuông bo góc,cỏ,xanh lá,#16df16,Tăng phòng thủ vật lý và kháng hiệu ứng cho cơ giáp sử dụng lõi phòng ngự hệ Grass.,x
+PAS_043,Nội Tại Màn Chắn Bào Tử,Pollen Shielding,Nội tại,vuông bo góc,cỏ,xanh lá,#66f566,Giảm nguy cơ dính debuff khi hệ thống trang bị kích hoạt thuộc tính Grass.,x
 ELM_050,Đứt Gãy Địa Chấn,Seismic Fault Rupture,Nguyên tố,tròn,đất,cam,#df7416,"Truyền xung chấn động từ vũ khí hệ Ground xuống bề mặt, gây sát thương toàn bộ địch.",
 ELM_051,Nghiền Ép Kiến Tạo,Tectonic Crush,Nguyên tố,tròn,đất,cam,#df8116,Dồn trọng lực từ trang bị hệ Ground giáng đòn xuyên phá lớp giáp cứng của mục tiêu.,
 ELM_052,Bão Cát Nhiễu Cảm Biến,Sandstorm Radar Screen,Nguyên tố,tròn,đất,cam,#f5b266,Kích hoạt thuộc tính Ground tạo màn bụi khoáng chất làm giảm tầm nhìn đối phương.,
 ELM_053,Lũy Đất Phòng Hộ,Earthen Bulwark,Nguyên tố,tròn,đất,đậm cam,#c26c0a,Dùng năng lượng thuộc tính Ground trên giáp thân dựng lớp lá chắn chống chịu cao.,
 ELM_054,Trọng Lực Neo Giữ,Gravity Anchor Slam,Nguyên tố,tròn,đất,cam nhạt màu,#d18847,"Tăng trọng trường cục bộ từ lõi hệ Ground, kìm hãm mạnh nhịp lượt của mục tiêu.",
-PAS_044,Nội Tại Đồng Điệu Địa Lõi,Terra Core Affinity,Nội tại,vuông bo góc,đất,cam nhạt màu,#d19147,Tăng 20% hiệu quả sát thương và lá chắn từ các trang bị mang thuộc tính Ground.,
-PAS_045,Nội Tại Mạch Nối Đất,Grounding Circuit,Nội tại,vuông bo góc,đất,cam,#f6a831,Dẫn truyền và tiêu tán năng lượng khi chịu đòn thuộc tính Electric nhờ lõi Ground.,
+PAS_044,Nội Tại Đồng Điệu Địa Lõi,Terra Core Affinity,Nội tại,vuông bo góc,đất,cam nhạt màu,#d19147,Tăng 20% hiệu quả sát thương và lá chắn từ các trang bị mang thuộc tính Ground.,x
+PAS_045,Nội Tại Mạch Nối Đất,Grounding Circuit,Nội tại,vuông bo góc,đất,cam,#f6a831,Dẫn truyền và tiêu tán năng lượng khi chịu đòn thuộc tính Electric nhờ lõi Ground.,x
 PAS_046,Nội Tại Ổn Định Trọng Tâm,Seismic Stability,Nội tại,vuông bo góc,đất,cam,#df6616,Tăng mạnh khả năng chống chí mạng và chống choáng khi trang bị hệ Ground.,
 PAS_047,Nội Tại Khoáng Hóa Lớp Giáp,Mineral Hardening,Nội tại,vuông bo góc,đất,cam,#f59f66,Tăng chỉ số phòng thủ cơ bản mỗi khi kích hoạt kỹ năng tương tác hệ Ground.,
 ELM_055,Trảm Hợp Kim Siêu Cứng,Alloy Edge Cleave,Nguyên tố,tròn,thép,đậm xanh dương,#0a60c2,"Cường hóa lưỡi cắt bằng thuộc tính Steel trên vũ khí, xuyên thủng giáp nặng.",
