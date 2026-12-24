@@ -64,7 +64,9 @@
     var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (!m) return;
     if (m.t === 'pm' || m.t === 'pwait' || m.t === 'pmv' || m.t === 'pleft') { if (N.onPvp) N.onPvp(m); return; }
+    if (m.t === 'notice') { if (VG.notice) VG.notice.push(m); return; }
     if (m.t === 'welcome') {
+      if (VG.notice) VG.notice.sync();
       me = m.id; N.peers = {}; (m.players || []).forEach(addPeer); N.max = m.max || 50; tries = 0; lastPong = Date.now(); st('on'); sent.t = 0; sent.x = -1; evWelcome(m);
     } else if (m.t === 'join' && m.p) { if (m.p.id !== me) addPeer(m.p); st(N.state); }
     else if (m.t === 'leave') { delete N.peers[m.id]; st(N.state); }

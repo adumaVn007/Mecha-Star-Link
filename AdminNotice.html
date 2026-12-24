@@ -1,0 +1,43 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Vân Giáp – Gửi thông báo</title>
+<link rel="stylesheet" href="vg-admin.css?v=202611261">
+<script src="vg-admin.js?v=20261224" defer></script>
+</head><body class="ed">
+<h1>📣 Gửi thông báo tới mọi người chơi</h1>
+<div class="card">
+<label for="k">Khóa quản trị (ADMIN_KEY)</label><input id="k" type="password" autocomplete="off">
+<label for="ti">Tiêu đề</label><input id="ti" maxlength="60" placeholder="Thông báo">
+<label for="tx">Nội dung (tối đa 500 ký tự)</label><textarea id="tx" rows="4" maxlength="500"></textarea>
+<div class="row"><div><label for="lv">Mức</label><select id="lv"><option value="thuong">Thường (tự ẩn sau 8 giây)</option><option value="quan">Quan trọng (hiện tới khi đóng)</option></select></div>
+<div><label for="hr">Lưu trong hộp thư</label><select id="hr"><option value="1">1 giờ</option><option value="24">1 ngày</option><option value="72" selected>3 ngày</option><option value="168">7 ngày</option><option value="720">30 ngày</option></select></div></div>
+<button class="btn" id="go">Gửi thông báo</button><div id="msg" role="status" style="margin-top:8px"></div>
+</div>
+<div class="card"><h2>Đang hiển thị</h2><div id="ls" class="mu">Đang tải…</div></div>
+<script>
+(function(){
+var API=window.VG_NOTICE_URL||'https://msl.maninlove0056.workers.dev/api/notice';
+var $=function(i){return document.getElementById(i)};
+try{$('k').value=sessionStorage.getItem('vg_admin_key')||''}catch(e){}
+function say(t,ok){$('msg').textContent=t;$('msg').className=ok?'ok':'er'}
+function call(method,url,body){
+  var k=$('k').value.trim();try{sessionStorage.setItem('vg_admin_key',k)}catch(e){}
+  return fetch(url,{method:method,headers:{Authorization:'Bearer '+k,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{err:'Máy chủ chưa có chức năng thông báo (cần deploy Worker mới).'}})})
+    .catch(function(){return{err:'Không kết nối được máy chủ.'}})}
+function load(){
+  return fetch(API,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(!j.list)throw 0;var L=$('ls');L.textContent=j.list.length?'':'Chưa có thông báo nào.';
+    j.list.forEach(function(n){var d=document.createElement('div');d.className='row';
+      var s=document.createElement('span');s.textContent=(n.level==='quan'?'❗ ':'')+n.title+': '+n.text+' ('+new Date(n.ts).toLocaleString('vi-VN')+')';s.style.overflowWrap='anywhere';
+      var b=document.createElement('button');b.className='btn g s nw';b.textContent='Gỡ';
+      b.onclick=function(){if(!confirm('Gỡ thông báo "'+n.title+'"?'))return;call('DELETE',API+'?id='+n.id).then(function(r){say(r.ok?'Đã gỡ.':r.err,r.ok);load()})};
+      d.appendChild(s);d.appendChild(b);L.appendChild(d)})
+  }).catch(function(){$('ls').textContent='Không tải được danh sách (kiểm tra Worker đã deploy bản mới).'})}
+$('go').onclick=function(){
+  var text=$('tx').value.trim();if(!text)return say('Chưa nhập nội dung.');
+  if(!confirm('Gửi thông báo này tới TẤT CẢ người chơi?'))return;
+  $('go').disabled=true;say('Đang gửi…',true);
+  call('POST',API,{title:$('ti').value,text:text,level:$('lv').value,hours:+$('hr').value}).then(function(r){
+    $('go').disabled=false;if(r.ok){$('tx').value='';say('Đã gửi.',true);load()}else say(r.err||'Gửi thất bại.')})};
+load();
+})();
+</script></body></html>
