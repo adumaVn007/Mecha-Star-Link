@@ -5,6 +5,7 @@ import { econ, econInit } from './msl-econ.js';
 import { clan, clanInit } from './msl-clan.js';
 import { stall, stallInit } from './msl-stall.js';
 import { social, socialInit } from './msl-social.js';
+import { noticeInit, noticeHandle } from './msl-notice.js';
 const MAX = 50, W = 300, H = 600;
 const MV_MIN_MS = 90, CHAT_MIN_MS = 1500, CHAT_MAX = 120;
 const ORIGINS = ['https://mecha-star-link.pages.dev', 'https://adumavn007.github.io'];
@@ -37,9 +38,22 @@ async function api(req, env) {
   } catch (e) { return J({ err: 'Lỗi máy chủ.' }, 500, h); }
 }
 
+async function notice(req, env) {
+  const o = req.headers.get('Origin');
+  if (!okOrigin(o)) return J({ err: 'Origin không được phép.' }, 403);
+  const h = { 'Access-Control-Allow-Origin': o || '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS', 'Vary': 'Origin', 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+  if ((+req.headers.get('Content-Length') || 0) > 4000) return J({ err: 'Dữ liệu quá lớn.' }, 413, h);
+  const body = req.method === 'POST' ? (await req.text()).slice(0, 4000) : undefined;
+  const stub = env.WORLD.get(env.WORLD.idFromName('world-1'));
+  const r = await stub.fetch(new Request(req.url, { method: req.method, body, headers: { 'Authorization': req.headers.get('Authorization') || '', 'X-IP': req.headers.get('CF-Connecting-IP') || '' } }));
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/api/notice') return notice(req, env);
     if (url.pathname.indexOf('/api/') === 0) return api(req, env);
     const stub = env.WORLD.get(env.WORLD.idFromName('world-1'));
     if (url.pathname === '/ws') {
@@ -59,6 +73,7 @@ export class World {
   constructor(state, env) {
     this.ctx = state;
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); /* giữ kết nối, không đánh thức DO */
+    this.env = env; noticeInit(state.storage.sql);
   }
   peers() {
     return this.ctx.getWebSockets().map(ws => ({ ws, a: ws.deserializeAttachment() })).filter(p => p.a && p.a.joined);
@@ -69,6 +84,7 @@ export class World {
   }
   async fetch(req) {
     const url = new URL(req.url), n = this.ctx.getWebSockets().length;
+    if (url.pathname === '/api/notice') return noticeHandle(req, this.ctx.storage.sql, this.env, o => this.bcast(o));
     if (url.pathname === '/count') return new Response(JSON.stringify({ online: this.peers().length, max: MAX }), { headers: cors });
     if (n >= MAX) return new Response('Server đầy (' + MAX + '/' + MAX + ')', { status: 503 });
     const pair = new WebSocketPair(), c = pair[0], s = pair[1];
