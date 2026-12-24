@@ -1032,12 +1032,12 @@
     try { X && X.toast && X.toast(m); } catch (e) {}
   }
 
-  function iconHtml(it) {
+  function iconHtml(it, big) {   /* big: bảng chi tiết → icon skill dùng ảnh gốc 256px */
     var d = it.d || {};
     var src = isImgSrc(d.img) ? d.img : (isImgSrc(d.layerImg) ? d.layerImg : '');
     if (src) return '<img alt="" draggable="false" src="' + esc(src) + '">';
     if (it.k === 'e') return SLM[d.slot] ? SLM[d.slot][2] : '⚙';
-    if (it.k === 's' && g.VG.skillitem) return g.VG.skillitem.iconHtml ? g.VG.skillitem.iconHtml(d.skill) : esc(g.VG.skillitem.icon(d.skill));
+    if (it.k === 's' && g.VG.skillitem) return g.VG.skillitem.iconHtml ? g.VG.skillitem.iconHtml(d.skill, big) : esc(g.VG.skillitem.icon(d.skill));
     var kk = it.k === 'c' ? it.id : (it.k === 'i' ? d.type : d.branch);
     if (ITIMG[kk]) return '<img class="px" alt="" draggable="false" src="' + ITIMG[kk] + '">';
     return KIC[kk] || '📦';
@@ -1421,7 +1421,7 @@
     }
 
     var html = '<div class="insp-top' + (isPrime(d) ? ' prime' : '') + '" style="--rc:' + rc + '">' +
-      '<div class="insp-th">' + iconHtml(it) + '</div>' +
+      '<div class="insp-th">' + iconHtml(it, 1) + '</div>' +
       '<div><div class="insp-hd"><div class="insp-title"><h4>' + esc(d.name || it.id) + '</h4>' +
       '<div class="insp-sub">' + esc(sub) + (it.q > 1 ? ' · Đang có: ×' + fmt(it.q) : '') + '</div>' + stars + '</div></div>' +
       (d.desc ? '<p class="insp-desc">' + esc(d.desc) + '</p>' : '') +
@@ -1960,7 +1960,7 @@
   }
 
   /* Luyện Kỹ Đài / Prime Hangar: nạp script khi bấm lần đầu (index.html không cần thêm thẻ <script>) */
-  var EXT = { skillforge: ['vg-forge-common.js?v=20261213', 'vg-skillforge.js?v=20261215'], prime: ['vg-forge-common.js?v=20261213', 'vg-prime.js?v=20261213'] };
+  var EXT = { skillforge: ['vg-forge-common.js?v=20261213', 'vg-skillforge.js?v=20261224'], prime: ['vg-forge-common.js?v=20261213', 'vg-prime.js?v=20261213'] };
   function loadJs(src) {
     return new Promise(function (ok, no) {
       var base = src.split('?')[0];

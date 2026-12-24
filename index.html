@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0a1117">
 <title>Mecha Star Link · Vân Giáp</title>
+<script src="vg-fast.js?v=20261224"></script><!-- tải dữ liệu nhanh: phải đứng đầu -->
 <link rel="stylesheet" href="vg-char.css?v=202611301">
 <link rel="stylesheet" href="css/vn-font.css?v=1">
 <link rel="stylesheet" href="css/marketplace.css?v=202612063">
@@ -133,17 +134,17 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-skill.js?v=20261205a"></script>
 <script src="vg-char-presets.js?v=202611301"></script>
 <script src="vg-char.js?v=20261206"></script>
-<script src="vg-skillitem.js?v=20261223"></script>
+<script src="vg-skillitem.js?v=20261224"></script>
 <script src="vg-skillmarket.js?v=20261215"></script>
 <script src="vg-wallet.js?v=20261213"></script>
 <script src="vg-transport.js?v=20261213"></script>
-<script src="vg-bag.js?v=20261215"></script>
+<script src="vg-bag.js?v=20261224"></script>
 <script src="vg-pill.js?v=20261216"></script>
 <script src="worldmap-gen.js?v=202612021"></script>
-<script src="vg-mapart.js?v=202611254"></script>
+<script src="vg-mapart.js?v=20261224"></script>
 <script src="vg-realms.js?v=202612161"></script>
-<script src="js/wm/wm-textures.js?v=20261204"></script>
-<script src="js/wm/wm-ground.js?v=20261204"></script>
+<script src="js/wm/wm-textures.js?v=20261224"></script>
+<script src="js/wm/wm-ground.js?v=20261224"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -356,7 +357,7 @@ function zoomAt(px,py,f){
 function focusPlayer(){cam.x=wx(pv.x,pv.y);cam.y=wy(pv.x,pv.y)+TH/2}
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,gfx().cap);cw=cv.clientWidth;ch=cv.clientHeight;
- cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);g.setTransform(dpr,0,0,dpr,0,0)}
+ cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);g.setTransform(dpr,0,0,dpr,0,0);lastDraw=0}
 
 function dia(px,py,lift){const w=TW/2*zoom,h=TH/2*zoom;g.beginPath();g.moveTo(px,py-lift);g.lineTo(px+w,py+h-lift);g.lineTo(px,py+2*h-lift);g.lineTo(px-w,py+h-lift);g.closePath()}
 function shade(hex,k){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f((n>>8)&255)+','+f(n&255)+')'}
@@ -387,12 +388,14 @@ function applyGround(){
   GR.set({wallH:+(wmap.style&&wmap.style.wallH)||1,wallRough:+(wmap.style&&wmap.style.wallRough)||0});
   GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
  catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
+const lastCam={x:0,y:0};   /* camera ở khung trước: biết đang đứng yên hay di chuyển */
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
- const r2=new Set(route.map(t=>t.x+','+t.y));
+ const r2=route.length?new Set(route.map(t=>t.x*1000+t.y)):null;
+ if(A){A.stampBegin(z,dpr,now,Math.abs(cam.x-lastCam.x)*z<.02&&Math.abs(cam.y-lastCam.y)*z<.02);lastCam.x=cam.x;lastCam.y=cam.y}
  const useGR=WM&&!!GR&&!wmap.theme;
- if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
+ if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000,idle:true});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
  let x0=0,x1=zone.w-1,y0=0,y1=zone.h-1;
  if(WM){const cs=[[0,0],[cw,0],[0,ch],[cw,ch]].map(p=>{const a=((p[0]-cw/2)/z+cam.x)/(TW/2),b=((p[1]-ch/2)/z+cam.y-TH/2)/(TH/2);return[(a+b)/2,(b-a)/2]});
   x0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[0]))-3));x1=Math.min(zone.w-1,Math.ceil(Math.max(...cs.map(c=>c[0]))+3+9));
@@ -400,6 +403,7 @@ function draw(now){
  const seg={};
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
   const px=toSX(wx(x,y)),py=toSY(wy(x,y));
+  if(px<-mx-130*z||px>cw+mx+130*z||py<-my||py>ch+TH*z+10+360*z)continue;   /* ngoài màn hình hẳn (đã tính cả vật to nhất) → khỏi tra bảng trang trí */
   const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&!!window.WMR&&WMR.isBigDeco(dc0),padX=big?130*z:0,padB=big?260*z:(tiles[x][y]==='wall'?360*z:0);
   if(px<-mx-padX||px>cw+mx+padX||py<-my||py>ch+TH*z+10+padB)continue;
   const t=tiles[x][y];
@@ -415,7 +419,7 @@ function draw(now){
     if(y===zone.h-1||wmap.owner[(y+1)*zone.w+x]!==own)L.push([px,py+2*h,px-w,py+h]);
     if(x===0||wmap.owner[y*zone.w+x-1]!==own)L.push([px-w,py+h,px,py])}}
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
-  if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
+  if(r2&&r2.has(x*1000+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
   if(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc})}
  /* viền 3 màu phạm vi quốc gia */
@@ -434,7 +438,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
-  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A)A.stamp(o.dc,g,cx,cy)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&(!WM||wmap.theme))block(px,py,13,(wmap&&wmap.theme&&wmap.theme.colors.rock)||COL.rock);
   else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,(wmap&&wmap.theme&&wmap.theme.colors.wall)||COL.wall)}
@@ -1237,13 +1241,19 @@ cv.addEventListener('pointerup',e=>up(e,true));cv.addEventListener('pointercance
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.1:1/1.1)},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 
+/* Có bảng che bản đồ (túi đồ, chợ, cài đặt, đăng nhập, lớp "xoay ngang màn hình") → hình phía sau đứng yên, chỉ vẽ lại 1 khung/giây.
+   Đỡ nóng máy và tụt pin, nhất là khi nền của bảng làm mờ cả màn hình (mỗi khung bản đồ mới là một lần phải làm mờ lại). */
+const mqRot=window.matchMedia?matchMedia('(orientation:portrait) and (max-width:900px)'):{matches:false};
+const covered=()=>modal||mqRot.matches||!!document.getElementById('vgl');
+let stillT=0;
 function loop(now){
  requestAnimationFrame(loop);
  if(document.hidden||!zone||!ST||creatingCharacter)return;
  const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
  stepUpdate(now);roamStep(now);destTick();VG.net.tick(now);if(now>rtNext){rtNext=now+1000;rtSync();rtmSync()}
  if(follow){const k=1-Math.pow(.0008,dt);cam.x+=(wx(pv.x,pv.y)-cam.x)*k;cam.y+=(wy(pv.x,pv.y)+TH/2-cam.y)*k}
- if(now-lastDraw<gfx().fr)return;lastDraw=now;draw(now)}
+ const cov=covered();stillT=cov?stillT||now:0;
+ if(now-lastDraw<(cov?1000:gfx().fr))return;lastDraw=now;draw(cov?stillT:now)}
 
 function fail(msg){$('#pZone').textContent='Lỗi dữ liệu';openModal('Không tải được dữ liệu',`<p>${esc(msg)}</p><div class="note">Cần file <b>database/world-events.json</b> cùng thư mục với index.html (hoặc đã up lên GitHub). Nếu mở file trực tiếp từ bộ nhớ điện thoại, trình duyệt sẽ chặn đọc file: hãy mở qua link Cloudflare/GitHub Pages.</div><button class="btn pri" onclick="location.reload()">Thử lại</button>`)}
 function init(w){
@@ -1375,10 +1385,10 @@ VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().c
 loadJobs();loadBps();VG.skillitem&&VG.skillitem.load();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.realms.load()).then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
-window.__vg={zoneAt,area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
+window.__vg={zoneAt,area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal},get covered(){return covered()}};
 })();
 </script>
-<script src="js/hud.js?v=5"></script>
+<script src="js/hud.js?v=6"></script>
 <script src="js/rotate-lock.js?v=2"></script>
 <script src="vg-guide.js?v=20261212"></script>
 </body>
