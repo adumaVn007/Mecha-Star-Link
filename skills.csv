@@ -1,0 +1,401 @@
+﻿ID,Tên,English,Nhánh,Thời lượng (ms),Mốc âm chính (ms),WAV,MP3,Đỉnh WAV (dBTP),Đỉnh MP3 (dBTP)
+CMB_001,Chém Nặng,Heavy Slash,COMBAT,990,156,WAV/CMB_001.wav,assets/audio/skills/CMB_001.mp3,-5.93,-6.0
+CMB_002,Đâm Kép,Double Jab,COMBAT,1018,"139,324",WAV/CMB_002.wav,assets/audio/skills/CMB_002.mp3,-7.06,-7.14
+CMB_003,Phá Giáp Kích,Armor Breaker,COMBAT,1543,173,WAV/CMB_003.wav,assets/audio/skills/CMB_003.mp3,-8.59,-8.34
+CMB_004,Xung Kích Năng Lượng,Pulse Shot,COMBAT,1474,194,WAV/CMB_004.wav,assets/audio/skills/CMB_004.mp3,-7.7,-7.77
+CMB_005,Cú Đập Nghiền Nát,Crushing Blow,COMBAT,1480,177,WAV/CMB_005.wav,assets/audio/skills/CMB_005.mp3,-6.66,-6.68
+CMB_006,Loạt Đạn Liên Thanh,Rapid Barrage,COMBAT,1377,"122,231,340,449",WAV/CMB_006.wav,assets/audio/skills/CMB_006.mp3,-8.74,-8.55
+CMB_007,Đòn Nghi Binh,Feint Strike,COMBAT,785,155,WAV/CMB_007.wav,assets/audio/skills/CMB_007.mp3,-5.6,-5.49
+CMB_008,Phản Kích Phòng Thủ,Guard Counter,COMBAT,1321,145,WAV/CMB_008.wav,assets/audio/skills/CMB_008.mp3,-5.15,-5.12
+CMB_009,Xuyên Yếu Huyệt,Vital Pierce,COMBAT,1149,213,WAV/CMB_009.wav,assets/audio/skills/CMB_009.mp3,-6.42,-6.22
+CMB_010,Va Chạm Động Năng,Kinetic Slam,COMBAT,1455,198,WAV/CMB_010.wav,assets/audio/skills/CMB_010.mp3,-7.16,-7.13
+CMB_011,Phóng Điện Hồ Quang,Arc Discharge,COMBAT,1498,171,WAV/CMB_011.wav,assets/audio/skills/CMB_011.mp3,-7.35,-7.22
+CMB_012,Hỏa Lực Áp Chế,Suppressing Fire,COMBAT,1517,"184,395",WAV/CMB_012.wav,assets/audio/skills/CMB_012.mp3,-6.37,-6.44
+CMB_013,Vòng Cung Quét Ngang,Cleaving Arc,COMBAT,1481,198,WAV/CMB_013.wav,assets/audio/skills/CMB_013.mp3,-7.12,-6.53
+CMB_014,Xung Kích Tinh Thần,Mind Spike,COMBAT,1557,206,WAV/CMB_014.wav,assets/audio/skills/CMB_014.mp3,-4.69,-4.7
+CMB_015,Truy Kích Không Ngừng,Relentless Assault,COMBAT,1183,"116,349",WAV/CMB_015.wav,assets/audio/skills/CMB_015.mp3,-5.3,-5.4
+CMB_016,Đập Khiên Xung Kích,Shield Bash,COMBAT,1373,114,WAV/CMB_016.wav,assets/audio/skills/CMB_016.mp3,-5.84,-5.83
+CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,COMBAT,1394,184,WAV/CMB_017.wav,assets/audio/skills/CMB_017.mp3,-8.26,-7.68
+CMB_018,Đòn Áp Đảo,Overpower Strike,COMBAT,1064,196,WAV/CMB_018.wav,assets/audio/skills/CMB_018.mp3,-6.98,-7.0
+ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,ELEMENTAL,1622,278,WAV/ELM_001.wav,assets/audio/skills/ELM_001.mp3,-7.65,-7.8
+ELM_002,Quá Tải Thuộc Tính,Attribute Overcharge,ELEMENTAL,1721,170,WAV/ELM_002.wav,assets/audio/skills/ELM_002.mp3,-8.56,-8.43
+ELM_003,Kích Nhiệt Bùng Nổ,Thermal Ignition,ELEMENTAL,1593,278,WAV/ELM_003.wav,assets/audio/skills/ELM_003.mp3,-6.14,-6.37
+ELM_004,Khóa Đông Lạnh,Cryo Lock,ELEMENTAL,966,198,WAV/ELM_004.wav,assets/audio/skills/ELM_004.mp3,-6.49,-6.4
+ELM_005,Xung Điện Cao Áp,Voltaic Surge,ELEMENTAL,1792,"208,451",WAV/ELM_005.wav,assets/audio/skills/ELM_005.mp3,-8.03,-7.93
+ELM_006,Xé Rách Plasma,Plasma Rupture,ELEMENTAL,1561,244,WAV/ELM_006.wav,assets/audio/skills/ELM_006.mp3,-6.31,-6.24
+ELM_007,Ăn Mòn Hư Không,Void Corrosion,ELEMENTAL,1602,193,WAV/ELM_007.wav,assets/audio/skills/ELM_007.mp3,-8.06,-8.12
+ELM_008,Rò Rỉ Phóng Xạ,Radiation Leak,ELEMENTAL,1610,279,WAV/ELM_008.wav,assets/audio/skills/ELM_008.mp3,-2.92,-2.93
+ELM_009,Chấn Động Địa Tầng,Terra Shatter,ELEMENTAL,1587,244,WAV/ELM_009.wav,assets/audio/skills/ELM_009.mp3,-4.73,-4.61
+ELM_010,Áp Suất Thủy Lực,Hydro Pressure,ELEMENTAL,1577,269,WAV/ELM_010.wav,assets/audio/skills/ELM_010.mp3,-6.04,-6.08
+ELM_011,Hấp Thụ Sinh Học,Bio-Siphon,ELEMENTAL,1586,236,WAV/ELM_011.wav,assets/audio/skills/ELM_011.mp3,-8.28,-8.25
+ELM_012,Tôi Luyện Hợp Kim,Alloy Hardening,ELEMENTAL,1535,225,WAV/ELM_012.wav,assets/audio/skills/ELM_012.mp3,-7.88,-7.88
+ELM_013,Lóe Sáng Quang Tử,Photon Flare,ELEMENTAL,1679,281,WAV/ELM_013.wav,assets/audio/skills/ELM_013.mp3,-7.41,-7.35
+ELM_014,Màn Che Bóng Tối,Umbral Veil,ELEMENTAL,1506,249,WAV/ELM_014.wav,assets/audio/skills/ELM_014.mp3,-7.83,-7.71
+ELM_015,Chuyển Đổi Thuộc Tính,Element Conversion,ELEMENTAL,1243,205,WAV/ELM_015.wav,assets/audio/skills/ELM_015.mp3,-8.26,-8.27
+ELM_016,Phản Hồi Nguyên Tố,Elemental Feedback,ELEMENTAL,1715,280,WAV/ELM_016.wav,assets/audio/skills/ELM_016.mp3,-5.41,-5.3
+ELM_017,Bùng Nổ Lăng Kính,Prismatic Burst,ELEMENTAL,2098,"241,468,695",WAV/ELM_017.wav,assets/audio/skills/ELM_017.mp3,-7.71,-7.64
+ELM_018,Hút Cạn Nguyên Tố,Element Drain,ELEMENTAL,1483,222,WAV/ELM_018.wav,assets/audio/skills/ELM_018.mp3,-8.06,-8.07
+WPN_SWD_001,Kiếm Vũ Liên Hoàn,Sword Dance,WEAPON,1352,"154,348,542",WAV/WPN_SWD_001.wav,assets/audio/skills/WPN_SWD_001.mp3,-7.41,-7.49
+WPN_SWD_002,Trảm Kích Tức Thời,Iaijutsu Flash,WEAPON,894,129,WAV/WPN_SWD_002.wav,assets/audio/skills/WPN_SWD_002.mp3,-7.05,-7.21
+WPN_SWD_003,Gạt Kiếm Phản Đòn,Blade Parry,WEAPON,1254,120,WAV/WPN_SWD_003.wav,assets/audio/skills/WPN_SWD_003.mp3,-7.65,-7.45
+WPN_SWD_004,Kiếm Khí Bán Nguyệt,Crescent Wave,WEAPON,1393,130,WAV/WPN_SWD_004.wav,assets/audio/skills/WPN_SWD_004.mp3,-7.34,-7.15
+WPN_SWD_005,Thiên Đao Vạn Trảm,Thousand Cuts,WEAPON,1278,"122,246,370,494,618",WAV/WPN_SWD_005.wav,assets/audio/skills/WPN_SWD_005.mp3,-6.72,-6.82
+WPN_SWD_006,Lưỡi Kiếm Hành Quyết,Executioner Edge,WEAPON,1387,172,WAV/WPN_SWD_006.wav,assets/audio/skills/WPN_SWD_006.mp3,-8.86,-8.78
+WPN_BOW_001,Mũi Tên Xuyên Thấu,Piercing Arrow,WEAPON,1159,197,WAV/WPN_BOW_001.wav,assets/audio/skills/WPN_BOW_001.mp3,-7.56,-7.51
+WPN_BOW_002,Mưa Tên Phủ Đầu,Volley Rain,WEAPON,1339,"140,387",WAV/WPN_BOW_002.wav,assets/audio/skills/WPN_BOW_002.mp3,-6.41,-6.4
+WPN_BOW_003,Tiễn Nhãn Ưng,Eagle Eye Shot,WEAPON,1091,132,WAV/WPN_BOW_003.wav,assets/audio/skills/WPN_BOW_003.mp3,-6.18,-6.17
+WPN_BOW_004,Mũi Tên Ghìm Chân,Pinning Shot,WEAPON,1106,167,WAV/WPN_BOW_004.wav,assets/audio/skills/WPN_BOW_004.mp3,-6.05,-6.17
+WPN_BOW_005,Tiễn Phân Tách,Split Arrow,WEAPON,1269,"169,306,443",WAV/WPN_BOW_005.wav,assets/audio/skills/WPN_BOW_005.mp3,-8.35,-8.34
+WPN_BOW_006,Quỹ Đạo Đạn Đạo,Ballistic Arc,WEAPON,1256,203,WAV/WPN_BOW_006.wav,assets/audio/skills/WPN_BOW_006.mp3,-5.64,-5.56
+WPN_HAM_001,Chấn Địa Búa Tạ,Seismic Slam,WEAPON,1532,177,WAV/WPN_HAM_001.wav,assets/audio/skills/WPN_HAM_001.mp3,-9.1,-9.03
+WPN_HAM_002,Nghiền Nát Giáp Trụ,Armor Crush,WEAPON,1458,186,WAV/WPN_HAM_002.wav,assets/audio/skills/WPN_HAM_002.mp3,-6.83,-6.75
+WPN_HAM_003,Thiên Thạch Giáng Thế,Meteor Impact,WEAPON,1440,154,WAV/WPN_HAM_003.wav,assets/audio/skills/WPN_HAM_003.mp3,-6.5,-6.54
+WPN_HAM_004,Quét Sóng Xung Kích,Shockwave Swing,WEAPON,1304,137,WAV/WPN_HAM_004.wav,assets/audio/skills/WPN_HAM_004.mp3,-6.5,-6.5
+WPN_HAM_005,Tích Tụ Động Năng,Kinetic Charge,WEAPON,1616,137,WAV/WPN_HAM_005.wav,assets/audio/skills/WPN_HAM_005.mp3,-6.48,-6.45
+WPN_HAM_006,Thiết Ý Công Phá,Iron Will Smash,WEAPON,1527,164,WAV/WPN_HAM_006.wav,assets/audio/skills/WPN_HAM_006.mp3,-7.48,-7.46
+MCH_001,Drone Bầy Đàn Công Kích,Drone Swarm Strike,MECHA,1956,"223,374,525,676",WAV/MCH_001.wav,assets/audio/skills/MCH_001.mp3,-5.55,-5.3
+MCH_002,Giao Thức Đánh Chặn,Interceptor Protocol,MECHA,1616,273,WAV/MCH_002.wav,assets/audio/skills/MCH_002.mp3,-8.66,-8.6
+MCH_003,Xả Nhiệt Khẩn Cấp,Thermal Venting,MECHA,1183,163,WAV/MCH_003.wav,assets/audio/skills/MCH_003.mp3,-7.41,-7.41
+MCH_004,Giới Hạn Quá Nhiệt,Overheat Limiter,MECHA,1276,198,WAV/MCH_004.wav,assets/audio/skills/MCH_004.mp3,-4.37,-4.13
+MCH_005,Khóa Mục Tiêu Radar,Radar Lock-On,MECHA,1286,210,WAV/MCH_005.wav,assets/audio/skills/MCH_005.mp3,-7.54,-7.54
+MCH_006,Gây Nhiễu Điện Tử,ECM Jamming,MECHA,1515,196,WAV/MCH_006.wav,assets/audio/skills/MCH_006.mp3,-7.16,-7.14
+MCH_007,Tự Sửa Chữa Khẩn Cấp,Emergency Repair,MECHA,1405,197,WAV/MCH_007.wav,assets/audio/skills/MCH_007.mp3,-9.54,-9.18
+MCH_008,Tăng Áp Động Cơ,Thruster Boost,MECHA,1697,217,WAV/MCH_008.wav,assets/audio/skills/MCH_008.mp3,-6.59,-6.89
+MCH_009,Thả Hỏa Lực Hạng Nặng,Heavy Payload Drop,MECHA,1699,240,WAV/MCH_009.wav,assets/audio/skills/MCH_009.mp3,-6.54,-6.56
+MCH_010,Liên Kết Drone Sửa Chữa,Drone Repair Link,MECHA,1528,248,WAV/MCH_010.wav,assets/audio/skills/MCH_010.mp3,-4.68,-4.7
+MCH_011,Quá Tải Lò Phản Ứng,Core Overdrive,MECHA,1596,200,WAV/MCH_011.wav,assets/audio/skills/MCH_011.mp3,-8.24,-8.28
+MCH_012,Trường Lực Aegis,Aegis Field,MECHA,1695,280,WAV/MCH_012.wav,assets/audio/skills/MCH_012.mp3,-6.73,-6.8
+MCH_013,Đèn Chỉ Thị Laser,Laser Designator,MECHA,1544,265,WAV/MCH_013.wav,assets/audio/skills/MCH_013.mp3,-5.27,-5.23
+MCH_014,Cân Bằng Con Quay Hồi Chuyển,Gyro Stabilizer,MECHA,1461,241,WAV/MCH_014.wav,assets/audio/skills/MCH_014.mp3,-4.9,-4.84
+MCH_015,Thống Trị Không Trung,Aerial Dominance,MECHA,1464,180,WAV/MCH_015.wav,assets/audio/skills/MCH_015.mp3,-7.37,-7.46
+MCH_016,Tự Hủy Drone Cảm Tử,Drone Self-Destruct,MECHA,1589,282,WAV/MCH_016.wav,assets/audio/skills/MCH_016.mp3,-5.92,-5.81
+MCH_017,Tái Chế Năng Lượng,Energy Recycler,MECHA,1302,185,WAV/MCH_017.wav,assets/audio/skills/MCH_017.mp3,-7.64,-7.62
+SUP_001,Hồi Phục Nano,Nano-Heal,SUPPORT,1470,184,WAV/SUP_001.wav,assets/audio/skills/SUP_001.mp3,-10.18,-10.2
+SUP_002,Xung Sửa Chữa Diện Rộng,Mass Repair Pulse,SUPPORT,1607,209,WAV/SUP_002.wav,assets/audio/skills/SUP_002.mp3,-9.65,-9.41
+SUP_003,Dẫn Truyền Năng Lượng,Mana Conduit,SUPPORT,1585,166,WAV/SUP_003.wav,assets/audio/skills/SUP_003.mp3,-7.57,-7.52
+SUP_004,Mệnh Lệnh Tác Chiến,Battle Command,SUPPORT,1505,271,WAV/SUP_004.wav,assets/audio/skills/SUP_004.mp3,-8.21,-8.17
+SUP_005,Củng Cố Phòng Tuyến,Iron Fortification,SUPPORT,1353,164,WAV/SUP_005.wav,assets/audio/skills/SUP_005.mp3,-8.53,-8.49
+SUP_006,Thanh Lọc Hệ Thống,System Purge,SUPPORT,1521,257,WAV/SUP_006.wav,assets/audio/skills/SUP_006.mp3,-8.98,-8.94
+SUP_007,Phóng Chiếu Lá Chắn,Barrier Projection,SUPPORT,1648,284,WAV/SUP_007.wav,assets/audio/skills/SUP_007.mp3,-7.95,-7.92
+SUP_008,Ăn Mòn Giáp Trụ,Armor Corrosion,SUPPORT,1543,224,WAV/SUP_008.wav,assets/audio/skills/SUP_008.mp3,-6.78,-6.55
+SUP_009,Vi-rút Làm Suy Yếu,Crippling Virus,SUPPORT,1554,198,WAV/SUP_009.wav,assets/audio/skills/SUP_009.mp3,-7.13,-6.96
+SUP_010,Tiêm Kích Thích Tố,Adrenaline Injection,SUPPORT,1638,193,WAV/SUP_010.wav,assets/audio/skills/SUP_010.mp3,-8.24,-8.35
+SUP_011,Đèn Hiệu Khiêu Khích,Taunt Beacon,SUPPORT,1573,282,WAV/SUP_011.wav,assets/audio/skills/SUP_011.mp3,-9.37,-9.39
+SUP_012,Hút Năng Lượng,Energy Siphon,SUPPORT,1491,250,WAV/SUP_012.wav,assets/audio/skills/SUP_012.mp3,-8.89,-8.86
+SUP_013,Trường Tái Tạo,Regeneration Field,SUPPORT,1674,263,WAV/SUP_013.wav,assets/audio/skills/SUP_013.mp3,-7.95,-8.09
+SUP_014,Ma Trận Giải Trừ,Dispel Matrix,SUPPORT,1507,194,WAV/SUP_014.wav,assets/audio/skills/SUP_014.mp3,-8.11,-7.93
+SUP_015,Liên Kết Hộ Vệ,Guardian Link,SUPPORT,1359,258,WAV/SUP_015.wav,assets/audio/skills/SUP_015.mp3,-9.67,-9.4
+SUP_016,Xung Câm Lặng,Silence Pulse,SUPPORT,1630,164,WAV/SUP_016.wav,assets/audio/skills/SUP_016.mp3,-8.56,-8.49
+SUP_017,Nạp Lại Chiến Thuật,Tactical Recharge,SUPPORT,1761,214,WAV/SUP_017.wav,assets/audio/skills/SUP_017.mp3,-7.83,-7.78
+SPC_001,Tinh Quang Hủy Diệt,Starlight Annihilation,SPECIAL,2597,398,WAV/SPC_001.wav,assets/audio/skills/SPC_001.mp3,-6.05,-6.0
+SPC_002,Bão Kiếm Omega,Omega Blade Storm,SPECIAL,3190,"309,456,603,750,897,1044",WAV/SPC_002.wav,assets/audio/skills/SPC_002.mp3,-6.24,-6.2
+SPC_003,Pháo Điện Từ Quỹ Đạo,Orbital Railgun,SPECIAL,2548,330,WAV/SPC_003.wav,assets/audio/skills/SPC_003.mp3,-5.61,-5.52
+SPC_004,Đại Địa Chấn,Cataclysmic Quake,SPECIAL,2494,377,WAV/SPC_004.wav,assets/audio/skills/SPC_004.mp3,-4.75,-4.66
+SPC_005,Cộng Hưởng Tam Nguyên,Trinity Resonance,SPECIAL,3096,"418,703,988",WAV/SPC_005.wav,assets/audio/skills/SPC_005.mp3,-5.46,-5.39
+SPC_006,Phá Giới Hạn: Cuồng Nộ,Limit Break: Berserk,SPECIAL,2507,309,WAV/SPC_006.wav,assets/audio/skills/SPC_006.mp3,-5.46,-5.43
+SPC_007,Điểm Kỳ Dị Không Độ,Zero-Point Singularity,SPECIAL,2731,342,WAV/SPC_007.wav,assets/audio/skills/SPC_007.mp3,-4.19,-4.29
+SPC_008,Giao Thức Phượng Hoàng,Phoenix Protocol,SPECIAL,2388,302,WAV/SPC_008.wav,assets/audio/skills/SPC_008.mp3,-6.12,-6.03
+SPC_009,Độ Không Tuyệt Đối,Absolute Zero,SPECIAL,2474,379,WAV/SPC_009.wav,assets/audio/skills/SPC_009.mp3,-2.92,-2.8
+SPC_010,Siêu Tân Tinh Tan Chảy,Supernova Meltdown,SPECIAL,2496,311,WAV/SPC_010.wav,assets/audio/skills/SPC_010.mp3,-5.26,-5.22
+SPC_011,Ngưng Đọng Thời Gian,Chrono Stasis,SPECIAL,2181,384,WAV/SPC_011.wav,assets/audio/skills/SPC_011.mp3,-5.23,-5.15
+SPC_012,Thần Chết Đoạt Hồn,Soul Reaper,SPECIAL,2307,317,WAV/SPC_012.wav,assets/audio/skills/SPC_012.mp3,-3.93,-4.05
+SPC_013,Đồng Bộ Cơ Giáp: Toàn Hỏa Lực,Mecha Sync: Full Burst,SPECIAL,3172,"422,582,742,902,1062",WAV/SPC_013.wav,assets/audio/skills/SPC_013.mp3,-4.09,-3.85
+SPC_014,Thánh Vực Bất Khả Xâm Phạm,Divine Sanctuary,SPECIAL,2495,384,WAV/SPC_014.wav,assets/audio/skills/SPC_014.mp3,-5.65,-5.84
+SPC_015,Hư Không Diệt Thế,Void Annihilation,SPECIAL,2533,394,WAV/SPC_015.wav,assets/audio/skills/SPC_015.mp3,-5.0,-4.95
+SPC_016,Màn Hạ Màn Tuyệt Đối,Grand Finale,SPECIAL,2557,350,WAV/SPC_016.wav,assets/audio/skills/SPC_016.mp3,-5.16,-5.05
+PAS_001,Khung Giáp Khổng Lồ,Titan Frame,PASSIVE,643,,WAV/PAS_001.wav,assets/audio/skills/PAS_001.mp3,-13.69,-13.65
+PAS_002,Ép Xung Thần Kinh,Neural Overclock,PASSIVE,643,,WAV/PAS_002.wav,assets/audio/skills/PAS_002.mp3,-13.98,-13.93
+PAS_003,Phản Xạ Thủy Lực,Hydraulic Reflex,PASSIVE,559,,WAV/PAS_003.wav,assets/audio/skills/PAS_003.mp3,-13.3,-13.51
+PAS_004,Độ Chuẩn Xác Chết Người,Lethal Precision,PASSIVE,684,,WAV/PAS_004.wav,assets/audio/skills/PAS_004.mp3,-8.44,-8.46
+PAS_005,Khuếch Đại Năng Lượng,Arcane Amplifier,PASSIVE,741,,WAV/PAS_005.wav,assets/audio/skills/PAS_005.mp3,-15.31,-15.26
+PAS_006,Tinh Thông Xuyên Giáp,Armor Piercer Mastery,PASSIVE,584,,WAV/PAS_006.wav,assets/audio/skills/PAS_006.mp3,-13.29,-13.23
+PAS_007,Tái Tạo Nano Tự Động,Nano-Regeneration,PASSIVE,692,,WAV/PAS_007.wav,assets/audio/skills/PAS_007.mp3,-16.59,-16.58
+PAS_008,Lá Chắn Phản Ứng,Reactive Shielding,PASSIVE,718,,WAV/PAS_008.wav,assets/audio/skills/PAS_008.mp3,-14.52,-14.53
+PAS_009,Nhịp Điệu Liên Kích,Combo Rhythm,PASSIVE,525,,WAV/PAS_009.wav,assets/audio/skills/PAS_009.mp3,-12.3,-12.18
+PAS_010,Bộ Tản Nhiệt Cao Cấp,Thermal Sink,PASSIVE,632,,WAV/PAS_010.wav,assets/audio/skills/PAS_010.mp3,-13.22,-13.21
+PAS_011,Trí Tuệ Nhân Tạo Điều Khiển Drone,Drone Command AI,PASSIVE,618,,WAV/PAS_011.wav,assets/audio/skills/PAS_011.mp3,-16.03,-16.06
+PAS_012,Pháo Đài Kiên Cố,Fortified Bastion,PASSIVE,625,,WAV/PAS_012.wav,assets/audio/skills/PAS_012.mp3,-12.79,-12.61
+PAS_013,Lõi Kháng Hiệu Ứng,Status Immunity Core,PASSIVE,690,,WAV/PAS_013.wav,assets/audio/skills/PAS_013.mp3,-15.22,-15.26
+PAS_014,Hậu Cần Hạng Nặng,Heavy Logistics,PASSIVE,609,,WAV/PAS_014.wav,assets/audio/skills/PAS_014.mp3,-13.88,-13.88
+PAS_015,Mảng Radar Chiến Thuật,Tactical Radar Array,PASSIVE,733,,WAV/PAS_015.wav,assets/audio/skills/PAS_015.mp3,-14.76,-14.82
+PAS_016,Tối Ưu Hóa Năng Lượng,Energy Efficiency,PASSIVE,590,,WAV/PAS_016.wav,assets/audio/skills/PAS_016.mp3,-13.65,-13.68
+CMB_019,Xung Kích Nghịch Cảnh,Facade Assault,COMBAT,1420,124,WAV/CMB_019.wav,assets/audio/skills/CMB_019.mp3,-4.24,-4.25
+CMB_020,Giao Thức Đòn Kiềm Chế,False Swipe Protocol,COMBAT,1153,195,WAV/CMB_020.wav,assets/audio/skills/CMB_020.mp3,-7.96,-7.86
+CMB_021,Đòn Liểu Mạng Cân Bằng,Endeavor Strike,COMBAT,1543,153,WAV/CMB_021.wav,assets/audio/skills/CMB_021.mp3,-6.9,-6.84
+CMB_022,Đòn Trả Đũa Nặng Ký,Payback Slam,COMBAT,1559,185,WAV/CMB_022.wav,assets/audio/skills/CMB_022.mp3,-7.08,-7.0
+CMB_023,Quyền Tốc Độ Ánh Sáng,Mach Punch,COMBAT,1074,179,WAV/CMB_023.wav,assets/audio/skills/CMB_023.mp3,-6.92,-6.93
+CMB_024,Xung Kích Độc Tố,Venoshock Burst,COMBAT,1026,183,WAV/CMB_024.wav,assets/audio/skills/CMB_024.mp3,-6.03,-6.17
+CMB_025,Khóa Đuổi Mục Tiêu,Pursuit Lock,COMBAT,1249,147,WAV/CMB_025.wav,assets/audio/skills/CMB_025.mp3,-4.46,-4.45
+CMB_026,Va Chạm Con Quay Tốc Độ,Gyro Ball Impact,COMBAT,1500,148,WAV/CMB_026.wav,assets/audio/skills/CMB_026.mp3,-6.99,-7.29
+CMB_027,Phá Vỡ Kết Giới,Brick Break,COMBAT,1526,157,WAV/CMB_027.wav,assets/audio/skills/CMB_027.mp3,-5.77,-5.78
+CMB_028,Trảm Kích Bóng Đêm,Night Slash,COMBAT,1413,192,WAV/CMB_028.wav,assets/audio/skills/CMB_028.mp3,-6.67,-6.64
+CMB_029,Cầu Năng Lượng Dẫn Đường,Aura Sphere,COMBAT,1426,157,WAV/CMB_029.wav,assets/audio/skills/CMB_029.mp3,-8.13,-8.05
+CMB_030,Bộc Phát Siêu Lực,Superpower Crash,COMBAT,1536,154,WAV/CMB_030.wav,assets/audio/skills/CMB_030.mp3,-7.67,-7.65
+CMB_031,Loạt Đạn Hạt Nhân Mini,Bullet Seed Volley,COMBAT,1196,"122,239,356,473",WAV/CMB_031.wav,assets/audio/skills/CMB_031.mp3,-4.31,-4.12
+CMB_032,Quyền Hấp Thụ Năng Lượng,Drain Punch,COMBAT,1519,182,WAV/CMB_032.wav,assets/audio/skills/CMB_032.mp3,-6.77,-6.8
+CMB_033,Đòn Đánh Phủ Đầu,Sucker Punch,COMBAT,1542,200,WAV/CMB_033.wav,assets/audio/skills/CMB_033.mp3,-3.6,-3.43
+CMB_034,Lưỡi Cắt Tâm Năng,Psycho Cut,COMBAT,1449,114,WAV/CMB_034.wav,assets/audio/skills/CMB_034.mp3,-6.33,-6.33
+CMB_035,Liên Hoàn Ba Nhịp,Triple Axel,COMBAT,1344,"144,349,554",WAV/CMB_035.wav,assets/audio/skills/CMB_035.mp3,-5.43,-5.25
+CMB_036,Đè Nén Trọng Lượng,Body Press,COMBAT,1466,191,WAV/CMB_036.wav,assets/audio/skills/CMB_036.mp3,-6.96,-6.96
+ELM_019,Ma Trận Tam Hợp,Tri-Attack Matrix,ELEMENTAL,1544,221,WAV/ELM_019.wav,assets/audio/skills/ELM_019.mp3,-8.7,-8.72
+ELM_020,Biến Thiên Thuộc Tính,Weather Ball Flux,ELEMENTAL,1565,249,WAV/ELM_020.wav,assets/audio/skills/ELM_020.mp3,-7.74,-7.53
+ELM_021,Bùng Nổ Xung Điện,Discharge Nova,ELEMENTAL,1655,219,WAV/ELM_021.wav,assets/audio/skills/ELM_021.mp3,-6.29,-6.37
+ELM_022,Tia Nước Siêu Nhiệt,Scald Jet,ELEMENTAL,1559,244,WAV/ELM_022.wav,assets/audio/skills/ELM_022.mp3,-6.23,-6.14
+ELM_023,Tia Đông Khô Tuyệt Đối,Freeze-Dry Beam,ELEMENTAL,1687,250,WAV/ELM_023.wav,assets/audio/skills/ELM_023.mp3,-8.61,-7.98
+ELM_024,Lõi Hấp Thụ Sinh Năng,Giga Drain Core,ELEMENTAL,1568,183,WAV/ELM_024.wav,assets/audio/skills/ELM_024.mp3,-7.62,-7.58
+ELM_025,Địa Chấn Năng Lượng,Earth Power Surge,ELEMENTAL,1478,175,WAV/ELM_025.wav,assets/audio/skills/ELM_025.mp3,-6.41,-6.57
+ELM_026,Pháo Quang Kim Loại,Flash Cannon,ELEMENTAL,1344,163,WAV/ELM_026.wav,assets/audio/skills/ELM_026.mp3,-6.1,-6.13
+ELM_027,Xung Kích Rực Lửa,Flare Blitz,ELEMENTAL,1279,184,WAV/ELM_027.wav,assets/audio/skills/ELM_027.mp3,-7.69,-7.09
+ELM_028,Ánh Sáng Chói Lòa,Dazzling Gleam,ELEMENTAL,1498,172,WAV/ELM_028.wav,assets/audio/skills/ELM_028.mp3,-7.94,-7.95
+ELM_029,Xung Động Bóng Tối,Dark Pulse,ELEMENTAL,1618,217,WAV/ELM_029.wav,assets/audio/skills/ELM_029.mp3,-7.47,-7.46
+ELM_030,Hồ Quang Nhảy Tầng,Plasma Arcing,ELEMENTAL,1832,"252,497",WAV/ELM_030.wav,assets/audio/skills/ELM_030.mp3,-8.26,-8.2
+ELM_031,Phân Rã Đồng Vị,Isotope Decay,ELEMENTAL,1564,278,WAV/ELM_031.wav,assets/audio/skills/ELM_031.mp3,-5.86,-5.73
+ELM_032,Khe Nứt Không Gian Rỗng,Null Space Rift,ELEMENTAL,1646,201,WAV/ELM_032.wav,assets/audio/skills/ELM_032.mp3,-8.24,-8.23
+ELM_033,Ngụy Trang Thuộc Tính,Elemental Camouflage,ELEMENTAL,1536,186,WAV/ELM_033.wav,assets/audio/skills/ELM_033.mp3,-8.21,-8.22
+ELM_034,Khai Mở Tiềm Năng Ẩn,Hidden Power Unlock,ELEMENTAL,1462,189,WAV/ELM_034.wav,assets/audio/skills/ELM_034.mp3,-8.15,-8.08
+ELM_035,Lõi Hấp Thu Nguyên Tố,Absorption Core,ELEMENTAL,1425,242,WAV/ELM_035.wav,assets/audio/skills/ELM_035.mp3,-6.88,-6.85
+ELM_036,Quá Tải Cộng Hưởng,Elemental Overload,ELEMENTAL,1532,191,WAV/ELM_036.wav,assets/audio/skills/ELM_036.mp3,-8.08,-8.15
+WPN_SWD_007,Thánh Kiếm Phá Giáp,Sacred Sword,WEAPON,1508,117,WAV/WPN_SWD_007.wav,assets/audio/skills/WPN_SWD_007.mp3,-7.54,-7.68
+WPN_SWD_008,Đao Lá Sắc Bén,Leaf Blade,WEAPON,1025,178,WAV/WPN_SWD_008.wav,assets/audio/skills/WPN_SWD_008.mp3,-7.94,-7.84
+WPN_SWD_009,Thế Thủ Phản Kiếm,False Guard Riposte,WEAPON,908,185,WAV/WPN_SWD_009.wav,assets/audio/skills/WPN_SWD_009.mp3,-7.84,-7.85
+WPN_SWD_010,Kiếm Khí Xé Gió,Air Slash,WEAPON,1556,194,WAV/WPN_SWD_010.wav,assets/audio/skills/WPN_SWD_010.mp3,-7.81,-7.45
+WPN_SWD_011,Vũ Điệu Kiếm Khí,Swords Dance Overclock,WEAPON,1637,204,WAV/WPN_SWD_011.wav,assets/audio/skills/WPN_SWD_011.mp3,-7.07,-7.02
+WPN_SWD_012,Chém Chữ Thập Nhiễm Độc,Cross Poison Slash,WEAPON,1240,"165,370",WAV/WPN_SWD_012.wav,assets/audio/skills/WPN_SWD_012.mp3,-6.47,-6.18
+WPN_BOW_007,Mũi Tên Khóa Linh Hồn,Spirit Shackle,WEAPON,1457,195,WAV/WPN_BOW_007.wav,assets/audio/skills/WPN_BOW_007.mp3,-7.77,-7.69
+WPN_BOW_008,Vạn Tiễn Xuyên Tâm,Thousand Arrows,WEAPON,1485,176,WAV/WPN_BOW_008.wav,assets/audio/skills/WPN_BOW_008.mp3,-6.35,-6.1
+WPN_BOW_009,Tập Trung Xạ Thủ,Sniper Focus,WEAPON,1270,178,WAV/WPN_BOW_009.wav,assets/audio/skills/WPN_BOW_009.mp3,-6.76,-6.73
+WPN_BOW_010,Loạt Đạn Phá Thạch,Rock Blast Volley,WEAPON,1915,"158,380,602",WAV/WPN_BOW_010.wav,assets/audio/skills/WPN_BOW_010.mp3,-5.7,-5.61
+WPN_BOW_011,Pháo Khóa Chết Mục Tiêu,Lock-On Cannon,WEAPON,1423,171,WAV/WPN_BOW_011.wav,assets/audio/skills/WPN_BOW_011.mp3,-4.45,-4.35
+WPN_BOW_012,Đạn Nảy Đổi Hướng,Ricochet Shot,WEAPON,1119,"126,342",WAV/WPN_BOW_012.wav,assets/audio/skills/WPN_BOW_012.mp3,-6.69,-6.4
+WPN_HAM_007,Búa Tạ Thiên Nhiên,Wood Hammer Impact,WEAPON,1485,217,WAV/WPN_HAM_007.wav,assets/audio/skills/WPN_HAM_007.mp3,-7.05,-7.14
+WPN_HAM_008,Quyền Búa Giáng Hạ,Hammer Arm Slam,WEAPON,1405,117,WAV/WPN_HAM_008.wav,assets/audio/skills/WPN_HAM_008.mp3,-6.23,-6.24
+WPN_HAM_009,San Phẳng Địa Hình,Bulldoze Quake,WEAPON,1506,213,WAV/WPN_HAM_009.wav,assets/audio/skills/WPN_HAM_009.mp3,-7.67,-7.78
+WPN_HAM_010,Búa Tạ Ngàn Tấn,Gigaton Hammer,WEAPON,1537,205,WAV/WPN_HAM_010.wav,assets/audio/skills/WPN_HAM_010.mp3,-7.59,-7.98
+WPN_HAM_011,Thế Thủ Thiết Bích,Iron Defense Brace,WEAPON,1469,188,WAV/WPN_HAM_011.wav,assets/audio/skills/WPN_HAM_011.mp3,-7.28,-7.08
+WPN_HAM_012,Đập Rơi Mục Tiêu,Smack Down,WEAPON,1385,141,WAV/WPN_HAM_012.wav,assets/audio/skills/WPN_HAM_012.mp3,-5.5,-5.44
+MCH_018,Ma Trận Khiên Drone,Drone Shield Matrix,MECHA,1362,275,WAV/MCH_018.wav,assets/audio/skills/MCH_018.mp3,-7.09,-6.97
+MCH_019,Xả Két Tản Nhiệt,Heat Sink Purge,MECHA,1465,190,WAV/MCH_019.wav,assets/audio/skills/MCH_019.mp3,-5.98,-6.01
+MCH_020,Kích Nổ Dư Chấn,Aftermath Detonation,MECHA,1501,182,WAV/MCH_020.wav,assets/audio/skills/MCH_020.mp3,-6.6,-6.65
+MCH_021,Xung Nhiễu Radar Diện Rộng,Radar Jamming Pulse,MECHA,1517,251,WAV/MCH_021.wav,assets/audio/skills/MCH_021.mp3,-8.2,-8.2
+MCH_022,Loạt Laser Drone Đồng Bộ,Drone Laser Volley,MECHA,1804,"246,418,590",WAV/MCH_022.wav,assets/audio/skills/MCH_022.mp3,-6.24,-6.21
+MCH_023,Phóng Khoang Tiếp Tế,Cargo Ballistics,MECHA,1494,204,WAV/MCH_023.wav,assets/audio/skills/MCH_023.mp3,-6.69,-6.71
+MCH_024,Xả Đạn Quá Nhiệt,Overheat Barrage,MECHA,1662,"232,395,558",WAV/MCH_024.wav,assets/audio/skills/MCH_024.mp3,-6.5,-6.43
+MCH_025,Pháo Sáng Đánh Lạc Hướng,Wing Flare Decoy,MECHA,1534,235,WAV/MCH_025.wav,assets/audio/skills/MCH_025.mp3,-4.25,-4.14
+MCH_026,Khởi Động Lại Hệ Thống Phụ,Sub-System Reboot,MECHA,1753,224,WAV/MCH_026.wav,assets/audio/skills/MCH_026.mp3,-6.14,-6.12
+MCH_027,Drone Xung Điện Từ,Drone EMP Strike,MECHA,1313,174,WAV/MCH_027.wav,assets/audio/skills/MCH_027.mp3,-6.05,-6.07
+MCH_028,Quá Mô-Men Thủy Lực,Hydraulic Over-Torque,MECHA,1499,277,WAV/MCH_028.wav,assets/audio/skills/MCH_028.mp3,-9.26,-8.81
+MCH_029,Thuật Toán Dự Đoán Quỹ Đạo,Predictive Targeting,MECHA,1613,236,WAV/MCH_029.wav,assets/audio/skills/MCH_029.mp3,-7.49,-7.47
+MCH_030,Xuất Kích Toàn Bộ Hangar,Drone Hangar Launch,MECHA,1907,"252,461,670",WAV/MCH_030.wav,assets/audio/skills/MCH_030.mp3,-5.95,-5.9
+MCH_031,Kích Nổ Giáp Phản Ứng,Reactive Armor Blast,MECHA,1321,255,WAV/MCH_031.wav,assets/audio/skills/MCH_031.mp3,-6.02,-6.33
+MCH_032,Bộ Chuyển Đổi Nhiên Liệu,Bio-Fuel Converter,MECHA,1326,222,WAV/MCH_032.wav,assets/audio/skills/MCH_032.mp3,-6.28,-6.35
+MCH_033,Khoang Tên Lửa Siêu Nhỏ,Micro-Missile Pod,MECHA,2129,"122,262,402,542,682,822",WAV/MCH_033.wav,assets/audio/skills/MCH_033.mp3,-8.46,-8.07
+MCH_034,Chế Độ Pháo Đài Cố Định,Mecha Fortress Mode,MECHA,1578,266,WAV/MCH_034.wav,assets/audio/skills/MCH_034.mp3,-7.22,-7.13
+SUP_018,Tiếng Gầm Uy Hiếp,Intimidating Roar,SUPPORT,1723,199,WAV/SUP_018.wav,assets/audio/skills/SUP_018.mp3,-6.11,-6.09
+SUP_019,Luồng Gió Thuận Chiều,Tailwind Surge,SUPPORT,1502,190,WAV/SUP_019.wav,assets/audio/skills/SUP_019.mp3,-8.42,-8.13
+SUP_020,Đảo Ngược Không Gian,Trick Room Inversion,SUPPORT,1512,253,WAV/SUP_020.wav,assets/audio/skills/SUP_020.mp3,-7.0,-6.97
+SUP_021,Sương Mù Trung Hòa,Haze Neutralizer,SUPPORT,1639,171,WAV/SUP_021.wav,assets/audio/skills/SUP_021.mp3,-7.68,-7.75
+SUP_022,Tiếp Sức Đồng Đội,Helping Hand Link,SUPPORT,1585,255,WAV/SUP_022.wav,assets/audio/skills/SUP_022.mp3,-5.15,-5.12
+SUP_023,Ma Trận Bảo Hộ Toàn Diện,Safeguard Matrix,SUPPORT,1422,231,WAV/SUP_023.wav,assets/audio/skills/SUP_023.mp3,-7.63,-7.81
+SUP_024,Vòng Lặp Cưỡng Bức,Encore Loop,SUPPORT,1405,172,WAV/SUP_024.wav,assets/audio/skills/SUP_024.mp3,-9.18,-9.05
+SUP_025,Cân Bằng Tổn Thất,Pain Split Equalizer,SUPPORT,1386,256,WAV/SUP_025.wav,assets/audio/skills/SUP_025.mp3,-6.66,-6.63
+SUP_026,Sóng Âm Chói Tai,Screech Resonance,SUPPORT,1436,172,WAV/SUP_026.wav,assets/audio/skills/SUP_026.mp3,-9.46,-9.31
+SUP_027,Giao Thức Nghi Binh Cảm Xúc,Fake Tears Protocol,SUPPORT,1495,173,WAV/SUP_027.wav,assets/audio/skills/SUP_027.mp3,-7.46,-7.32
+SUP_028,Đèn Hiệu Cầu Nguyện,Wish Beacon,SUPPORT,1626,204,WAV/SUP_028.wav,assets/audio/skills/SUP_028.mp3,-9.03,-9.04
+SUP_029,Làn Sương Phục Hồi,Aromatic Mist,SUPPORT,1567,234,WAV/SUP_029.wav,assets/audio/skills/SUP_029.mp3,-9.25,-9.24
+SUP_030,Đèn Dẫn Hỏa Lực,Follow Me Beacon,SUPPORT,1625,235,WAV/SUP_030.wav,assets/audio/skills/SUP_030.mp3,-4.31,-4.45
+SUP_031,Đánh Cắp Cường Hóa,Snatch Protocol,SUPPORT,1508,183,WAV/SUP_031.wav,assets/audio/skills/SUP_031.mp3,-8.2,-8.17
+SUP_032,Xung Hồi Phục Tập Trung,Heal Pulse,SUPPORT,1661,256,WAV/SUP_032.wav,assets/audio/skills/SUP_032.mp3,-9.83,-9.94
+SUP_033,Hoán Đổi Công Suất,Power Swap,SUPPORT,1570,220,WAV/SUP_033.wav,assets/audio/skills/SUP_033.mp3,-9.87,-9.82
+SUP_034,Hoán Đổi Phòng Ngự,Guard Swap,SUPPORT,1505,193,WAV/SUP_034.wav,assets/audio/skills/SUP_034.mp3,-8.1,-8.12
+SPC_017,Đại Pháo Siêu Năng Lượng,Hyper Beam Cannon,SPECIAL,2596,351,WAV/SPC_017.wav,assets/audio/skills/SPC_017.mp3,-6.06,-6.12
+SPC_018,Xung Kích Khổng Lồ,Giga Impact Rush,SPECIAL,2489,383,WAV/SPC_018.wav,assets/audio/skills/SPC_018.mp3,-4.87,-4.81
+SPC_019,Cận Chiến Cuồng Bạo,Close Combat Fury,SPECIAL,2770,"361,565,769",WAV/SPC_019.wav,assets/audio/skills/SPC_019.mp3,-4.44,-4.41
+SPC_020,Mưa Thiên Thạch Hủy Diệt,Draco Meteor Shower,SPECIAL,2551,408,WAV/SPC_020.wav,assets/audio/skills/SPC_020.mp3,-5.04,-5.02
+SPC_021,Tần Số Khúc Hát Diệt Vong,Perish Song Frequency,SPECIAL,2547,314,WAV/SPC_021.wav,assets/audio/skills/SPC_021.mp3,-4.61,-4.59
+SPC_022,Liên Kết Định Mệnh,Destiny Bond Link,SPECIAL,2726,368,WAV/SPC_022.wav,assets/audio/skills/SPC_022.mp3,-3.68,-3.68
+SPC_023,Phá Vỏ Bứt Phá,Shell Smash Protocol,SPECIAL,2589,417,WAV/SPC_023.wav,assets/audio/skills/SPC_023.mp3,-4.5,-4.4
+SPC_024,Cộng Hưởng Địa Mạch,Geomancy Resonance,SPECIAL,2601,406,WAV/SPC_024.wav,assets/audio/skills/SPC_024.mp3,-4.76,-4.87
+SPC_025,Phán Quyết Tinh Tú,Judgment Starfall,SPECIAL,2563,391,WAV/SPC_025.wav,assets/audio/skills/SPC_025.mp3,-5.59,-5.57
+SPC_026,Canh Bạc Cuối Cùng,Final Gambit,SPECIAL,2393,334,WAV/SPC_026.wav,assets/audio/skills/SPC_026.mp3,-5.19,-5.1
+SPC_027,Trống Trận Cực Hạn,Belly Drum Overclock,SPECIAL,2591,354,WAV/SPC_027.wav,assets/audio/skills/SPC_027.mp3,-5.69,-5.61
+SPC_028,Máy Chém Tuyệt Mệnh,Guillotine Sever,SPECIAL,2044,317,WAV/SPC_028.wav,assets/audio/skills/SPC_028.mp3,-5.94,-5.78
+SPC_029,Ma Trận Hàn Băng Tuyệt Đối,Sheer Cold Matrix,SPECIAL,2500,364,WAV/SPC_029.wav,assets/audio/skills/SPC_029.mp3,-4.28,-4.34
+SPC_030,Siêu Xung Kích Chữ V,V-Create Overdrive,SPECIAL,2552,382,WAV/SPC_030.wav,assets/audio/skills/SPC_030.mp3,-4.53,-4.38
+SPC_031,Loạt Đạn Tinh Vân,Astral Barrage,SPECIAL,2542,310,WAV/SPC_031.wav,assets/audio/skills/SPC_031.mp3,-5.6,-5.26
+SPC_032,Thánh Kiếm Cự Thú,Behemoth Blade,SPECIAL,2437,384,WAV/SPC_032.wav,assets/audio/skills/SPC_032.mp3,-5.15,-5.2
+PAS_017,Quang Học Mắt Ưng,Keen Eye Optics,PASSIVE,603,,WAV/PAS_017.wav,assets/audio/skills/PAS_017.mp3,-8.1,-7.92
+PAS_018,Khung Gầm Kiên Cố,Sturdy Chassis,PASSIVE,630,,WAV/PAS_018.wav,assets/audio/skills/PAS_018.mp3,-14.46,-14.48
+PAS_019,Tinh Chỉnh Kỹ Thuật Viên,Technician Tuning,PASSIVE,652,,WAV/PAS_019.wav,assets/audio/skills/PAS_019.mp3,-16.77,-16.72
+PAS_020,Lõi Sức Mạnh Thuần Túy,Sheer Force Core,PASSIVE,712,,WAV/PAS_020.wav,assets/audio/skills/PAS_020.mp3,-12.94,-13.08
+PAS_021,Bản Lĩnh Vượt Ngưỡng,Guts Overdrive,PASSIVE,649,,WAV/PAS_021.wav,assets/audio/skills/PAS_021.mp3,-13.2,-13.03
+PAS_022,Đồng Bộ Thích Nghi,Adaptability Sync,PASSIVE,645,,WAV/PAS_022.wav,assets/audio/skills/PAS_022.mp3,-9.22,-9.2
+PAS_023,Tua-bin Gia Tốc Liên Tục,Speed Boost Turbine,PASSIVE,690,,WAV/PAS_023.wav,assets/audio/skills/PAS_023.mp3,-13.92,-13.9
+PAS_024,Lớp Phủ Kháng Suy Giảm,Clear Body Coating,PASSIVE,717,,WAV/PAS_024.wav,assets/audio/skills/PAS_024.mp3,-15.63,-15.66
+PAS_025,Giao Thức Thay Vỏ Lỗi,Shed Skin Protocol,PASSIVE,662,,WAV/PAS_025.wav,assets/audio/skills/PAS_025.mp3,-12.37,-12.38
+PAS_026,Động Cơ Hưng Phấn,Moxie Thruster,PASSIVE,715,,WAV/PAS_026.wav,assets/audio/skills/PAS_026.mp3,-13.1,-13.08
+PAS_027,Lõi Tâm Hồn Cộng Hưởng,Soul-Heart Core,PASSIVE,685,,WAV/PAS_027.wav,assets/audio/skills/PAS_027.mp3,-15.7,-15.58
+PAS_028,Bộ Đẩy Lơ Lửng,Levitate Thrusters,PASSIVE,644,,WAV/PAS_028.wav,assets/audio/skills/PAS_028.mp3,-15.4,-15.43
+PAS_029,Giáp Đa Lớp Bảo Vệ,Multiscale Armor,PASSIVE,629,,WAV/PAS_029.wav,assets/audio/skills/PAS_029.mp3,-14.73,-14.72
+PAS_030,Kính Ngắm Xạ Thủ,Sniper Optics,PASSIVE,623,,WAV/PAS_030.wav,assets/audio/skills/PAS_030.mp3,-12.13,-12.21
+PAS_031,Bộ Phát Áp Suất,Pressure Emitter,PASSIVE,725,,WAV/PAS_031.wav,assets/audio/skills/PAS_031.mp3,-14.49,-14.6
+PAS_032,Mô-đun Tái Tạo Dự Phòng,Regenerator Module,PASSIVE,679,,WAV/PAS_032.wav,assets/audio/skills/PAS_032.mp3,-12.44,-12.22
+ELM_037,Trảm Kích Bùng Cháy,Thermal Ignition Slash,ELEMENTAL,1527,212,WAV/ELM_037.wav,assets/audio/skills/ELM_037.mp3,-7.26,-7.12
+ELM_038,Xung Cộng Hưởng Hỏa Lực,Blaze Resonance Pulse,ELEMENTAL,1772,252,WAV/ELM_038.wav,assets/audio/skills/ELM_038.mp3,-6.08,-6.09
+ELM_039,Phun Trào Nhiệt Áp,Magma Vent Eruption,ELEMENTAL,1638,263,WAV/ELM_039.wav,assets/audio/skills/ELM_039.mp3,-6.8,-6.76
+ELM_040,Xúc Tác Thiêu Đốt,Scorch Catalyst,ELEMENTAL,1481,260,WAV/ELM_040.wav,assets/audio/skills/ELM_040.mp3,-4.06,-4.12
+PAS_033,Nội Tại Đồng Điệu Hỏa Lõi,Pyro Core Affinity,PASSIVE,661,,WAV/PAS_033.wav,assets/audio/skills/PAS_033.mp3,-9.06,-8.99
+PAS_034,Nội Tại Hấp Nhiệt Phục Hồi,Cinder Regeneration,PASSIVE,673,,WAV/PAS_034.wav,assets/audio/skills/PAS_034.mp3,-16.26,-16.1
+PAS_035,Nội Tại Giáp Kháng Hỏa,Flame Guard Plating,PASSIVE,660,,WAV/PAS_035.wav,assets/audio/skills/PAS_035.mp3,-14.82,-14.89
+PAS_036,Nội Tại Lửa Cháy Lan,Wildfire Momentum,PASSIVE,658,,WAV/PAS_036.wav,assets/audio/skills/PAS_036.mp3,-13.08,-13.49
+ELM_041,Thương Áp Suất Thủy Lưu,Hydro Pressure Lance,ELEMENTAL,1029,223,WAV/ELM_041.wav,assets/audio/skills/ELM_041.mp3,-6.07,-6.36
+ELM_042,Sóng Triều Xung Kích,Tidal Surge Wave,ELEMENTAL,1688,198,WAV/ELM_042.wav,assets/audio/skills/ELM_042.mp3,-7.62,-7.36
+ELM_043,Dòng Chảy Thanh Lọc,Aqua Purification Flow,ELEMENTAL,1662,266,WAV/ELM_043.wav,assets/audio/skills/ELM_043.mp3,-5.32,-5.33
+ELM_044,Xoáy Nước Kìm Hãm,Whirlpool Anchor,ELEMENTAL,1363,284,WAV/ELM_044.wav,assets/audio/skills/ELM_044.mp3,-7.01,-6.95
+PAS_037,Nội Tại Đồng Điệu Thủy Lõi,Hydro Core Affinity,PASSIVE,591,,WAV/PAS_037.wav,assets/audio/skills/PAS_037.mp3,-14.37,-14.05
+PAS_038,Nội Tại Thân Pháp Lưu Thủy,Fluid Evasion Matrix,PASSIVE,624,,WAV/PAS_038.wav,assets/audio/skills/PAS_038.mp3,-13.8,-13.75
+PAS_039,Nội Tại Tuần Hoàn Làm Mát,Liquid Cooling Loop,PASSIVE,729,,WAV/PAS_039.wav,assets/audio/skills/PAS_039.mp3,-10.57,-10.56
+ELM_045,Dây Leo Sinh Học Trói Buộc,Bio-Vine Entangle,ELEMENTAL,1549,168,WAV/ELM_045.wav,assets/audio/skills/ELM_045.mp3,-2.98,-2.83
+ELM_046,Hút Sinh Lực Lõi Thực Vật,Leech Core Siphon,ELEMENTAL,1568,202,WAV/ELM_046.wav,assets/audio/skills/ELM_046.mp3,-6.74,-6.61
+ELM_047,Màn Bào Tử Gây Nhiễu,Spore Cloud Interference,ELEMENTAL,946,196,WAV/ELM_047.wav,assets/audio/skills/ELM_047.mp3,-4.6,-4.77
+ELM_048,Loạt Phiến Lá Sắc Bén,Razor Leaf Barrage,ELEMENTAL,1090,"230,410",WAV/ELM_048.wav,assets/audio/skills/ELM_048.mp3,-6.52,-6.42
+ELM_049,Quang Hợp Tái Tạo,Synthesis Overgrowth,ELEMENTAL,1601,271,WAV/ELM_049.wav,assets/audio/skills/ELM_049.mp3,-4.64,-4.62
+PAS_040,Nội Tại Đồng Điệu Mộc Lõi,Verdant Core Affinity,PASSIVE,656,,WAV/PAS_040.wav,assets/audio/skills/PAS_040.mp3,-9.04,-9.0
+PAS_041,Nội Tại Tế Bào Quang Năng,Photosynthesis Cell,PASSIVE,701,,WAV/PAS_041.wav,assets/audio/skills/PAS_041.mp3,-15.84,-15.52
+PAS_042,Nội Tại Giáp Vỏ Bọc Sinh Học,Bark Armor Reinforcement,PASSIVE,634,,WAV/PAS_042.wav,assets/audio/skills/PAS_042.mp3,-14.37,-14.24
+PAS_043,Nội Tại Màn Chắn Bào Tử,Pollen Shielding,PASSIVE,672,,WAV/PAS_043.wav,assets/audio/skills/PAS_043.mp3,-13.98,-13.97
+ELM_050,Đứt Gãy Địa Chấn,Seismic Fault Rupture,ELEMENTAL,1532,165,WAV/ELM_050.wav,assets/audio/skills/ELM_050.mp3,-5.72,-5.92
+ELM_051,Nghiền Ép Kiến Tạo,Tectonic Crush,ELEMENTAL,1543,204,WAV/ELM_051.wav,assets/audio/skills/ELM_051.mp3,-7.21,-7.36
+ELM_052,Bão Cát Nhiễu Cảm Biến,Sandstorm Radar Screen,ELEMENTAL,1626,253,WAV/ELM_052.wav,assets/audio/skills/ELM_052.mp3,-7.64,-7.62
+ELM_053,Lũy Đất Phòng Hộ,Earthen Bulwark,ELEMENTAL,1438,170,WAV/ELM_053.wav,assets/audio/skills/ELM_053.mp3,-6.92,-6.87
+ELM_054,Trọng Lực Neo Giữ,Gravity Anchor Slam,ELEMENTAL,1248,236,WAV/ELM_054.wav,assets/audio/skills/ELM_054.mp3,-6.86,-6.66
+PAS_044,Nội Tại Đồng Điệu Địa Lõi,Terra Core Affinity,PASSIVE,629,,WAV/PAS_044.wav,assets/audio/skills/PAS_044.mp3,-10.96,-10.9
+PAS_045,Nội Tại Mạch Nối Đất,Grounding Circuit,PASSIVE,528,,WAV/PAS_045.wav,assets/audio/skills/PAS_045.mp3,-13.92,-13.94
+PAS_046,Nội Tại Ổn Định Trọng Tâm,Seismic Stability,PASSIVE,687,,WAV/PAS_046.wav,assets/audio/skills/PAS_046.mp3,-10.93,-11.01
+PAS_047,Nội Tại Khoáng Hóa Lớp Giáp,Mineral Hardening,PASSIVE,478,,WAV/PAS_047.wav,assets/audio/skills/PAS_047.mp3,-12.43,-12.43
+ELM_055,Trảm Hợp Kim Siêu Cứng,Alloy Edge Cleave,ELEMENTAL,1101,216,WAV/ELM_055.wav,assets/audio/skills/ELM_055.mp3,-7.99,-7.91
+ELM_056,Pháo Từ Tính Hợp Kim,Ferromagnetic Railshot,ELEMENTAL,1724,279,WAV/ELM_056.wav,assets/audio/skills/ELM_056.mp3,-6.05,-6.29
+ELM_057,Giáp Gương Phản Chiếu,Chrome Mirror Guard,ELEMENTAL,1313,176,WAV/ELM_057.wav,assets/audio/skills/ELM_057.mp3,-8.06,-8.04
+ELM_058,Giao Thức Pháo Đài Thép,Iron Fortress Protocol,ELEMENTAL,1514,279,WAV/ELM_058.wav,assets/audio/skills/ELM_058.mp3,-7.5,-7.49
+ELM_059,Mảnh Vỡ Hợp Kim Bùng Nổ,Shrapnel Burst,ELEMENTAL,1450,"184,328,472",WAV/ELM_059.wav,assets/audio/skills/ELM_059.mp3,-8.13,-7.89
+PAS_048,Nội Tại Đồng Điệu Kim Lõi,Steel Core Affinity,PASSIVE,625,,WAV/PAS_048.wav,assets/audio/skills/PAS_048.mp3,-15.15,-14.99
+PAS_049,Nội Tại Vách Ngăn Titan,Titanium Bulkhead,PASSIVE,659,,WAV/PAS_049.wav,assets/audio/skills/PAS_049.mp3,-15.25,-15.28
+PAS_050,Nội Tại Lệch Hướng Từ Trường,Magnetic Field Deflection,PASSIVE,649,,WAV/PAS_050.wav,assets/audio/skills/PAS_050.mp3,-15.57,-15.73
+PAS_051,Nội Tại Rèn Đúc Chuẩn Xác,Precision Forging,PASSIVE,615,,WAV/PAS_051.wav,assets/audio/skills/PAS_051.mp3,-12.85,-12.8
+ELM_060,Thương Băng Xuyên Thấu,Cryo Lance Pierce,ELEMENTAL,1067,178,WAV/ELM_060.wav,assets/audio/skills/ELM_060.mp3,-7.02,-6.44
+ELM_061,Bão Tuyết Đóng Băng,Blizzard Field,ELEMENTAL,1330,217,WAV/ELM_061.wav,assets/audio/skills/ELM_061.mp3,-4.23,-4.27
+ELM_062,Phá Vỡ Băng Giá,Glacial Shatter,ELEMENTAL,1512,177,WAV/ELM_062.wav,assets/audio/skills/ELM_062.mp3,-5.48,-5.45
+ELM_063,Kết Giới Băng Vĩnh Cửu,Permafrost Barrier,ELEMENTAL,1642,267,WAV/ELM_063.wav,assets/audio/skills/ELM_063.mp3,-7.19,-7.18
+ELM_064,Xả Hàn Khí Làm Mát,Sub-Zero Coolant Vent,ELEMENTAL,1365,164,WAV/ELM_064.wav,assets/audio/skills/ELM_064.mp3,-8.16,-8.47
+PAS_052,Nội Tại Đồng Điệu Băng Lõi,Cryo Core Affinity,PASSIVE,676,,WAV/PAS_052.wav,assets/audio/skills/PAS_052.mp3,-8.01,-7.98
+PAS_053,Nội Tại Tản Nhiệt Âm Độ,Cryogenic Thermal Sink,PASSIVE,693,,WAV/PAS_053.wav,assets/audio/skills/PAS_053.mp3,-12.08,-12.15
+PAS_054,Nội Tại Hàn Khí Lan Tỏa,Frostbite Aura,PASSIVE,708,,WAV/PAS_054.wav,assets/audio/skills/PAS_054.mp3,-8.72,-8.77
+PAS_055,Nội Tại Khúc Xạ Giáp Băng,Ice Armor Refraction,PASSIVE,691,,WAV/PAS_055.wav,assets/audio/skills/PAS_055.mp3,-16.28,-16.33
+ELM_065,Loạt Tia Quang Tử,Photon Beam Volley,ELEMENTAL,1834,"246,455",WAV/ELM_065.wav,assets/audio/skills/ELM_065.mp3,-6.49,-6.46
+ELM_066,Lóa Sáng Thái Dương,Solar Flare Blind,ELEMENTAL,1508,212,WAV/ELM_066.wav,assets/audio/skills/ELM_066.mp3,-3.33,-2.93
+ELM_067,Thanh Tẩy Quang Minh,Radiant Purification,ELEMENTAL,1408,198,WAV/ELM_067.wav,assets/audio/skills/ELM_067.mp3,-8.83,-8.66
+ELM_068,Đòn Đánh Khúc Xạ Lăng Kính,Prism Refraction Strike,ELEMENTAL,1659,245,WAV/ELM_068.wav,assets/audio/skills/ELM_068.mp3,-7.1,-7.19
+PAS_056,Nội Tại Đồng Điệu Quang Lõi,Lumina Core Affinity,PASSIVE,722,,WAV/PAS_056.wav,assets/audio/skills/PAS_056.mp3,-13.59,-13.37
+PAS_057,Nội Tại Cảm Biến Quang Học,Optical Sensor Boost,PASSIVE,670,,WAV/PAS_057.wav,assets/audio/skills/PAS_057.mp3,-10.38,-10.51
+PAS_058,Nội Tại Tụ Điện Quang Năng,Solar Capacitor,PASSIVE,654,,WAV/PAS_058.wav,assets/audio/skills/PAS_058.mp3,-15.41,-15.21
+PAS_059,Nội Tại Hào Quang Hộ Mệnh,Halo Ward,PASSIVE,701,,WAV/PAS_059.wav,assets/audio/skills/PAS_059.mp3,-14.61,-14.65
+ELM_070,Xung Phân Rã Đồng Vị,Isotope Decay Pulse,ELEMENTAL,1640,181,WAV/ELM_070.wav,assets/audio/skills/ELM_070.mp3,-7.67,-7.75
+ELM_071,Kích Nổ Phân Hạch Chuỗi,Chain Fission Detonation,ELEMENTAL,1625,225,WAV/ELM_071.wav,assets/audio/skills/ELM_071.mp3,-6.28,-6.34
+ELM_072,Tia Gamma Xuyên Thấu,Gamma Ray Penetration,ELEMENTAL,1675,163,WAV/ELM_072.wav,assets/audio/skills/ELM_072.mp3,-8.8,-8.8
+ELM_073,Bụi Phóng Xạ Ô Nhiễm,Fallout Contamination,ELEMENTAL,1683,243,WAV/ELM_073.wav,assets/audio/skills/ELM_073.mp3,-3.66,-3.64
+ELM_074,Xung Quá Tải Lò Hạt Nhân,Reactor Meltdown Surge,ELEMENTAL,1514,199,WAV/ELM_074.wav,assets/audio/skills/ELM_074.mp3,-6.79,-6.71
+ELM_075,Sóng Nhiễu Bức Xạ,Geiger Jamming Wave,ELEMENTAL,1676,269,WAV/ELM_075.wav,assets/audio/skills/ELM_075.mp3,-6.51,-6.46
+PAS_060,Nội Tại Đồng Điệu Phóng Xạ,Rad Core Affinity,PASSIVE,641,,WAV/PAS_060.wav,assets/audio/skills/PAS_060.mp3,-13.87,-13.55
+PAS_061,Nội Tại Chu Kỳ Bán Rã,Half-Life Energy Loop,PASSIVE,705,,WAV/PAS_061.wav,assets/audio/skills/PAS_061.mp3,-8.3,-8.32
+PAS_062,Nội Tại Khung Giáp Chì Chống Xạ,Lead-Lined Chassis,PASSIVE,633,,WAV/PAS_062.wav,assets/audio/skills/PAS_062.mp3,-13.97,-13.85
+PAS_063,Nội Tại Đột Biến Công Suất,Mutagenic Overclock,PASSIVE,741,,WAV/PAS_063.wav,assets/audio/skills/PAS_063.mp3,-15.55,-15.54
+ELM_076,Trảm Hồ Quang Plasma,Ionized Arc Slash,ELEMENTAL,1525,199,WAV/ELM_076.wav,assets/audio/skills/ELM_076.mp3,-8.02,-7.94
+ELM_077,Pháo Tinh Cầu Plasma,Plasma Orb Cannon,ELEMENTAL,1515,193,WAV/ELM_077.wav,assets/audio/skills/ELM_077.mp3,-6.94,-6.84
+ELM_078,Bão Từ Trường Plasma,Magnetoplasma Storm,ELEMENTAL,1923,"170,408,646",WAV/ELM_078.wav,assets/audio/skills/ELM_078.mp3,-7.88,-7.88
+ELM_079,Trường Giam Giữ Plasma,Plasma Containment Field,ELEMENTAL,1545,239,WAV/ELM_079.wav,assets/audio/skills/ELM_079.mp3,-6.91,-6.87
+ELM_080,Phun Tia Siêu Nhiệt,Superheated Jet,ELEMENTAL,1346,266,WAV/ELM_080.wav,assets/audio/skills/ELM_080.mp3,-7.79,-7.77
+ELM_081,Quá Tải Phóng Hồ Quang,Arc Discharge Overload,ELEMENTAL,1558,266,WAV/ELM_081.wav,assets/audio/skills/ELM_081.mp3,-6.75,-6.79
+PAS_064,Nội Tại Đồng Điệu Plasma,Plasma Core Affinity,PASSIVE,616,,WAV/PAS_064.wav,assets/audio/skills/PAS_064.mp3,-14.26,-14.23
+PAS_065,Nội Tại Bình Chứa Từ Trường,Magnetic Bottle Confinement,PASSIVE,677,,WAV/PAS_065.wav,assets/audio/skills/PAS_065.mp3,-14.92,-14.74
+PAS_066,Nội Tại Đồng Bộ Động Cơ Ion,Ion Thruster Sync,PASSIVE,671,,WAV/PAS_066.wav,assets/audio/skills/PAS_066.mp3,-14.99,-15.01
+PAS_067,Nội Tại Tụ Năng Cao Thế,High-Energy Capacitance,PASSIVE,690,,WAV/PAS_067.wav,assets/audio/skills/PAS_067.mp3,-15.42,-15.42
+ELM_082,Vết Nứt Kỳ Dị,Singularity Rift,ELEMENTAL,1543,182,WAV/ELM_082.wav,assets/audio/skills/ELM_082.mp3,-7.93,-7.97
+ELM_083,Sóng Triệt Tiêu Năng Lượng,Nullification Wave,ELEMENTAL,1685,273,WAV/ELM_083.wav,assets/audio/skills/ELM_083.mp3,-8.41,-8.28
+ELM_084,Giếng Trọng Lực Vực Thẳm,Abyssal Gravity Well,ELEMENTAL,1622,263,WAV/ELM_084.wav,assets/audio/skills/ELM_084.mp3,-7.65,-7.65
+ELM_085,Dịch Chuyển Pha Hư Không,Void Phase Shift,ELEMENTAL,1589,190,WAV/ELM_085.wav,assets/audio/skills/ELM_085.mp3,-6.69,-6.5
+ELM_086,Hấp Thụ Hỗn Mang,Entropy Drain,ELEMENTAL,1454,230,WAV/ELM_086.wav,assets/audio/skills/ELM_086.mp3,-7.06,-7.14
+PAS_068,Nội Tại Đồng Điệu Hư Không,Void Core Affinity,PASSIVE,693,,WAV/PAS_068.wav,assets/audio/skills/PAS_068.mp3,-14.65,-14.44
+PAS_069,Nội Tại Hấp Thụ Điểm Không,Zero-Point Absorption,PASSIVE,690,,WAV/PAS_069.wav,assets/audio/skills/PAS_069.mp3,-15.67,-15.65
+PAS_070,Nội Tại Bóp Méo Không Gian,Dimensional Distortion,PASSIVE,636,,WAV/PAS_070.wav,assets/audio/skills/PAS_070.mp3,-14.4,-14.3
+PAS_071,Nội Tại Cộng Hưởng Vực Thẳm,Abyssal Resonance,PASSIVE,664,,WAV/PAS_071.wav,assets/audio/skills/PAS_071.mp3,-13.15,-13.29
+ELM_087,Xung Sét Cao Áp,Thunderbolt Strike,ELEMENTAL,1699,266,WAV/ELM_087.wav,assets/audio/skills/ELM_087.mp3,-6.9,-6.9
+ELM_088,Sét Chuyền Liên Hoàn,Arc Chain Lightning,ELEMENTAL,1917,"239,438,637",WAV/ELM_088.wav,assets/audio/skills/ELM_088.mp3,-8.24,-8.2
+ELM_089,Kích Xung Tụ Điện,Overclock Capacitor,ELEMENTAL,1637,176,WAV/ELM_089.wav,assets/audio/skills/ELM_089.mp3,-8.59,-8.61
+PAS_072,Nội Tại Đồng Điệu Lôi Lõi,Volt Core Affinity,PASSIVE,766,,WAV/PAS_072.wav,assets/audio/skills/PAS_072.mp3,-16.07,-16.01
+PAS_073,Nội Tại Mạch Siêu Dẫn,Superconductor Wiring,PASSIVE,623,,WAV/PAS_073.wav,assets/audio/skills/PAS_073.mp3,-16.02,-16.07
+ELM_090,Ám Kích Bóng Tối,Shadow Ambush Slash,ELEMENTAL,1574,233,WAV/ELM_090.wav,assets/audio/skills/ELM_090.mp3,-6.9,-6.93
+ELM_091,Xung Ám Ảnh Suy Yếu,Dread Curse Pulse,ELEMENTAL,1778,241,WAV/ELM_091.wav,assets/audio/skills/ELM_091.mp3,-7.92,-7.77
+ELM_092,Màn Sương Đêm Tối,Nightfall Miasma,ELEMENTAL,1701,198,WAV/ELM_092.wav,assets/audio/skills/ELM_092.mp3,-4.27,-4.46
+ELM_093,Trảm Hút Tinh Hoa,Soul Siphon Strike,ELEMENTAL,1582,260,WAV/ELM_093.wav,assets/audio/skills/ELM_093.mp3,-5.7,-5.72
+ELM_094,Màn Che Nhật Thực,Eclipse Veil,ELEMENTAL,1532,234,WAV/ELM_094.wav,assets/audio/skills/ELM_094.mp3,-6.29,-6.2
+ELM_095,Loạt Đạn Ác Ý,Malice Barrage,ELEMENTAL,1943,"261,496",WAV/ELM_095.wav,assets/audio/skills/ELM_095.mp3,-7.82,-7.75
+PAS_074,Nội Tại Đồng Điệu Ám Lõi,Umbra Core Affinity,PASSIVE,741,,WAV/PAS_074.wav,assets/audio/skills/PAS_074.mp3,-11.12,-11.15
+PAS_075,Nội Tại Ma Trận Tàng Hình,Stealth Cloak Matrix,PASSIVE,752,,WAV/PAS_075.wav,assets/audio/skills/PAS_075.mp3,-13.49,-13.4
+PAS_076,Nội Tại Bản Năng Chớp Thời Cơ,Opportunist Instinct,PASSIVE,664,,WAV/PAS_076.wav,assets/audio/skills/PAS_076.mp3,-13.83,-13.59
+PAS_077,Nội Tại Hộ Vệ Bóng Tối,Shadow Ward,PASSIVE,614,,WAV/PAS_077.wav,assets/audio/skills/PAS_077.mp3,-14.69,-14.65
+PAS_078,Nội Tại Thu Kiếm Tĩnh Tâm,Iaido Sheathe Discipline,PASSIVE,498,,WAV/PAS_078.wav,assets/audio/skills/PAS_078.mp3,-8.03,-7.86
+PAS_079,Nội Tại Song Kiếm Luân Chuyển,Dual-Edge Blade Rhythm,PASSIVE,683,,WAV/PAS_079.wav,assets/audio/skills/PAS_079.mp3,-15.5,-15.49
+PAS_080,Nội Tại Hiệu Chỉnh Gió Đạn Đạo,Ballistic Windage Calculation,PASSIVE,525,,WAV/PAS_080.wav,assets/audio/skills/PAS_080.mp3,-11.95,-11.68
+PAS_081,Nội Tại Nạp Tiễn Tự Động,Quiver Auto-Loader,PASSIVE,589,,WAV/PAS_081.wav,assets/audio/skills/PAS_081.mp3,-8.98,-9.01
+PAS_082,Nội Tại Con Quay Quán Tính Búa,Seismic Momentum Gyro,PASSIVE,637,,WAV/PAS_082.wav,assets/audio/skills/PAS_082.mp3,-14.24,-14.21
+PAS_083,Nội Tại Giảm Chấn Phản Lực,Impact Shock Absorber,PASSIVE,730,,WAV/PAS_083.wav,assets/audio/skills/PAS_083.mp3,-15.01,-14.87
+PAS_084,Nội Tại Đối Trọng Vũ Khí Nặng,Heavy Weapon Counterweight,PASSIVE,633,,WAV/PAS_084.wav,assets/audio/skills/PAS_084.mp3,-11.82,-11.75
+PAS_085,Nội Tại Mở Rộng Nhịp Đỡ Gạt,Parry Window Extension,PASSIVE,702,,WAV/PAS_085.wav,assets/audio/skills/PAS_085.mp3,-14.55,-14.6
+PAS_086,Nội Tại Lò Xo Kéo Căng Cực Đại,Overdraw Tension Spring,PASSIVE,600,,WAV/PAS_086.wav,assets/audio/skills/PAS_086.mp3,-8.1,-8.09
+PAS_087,Nội Tại Chuyển Đổi Khí Tài Tinh Thông,Arsenal Mastery Switch,PASSIVE,769,,WAV/PAS_087.wav,assets/audio/skills/PAS_087.mp3,-13.55,-13.55
+PAS_088,Nội Tại Động Cơ Trễ Nhiệt,Thermal Hysteresis Engine,PASSIVE,660,,WAV/PAS_088.wav,assets/audio/skills/PAS_088.mp3,-14.64,-14.58
+PAS_089,Nội Tại Cánh Tản Nhiệt Lõi Lạnh,Cryo-Core Radiator Fin,PASSIVE,608,,WAV/PAS_089.wav,assets/audio/skills/PAS_089.mp3,-15.54,-15.33
+PAS_090,Nội Tại Mạng Lưới Bầy Đàn Drone,Swarm Hive Link,PASSIVE,726,,WAV/PAS_090.wav,assets/audio/skills/PAS_090.mp3,-15.47,-15.37
+PAS_091,Nội Tại Drone Đánh Chặn Tự Động,Autonomous Intercept Drone,PASSIVE,618,,WAV/PAS_091.wav,assets/audio/skills/PAS_091.mp3,-14.89,-14.79
+PAS_092,Nội Tại Thu Hồi Năng Lượng Drone,Drone Salvage Protocol,PASSIVE,722,,WAV/PAS_092.wav,assets/audio/skills/PAS_092.mp3,-9.94,-9.92
+PAS_093,Nội Tại Radar Mảng Pha Tầm Xa,Long-Range Phased Radar,PASSIVE,668,,WAV/PAS_093.wav,assets/audio/skills/PAS_093.mp3,-13.2,-13.52
+PAS_094,Nội Tại Tác Chiến Điện Tử ECM,Electronic Countermeasures (ECM),PASSIVE,666,,WAV/PAS_094.wav,assets/audio/skills/PAS_094.mp3,-13.9,-13.75
+PAS_095,Nội Tại Phân Bổ Tải Trọng Khoang Chứa,Cargo Weight Distribution,PASSIVE,480,,WAV/PAS_095.wav,assets/audio/skills/PAS_095.mp3,-13.56,-13.48
+PAS_096,Nội Tại Dàn Tụ Điện Dự Phòng,Auxiliary Capacitor Bank,PASSIVE,755,,WAV/PAS_096.wav,assets/audio/skills/PAS_096.mp3,-15.84,-15.77
+PAS_097,Nội Tại Tinh Chỉnh Khí Động Cánh,Aerodynamic Wing Trim,PASSIVE,608,,WAV/PAS_097.wav,assets/audio/skills/PAS_097.mp3,-12.61,-12.55
+PAS_098,Nội Tại Con Quay Ổn Định Lõi,Gyroscopic Core Stabilizer,PASSIVE,580,,WAV/PAS_098.wav,assets/audio/skills/PAS_098.mp3,-13.55,-13.63
+PAS_099,Nội Tại Đường Truyền Ép Xung Socket,Socket Overclock Bus,PASSIVE,640,,WAV/PAS_099.wav,assets/audio/skills/PAS_099.mp3,-16.4,-16.38
+PAS_100,Nội Tại Tiên Phát Chế Nhân,First-Strike Initiative,PASSIVE,592,,WAV/PAS_100.wav,assets/audio/skills/PAS_100.mp3,-14.19,-14.15
+PAS_101,Nội Tại Hậu Phát Chế Nhân,Patient Counter-Tempo,PASSIVE,565,,WAV/PAS_101.wav,assets/audio/skills/PAS_101.mp3,-9.98,-9.96
+PAS_102,Nội Tại Gia Tốc Chuỗi Liên Kết,Chain Link Accelerator,PASSIVE,673,,WAV/PAS_102.wav,assets/audio/skills/PAS_102.mp3,-12.39,-12.37
+PAS_103,Nội Tại Bản Năng Kết Liễu,Execute Opportunist,PASSIVE,464,,WAV/PAS_103.wav,assets/audio/skills/PAS_103.mp3,-8.97,-8.96
+PAS_104,Nội Tại Thác Đổ Quán Tính,Momentum Cascade,PASSIVE,658,,WAV/PAS_104.wav,assets/audio/skills/PAS_104.mp3,-14.34,-14.49
+PAS_105,Nội Tại Hỏa Lực Đồng Bộ Đội Hình,Synchronized Volley,PASSIVE,585,,WAV/PAS_105.wav,assets/audio/skills/PAS_105.mp3,-15.38,-15.12
+PAS_106,Nội Tại Giao Thức Rút Lui Chiến Thuật,Tactical Retreat Protocol,PASSIVE,691,,WAV/PAS_106.wav,assets/audio/skills/PAS_106.mp3,-12.67,-12.79
+PAS_107,Nội Tại Nhịp Điệu Quá Tải,Overdrive Rhythm,PASSIVE,715,,WAV/PAS_107.wav,assets/audio/skills/PAS_107.mp3,-14.66,-14.68
+PAS_108,Nội Tại Tiên Phong Mở Đường,Vanguard Opening,PASSIVE,700,,WAV/PAS_108.wav,assets/audio/skills/PAS_108.mp3,-13.58,-13.56
+PAS_109,Nội Tại Leo Thang Tàn Cuộc,Endgame Escalation,PASSIVE,664,,WAV/PAS_109.wav,assets/audio/skills/PAS_109.mp3,-14.65,-14.74
+PAS_110,Nội Tại Truy Kích Chuẩn Xác,Precision Follow-Up,PASSIVE,662,,WAV/PAS_110.wav,assets/audio/skills/PAS_110.mp3,-13.86,-14.24
+PAS_111,Nội Tại Tái Nạp Khiên Khẩn Cấp,Aegis Emergency Recharge,PASSIVE,707,,WAV/PAS_111.wav,assets/audio/skills/PAS_111.mp3,-15.52,-15.43
+PAS_112,Nội Tại Tụ Điện Quá Tải Khiên,Shield Overload Capacitor,PASSIVE,570,,WAV/PAS_112.wav,assets/audio/skills/PAS_112.mp3,-10.47,-10.32
+PAS_113,Nội Tại Pháo Thủy Tinh Xả Thân,Glass Cannon Override,PASSIVE,650,,WAV/PAS_113.wav,assets/audio/skills/PAS_113.mp3,-14.79,-14.83
+PAS_114,Nội Tại Pháo Đài Bất Động,Juggernaut Bastion,PASSIVE,715,,WAV/PAS_114.wav,assets/audio/skills/PAS_114.mp3,-13.91,-13.78
+PAS_115,Nội Tại Giao Thức Tử Chiến,Last Stand Protocol,PASSIVE,633,,WAV/PAS_115.wav,assets/audio/skills/PAS_115.mp3,-14.77,-14.56
+PAS_116,Nội Tại Chuyển Hóa Sinh Lực Thành Năng Lượng,Blood-Energy Converter,PASSIVE,637,,WAV/PAS_116.wav,assets/audio/skills/PAS_116.mp3,-12.44,-12.5
+PAS_117,Nội Tại Ép Xung Robot Tự Sửa,Nano-Regen Overclock,PASSIVE,672,,WAV/PAS_117.wav,assets/audio/skills/PAS_117.mp3,-15.45,-15.36
+PAS_118,Nội Tại Giáp Phản Hồi Xung Lực,Deflection Plating,PASSIVE,674,,WAV/PAS_118.wav,assets/audio/skills/PAS_118.mp3,-15.09,-14.63
+PAS_119,Nội Tại Vách Ngăn Chống Chí Mạng,Crit-Proof Bulkhead,PASSIVE,622,,WAV/PAS_119.wav,assets/audio/skills/PAS_119.mp3,-13.63,-13.61
+PAS_120,Nội Tại Lò Phản Ứng Kích Thích,Adrenaline Reactor,PASSIVE,583,,WAV/PAS_120.wav,assets/audio/skills/PAS_120.mp3,-13.89,-13.88
+PAS_121,Nội Tại Lõi Dự Phòng Phượng Hoàng,Phoenix Backup Core,PASSIVE,698,,WAV/PAS_121.wav,assets/audio/skills/PAS_121.mp3,-15.25,-15.32
+PAS_122,Nội Tại Cộng Sinh Lá Chắn,Barrier Symbiosis,PASSIVE,638,,WAV/PAS_122.wav,assets/audio/skills/PAS_122.mp3,-11.31,-11.4
+PAS_123,Nội Tại Đèn Hiệu Chỉ Huy Đội Hình,Command Relay Beacon,PASSIVE,646,,WAV/PAS_123.wav,assets/audio/skills/PAS_123.mp3,-9.59,-9.55
+PAS_124,Nội Tại Hào Quang Đội Hình Hộ Vệ,Aegis Formation Aura,PASSIVE,664,,WAV/PAS_124.wav,assets/audio/skills/PAS_124.mp3,-14.44,-14.35
+PAS_125,Nội Tại Mạng Lưới Cảm Biến Chung,Tactical Sensor Network,PASSIVE,542,,WAV/PAS_125.wav,assets/audio/skills/PAS_125.mp3,-15.34,-15.43
+PAS_126,Nội Tại Ma Trận Khai Thác Điểm Yếu,Debuff Exploitation Matrix,PASSIVE,611,,WAV/PAS_126.wav,assets/audio/skills/PAS_126.mp3,-9.8,-9.82
+PAS_127,Nội Tại Giao Thức Lây Lan Mã Độc,Contagion Protocol,PASSIVE,616,,WAV/PAS_127.wav,assets/audio/skills/PAS_127.mp3,-14.53,-14.71
+PAS_128,Nội Tại Cộng Hưởng Thanh Lọc,Purifying Resonance,PASSIVE,641,,WAV/PAS_128.wav,assets/audio/skills/PAS_128.mp3,-15.1,-14.89
+PAS_129,Nội Tại Thu Thập Dữ Liệu Chiến Trường,Blueprint Scavenger,PASSIVE,708,,WAV/PAS_129.wav,assets/audio/skills/PAS_129.mp3,-9.43,-9.37
+PAS_130,Nội Tại Tối Ưu Hóa Vật Tư Tiêu Hao,Consumable Efficiency,PASSIVE,543,,WAV/PAS_130.wav,assets/audio/skills/PAS_130.mp3,-8.15,-8.12
+PAS_131,Nội Tại Liên Kết Hộ Vệ Hy Sinh,Guardian Martyr Link,PASSIVE,670,,WAV/PAS_131.wav,assets/audio/skills/PAS_131.mp3,-13.0,-12.9
+PAS_132,Nội Tại Hào Quang Hút Năng Lượng,Energy Leech Aura,PASSIVE,642,,WAV/PAS_132.wav,assets/audio/skills/PAS_132.mp3,-14.47,-14.54
+PAS_133,Nội Tại Lõi Độc Hành Chiến,Lone Wolf Core,PASSIVE,689,,WAV/PAS_133.wav,assets/audio/skills/PAS_133.mp3,-13.97,-13.94
+PAS_134,Nội Tại Trung Tâm Cộng Hưởng Chiến Thuật,Tactical Synergy Hub,PASSIVE,696,,WAV/PAS_134.wav,assets/audio/skills/PAS_134.mp3,-8.52,-8.56
