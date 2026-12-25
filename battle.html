@@ -331,8 +331,11 @@ function runSk(s){
 const mpc=s=>VG.stats.mpCost((VG.passive&&G.sk?VG.passive.costMul(G,s):1)*s.en*(1-(VG.skillrun&&G.sk&&s.item?VG.skillrun.costRed(G):0)/100),G.S.comb),heatc=s=>VG.stats.heatOf(s);
 const can=s=>G.turn&&!G.over&&!G.modal&&G.lv>=(s.lv||0)&&G.en>=mpc(s)&&VG.ap.ok(G,s)&&(!s.item||!VG.skillrun.reason(G,s));
 const BR={get G(){return G},say,pop,vfx:(a,b,c,k)=>vfxBurst(a,b,c,k),lunge:(id,d)=>lunge(id,d),hitE:(d,n,c,ig)=>hitE(d,n,c,ig),heal,setHeat,refresh:refreshStats,pace,render:()=>renderAll(),hitP:d=>hitP(d),lose:()=>{G.hp=0;pace();renderAll();lose()}};
-function use(i){const s=SK[i];if(!s)return;if(G.turn&&!G.over&&!G.modal){const w=VG.ap.reason(G,s)||(s.item&&VG.skillrun.reason(G,s));if(w){say(w);renderAll();return}}if(!can(s))return;hideTip();clearArmed();
- const h=heatc(s);if(!G.auto&&G.heat+h>G.S.mecha.ohCap&&!confirm(`Dùng "${s.name}" (+${h} nhiệt) sẽ vượt Overheat Capital (${G.heat+h}/${G.S.mecha.ohCap}): Mecha PHÁT NỔ và thua ngay. Vẫn dùng?`))return;
+/* Cảnh báo Overheat trong khung trận (thay confirm() của trình duyệt). G.modal=true nên trận tạm dừng khi đang hỏi. */
+function askBoom(i,s,h){G.modal=true;$("#modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="box" role="alertdialog" aria-labelledby="boomT"><h3 id="boomT">⚠ Cảnh báo quá nhiệt</h3><div class="mut">Dùng <b>${s.name}</b> (+${h} nhiệt) sẽ vượt Overheat Capital (<b>${G.heat+h}/${G.S.mecha.ohCap}</b>).<br>Mecha sẽ <b>PHÁT NỔ</b> và thua ngay.</div><button class="pri" id="boomOk">Vẫn dùng</button><button class="pri" id="boomNo" style="background:rgba(10,20,28,.9);box-shadow:inset 0 0 0 1px #5d6f5a">Hủy</button></div></div>`;
+ $("#boomNo").onclick=closeM;$("#boomOk").onclick=()=>{G.modal=false;$("#modal").innerHTML="";use(i,true)};renderAll();$("#boomNo").focus()}
+function use(i,boomOk){const s=SK[i];if(!s)return;if(G.turn&&!G.over&&!G.modal){const w=VG.ap.reason(G,s)||(s.item&&VG.skillrun.reason(G,s));if(w){say(w);renderAll();return}}if(!can(s))return;hideTip();clearArmed();
+ const h=heatc(s);if(!boomOk&&!G.auto&&G.heat+h>G.S.mecha.ohCap)return askBoom(i,s,h);
  VG.ap.spend(G,s);G.en-=mpc(s);if(setHeat(G.heat+h)==="explode")return explode();if(s.item){const pixel=window.Pixel50?.play(s.sid||s.def?.id,UI,G);
  VG.skillrun.cast(s,pixel?Object.create(BR,{vfx:{value:()=>{}}}):BR);if(!G.over&&VG.skillrun.takeExtra(G)){VG.ap.refund(G);G.combo=0;renderAll();return}}else runSk(s);afterSpend()}
 /* Sau mỗi lần tiêu AP: còn AP thì giữ lượt (auto tự đánh tiếp); hết AP / trận kết thúc thì kết lượt */
