@@ -390,6 +390,28 @@ function applyGround(){
   GR.set({wallH:+(wmap.style&&wmap.style.wallH)||1,wallRough:+(wmap.style&&wmap.style.wallRough)||0});
   GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
  catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
+/* Ô rừng 64×96 (đáy 64×32): 12 mẫu; gió đung đưa và hiệu ứng tắt khi đồ họa Thấp. */
+const fPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
+/* Mỗi ô rừng lấy ngẫu nhiên đều 1 trong 12 mẫu; cố định theo tọa độ để không đổi hình khi vẽ lại. */
+const fHash=(x,y)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0};
+function forestImg(x,y){const v=fHash(x,y)%12,im=getImg(fPath(p2(v+1)));return im?{im,v}:null}
+function forestFx(o,now){
+ const z=zoom,v=o.fi.v,h=fHash(o.x,o.y),cx=o.px,base=o.py+TH/2*z,a0=g.globalAlpha;
+ const fall=col=>{g.fillStyle=col;for(let i=0;i<3;i++){const k=(now/2600+i/3+(h%97)/97)%1;g.globalAlpha=a0*(1-k);g.fillRect(cx+(((h>>i)%30)-15+Math.sin(k*9+i)*4)*z,base+(-30+k*40)*z,2.2*z,1.6*z)}};
+ if(v===4||v===10)fall('#ffc1d8');
+ else if(v===9)fall('#ff7a3c');
+ else if(v===11){const p=.5+.5*Math.sin(now/450+h%7),r=13*z,gr=g.createRadialGradient(cx+5*z,base-7*z,0,cx+5*z,base-7*z,r);gr.addColorStop(0,'rgba(140,220,255,'+(.35+.35*p)+')');gr.addColorStop(1,'rgba(140,220,255,0)');g.fillStyle=gr;g.fillRect(cx+5*z-r,base-7*z-r,2*r,2*r)}
+ if(v>=0&&h%7===0){g.fillStyle='#f4ff9a';for(let i=0;i<2;i++){const t=now/900+i*3+h%11;g.globalAlpha=a0*Math.max(0,Math.sin(t*1.7));g.fillRect(cx+Math.sin(t)*16*z,base+(Math.cos(t*.8)*8-18)*z,1.8*z,1.8*z)}}
+ g.globalAlpha=a0}
+function drawForest(o,now){
+ const z=zoom,dx=o.x-pv.x,dy=o.y-pv.y,front=dx+dy>.2&&Math.abs(dx)<1.6&&Math.abs(dy)<1.6,sm=g.imageSmoothingEnabled,live=CFG.gfx!=='low'&&z>=.55;
+ const left=o.px-TW/2*z,top=o.py+TH*z-96*z,sway=live?Math.sin(now/700+o.x*.7+o.y*.4)*.9*z:0;
+ g.imageSmoothingEnabled=CFG.crisp===0;if(front)g.globalAlpha=.4;
+ for(const[y,h,k]of[[0,66,1],[66,12,.5],[78,18,0]])g.drawImage(o.fi.im,0,y,64,h,left+sway*k,top+y*z,64*z,h*z+.5);
+ if(live)forestFx(o,now);
+ g.globalAlpha=1;g.imageSmoothingEnabled=sm;
+ const sl=sel&&sel.x===o.x&&sel.y===o.y;
+ if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle='#ffe08b';g.stroke()}}}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
@@ -420,7 +442,8 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  if(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc})}
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null;
+  if(fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,rt:r2.has(x+','+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
  if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
@@ -437,7 +460,9 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
-  if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  if(o.fi)drawForest(o,now);
+  if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
+  else if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&(!WM||wmap.theme))block(px,py,13,(wmap&&wmap.theme&&wmap.theme.colors.rock)||COL.rock);
   else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,(wmap&&wmap.theme&&wmap.theme.colors.wall)||COL.wall)}
