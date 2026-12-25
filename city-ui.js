@@ -374,6 +374,7 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
 function render(keep) {
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
+  root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
   root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);
   root.querySelector('h2').textContent = s.title; root.querySelector('.cu-back').style.display = stack.length > 1 ? '' : 'none';
