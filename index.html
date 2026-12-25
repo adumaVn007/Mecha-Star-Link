@@ -148,6 +148,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
 <script src="vg-market.js?v=20261216"></script>
+<script src="vg-trade.js?v=1"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -158,7 +159,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-minigame-help.js?v=20261222"></script>
 <script src="city-ui.js?v=20261224b"></script>
 <script src="vg-notice.js?v=20261224"></script>
-<script src="vg-net.js?v=20261224"></script>
+<script src="vg-net.js?v=trade1"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
 <script src="vg-clan.js?v=202612142"></script>
@@ -1316,7 +1317,7 @@ buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
-/* ===== Thế giới chung (vg-net.js + Cloudflare Worker) ===== */
+/* ===== Thế giới chung (vg-net.js?v=trade1 + Cloudflare Worker) ===== */
 const netLog=()=>{const L=VG.net.chat.slice(-30);return L.length?L.map(e=>`<div class="row" style="display:block"><b style="color:${(wmap&&wmap.cols[e.c])||'var(--gold)'}">${esc(e.name)}</b>: <span style="color:var(--txt)">${esc(e.text)}</span></div>`).join(''):'<p>Chưa có tin nhắn.</p>'};
 function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?(N.tries()>1?'Chưa kết nối được máy chủ (đã thử '+N.tries()+' lần). Kiểm tra Worker đã deploy và binding WORLD; game vẫn chơi bình thường.':'Đang kết nối máy chủ…'):'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`);const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
 function netSend(){const i=$('#netIn');if(!i)return;const t=i.value.trim();if(!t)return;if(VG.net.say(t))i.value='';else toast('Chưa kết nối thế giới chung.')}
@@ -1360,6 +1361,7 @@ VG.mini.bind({ST:()=>ST,persist,renderHUD,toast,lock:v=>{modal=v},enter:()=>{clo
 CityUI.configure({miniEntry:cfg=>VG.mini.entry(cfg),openMini:cfg=>{CityUI.close();VG.mini.open(cfg)}});VG.mini.load();
 VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInterval(()=>{if(ST)VG.wallet.hud(ST)},15000);
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
+VG.trade.init({ST:()=>ST,toast});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
 VG.social.init({openModal,toast});
 VG.clan.init({openModal:modalWithMusic('sect'),toast,ST:()=>ST,goTo:(x,y,name)=>{closeModal();dest={x,y,name};resumeDest()}});
