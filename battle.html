@@ -196,7 +196,7 @@ function pState(){
  if(G.overload)bf.unshift({id:"overload",label:"Quá tải",kind:"bad",el:"Hỏa",stacks:1,turns:null,desc:`Nhiệt đạt ngưỡng quá tải: giảm ${VG.stats.CFG.overloadPenalty}% ATK, SPEED, ACC, EVA. Vượt Overheat Capital sẽ phát nổ.`});
  return{name:pName(),tag:rankShort(G.lv),spd:G.spd,hp:Math.max(0,G.hp),hpMax:G.max,shield:G.sh,shieldMax:Math.max(G.shMax,G.sh),nl:G.en,nlMax:G.enMax,hl:G.heat,hlMax:G.S.mecha.ohCap,hlThr:G.S.mecha.ohThr,hlState:G.overload?"overload":"ok",atb:c01(G.atb),buffs:bf}}
 function eState(){const e=G.e;
- return{name:e.name,tag:rankShort(e.lv)+" · "+VG.ap.base(e.lv)+"AP",hp:Math.max(0,e.hp),hpMax:e.max,shield:e.sh,shieldMax:e.shMax,nl:e.en,atb:c01(e.atb),
+ return{name:String(e.name).split(" · ")[0],tag:rankShort(e.lv)+" · "+VG.ap.base(e.lv)+"AP",hp:Math.max(0,e.hp),hpMax:e.max,shield:e.sh,shieldMax:e.shMax,nl:e.en,atb:c01(e.atb),
   buffs:(e.en>=30?[{id:"charge",label:"Tụ lực",kind:"good",el:"Hỏa",stacks:1,turns:null,desc:"Đủ năng lượng: đòn kế tiếp có thể là đòn nặng (×1,9 sát thương)."}]:[]).concat(VG.skillrun&&G.sk?VG.skillrun.enemyStates(G):[])}}
 function cState(c){return{name:cName(c),icon:cIc(c),hp:Math.max(0,c.hp),hpMax:c.max,atb:c01(c.atb)}}
 

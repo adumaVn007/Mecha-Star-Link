@@ -13,6 +13,12 @@
 #player-panel { left: 6px; top: 26px; } #enemy-panel { top: 26px; }
 #player-panel .st-row:empty, #enemy-panel .st-row:empty { display: none; }
 .pnl-name { height: 12px; }
+/* Ô cấp bậc · số AP trước đây hay bị cắt vì tên quái dài. Giờ ô đó luôn hiện đủ; tên quái bỏ đuôi "· Huyền Giai" (trùng với ô cấp bậc)
+   và nhỏ lại một chút cho vừa hàng. */
+#epName, #ppName { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 12px; }   /* cao bằng cả hàng, thấp hơn là mất dấu của ầ, ể */
+#epTag, #ppTag { flex: none; }
+#epName { font-size: 7.5px; }
+#epTag { font-size: 6px; line-height: 8px; }
 
 /* ---------- Nút trên cùng + chip hiệp: plaque 3-slice ngang ---------- */
 .pxbtn, .chipbar {
