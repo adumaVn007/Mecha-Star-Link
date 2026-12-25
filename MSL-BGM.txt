@@ -1,0 +1,53 @@
+MECHA STAR LINK · VÂN GIÁP
+Nhạc nền theo khu vực · 5 bài
+
+Tích hợp trên bản main 33605ee20dea1d99db70a33e0cd7cb5a13fb6b59.
+Các tệp nhạc nằm ở assets/audio/bgm/. Mã điều khiển nằm trong vg-bgm.js.
+Giữ tên tác giả và liên kết giấy phép trong phần Cấu hình khi phát hành.
+
+Kiểm tra
+Mở game qua HTTP hoặc HTTPS. Nếu trình duyệt chặn tự phát, hãy chạm
+vào ô tên đăng nhập. Chọn Chơi offline hoặc đăng nhập để vào bản đồ.
+Người chơi mới cần tạo nhân vật trước khi vào bản đồ.
+Chỉnh âm lượng trong Cấu hình → Hiển thị & âm thanh → Tổng / Nhạc nền.
+
+Phân nhạc
+• Taohua — Đăng nhập và đăng ký.
+• Shenxian — Bản đồ thế giới.
+• Chinatown (Healing) — Trong thành, làng, Phường thị, đấu giá và gian hàng.
+• Wuxia 3 (Healing) — Tông Môn và bản đồ Bí Cảnh.
+• Ripples — Linh điền, Lò luyện đan, Phân hội Vạn Bảo → Lò luyện đan,
+  Nghề → Luyện đan. Game chưa có màn Tu luyện riêng. Nhạc này cũng phát
+  ở bảng Nhân vật và chi tiết chỉ số, khi chọn đan EXP hoặc Tiên Đan
+  đột phá trong Túi đồ.
+
+Đóng cửa sổ để trở lại nhạc của khu vực hiện tại. Nhạc dừng khi ẩn trang
+hoặc chuyển sang trang chiến đấu. Gói này giữ nguyên battle.html.
+
+Bản quyền và nguồn
+Cả 5 bài dùng giấy phép Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+PeriTune (Sei Mutsuki) · 4 bản MP3 loop do tác giả cung cấp, chỉ đổi tên tệp.
+https://peritune.com/about/
+
+Taohua
+https://peritune.com/blog/2021/03/03/taohua/
+https://peritune.com/loop/PerituneMaterial_Taohua_loop.zip
+
+Shenxian
+https://peritune.com/blog/2020/06/05/shenxian/
+https://peritune.com/loop/PerituneMaterial_Shenxian_loop.zip
+
+Chinatown (Healing)
+https://peritune.com/blog/2017/06/22/chinatown/
+https://peritune.com/loop/PerituneMaterial_Chinatown_Healing_loop.zip
+
+Wuxia 3 (Healing)
+https://peritune.com/blog/2021/05/22/wuxia3/
+https://peritune.com/loop/PerituneMaterial_Wuxia3_Healing_loop.zip
+
+“Ripples” — Kevin MacLeod (incompetech.com) · ISRC USUAN1100691
+Bản MP3 gốc, phát lặp bằng trình duyệt.
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100691
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ripples.mp3

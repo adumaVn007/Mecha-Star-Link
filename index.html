@@ -156,13 +156,14 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-minigame2.js?v=20261221mg2"></script>
 <script src="vg-minigame3.js?v=20261222b"></script>
 <script src="vg-minigame-help.js?v=20261222"></script>
-<script src="city-ui.js?v=20261220mg"></script>
+<script src="city-ui.js?v=20261224b"></script>
 <script src="vg-notice.js?v=20261224"></script>
 <script src="vg-net.js?v=20261224"></script>
 <script src="vg-account.js?v=20261215"></script>
 <script src="vg-social.js?v=20261213"></script>
 <script src="vg-clan.js?v=202612142"></script>
 <script src="vg-login.js?v=20261215"></script>
+<script src="vg-bgm.js?v=20261224b"></script>
 <script>
 (function(){
 "use strict";
@@ -198,6 +199,7 @@ const CFGK='vg_cfg_v1',MSK='vg_manual_save';
 const CFG=(()=>{const d={gfx:'high',birds:1,crisp:1,orient:'landscape',fs:1,ic:1,vol:{master:80,music:70,sfx:80}};try{const o=JSON.parse(localStorage.getItem(CFGK)||'null');if(o&&typeof o==='object'){Object.assign(d,o);if(d.orient==='portrait')d.orient='landscape';d.vol=Object.assign({master:80,music:70,sfx:80},o.vol||{})}}catch(e){}return d})();
 const GFX={low:{cap:1,fr:50,n:'Thấp'},mid:{cap:1.5,fr:33,n:'Vừa'},high:{cap:2.5,fr:30,n:'Cao'}};
 const gfx=()=>GFX[CFG.gfx]||GFX.high;
+const syncBgm=VG.startBgm?VG.startBgm(CFG.vol,()=>!ST||!ST.char?'':ST.realm?'realm':'map'):()=>{};
 function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
 function applyCfg(){const r=document.documentElement.style;r.setProperty('--fs',CFG.fs);r.setProperty('--ic',CFG.ic)}
 applyCfg();
@@ -830,9 +832,10 @@ function openRealm(pl){
   return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Địa hình</span><span>${BIOMEN[realmBiome(d,pl)]}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d,pl.rewards))}</span></div>
   <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Hoàn thành hoặc bỏ cuộc đều đưa bạn về đúng ô cổng bí cảnh trên worldmap ban đầu.</div>
   <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
- openModal(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
+ modalWithMusic(pl.kind)(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
-function openModal(t,h){modal=true;$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0}
+const modalWithMusic=scene=>(t,h)=>openModal(t,h,scene);
+function openModal(t,h,scene=''){modal=true;$('#ov').dataset.music=scene;$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0}
 function closeModal(){if(ambushing&&!window.__vgGoed){ambushing=false;if(ST){ST.pending=null;ST.aggroCd=Date.now()+15000;persist()}}modal=false;$('#ov').classList.remove('show');renderHUD();if(ST&&ST.realm&&ST.realm.paid&&!ST.events.length)setTimeout(realmClear,0)}
 const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
 const soon=d=>`<p>${d}</p><div class="note">⚠ Chưa kết nối hệ thống thật: mục này chưa có dữ liệu trong database nên chưa hoạt động. Không dùng số liệu giả.</div>`;
@@ -848,7 +851,7 @@ function jobPanel(){
  return JOBS.jobs.map(b=>{const lvs=b.levels||[],n=lvs.length,pr=sj[b.id]||{},lv=Math.max(1,Math.min(n||1,pr.lv|0||1)),xp=Math.max(0,pr.xp|0),L=lvs[lv-1]||{},nd=+L.exp||0,max=lv>=n||nd<=0;
   const rc=b.recipes||[],un=rc.filter(r=>(+r.reqLv||1)<=lv),lk=rc.filter(r=>(+r.reqLv||1)>lv),eq=b.equips||[];
   const bps=(BPS?BPS.blueprints:[]).filter(x=>x.job===b.id),learned=!!sj[b.id];
-   return`<details class="jb"${JOBOPEN===b.id?' open':''}><summary><span class="ji">${esc(b.icon||'⚒')}</span><span class="jm"><b>${esc(b.name)}</b><small>${esc(L.name||'Cấp '+lv)} · Cấp ${lv}/${n} · EXP ${max?'Tối đa':xp+'/'+nd}</small><div class="jbar"><i style="width:${max?100:Math.min(100,xp/nd*100)}%"></i></div></span><span>▾</span></summary><div class="jc">`+
+   return`<details class="jb" data-job="${esc(b.id)}"${JOBOPEN===b.id?' open':''}><summary><span class="ji">${esc(b.icon||'⚒')}</span><span class="jm"><b>${esc(b.name)}</b><small>${esc(L.name||'Cấp '+lv)} · Cấp ${lv}/${n} · EXP ${max?'Tối đa':xp+'/'+nd}</small><div class="jbar"><i style="width:${max?100:Math.min(100,xp/nd*100)}%"></i></div></span><span>▾</span></summary><div class="jc">`+
    (b.desc?`<p>${esc(b.desc)}</p>`:'')+`<h5>Công thức đã mở khóa (${un.length}/${rc.length})</h5>`+
    (un.map(r=>`<div class="jr">${esc(r.name)}<small>${esc(r.mats||'')}${r.out?' → '+esc(r.out):''} · +${+r.exp||0} EXP</small></div>`).join('')||'<div class="jr"><small>Chưa mở khóa công thức nào.</small></div>')+
    lk.map(r=>`<div class="jr lk">🔒 ${esc(r.name)}<small>Mở ở cấp nghề ${+r.reqLv||1}</small></div>`).join('')+
@@ -941,7 +944,7 @@ function statInfo(key){
   '<div class="g2" style="margin-top:8px">'+[1,5,10].map(k=>'<button class="btn pri" data-a="stat:'+key+':'+k+':m"'+(d.pts<k?' disabled':'')+'>＋'+k+'</button>').join('')+'<button class="btn" data-a="stat:'+key+':'+Math.max(1,d.pts)+':m"'+(d.pts<1?' disabled':'')+'>＋Tất cả ('+d.pts+')</button></div>'+
   '<h2 style="font-size:13px;margin:12px 0 2px;color:var(--gold)">Mỗi +1 điểm '+esc(lb)+' tăng</h2>'+(d.eff.map(e=>row(esc(e.label),'<span style="color:#77c5a6">'+esc(e.text)+'</span>')).join('')||'<p>Không có hiệu ứng.</p>')+
   '<div class="note">Điểm đã cộng không thể rút lại từng điểm; chỉ có thể Reset toàn bộ trong bảng Nhân vật.</div><button class="btn" data-a="char">← Quay lại Nhân vật</button>';
- openModal(lb,h)}
+ openModal(lb,h,'cultivation')}
 function statReset(){
  const rc=VG.stats.CFG.resetCost||{},t=Object.keys(rc).map(k=>GM.fmt(rc[k])+' LT '+(STN[k]||k)).join(' + ');
  if(!confirm('Reset toàn bộ điểm đã cộng vào Str/Agi/Int? Tốn '+(t||'0')+'. Điểm sẽ được hoàn lại để cộng lại.'))return;
@@ -1110,7 +1113,12 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
   <div class="cr"><span>Cỡ icon (thanh chức năng)</span>${seg('ic',[[1,'Vừa'],[1.2,'Lớn'],[1.4,'Rất lớn']],CFG.ic)}</div>
   <div class="cs">ÂM LƯỢNG</div>`+
   [['master','Tổng'],['music','Nhạc nền'],['sfx','Hiệu ứng']].map(v=>`<div class="cr"><span style="width:74px">${v[1]}</span><input type="range" min="0" max="100" step="1" value="${CFG.vol[v[0]]}" data-vol="${v[0]}"><span class="vv" id="vv_${v[0]}">${CFG.vol[v[0]]}</span></div>`).join('')+
-  `<div class="note">Game hiện chưa có file nhạc/âm thanh nên chưa nghe thấy khác biệt (kéo xong sẽ có tiếng thử). Mức âm lượng đã được lưu sẵn để âm thanh sau này dùng chung.</div>`}
+  `<div class="note">Nhạc nền · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:var(--gold)">CC BY 4.0</a><br>
+  PeriTune (Sei Mutsuki) · <a href="https://peritune.com/blog/2021/03/03/taohua/" target="_blank" rel="noopener" style="color:var(--gold)">Taohua</a> ·
+  <a href="https://peritune.com/blog/2020/06/05/shenxian/" target="_blank" rel="noopener" style="color:var(--gold)">Shenxian</a> ·
+  <a href="https://peritune.com/blog/2017/06/22/chinatown/" target="_blank" rel="noopener" style="color:var(--gold)">Chinatown (Healing)</a> ·
+  <a href="https://peritune.com/blog/2021/05/22/wuxia3/" target="_blank" rel="noopener" style="color:var(--gold)">Wuxia 3 (Healing)</a><br>
+  Kevin MacLeod (incompetech.com) · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100691" target="_blank" rel="noopener" style="color:var(--gold)">Ripples</a></div>`}
  openModal('⚙ Cấu hình',h);$('#oB').scrollTop=keep}
 let ac=null;
 function beep(){try{const v=CFG.vol.master*CFG.vol.sfx/10000;if(v<=0)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=660;gn.gain.value=.25*v;o.connect(gn);gn.connect(ac.destination);o.start();gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.stop(ac.currentTime+.2)}catch(e){}}
@@ -1132,9 +1140,9 @@ function cfgAct(a){const p=a.split(':'),k=p[1],v=p[2];
  if(k==='howto')return openModal('Cách chơi',`<div class="row"><span>Di chuyển</span><span>Chạm một ô trên bản đồ</span></div><div class="row"><span>Xem bản đồ</span><span>Kéo để di chuyển camera</span></div><div class="row"><span>Phóng to / thu nhỏ</span><span>Chụm hai ngón hoặc nút + −</span></div><div class="row"><span>Về nhân vật</span><span>Nút ◎</span></div><div class="row"><span>Gặp sự kiện / dị thú</span><span>Đi vào ô có biểu tượng</span></div><div class="row"><span>Thanh chức năng</span><span>Bấm tiêu đề để thu gọn</span></div><div class="row"><span>Khung nhân vật</span><span>Chạm avatar để thu gọn</span></div><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`);
  if(k==='log')return openModal('Nhật ký hành trình',(ST.log.slice(0,30).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`);
  if(k==='feedback'){window.open('https://github.com/adumaVn007/Mecha-Star-Link/issues','_blank','noopener');return}}
-$('#ov').addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol;CFG.vol[k]=+r.value;const l=$('#vv_'+k);if(l)l.textContent=r.value;saveCfg()});
-$('#ov').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-vol]'))beep()});
-function openPanel(k){if(k==='setting'){openCfg('gen');return}if(k==='bag'||k==='equip'){$('#ov').classList.remove('show');openBag(k);return}const[t,h]=panel(k);openModal(t,h)}
+$('#ov').addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol;CFG.vol[k]=+r.value;if(k!=='sfx')syncBgm();const l=$('#vv_'+k);if(l)l.textContent=r.value;saveCfg()});
+$('#ov').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-vol="sfx"]'))beep()});
+function openPanel(k){if(k==='setting'){openCfg('gen');return}if(k==='bag'||k==='equip'){$('#ov').classList.remove('show');openBag(k);return}const[t,h]=panel(k);openModal(t,h,k==='char'?'cultivation':k)}
 function useItem(i){
  const p=ST.p;if(ST.items[i]<1||i==='shcell')return;if(i==='tonic')return toast('Tinh dịch hồn lực dùng để làm mát Mecha — chỉ dùng trong chiến đấu.');ST.items[i]--;
  if(i==='cell')p.en=Math.min(p.enMax,p.en+60);if(i==='tonic')p.soul=Math.min(p.soulMax,p.soul+40);if(i==='nano')p.hp=Math.min(EM(),p.hp+Math.round(EM()*.3));
@@ -1176,7 +1184,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!e.defaultPr
 
 const nf=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':GM.fmt(n);
 function renderHUD(){
- if(!ST)return;const p=ST.p;
+ if(!ST)return;syncBgm();const p=ST.p;
  $('#sRealm').textContent=GM.rankShort(p.lv);
  if(ST.char){$('#sName').textContent=ST.char.name;const av=$('#av'),art=VG.char.art(ST.char);
   if(art){const im=av.querySelector('img');if(!im||im.getAttribute('src')!==art.av){av.textContent='';const i=new Image();i.alt='';i.src=art.av;av.appendChild(i)}
@@ -1342,7 +1350,7 @@ VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wma
  relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
  enter:()=>{closeModal();arrive()}});VG.transport.load();
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
-VG.stall.bind({ST:()=>ST,places:()=>zone?zone.places:[],persist,renderHUD,toast,say,openModal,closeModal,rest,refPrice:id=>{const it=CityUI.items.find(x=>x.id===id);return it?+it.price||0:0},nameOf:id=>VG.bag.nameOf(id)||(CityUI.items.find(x=>x.id===id)||{}).name||'',bagAdd:(S,id,q)=>VG.bag.add(S,id,q),enter:()=>{closeModal();arrive()}});
+VG.stall.bind({ST:()=>ST,places:()=>zone?zone.places:[],persist,renderHUD,toast,say,openModal:modalWithMusic('market'),closeModal,rest,refPrice:id=>{const it=CityUI.items.find(x=>x.id===id);return it?+it.price||0:0},nameOf:id=>VG.bag.nameOf(id)||(CityUI.items.find(x=>x.id===id)||{}).name||'',bagAdd:(S,id,q)=>VG.bag.add(S,id,q),enter:()=>{closeModal();arrive()}});
 CityUI.configure({stallEntry:cfg=>VG.stall.entry(cfg),openStalls:cfg=>{CityUI.close();VG.stall.open(cfg)}});VG.stall.load().catch(()=>0).then(()=>{if(ST)VG.stall.sync()});setInterval(()=>{if(ST)VG.stall.sync()},60000);
 VG.mini.bind({ST:()=>ST,persist,renderHUD,toast,lock:v=>{modal=v},enter:()=>{closeModal();arrive()},wealth:CTY_WEALTH,pay:n=>CityUI.adapter.pay(n),earn:n=>CityUI.adapter.earn(n),bagFree:()=>CityUI.adapter.bagFree(),bagAdd:(id,q)=>CityUI.adapter.addItem(id,q),items:()=>CityUI.items,
  jobInfo:id=>{const j=JOBS&&JOBS.jobs&&JOBS.jobs.find(v=>v.id===id);if(!j)return null;const pr=(ST.jobs||{})[id];return{name:j.name,learned:!!pr,lv:pr?Math.max(1,pr.lv|0||1):0}},
@@ -1354,7 +1362,7 @@ VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInt
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
 VG.social.init({openModal,toast});
-VG.clan.init({openModal,toast,ST:()=>ST,goTo:(x,y,name)=>{closeModal();dest={x,y,name};resumeDest()}});
+VG.clan.init({openModal:modalWithMusic('sect'),toast,ST:()=>ST,goTo:(x,y,name)=>{closeModal();dest={x,y,name};resumeDest()}});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
 {const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
  Q.claim=function(id,ci){const r=c0.apply(this,arguments);if(r&&r.ok)VG.acct.report('quest',{id,ci:ci|0});return r};
@@ -1371,7 +1379,7 @@ VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,token:()=>VG.acct.toke
 $('#pNet').onclick=()=>{if(!modal)openNetChat()};
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
 $('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
-VG.farm.init({ST:()=>ST,openModal,say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
+VG.farm.init({ST:()=>ST,openModal:modalWithMusic('farm'),say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();VG.skillitem&&VG.skillitem.load();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.realms.load()).then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
