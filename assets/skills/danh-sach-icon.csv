@@ -294,28 +294,28 @@ ELM_065,Loạt Tia Quang Tử,Photon Beam Volley,Nguyên tố,tròn,ánh sáng,v
 ELM_066,Lóa Sáng Thái Dương,Solar Flare Blind,Nguyên tố,tròn,ánh sáng,sáng vàng,#f0d794,Phát chớp sáng cường độ cao từ lõi hệ Light làm giảm độ chính xác toàn bộ địch.,
 ELM_067,Thanh Tẩy Quang Minh,Radiant Purification,Nguyên tố,tròn,ánh sáng,vàng nhạt màu,#d1ac47,Chiếu luồng sáng phục hồi từ trang bị hệ Light lên đồng minh chỉ định.,
 ELM_068,Đòn Đánh Khúc Xạ Lăng Kính,Prism Refraction Strike,Nguyên tố,tròn,ánh sáng,vàng,#f6c231,Tập trung ánh sáng qua thấu kính vũ khí hệ Light gây sát thương xuyên giáp phép.,
-PAS_056,Nội Tại Đồng Điệu Quang Lõi,Lumina Core Affinity,Nội tại,vuông bo góc,ánh sáng,vàng,#dfa916,Tăng 20% hiệu quả sát thương và hỗ trợ từ các trang bị mang thuộc tính Light.,
-PAS_057,Nội Tại Cảm Biến Quang Học,Optical Sensor Boost,Nội tại,vuông bo góc,ánh sáng,đậm vàng,#c2910a,Tăng độ chính xác cho mọi đòn đánh khi cơ giáp trang bị lõi hệ Light.,
-PAS_058,Nội Tại Tụ Điện Quang Năng,Solar Capacitor,Nội tại,vuông bo góc,ánh sáng,sáng vàng,#f0e394,Hồi phục MP đều đặn mỗi lượt nhờ hấp thụ quang năng từ trang bị hệ Light.,
-PAS_059,Nội Tại Hào Quang Hộ Mệnh,Halo Ward,Nội tại,vuông bo góc,ánh sáng,vàng nhạt màu,#d1bf47,Tăng khả năng kháng hiệu ứng khống chế khi giáp mang thuộc tính Light.,
+PAS_056,Nội Tại Đồng Điệu Quang Lõi,Lumina Core Affinity,Nội tại,vuông bo góc,ánh sáng,vàng,#dfa916,Tăng 20% hiệu quả sát thương và hỗ trợ từ các trang bị mang thuộc tính Light.,x
+PAS_057,Nội Tại Cảm Biến Quang Học,Optical Sensor Boost,Nội tại,vuông bo góc,ánh sáng,đậm vàng,#c2910a,Tăng độ chính xác cho mọi đòn đánh khi cơ giáp trang bị lõi hệ Light.,x
+PAS_058,Nội Tại Tụ Điện Quang Năng,Solar Capacitor,Nội tại,vuông bo góc,ánh sáng,sáng vàng,#f0e394,Hồi phục MP đều đặn mỗi lượt nhờ hấp thụ quang năng từ trang bị hệ Light.,x
+PAS_059,Nội Tại Hào Quang Hộ Mệnh,Halo Ward,Nội tại,vuông bo góc,ánh sáng,vàng nhạt màu,#d1bf47,Tăng khả năng kháng hiệu ứng khống chế khi giáp mang thuộc tính Light.,x
 ELM_070,Xung Phân Rã Đồng Vị,Isotope Decay Pulse,Nguyên tố,tròn,phóng xạ,sáng xanh lá,#bff094,"Phóng tia đồng vị từ vũ khí hệ Radiation, gây sát thương duy trì mỗi lượt.",
 ELM_071,Kích Nổ Phân Hạch Chuỗi,Chain Fission Detonation,Nguyên tố,tròn,phóng xạ,vàng chanh,#9af631,Tạo phản ứng phân hạch dây chuyền lên mục tiêu đang chịu hiệu ứng hệ Radiation.,
 ELM_072,Tia Gamma Xuyên Thấu,Gamma Ray Penetration,Nguyên tố,tròn,phóng xạ,vàng chanh,#81df16,Bắn chùm tia bức xạ năng lượng cao từ lõi hệ Radiation xuyên qua lá chắn.,
 ELM_073,Bụi Phóng Xạ Ô Nhiễm,Fallout Contamination,Nguyên tố,tròn,phóng xạ,xanh lá,#9ff566,Phát tán hạt phóng xạ từ trang bị hệ Radiation làm ăn mòn giáp toàn bộ địch.,
 ELM_074,Xung Quá Tải Lò Hạt Nhân,Reactor Meltdown Surge,Nguyên tố,tròn,phóng xạ,đậm xanh lá,#54c20a,"Giải phóng năng lượng cực đại từ lõi Radiation, gây sát thương lớn kèm tăng nhiệt.",
 ELM_075,Sóng Nhiễu Bức Xạ,Geiger Jamming Wave,Nguyên tố,tròn,phóng xạ,sáng vàng chanh,#c5f094,Phát sóng bức xạ làm rối loạn cảm biến và khả năng hồi năng lượng của địch.,
-PAS_060,Nội Tại Đồng Điệu Phóng Xạ,Rad Core Affinity,Nội tại,vuông bo góc,phóng xạ,xanh lá,#80f631,Tăng 20% hiệu quả sát thương và tỷ lệ gây hiệu ứng từ trang bị hệ Radiation.,
-PAS_061,Nội Tại Chu Kỳ Bán Rã,Half-Life Energy Loop,Nội tại,vuông bo góc,phóng xạ,xanh lá,#66df16,Tự động chuyển hóa bức xạ dư thừa thành MP mỗi lượt cho cơ giáp.,
-PAS_062,Nội Tại Khung Giáp Chì Chống Xạ,Lead-Lined Chassis,Nội tại,vuông bo góc,phóng xạ,sáng xanh lá,#b9f094,Giảm 30% sát thương từ thuộc tính Radiation và miễn nhiễm hiệu ứng Nhiễm Xạ.,
-PAS_063,Nội Tại Đột Biến Công Suất,Mutagenic Overclock,Nội tại,vuông bo góc,phóng xạ,đậm vàng chanh,#78c20a,Tăng tỷ lệ chí mạng phép và hiệu ứng phụ khi sử dụng vũ khí hệ Radiation.,
+PAS_060,Nội Tại Đồng Điệu Phóng Xạ,Rad Core Affinity,Nội tại,vuông bo góc,phóng xạ,xanh lá,#80f631,Tăng 20% hiệu quả sát thương và tỷ lệ gây hiệu ứng từ trang bị hệ Radiation.,x
+PAS_061,Nội Tại Chu Kỳ Bán Rã,Half-Life Energy Loop,Nội tại,vuông bo góc,phóng xạ,xanh lá,#66df16,Tự động chuyển hóa bức xạ dư thừa thành MP mỗi lượt cho cơ giáp.,x
+PAS_062,Nội Tại Khung Giáp Chì Chống Xạ,Lead-Lined Chassis,Nội tại,vuông bo góc,phóng xạ,sáng xanh lá,#b9f094,Giảm 30% sát thương từ thuộc tính Radiation và miễn nhiễm hiệu ứng Nhiễm Xạ.,x
+PAS_063,Nội Tại Đột Biến Công Suất,Mutagenic Overclock,Nội tại,vuông bo góc,phóng xạ,đậm vàng chanh,#78c20a,Tăng tỷ lệ chí mạng phép và hiệu ứng phụ khi sử dụng vũ khí hệ Radiation.,x
 ELM_076,Trảm Hồ Quang Plasma,Ionized Arc Slash,Nguyên tố,tròn,plasma,sáng tím hồng,#f094f0,"Phủ lớp plasma ion hóa lên vũ khí cận chiến, gây sát thương hỗn hợp vật lý - năng lượng.",
 ELM_077,Pháo Tinh Cầu Plasma,Plasma Orb Cannon,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#c847d1,Bắn khối cầu plasma siêu nhiệt từ lõi trang bị gây sát thương tập trung cực lớn.,
 ELM_078,Bão Từ Trường Plasma,Magnetoplasma Storm,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#d147c8,Giải phóng 3 đợt xung plasma cao thế quét qua toàn bộ đội hình kẻ địch.,
 ELM_079,Trường Giam Giữ Plasma,Plasma Containment Field,Nguyên tố,tròn,plasma,tím hồng,#e931f6,Dùng từ trường nén thuộc tính Plasma thành lớp lá chắn hấp thụ sát thương mạnh mẽ.,
 ELM_080,Phun Tia Siêu Nhiệt,Superheated Jet,Nguyên tố,tròn,plasma,tím hồng,#d116df,Xả luồng khí plasma từ bộ đẩy để tấn công và gia tăng tốc độ hành động.,
 ELM_081,Quá Tải Phóng Hồ Quang,Arc Discharge Overload,Nguyên tố,tròn,plasma,tím hồng,#ec66f5,Phóng tia hồ quang cao áp từ trang bị hệ Plasma làm rối loạn hệ thống địch.,
-PAS_064,Nội Tại Đồng Điệu Plasma,Plasma Core Affinity,Nội tại,vuông bo góc,plasma,đậm tím hồng,#c20ab6,Tăng 20% sát thương và độ bền khiên từ các trang bị mang thuộc tính Plasma.,
-PAS_065,Nội Tại Bình Chứa Từ Trường,Magnetic Bottle Confinement,Nội tại,vuông bo góc,plasma,tím hồng,#f566ec,Mở rộng giới hạn khiên năng lượng và khả năng chịu nhiệt khi trang bị hệ Plasma.,
+PAS_064,Nội Tại Đồng Điệu Plasma,Plasma Core Affinity,Nội tại,vuông bo góc,plasma,đậm tím hồng,#c20ab6,Tăng 20% sát thương và độ bền khiên từ các trang bị mang thuộc tính Plasma.,x
+PAS_065,Nội Tại Bình Chứa Từ Trường,Magnetic Bottle Confinement,Nội tại,vuông bo góc,plasma,tím hồng,#f566ec,Mở rộng giới hạn khiên năng lượng và khả năng chịu nhiệt khi trang bị hệ Plasma.,x
 PAS_066,Nội Tại Đồng Bộ Động Cơ Ion,Ion Thruster Sync,Nội tại,vuông bo góc,plasma,tím hồng nhạt màu,#d147bf,Tận dụng dòng ion từ trang bị hệ Plasma để cải thiện tốc độ vận hành.,
 PAS_067,Nội Tại Tụ Năng Cao Thế,High-Energy Capacitance,Nội tại,vuông bo góc,plasma,tím hồng,#dc31f6,Khuếch đại sát thương chí mạng cho các kỹ năng kích hoạt thuộc tính Plasma.,
 ELM_082,Vết Nứt Kỳ Dị,Singularity Rift,Nguyên tố,tròn,hư không,đậm tím,#600ac2,Mở điểm đứt gãy không gian từ vũ khí hệ Void hút và nghiền nát lớp giáp mục tiêu.,
