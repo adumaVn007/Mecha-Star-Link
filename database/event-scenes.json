@@ -8,7 +8,7 @@
   "ev_k_s3": { "bg": 4, "fx": "dust" },
   "ev_k_m1": { "bg": 2, "fx": "spark" },
   "ev_k_m2": { "bg": 5, "fx": "mist" },
-  "ev_k_m3": { "bg": 2, "fx": "dust", "actors": [{ "src": "assets/monsters/hu_anh_ho.png", "x": 18, "y": 90, "h": 40, "flip": true }, { "src": "assets/monsters/thien_lang_ma_anh.png", "x": 46, "y": 92, "h": 48 }] },
+  "ev_k_m3": { "bg": 2, "fx": "dust", "actors": [{ "src": "assets/monsters/hu_anh_ho.png", "x": 18, "y": 90, "h": 40 }, { "src": "assets/monsters/thien_lang_ma_anh.png", "x": 48, "y": 92, "h": 48, "flip": true }] },
   "ev_k_m4": { "bg": 5, "fx": "mist" },
   "ev_k_m4b": { "bg": 5, "fx": "glow" },
   "ev_k_m4c": { "bg": 5, "fx": "glow" },
