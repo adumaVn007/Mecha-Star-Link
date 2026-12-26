@@ -1,0 +1,22 @@
+{
+ "note": "Hình cho sự kiện trên bản đồ. Khóa = id sự kiện trong world-events.json. img: true = có tranh riêng assets/events/<id>.webp (1280x720). Chưa có tranh thì game ghép cảnh từ bg (nền trong assets/combat-bg) + actors (hình đứng trong cảnh) + fx (hiệu ứng). Sự kiện không có ở đây vẫn có hình: nền theo địa hình + hình dị thú.",
+ "v": 1,
+ "terrain": { "grass": 4, "road": 4, "forest": 5, "herb": 5, "swamp": 5, "sand": 2, "ruin": 2, "snow": 1, "rock": 3, "city": 4 },
+ "scenes": {
+  "ev_k_s1": { "bg": 5, "fx": "spark", "actors": [{ "src": "assets/prime/bael.webp", "x": 32, "y": 90, "h": 58, "rot": 74, "dim": 0.55, "glow": "#6fd8ff" }] },
+  "ev_k_s2": { "bg": 5, "fx": "leaf" },
+  "ev_k_s3": { "bg": 4, "fx": "dust" },
+  "ev_k_m1": { "bg": 2, "fx": "spark" },
+  "ev_k_m2": { "bg": 5, "fx": "mist" },
+  "ev_k_m3": { "bg": 2, "fx": "dust", "actors": [{ "src": "assets/monsters/hu_anh_ho.png", "x": 18, "y": 90, "h": 40 }, { "src": "assets/monsters/thien_lang_ma_anh.png", "x": 48, "y": 92, "h": 48, "flip": true }] },
+  "ev_k_m4": { "bg": 5, "fx": "mist" },
+  "ev_k_m4b": { "bg": 5, "fx": "glow" },
+  "ev_k_m4c": { "bg": 5, "fx": "glow" },
+  "ev_k_l1": { "bg": 5, "fx": "glow" },
+  "ev_k_l2": { "bg": 4, "fx": "mist" },
+  "ev_k_l3": { "bg": 2, "fx": "glow" },
+  "ev_k_x1": { "bg": 3, "fx": "ember" },
+  "ev_k_x2": { "bg": 1, "fx": "mist" },
+  "ev_k_x3": { "bg": 1, "fx": "rift" }
+ }
+}

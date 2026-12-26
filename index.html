@@ -146,7 +146,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261214b"></script>
+<script src="vg-quest.js?v=20261214b"></script><script src="vg-encounter.js?v=20261226"></script><!-- sự kiện có hình: các chỗ ghi VG.enc -->
 <script src="vg-market.js?v=20261216"></script>
 <script src="vg-trade.js?v=1"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
@@ -229,7 +229,7 @@ const placeAt=(x,y)=>pmap?pmap[x*1000+y]:zone.places.find(p=>p.x===x&&p.y===y);
 /* ===== Quái trên bản đồ: cấu hình, kích thước theo bậc, di chuyển, mật độ theo vùng (database/monsters.json) ===== */
 const MCFG={mult:3,reroll:.35,roamMin:1100,roamMax:2600,roamChance:.55,townSafe:2,saveMs:10000};
 let monById=new Map(),evMap=new Map(),nextRoam=0,lastSaveT=0,moved=false;
-const monOf=e=>monById.get(e.mon);
+const monOf=e=>VG.enc.is(e)?null:monById.get(e.mon);   /* kỳ ngộ không phải dị thú: không đi lang thang, không tấn công */
 function addEv(e){const m=monOf(e),r=m?GM.monFoot(m):0;for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++)evMap.set((e.x+dx)*1000+(e.y+dy),e)}
 function rebuildEv(){evMap=new Map();if(ST)ST.events.forEach(addEv)}
 const evAt=(x,y)=>evMap.get(x*1000+y);
@@ -264,7 +264,7 @@ function pickMon(tier,terr,exclFoot){
 function pickEvent(terr){
  const w=TIERS_ORDER.filter(t=>world.tiers[t]&&world.events.some(e=>e.tier===t)),tot=w.reduce((a,t)=>a+(world.tiers[t].weight||1),0);
  let r=Math.random()*tot,tier=w[0];for(const t of w){r-=world.tiers[t].weight||1;if(r<=0){tier=t;break}}
- const d=GM.rnd(world.events.filter(e=>e.tier===tier)),m=pickMon(tier,terr);
+ const d=VG.enc.pick(world.events.filter(e=>e.tier===tier&&VG.enc.can(e))),m=pickMon(tier,terr);
  return m?{def:d,mon:m.id}:null}
 function spawnEvents(){
  let guard=9000;
@@ -275,7 +275,7 @@ function spawnEvents(){
   if(Math.random()>wildW(x,y))continue;
   const p=pickEvent(t);if(!p)break;
   const m=monById.get(p.mon);if(m&&GM.monFoot(m)&&!footOK(x,y,GM.monFoot(m)))continue;
-  const e={uid:'e'+Date.now().toString(36)+GM.ri(0,9999),id:p.def.id,mon:p.mon,x,y};
+  const e={uid:'e'+Date.now().toString(36)+ST.events.length.toString(36)+GM.ri(0,99),id:p.def.id,mon:p.mon,x,y};
   ST.events.push(e);addEv(e)}}
 /* Boss cố định (bossmap): đặt tại tọa độ trong database/monsters.json, hồi sinh sau số ngày/số trận */
 function ensureBosses(){
@@ -342,9 +342,7 @@ function ambush(e,m){
  ambushing=true;route=[];mv=null;pv={x:ST.pos.x,y:ST.pos.y};
  ST.pending={uid:e.uid,id:e.id,mon:e.mon,x:e.x,y:e.y,from:{x:ST.pos.x,y:ST.pos.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;persist();
  const T=tierOf(e);
- openModal('⚠ Bị tấn công!',`<p style="text-align:center;font-size:1.15em"><b style="color:#ff9a8f">${esc(m.name||'Dị thú')}</b> tấn công bạn!</p>
-  <div class="row"><span>Cảnh giới</span><span>${esc(GM.rankName(GM.monRank(m)))}</span></div><div class="row"><span>Phạm vi tấn công</span><span>${GM.monRange(m)} ô</span></div>
-  <button class="btn pri" onclick="window.__vgGo()">⚔ Vào chiến đấu</button>`);
+ VG.enc.battle(e,{ambush:1,escape:1,rank:GM.rankName(GM.monRank(m)),range:GM.monRange(m)});
  window.__vgGo=()=>{if(window.__vgGoed)return;window.__vgGoed=1;GM.nav('battle.html')}}
 
 const wx=(x,y)=>(x-y)*TW/2,wy=(x,y)=>(x+y)*TH/2;
@@ -478,7 +476,8 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
    else if(pl){const zz=Math.max(z,.28);if(!drawAsset('k_'+pl.kind,cx,cy,zz,pl.img)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
    else if(t==='city'){block(px,py,5,COL.city);g.fillStyle='#7a5a34';g.fillRect(cx-9*z,cy-14*z,18*z,12*z);g.fillStyle='#2f7d6f';g.beginPath();g.moveTo(cx-14*z,cy-13*z);g.lineTo(cx,cy-24*z);g.lineTo(cx+14*z,cy-13*z);g.closePath();g.fill();g.fillStyle='#e4c27b';g.fillRect(cx-1.5*z,cy-27*z,3*z,5*z)}
    else{const r=(11+3*pulse)*z;g.strokeStyle='#8fe3cf';g.lineWidth=2.5*z;g.beginPath();g.ellipse(cx,cy-8*z,r*.7,r,0,0,7);g.stroke();g.fillStyle='#8fe3cf33';g.fill()}}
-  if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
+  if(ev&&VG.enc.is(ev))VG.enc.mark(g,ev,cx,cy,z,now,()=>dia(px,py,0));
+  else if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
    for(let dx=-fr;dx<=fr;dx++)for(let dy=-fr;dy<=fr;dy++){const qx=px+(dx-dy)*TW/2*z,qy=py+(dx+dy)*TH/2*z;dia(qx,qy,0);g.lineWidth=2*z;g.strokeStyle=col;g.globalAlpha=.55+.45*pulse;g.stroke();g.globalAlpha=1;g.fillStyle=col+'33';g.fill()}
    const rad=7.5*z*sc,by=cy-(9*z+rad)+bob;
    g.fillStyle=col+'55';g.beginPath();g.arc(cx,by,rad+3*pulse*z,0,7);g.fill();
@@ -633,7 +632,7 @@ function info(t){
  if(np){n=np.name+' · NPC';d=(np.title||'')+(np.faction?' · '+np.faction:'')}
  let st=blocked(ty)?'⛔ Bị chặn':'✔ Có thể di chuyển';
  if(wmap){const o=wmap.owner[t.y*zone.w+t.x];st+=' · '+(o?wmap.names[o]:(ST.realm?'Bí cảnh':'Vô chủ'));const zz=zoneAt(t.x,t.y);if(zz.zone!=='none')st+=' · '+ZN[zz.zone]+fortSt(zz.place)}
- if(ev){const T=tierOf(ev),mm=monOf(ev);n+=' · Sự kiện '+T.name+(mm?' · '+mm.name+' ('+GM.rankShort(GM.monRank(mm))+(GM.monFoot(mm)?' · 3×3 ô':'')+' · tầm '+GM.monRange(mm)+' ô · Angry '+GM.monAngry(mm)+')':'');st+=' · ⚔ '+T.name}
+ if(ev){const T=tierOf(ev),mm=monOf(ev);n+=(VG.enc.is(ev)?' · Kỳ ngộ ':' · Sự kiện ')+T.name+(mm?' · '+mm.name+' ('+GM.rankShort(GM.monRank(mm))+(GM.monFoot(mm)?' · 3×3 ô':'')+' · tầm '+GM.monRange(mm)+' ô · Angry '+GM.monAngry(mm)+')':'');st+=(VG.enc.is(ev)?' · ✧ ':' · ⚔ ')+T.name}
  $('#tName').textContent=n;$('#tDesc').textContent=d;$('#tCo').textContent='Ô: '+t.x+', '+t.y+' · '+st}
 function select(t){sel=t;info(t)}
 /* Chỉ đường đến mỏ: tự đi theo đường ngắn nhất; bị ngắt (quái tấn công, chạm bản đồ) thì bấm nhãn để đi tiếp. */
@@ -677,14 +676,12 @@ function arrive(){
 function farmFor(x,y){if(!wmap||ST.realm)return null;const o=wmap.owner[y*zone.w+x];return{id:'ld_'+x+'_'+y,name:'Linh điền '+(o?wmap.names[o]:'vô chủ')+' ('+x+', '+y+')'}}
 function openFarm(pl){if(!libSet){libSet=true;libMerged().then(l=>{if(l)VG.bag.setLib(l)}).catch(()=>{libSet=false})}VG.farm.open(pl)}
 function openEvent(ev){
+ if(VG.enc.is(ev))return VG.enc.open(ev);
  /* mỗi lần giao chiến có xác suất gặp loại quái khác (cùng cỡ ô); boss thì cố định */
  if(!ev.rolled&&!ev.boss){ev.rolled=1;const cur=monOf(ev);
   if(cur&&Math.random()<MCFG.reroll){const alt=pickMon((evDef(ev)||{}).tier,typ(ev.x,ev.y),GM.monFoot(cur));if(alt&&alt.id!==cur.id){ev.mon=alt.id;rebuildEv();persist()}}}
  const d=evDef(ev),T=tierOf(ev),m=monOf(ev),lv=m&&m.rank!=null?GM.monRank(m):Math.max(0,Math.min(GM.MAXR,ST.p.lv+(d.lvDelta||0)));
- openModal('Sự kiện '+T.name,`<p><span class="tag" style="background:${T.color}">${T.icon} ${T.name}</span><b style="color:var(--gold)">${esc(d.name)}</b></p><p>${esc(d.desc||'')}</p>
- <div class="row"><span>Dị thú</span><span>${esc(m?m.name:'?')}</span></div><div class="row"><span>Cảnh giới địch</span><span>${esc(GM.rankName(lv))}</span></div>
- <div class="row"><span>Thưởng kinh nghiệm</span><span>+${d.xp||0}</span></div>
- <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`)}
+ VG.enc.battle(ev,{rank:GM.rankName(lv)})}
 function fight(){
  const ev=evAt(ST.pos.x,ST.pos.y);if(!ev)return closeModal();
  ST.pending={uid:ev.uid,id:ev.id,mon:ev.mon,x:ev.x,y:ev.y,from:ST.prev||{x:ev.x,y:ev.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;
@@ -811,7 +808,7 @@ function genRealmEvents(R){
   if(t==='water'||evAt(x,y)||!tp.length)continue;
   const tier=GM.rnd(tp),m=pickMon(tier,t,null);if(!m)continue;
   const fr=GM.monFoot(m);if(!footOK(x,y,fr,null))continue;
-  const e={uid:'r'+Date.now().toString(36)+GM.ri(0,99999),id:GM.rnd(world.events.filter(v=>v.tier===tier)).id,mon:m.id,x,y};
+  const e={uid:'r'+Date.now().toString(36)+GM.ri(0,99999),id:GM.rnd(world.events.filter(v=>v.tier===tier&&!VG.enc.isDef(v))).id,mon:m.id,x,y};
   ST.events.push(e);addEv(e);out.push(e)}
  return out}
 function randSpot(gap,tries){
@@ -1319,7 +1316,7 @@ function startCreate(){
 function boot(){
  const r=ST.result;
  if(r){
-  if(r.type==='win'){ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id,mon:r.mon,st:r.stone,it:((r.loot&&r.loot.got)||[]).map(x=>({id:x.id,q:x.q}))})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
+  if(r.type==='win'){VG.enc.done(r.id);ST.events=ST.events.filter(e=>e.uid!==r.uid);if(!ST.realm){VG.net.del(r.uid,r.mon);VG.acct.report('kill',{uid:r.uid,ev:r.id,mon:r.mon,st:r.stone,it:((r.loot&&r.loot.got)||[]).map(x=>({id:x.id,q:x.q}))})}ST.kills++;ST.cleared++;{const md=world.monsters.find(m=>m.id===r.mon)||world.monsters.find(m=>m.name===r.name)||{};VG.quest.kill(md.id||r.mon||'',!!md.boss||String(r.uid||'').indexOf('boss_')===0,r.name)}if(String(r.uid||'').indexOf('boss_')===0){ST.bossDown=ST.bossDown||{};ST.bossDown[r.uid.slice(5)]={day:ST.day,kills:ST.kills}}
    const s=r.stone||{},parts=[];['thuong','trung','cao','sieu'].forEach((k,i)=>{if(s[k])parts.push('+'+s[k]+' LT '+['Hạ','Trung','Cao','Siêu'][i])});
    say('Hạ '+r.name+': +'+r.xp+' KN'+(parts.length?', '+parts.join(', '):'')+'.');
    if(parts.length){window.HUD&&HUD.drop?HUD.drop(s):(window.HUD_Q=window.HUD_Q||[]).push(s)}
@@ -1341,6 +1338,7 @@ function boot(){
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+VG.enc.init({ST:()=>ST,GM,world:()=>world||{events:[]},tier:tierOf,mon:e=>monById.get(e.mon),terrain:typ,hpMax:()=>EM(),persist,renderHUD,say,toast,rebuild:rebuildEv,lowGfx:()=>CFG.gfx==='low',setModal:v=>{modal=v},closed:()=>closeModal(),fight:(e,am)=>am?window.__vgGo():fight(),remove:e=>{ST.events=ST.events.filter(x=>x!==e);if(!ST.realm)VG.net.del(e.uid,e.mon)}});
 VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 /* ===== Thế giới chung (vg-net.js?v=trade1 + Cloudflare Worker) ===== */
 const netLog=()=>{const L=VG.net.chat.slice(-30);return L.length?L.map(e=>`<div class="row" style="display:block"><b style="color:${(wmap&&wmap.cols[e.c])||'var(--gold)'}">${esc(e.name)}</b>: <span style="color:var(--txt)">${esc(e.text)}</span></div>`).join(''):'<p>Chưa có tin nhắn.</p>'};
@@ -1396,7 +1394,7 @@ VG.clan.init({openModal:modalWithMusic('sect'),toast,ST:()=>ST,goTo:(x,y,name)=>
  Q.achClaim=function(id){const r=a0.apply(this,arguments);if(r&&r.ok)VG.acct.report('ach',{id});return r}}
 VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,token:()=>VG.acct.token(),onAuthFail:()=>VG.acct.expire(),
  getEvents:()=>ST.events,
- setEvents:l=>{if(!ST||ST.realm)return;ST.events=l.filter(netOkEv);rebuildEv();if(sel)info(sel)},
+ setEvents:l=>{if(!ST||ST.realm)return;ST.events=VG.enc.keep(l.filter(netOkEv));rebuildEv();if(sel)info(sel)},
  evAdd:e=>{if(!ST||ST.realm||!netOkEv(e)||ST.events.some(v=>v.uid===e.uid))return;ST.events.push(e);addEv(e)},
  evMoves:L=>{if(!ST||ST.realm)return;for(const t of L){const e=ST.events.find(v=>v.uid===t[0]);if(e){e.x=t[1];e.y=t[2]}}rebuildEv();if(sel)info(sel)},
  evDel:uid=>{if(!ST||ST.realm)return;ST.events=ST.events.filter(e=>e.uid!==uid);rebuildEv()},
