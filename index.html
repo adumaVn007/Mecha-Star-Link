@@ -391,11 +391,11 @@ function applyGround(){
   GR.set({wallH:+(wmap.style&&wmap.style.wallH)||1,wallRough:+(wmap.style&&wmap.style.wallRough)||0});
   GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
  catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
-/* Ô rừng 64×96 (đáy 64×32): 12 mẫu; gió đung đưa và hiệu ứng tắt khi đồ họa Thấp. */
-const fPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
+/* Ô rừng master 256×384, kích thước logic 64×96 (đáy 64×32): 12 mẫu; giữ nguyên hiệu ứng gió. */
+const fPath=n=>'assets/worldmap/forest-hd/'+n+'.png',fLegacyPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
 /* Mỗi ô rừng lấy ngẫu nhiên đều 1 trong 12 mẫu; cố định theo tọa độ để không đổi hình khi vẽ lại. */
 const fHash=(x,y)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0};
-function forestImg(x,y){const v=fHash(x,y)%12,im=getImg(fPath(p2(v+1)));return im?{im,v}:null}
+function forestImg(x,y){const v=fHash(x,y)%12,n=p2(v+1),src=fPath(n),im=getImg(src)||(imgs[src]?.bad?getImg(fLegacyPath(n)):null);return im?{im,v}:null}
 function forestFx(o,now){
  const z=zoom,v=o.fi.v,h=fHash(o.x,o.y),cx=o.px,base=o.py+TH/2*z,a0=g.globalAlpha;
  const fall=col=>{g.fillStyle=col;for(let i=0;i<3;i++){const k=(now/2600+i/3+(h%97)/97)%1;g.globalAlpha=a0*(1-k);g.fillRect(cx+(((h>>i)%30)-15+Math.sin(k*9+i)*4)*z,base+(-30+k*40)*z,2.2*z,1.6*z)}};
@@ -408,7 +408,8 @@ function drawForest(o,now){
  const z=zoom,dx=o.x-pv.x,dy=o.y-pv.y,front=dx+dy>.2&&Math.abs(dx)<1.6&&Math.abs(dy)<1.6,sm=g.imageSmoothingEnabled,live=CFG.gfx!=='low'&&z>=.55;
  const left=o.px-TW/2*z,top=o.py+TH*z-96*z,sway=live?Math.sin(now/700+o.x*.7+o.y*.4)*.9*z:0;
  g.imageSmoothingEnabled=CFG.crisp===0;if(front)g.globalAlpha=.4;
- for(const[y,h,k]of[[0,66,1],[66,12,.5],[78,18,0]])g.drawImage(o.fi.im,0,y,64,h,left+sway*k,top+y*z,64*z,h*z+.5);
+ const sx=o.fi.im.naturalWidth/64,sy=o.fi.im.naturalHeight/96;
+  for(const[y,h,k]of[[0,66,1],[66,12,.5],[78,18,0]])g.drawImage(o.fi.im,0,y*sy,64*sx,h*sy,left+sway*k,top+y*z,64*z,h*z+.5);
  if(live)forestFx(o,now);
  g.globalAlpha=1;g.imageSmoothingEnabled=sm;
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
