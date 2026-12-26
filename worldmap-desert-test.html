@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>MSL · World Map – Sa mạc V2.2 – đồng mặt phẳng</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;--bg:#111b1b;--panel:#1a2927;--line:#39544b;--gold:#e6c784;--muted:#a5b5ab}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2e8;min-height:100dvh;display:flex;flex-direction:column}header{padding:13px 17px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#13231f;border-bottom:1px solid var(--line)}
+h1{font:600 20px Georgia,serif;color:var(--gold);margin:0}small{color:var(--muted)}button,input{font:inherit;color:inherit;background:#223630;border:1px solid #4f695c;border-radius:6px;padding:8px 11px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold)}button.active{background:#d5b777;color:#18221c;border-color:#e6c784}button:disabled{opacity:.5;cursor:not-allowed}#controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 14px;background:#182622;border-bottom:1px solid var(--line)}#controls input[type=range]{width:100px;accent-color:#e6c784;vertical-align:middle;padding:0}#zoomLabel{min-width:47px;display:inline-block;font-variant-numeric:tabular-nums}
+#stage{position:relative;flex:1;min-height:430px;height:calc(100dvh - 155px);overflow:hidden;background:#0b171b;touch-action:none}#stage canvas.main{position:absolute;inset:0;width:100%;height:100%;display:block}#map{cursor:grab}#map:active{cursor:grabbing}#minibox{position:absolute;right:14px;top:14px;background:#101c1deb;border:1px solid #4d6354;border-radius:8px;padding:7px;box-shadow:0 4px 18px #0008;pointer-events:auto}#mini{display:block;width:130px;height:260px;cursor:crosshair;image-rendering:pixelated;border-radius:3px}#minibox span{display:block;text-align:center;font-size:12px;color:var(--muted);padding:4px}#tip{position:absolute;bottom:14px;left:14px;background:#111f1de8;border:1px solid #476057;border-radius:7px;padding:9px 12px;max-width:calc(100% - 32px);pointer-events:none;font-size:13px}#loading{position:absolute;inset:0;display:grid;place-items:center;background:#10201add;font-size:18px;color:var(--gold);pointer-events:none}footer{padding:8px 14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}#gallery{border:1px solid var(--line);border-radius:8px;padding:16px;background:#182622;color:#eff5e7;max-width:min(880px,95vw);max-height:88vh;overflow:auto}#gallery::backdrop{background:#0009}#gGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:12px 0}#gGrid figure{margin:0;text-align:center;font-size:11px;padding:4px;border:1px solid #3d5347;border-radius:5px}#gGrid img{width:100%;height:84px;object-fit:contain;object-position:bottom}#gGrid figcaption{padding:6px 0;color:#cfd7c6}#err{color:#ffad8e}a{color:#e4c57f}
+@media(max-width:650px){header{padding:9px 12px}h1{font-size:17px}#controls{padding:7px;gap:5px}button{padding:6px 8px;font-size:12px}#controls input[type=range]{width:72px}#minibox{top:7px;right:7px;padding:3px}#mini{width:75px;height:150px}#stage{min-height:420px;height:calc(100dvh - 185px)}#tip{bottom:8px;left:8px;font-size:11px}footer{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div><h1>Mecha Star Link · World Map</h1><small>Test sa mạc V2.2 · đồng mặt phẳng 64 × 32 · dữ liệu bản đồ chính · chỉ xem, không lưu</small></div><span id="stats">Đang nạp…</span></header>
+<nav id="controls" aria-label="Điều khiển bản đồ">
+<button id="full">Toàn map</button><button id="sand">Sa mạc</button><button id="coast">Giáp biển</button><button id="forest">Giáp rừng</button><button id="road">Đường đất</button><button id="random">Random mẫu</button><button id="compare" class="active" aria-pressed="true">Asset mới</button><button id="elevation" class="active">Mặt phẳng mới</button><button id="showGallery">27 mẫu</button>
+<label>Zoom <input id="zoom" type="range" min="0" max="100" value="56" aria-label="Thu phóng"><span id="zoomLabel">100%</span></label>
+</nav>
+<main id="stage">
+<canvas id="ground" class="main"></canvas><canvas id="map" class="main" aria-label="Bản đồ isometric"></canvas>
+<aside id="minibox"><span>Toàn bản đồ</span><canvas id="mini" width="300" height="600"></canvas></aside>
+<div id="tip">Kéo để di chuyển · cuộn hoặc chụm để zoom</div><div id="loading">Đang tải dữ liệu và sprite…</div>
+</main><footer><span id="detail"></span><span id="err"></span><span><a href="index.html">Game hiện tại (không thay đổi)</a></span></footer>
+<dialog id="gallery"><button id="closeGallery">Đóng</button><strong> 27 sprite master 256 × 384</strong><div id="gGrid"></div></dialog>
+<script src="worldmap-gen.js"></script><script src="vg-mapart.js"></script><script src="js/wm/wm-textures.js"></script><script src="js/wm/wm-ground.js"></script><script src="js/wm/wm-desert27.js"></script><script src="js/wm/wm-desert-test.js"></script>
+</body></html>
