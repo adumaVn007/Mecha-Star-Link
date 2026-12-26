@@ -1,0 +1,107 @@
+name: MSL approved one-time cleanup
+on:
+  push:
+    branches: ['refactor/repository-cleanup']
+    paths: ['.github/workflows/msl-cleanup-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: msl-approved-cleanup-once
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'adumaVn007/Mecha-Star-Link' && github.ref == 'refs/heads/refactor/repository-cleanup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: 6c8858031f9c23448819421825613b89e4993f14
+      TARGET: 64b90ad8f0254632cee8a54f35e0aa37e5607b2f
+      BACKUP: refs/heads/backup/repository-cleanup-6c88580
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify exact approved bundle and refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/refactor/repository-cleanup
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show HEAD:MSL-main-final.bundle > "$RUNNER_TEMP/MSL-main-final.bundle"
+          echo '20c5f4ad9c3ca12add0d4c5b20687c8c04faf33b0e7610515da7e33bc45d0268  MSL-main-final.bundle' > "$RUNNER_TEMP/msl-checksum"
+          (cd "$RUNNER_TEMP" && sha256sum -c msl-checksum)
+          git fetch --depth=1 origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          test "$(git ls-remote origin "$BACKUP" | cut -f1)" = "$BASE"
+          git bundle verify "$RUNNER_TEMP/MSL-main-final.bundle"
+          git fetch "$RUNNER_TEMP/MSL-main-final.bundle" refs/heads/refactor/repository-cleanup:refs/heads/msl-final-verified
+          test "$(git rev-parse refs/heads/msl-final-verified)" = "$TARGET"
+          test "$(git rev-parse "$TARGET^1")" = "$BASE"
+          test "$(git rev-parse "$TARGET^{tree}")" = 2b29fc2b20e76e47eec29cea6c33af09311235d6
+          git diff --check "$BASE" "$TARGET"
+          git diff --quiet "$BASE" "$TARGET" -- worker .github
+          git worktree add --detach "$RUNNER_TEMP/msl-baseline" "$BASE"
+          git checkout --detach "$TARGET"
+          test "$(git ls-files | wc -l)" -eq 1345
+          sha256sum -c tools/audio/SHA256SUMS.txt > "$RUNNER_TEMP/audio-checks.txt"
+          python tools/check_worldmap_v3.py database/worldmap.json database/transport.json database/npc.json
+          python - <<'PY'
+          import pathlib,json,subprocess,os
+          a=pathlib.Path(os.environ['RUNNER_TEMP'])/'msl-baseline'/'database'
+          b=pathlib.Path('database')
+          old=[p for p in a.rglob('*') if p.is_file()]
+          assert len(old)==36 and all(p.read_bytes()==(b/p.relative_to(a)).read_bytes() for p in old)
+          for p in pathlib.Path('.').rglob('*'):
+              if '.git' in p.parts or not p.is_file(): continue
+              if p.suffix=='.json': json.loads(p.read_text(encoding='utf-8'))
+              if p.suffix in ('.js','.mjs'): subprocess.run(['node','--check',str(p)],check=True,stdout=subprocess.DEVNULL)
+          for p in sorted(pathlib.Path('tests').glob('test-*.mjs')):
+              q=pathlib.Path(os.environ['RUNNER_TEMP'])/'msl-baseline'/'tools'/p.name
+              baseline=subprocess.run(['node',str(q)],capture_output=True).returncode
+              actual=subprocess.run(['node',str(p)],capture_output=True).returncode
+              print(p.name,baseline,actual)
+              assert (baseline==0)==(actual==0), 'Test regression: '+p.name
+          PY
+      - name: Push main once, without force or merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
+          test "$(git ls-remote origin "$BACKUP" | cut -f1)" = "$BASE"
+          git push origin "$TARGET:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TARGET"
+          test "$(git ls-remote origin "$BACKUP" | cut -f1)" = "$BASE"
+          echo "Verified main $TARGET, unchanged backup $BASE"
+      - name: Test desktop and mobile HTML loading on exact deployed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/msl-browser" --no-save playwright
+          export NODE_PATH="$RUNNER_TEMP/msl-browser/node_modules"
+          python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/msl-http.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--mute-audio']});
+            const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='404.html').concat(fs.readdirSync('tests').filter(f=>f.endsWith('.html')).map(f=>'tests/'+f),['tools/audio/Nghe-thu.html','tools/vfx-attack-demo.html']);
+            for(const viewport of [{width:1280,height:720},{width:390,height:844}]){
+              const context=await browser.newContext({viewport});
+              await context.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')||/^(data|blob):/.test(r.request().url())?r.continue():r.abort());
+              for(const path of [...new Set(pages)]){
+                const page=await context.newPage(),errors=[],missing=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1:8765/'))missing.push(r.url())});
+                const r=await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded',timeout:30000});
+                await page.waitForTimeout(250);
+                console.log(JSON.stringify({viewport,path,status:r?.status(),errors,missing}));
+                if(!r||r.status()>=400)throw Error('HTML unavailable: '+path);
+                await page.close();
+              }
+              await context.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
