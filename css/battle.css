@@ -24,7 +24,8 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; backg
 .hidden { display: none !important; }
 
 /* ---------- khung + viền đen hai bên ---------- */
-#letterbox { position: fixed; inset: 0; background: url(../assets/combat-bg/forest.png) center / cover;
+/* ảnh nền do UI.setScene gán theo cảnh của trận (không đặt ảnh mặc định ở đây: trận nào cũng phải tải thừa forest.png 273 KB) */
+#letterbox { position: fixed; inset: 0; background: #0a1210 center / cover;
   filter: blur(6px) brightness(.28); transform: scale(1.06); }
 #game { position: absolute; left: 0; top: 0; width: 640px; height: 360px; transform-origin: 0 0;
   overflow: hidden; background: #0a1210; font-size: 7px; line-height: 1.15; }

@@ -95,7 +95,7 @@
     if (!this.useGL) { this.ctx2 = canvas.getContext('2d'); this.stats.backend = 'canvas2d'; }
     var me = this;
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); me.lost = true; }, false);
-    canvas.addEventListener('webglcontextrestored', function () { me.lost = false; me._progs = {}; me._initGL(true); me._needAllUp = true; me.sync(true); me.requestRedraw(); }, false);
+    canvas.addEventListener('webglcontextrestored', function () { me.lost = false; me._last = null; me._progs = {}; me._initGL(true); me._needAllUp = true; me.sync(true); me.requestRedraw(); }, false);
     if (opts.world) this.setWorld(opts.world);
     if (opts.assets) this.setAssets(opts.assets); else this.setAssets({});
   }
@@ -186,10 +186,12 @@
   P._hasArt = function (key) { var a = this.assets['t_' + key]; return !!(a && a.src); };
   P._variantOn = function (l) { if (l.owner === 0) return true; var base = g.WM.TERRAIN[l.terr].k; return this._hasArt(l.key) || (!this._hasArt(base) && !!WMR.PALETTE[l.key]); };
   P._buildLut = function () {
+    this._rev = (this._rev | 0) + 1;   /* bảng lớp đất đổi → khung cũ không còn đúng (xem _same) */
     var T = g.WM.TERRAIN, me = this, base = {}; this.layers.forEach(function (l) { if (l.owner === 0) base[l.terr] = l.i; });
     for (var t = 0; t < 16; t++) for (var o = 0; o < 4; o++) { var li = base[Math.min(t, T.length - 1)] || 0; if (o > 0 && T[t]) { var v = me.L[T[t].k + '@' + o]; if (v && me._variantOn(v)) li = v.i; } this.lut[t * 4 + o] = li; }
   };
   P._colors = function () {
+    this._rev = (this._rev | 0) + 1;
     var f = new Float32Array(NLAYER * 3), b = new Float32Array(NLAYER); this.layers.forEach(function (l) {
       var pal = WMR.PALETTE[l.key] || WMR.PALETTE[g.WM.TERRAIN[l.terr].k], c = WMR.hex(pal[1]); f[l.i * 3] = c[0] / 255; f[l.i * 3 + 1] = c[1] / 255; f[l.i * 3 + 2] = c[2] / 255; b[l.i] = WMR.BIAS[g.WM.TERRAIN[l.terr].k] || 0;
     }); this.flat = f; this.bias = b;
@@ -249,10 +251,33 @@
     if (cw === this.cw && ch === this.ch && dpr === this.dpr) return; this.cw = cw; this.ch = ch; this.dpr = dpr;
     this.canvas.width = Math.max(1, Math.round(cw * dpr)); this.canvas.height = Math.max(1, Math.round(ch * dpr)); this.canvas.style.width = cw + 'px'; this.canvas.style.height = ch + 'px';
   };
+  /* Khung sắp vẽ có giống hệt khung đang hiện không? Chỉ hỏi khi view.idle = true (game bật; Worldmap Studio luôn vẽ như cũ).
+     Mặt đất chỉ động ở nước và đầm lầy: góc nhìn đứng yên và trong màn không có hai thứ đó → giữ hình cũ, card đồ họa khỏi chạy lại shader cả màn hình.
+     Có nước thì đứng yên vẽ 20 hình/giây. Luôn vẽ lại ít nhất 1 lần/giây, phòng khi trình duyệt làm mất hình cũ. */
+  P._same = function (v) {
+    var L = this._last, k = v.zoom * v.dpr * 8, dt = v.time - (L ? L.t : -9),
+      sig = [v.cw, v.ch, v.dpr, v.zoom, Math.round(v.camx * k), Math.round(v.camy * k), this.mode, this.grid, this.chunks, this.tint, this.borders, this.anim, this.quality, this.crisp, this.soft, this.noise, this.height, this._rev | 0].join(),
+      same = !!L && L.sig === sig && !(this._qDirty || this._needAllUp || this._needMip || this.world.dirty);
+    if (same && dt >= 0 && dt < 1) { if (L.wet == null) L.wet = !!this.anim && this._wetIn(v); if (!L.wet || dt < .048) return true; }
+    this._last = { sig: sig, t: v.time, wet: same ? L.wet : null };
+    return false;
+  };
+  /* trong tầm nhìn (nới thêm 3 ô) có nước / đầm lầy không */
+  P._wetIn = function (v) {
+    var w = this.world, c = this.ctrl, WT = g.WM.tIndex.water, SW = g.WM.tIndex.swamp, hw = v.cw / 2 / v.zoom + 96, hh = v.ch / 2 / v.zoom + 48, a = hw / 32, b = hh / 16,
+      A = v.camx / 32, B = (v.camy - 16) / 16, mx = (A + B) / 2, my = (B - A) / 2, r = (a + b) / 2,
+      x0 = Math.max(0, Math.floor(mx - r)), x1 = Math.min(w.w - 1, Math.ceil(mx + r)), y0 = Math.max(0, Math.floor(my - r)), y1 = Math.min(w.h - 1, Math.ceil(my + r));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var t = c[(y * w.w + x) * 4]; if (t !== WT && t !== SW) continue;
+      if (Math.abs((x - y) * 32 - v.camx) < hw && Math.abs((x + y) * 16 + 16 - v.camy) < hh) return true;
+    }
+    return false;
+  };
   P.render = function (view) {
     if (!this.world) return; this.resize(view.cw, view.ch, view.dpr);
     if (!this.useGL) return this._render2d(view);
     if (this.lost) return; var gl = this.gl;
+    if (view.idle && this._same(view)) return;
     this.sync(); this._ensureProc(); this._flushTex();
     if (this._qDirty) { this._qDirty = false; }
     var pr; try { pr = this._prog(); } catch (e) { if (g.console) console.error(e); this.useGL = false; this.stats.backend = 'canvas2d(lỗi shader)'; return; }
@@ -327,7 +352,7 @@
   WMR.needCors = function (src) { if (/^(data|blob):/i.test(src)) return false; if (!/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(src)) return false; try { return new URL(src, g.location.href).origin !== g.location.origin; } catch (e) { return true; } };
   /* ảnh bộ mẫu ngoài thư mục wall/: vách đá (1 ảnh) và núi lớn (nhiều biến thể, engine chọn theo toạ độ ô).
      Cỡ = số ô chiều ngang chân ảnh, dy = 16*Cỡ-8 để đáy ảnh trùng đỉnh dưới hình thoi chân (căn giữa ô). */
-  WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.png', s: 1, dy: 0, kit: 1 } };
+  WMR.KIT_EXTRA = { c_vach_da: { src: 'assets/worldmap/kit/c_vach_da.webp', s: 1, dy: 0, kit: 1 } };
   WMR.KIT_VAR = { d_mount: 4, d_mount_snow: 4, d_mount_warm: 4, d_mount_fire: 4, d_reed: 3, d_deadtree: 3, d_mangrove: 2, d_lily: 3 };
   WMR.KIT_S = { d_reed: 1, d_deadtree: 1.4, d_mangrove: 1.8, d_lily: 1.1 };      // Cỡ riêng cho deco nhỏ đầm lầy (mặc định KIT_FOOT = 3 cho núi lớn)      // số biến thể: assets/worldmap/kit/<key>_<1..n>.webp
   WMR.KIT_FOOT = 3;
