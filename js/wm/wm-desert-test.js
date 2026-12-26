@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id), D=window.MSLDesert27, A=VG.art, T=WM.tIndex;
 const canvas=$('map'), ctx=canvas.getContext('2d'), stage=$('stage'), mini=$('mini'), mc=mini.getContext('2d');
 const base=$('ground'), report=$('detail'), v={cw:1,ch:1,dpr:1,zoom:1,camx:0,camy:0,time:0};
-let world=null, ground=null, manifest=null, desertImages={}, forestImages={}, lookup=null, seed=0, enabled=true, legacy=false, scheduled=false, fitZoom=.03, overview=null, selected=null, points={}, assets={}, loaded=0, persistentDeco=new Map();
+let world=null, ground=null, manifest=null, desertImages={}, forestImages={}, forestImagesLow={}, forestHD=true, lookup=null, seed=0, enabled=true, legacy=false, scheduled=false, fitZoom=.03, overview=null, selected=null, points={}, assets={}, loaded=0, persistentDeco=new Map();
 const countries=new Map(), placesByCell=new Map(), decoByCell=new Map();
 const key=(x,y)=>y*world.w+x, clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const project=(x,y)=>[v.cw/2+((x-y)*32-v.camx)*v.zoom,v.ch/2+((x+y)*16-v.camy)*v.zoom];
@@ -101,7 +101,7 @@ function drawScene(){
    let y=s-x,[px,py]=project(x,y);if(px<-150*z||px>v.cw+150*z||py<-80*z||py>v.ch+130*z)continue;
    let i=key(x,y), t=world.tiles[i], sel=enabled&&lookup[i], deco=decoByCell.get(i), p=placesByCell.get(i);
    if(sel) D.draw(ctx,desertImages[sel.id],sel,px,py,z,legacy);
-   if(t===T.forest){let im=forestImages[1+D.hash(x,y,0)%12];if(im)ctx.drawImage(im,px-32*z,py+(32-96)*z,64*z,96*z)}
+   if(t===T.forest){let im=(forestHD?forestImages:forestImagesLow)[1+D.hash(x,y,0)%12];if(im)ctx.drawImage(im,px-32*z,py+(32-96)*z,64*z,96*z)}
    if(deco&&!(t===T.forest&&['tree','pine'].includes(deco.t))){
     let asset=WMR.kitVar(deco.t==='peak'?'':('d_'+deco.t),x,y)||WMR.kitAsset('d_'+deco.t);
     let im=asset&&deferredImage(asset.src);
@@ -136,6 +136,7 @@ function wire(){
  $('full').onclick=full;for(const k of ['sand','coast','forest','road'])$(k).onclick=()=>go(k);
  $('random').onclick=()=>{seed=(seed+1)>>>0;buildLookup();if(window.MSLDesertTest)window.MSLDesertTest.enabled=enabled;request()};
  $('compare').onclick=()=>{enabled=!enabled;$('compare').classList.toggle('active',enabled);$('compare').textContent=enabled?'Asset mới':'Map gốc';$('compare').setAttribute('aria-pressed',String(enabled));window.MSLDesertTest.enabled=enabled;request()};
+ $('forestHD').onclick=()=>{forestHD=!forestHD;$('forestHD').classList.toggle('active',forestHD);$('forestHD').setAttribute('aria-pressed',String(forestHD));$('forestHD').textContent=forestHD?'Rừng HD 256×384':'Rừng cũ 64×96';request()};
  $('elevation').onclick=()=>{legacy=!legacy;$('elevation').textContent=legacy?'Cao độ cũ':'Mặt phẳng mới';$('elevation').classList.toggle('active',!legacy);request()};
  $('zoom').oninput=e=>setZoom(fitZoom*Math.pow(4/fitZoom,+e.target.value/100));
  mini.onclick=e=>{let r=mini.getBoundingClientRect();focus((e.clientX-r.left)/r.width*world.w,(e.clientY-r.top)/r.height*world.h,Math.max(v.zoom,.8))};
@@ -161,7 +162,7 @@ async function boot(){
   for(const p of world.places)placesByCell.set(key(p.x,p.y),p);
   for(const d of world.decos)decoByCell.set(key(d.x,d.y),d);
   const failed=[];
-  await Promise.all([...manifest.tiles.map(e=>image(D.PATH+e.file).then(im=>{desertImages[e.id]=im;loaded++}).catch(e=>failed.push(e.message))),...Array.from({length:12},(_,i)=>image('assets/worldmap/forest/'+String(i+1).padStart(2,'0')+'.png').then(im=>forestImages[i+1]=im).catch(e=>failed.push(e.message)))]);
+  await Promise.all([...manifest.tiles.map(e=>image(D.PATH+e.file).then(im=>{desertImages[e.id]=im;loaded++}).catch(e=>failed.push(e.message))),...Array.from({length:12},(_,i)=>image('assets/worldmap/forest-hd/'+String(i+1).padStart(2,'0')+'.png').then(im=>{if(im.naturalWidth!==256||im.naturalHeight!==384)throw Error('Forest HD '+(i+1)+' sai kích thước');forestImages[i+1]=im}).catch(e=>failed.push(e.message))),...Array.from({length:12},(_,i)=>image('assets/worldmap/forest/'+String(i+1).padStart(2,'0')+'.png').then(im=>forestImagesLow[i+1]=im).catch(e=>failed.push(e.message)))]);
   if(failed.length)throw new Error(failed.join('; '));
   for(const e of manifest.tiles)D.prepare(desertImages[e.id],e.id);
   ground=new WMR.Ground(base,{world,assets,force2d:true,quality:1});ground.set({grid:false,tint:false,borders:true,anim:false,cliffs:false});ground.onRedraw(request);
