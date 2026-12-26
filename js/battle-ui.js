@@ -354,7 +354,7 @@
         '<span class="sk-cb sk-nl">' + (s.nl || 0) + '</span><span class="sk-cb sk-hl">🔥' + (s.hl || 0) + '</span>' +
         '<span class="sk-stars">' + '★'.repeat(clamp(s.r || 0, 0, 5)) + '</span>' +
         '<span class="sk-ic">' + (s.img ? '<img src="' + esc(s.img) + '" alt="">' : esc(s.ic || '✦')) + '</span>' +
-        '<span class="sk-type">' + label + '</span><span class="sk-name' + ((s.n || '').length > 10 ? ' long' : '') + '">' + esc(s.n) + '</span>';
+        '<span class="sk-type">' + label + '</span><span class="sk-name' + ((s.n || '').length > 16 ? ' long2' : (s.n || '').length > 10 ? ' long' : '') + '">' + esc(s.n) + '</span>';
       b._s = s; b._tc = tcls; b._label = label;
       b.addEventListener('mouseenter', () => showTip(b));
       b.addEventListener('mouseleave', hideTip);

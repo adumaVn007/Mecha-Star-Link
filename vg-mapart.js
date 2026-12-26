@@ -40,5 +40,22 @@ function drawBanner(c,x,y,name,col,s,on){c.font='bold '+(12*s)+'px Georgia';var 
  c.fillStyle='#0a1117ee';c.fillRect(l,t,w,h);c.fillStyle=col;c.fillRect(l,t,w,3*s);c.strokeStyle=on?'#fff':'#e4c27b';c.lineWidth=on?2:1;c.strokeRect(l+.5,t+.5,w-1,h-1);
  c.fillStyle='#e4c27b';var q=3*s;[[l,t],[l+w-q,t],[l,t+h-q],[l+w-q,t+h-q]].forEach(function(p){c.fillRect(p[0],p[1],q,q)});
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=3;c.strokeStyle='#0a1117';c.strokeText(name,x,t+h/2+1.5*s);c.fillStyle='#f3e7c9';c.fillText(name,x,t+h/2+1.5*s);return[l,t,w,h]}
-VG.art={DRAW:DRAW,KDRAW:KDRAW,banner:drawBanner};
+/* ===== Đóng dấu vật trang trí =====
+   Cây, thông, núi đá, sen… không đổi theo thời gian, nhưng trước đây khung hình nào cũng vẽ lại từng cây bằng nét vector (rừng thu nhỏ: vài trăm cây × 30 hình/giây).
+   Giờ vẽ 1 lần ra ảnh tạm rồi dán lại nhiều lần. Đổi mức zoom → bỏ ảnh tạm; đang phóng/thu → vẽ thẳng như cũ.
+   Vật có chuyển động của bí cảnh (lửa, bánh răng… trong vg-realms.js) vẫn vẽ thẳng.
+   Mỗi khung gọi stampBegin(zoom, dpr, thời gian, camera có đứng yên không) một lần, sau đó gọi stamp(tên, ctx, x, y). */
+var BASE={},SP={},F={z:0,r:0,t:0,on:false,still:false};for(var bk in DRAW)BASE[bk]=DRAW[bk];
+function stampBegin(z,r,now,still){if(F.z!==z||F.r!==r){F.z=z;F.r=r;F.t=now;SP={}}F.on=now-F.t>160;F.still=still}
+function bake(k){var z=F.z,r=F.r,ax=Math.ceil(30*z*r)+4,up=Math.ceil(46*z*r)+4,w=ax*2,h=up+Math.ceil(20*z*r)+6,mk=function(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c},
+  a=mk(w,h),x=a.getContext('2d',{willReadFrequently:true}),x0=w,y0=h,x1=0,y1=0,i,j,d;
+ x.setTransform(r,0,0,r,0,0);BASE[k](x,ax/r,up/r,z);d=x.getImageData(0,0,w,h).data;   /* cắt sát hình để lúc dán không phải tô phần trong suốt */
+ for(j=0;j<h;j++)for(i=0;i<w;i++)if(d[(j*w+i)*4+3]){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+ if(x1<x0)return null;var b=mk(x1-x0+1,y1-y0+1);b.getContext('2d').drawImage(a,-x0,-y0);
+ return{c:b,ox:(ax-x0)/r,oy:(up-y0)/r,w:b.width/r,h:b.height/r}}
+function stamp(k,c,x,y){var f=DRAW[k];if(!f)return;if(!F.on||f!==BASE[k])return f(c,x,y,F.z);
+ var s=k in SP?SP[k]:(SP[k]=bake(k)),r=F.r;if(!s)return;x-=s.ox;y-=s.oy;
+ if(F.still){x=Math.round(x*r)/r;y=Math.round(y*r)/r}   /* đứng yên: đặt đúng điểm ảnh cho nét; đang di chuyển: giữ số lẻ cho mượt */
+ c.drawImage(s.c,x,y,s.w,s.h)}
+VG.art={DRAW:DRAW,KDRAW:KDRAW,banner:drawBanner,stampBegin:stampBegin,stamp:stamp};
 })(typeof window!='undefined'?window:globalThis);

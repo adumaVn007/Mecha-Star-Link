@@ -113,25 +113,33 @@
   /* ===== Icon ảnh: assets/skills/<ID>.webp — chỉ dùng khi ID có trong assets/skills/manifest.json,
      còn lại (hoặc ảnh lỗi) hiện emoji def.ic như cũ. Thêm icon = bỏ file ảnh vào thư mục + thêm ID vào manifest. ===== */
   SK.IMG_DIR = 'assets/skills/'; SK.IMG = {}; SK.IMG_V = '';
+  /* Bản nhỏ 128×128 ở assets/skills/s/ cho danh sách, túi đồ, ô khảm (tạo bằng tools/make_skill_thumbs.py). Bật bằng "thumb": true trong manifest.json; thiếu ảnh nhỏ nào thì tự dùng ảnh gốc. */
+  SK.THUMB = false; var seen = {};
   /* Khung theo nhánh do game tự vẽ (ảnh icon không có khung). Tắt: "frame": false trong manifest.json */
   SK.FRAME = true;
   SK.setImgs = function (m) {
     SK.IMG = {}; SK.IMG_V = m && m.v ? String(m.v).replace(/[^\w.-]/g, '') : '';
-    SK.FRAME = !(m && m.frame === false);
+    SK.FRAME = !(m && m.frame === false); SK.THUMB = !!(m && m.thumb);
     (m && Array.isArray(m.ids) ? m.ids : []).forEach(function (id) { if (/^[A-Z]{3}(_[A-Z]{3})?_\d{3}$/.test(id)) SK.IMG[id] = 1; });
     return Object.keys(SK.IMG).length;
   };
-  SK.imgSrc = function (def) {
+  SK.imgSrc = function (def, small) {
     if (!def || !SK.IMG[def.id]) return '';
     SK.injectCSS();
-    return SK.IMG_DIR + def.id + '.webp' + (SK.IMG_V ? '?v=' + SK.IMG_V : '');
+    return SK.IMG_DIR + (small && SK.THUMB ? 's/' : '') + def.id + '.webp' + (SK.IMG_V ? '?v=' + SK.IMG_V : '');
   };
-  /* HTML đã escape: <img> nếu có ảnh, không thì emoji. alt = emoji → ảnh lỗi thì tự thay bằng emoji. */
-  SK.iconHtml = function (def) {
-    var src = SK.imgSrc(def), em = esc(SK.icon(def));
-    if (src) SK.injectCSS();
-    if (!src) return em;
-    var img = '<img class="sk-ico" alt="' + em + '" draggable="false" src="' + esc(src) + '" onerror="var p=this.parentNode;(p&&p.classList.contains(\'sk-fr\')?p:this).replaceWith(this.alt)">';
+  /* ảnh nhỏ lỗi → thử ảnh gốc; ảnh gốc cũng lỗi → emoji (nằm trong alt) */
+  SK.icoErr = function (im) {
+    var f = im.getAttribute('data-full'); if (f) { im.removeAttribute('data-full'); im.src = f; return; }
+    var p = im.parentNode; (p && p.classList.contains('sk-fr') ? p : im).replaceWith(im.alt);
+  };
+  SK.icoOk = function (im) { seen[im.getAttribute('src')] = 1; };
+  /* HTML đã escape: <img> nếu có ảnh, không thì emoji. big = true: ảnh gốc 256×256 (bảng chi tiết, Luyện Kỹ Đài); mặc định ảnh nhỏ.
+     Lần đầu chỉ tải khi cuộn tới (loading=lazy: danh sách 400 skill khỏi tải hết một lượt); ảnh đã hiện rồi thì lần sau vẽ ngay, không nháy. */
+  SK.iconHtml = function (def, big) {
+    var src = SK.imgSrc(def, !big), em = esc(SK.icon(def)); if (!src) return em;
+    var full = SK.imgSrc(def), img = '<img class="sk-ico" alt="' + em + '" draggable="false"' + (seen[src] || big ? '' : ' loading="lazy"') + (full !== src ? ' data-full="' + esc(full) + '"' : '') +
+      ' src="' + esc(src) + '" onload="VG.skillitem.icoOk(this)" onerror="VG.skillitem.icoErr(this)">';
     return SK.FRAME && def.branch ? '<span class="sk-fr" data-br="' + esc(def.branch) + '">' + img + '</span>' : img;
   };
   SK.color = function (def) { return (SK.BR[def && def.branch] || SK.BR.PASSIVE)[1]; };

@@ -65,10 +65,11 @@
     var base = 'assets/ui/hud/orb/', names = ['glass', 'water', 'highlight', 'frame', 'vortex'], im = {}, left = names.length, ctx = cv.getContext('2d');
     var mk = function () { var c = document.createElement('canvas'); c.width = ORB.bw; c.height = ORB.bh; return c; };
     var WC = mk(), wc = WC.getContext('2d'), VC = mk(), vc = VC.getContext('2d');
-    var lvl = 0, vA = 0, force = null, last = 0, S = 3, nS = Math.ceil(ORB.w0 / S), T0 = Date.now();
+    var lvl = 0, vA = 0, force = null, last = 0, S = 6, nS = Math.ceil(ORB.w0 / S), T0 = Date.now();
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
     var sm = function (f) { return f * f * (3 - 2 * f); };
-    /* nước = 2 khung sóng trộn mượt (cộng premult, không bị trong suốt) + sóng sin dịch từng dải dọc 3px => chạy mượt như video */
+    /* nước = 2 khung sóng trộn mượt (cộng premult, không bị trong suốt) + sóng sin dịch từng dải dọc 6px => chạy mượt như video
+       (cầu chỉ hiện rộng 90–150px nên 6px ở ảnh gốc ≈ 2px trên màn hình; dải 3px trông y hệt mà tốn gấp đôi lượt vẽ) */
     function strips(fi, alpha, op, top, t) {
       wc.globalAlpha = alpha; wc.globalCompositeOperation = op;
       for (var k = 0; k < nS; k++) {
@@ -79,7 +80,7 @@
     }
     function frame(now) {
       requestAnimationFrame(frame);
-      if (document.hidden || now - last < 22) return; last = now;
+      if (document.hidden || now - last < 22 || (window.__vg && window.__vg.covered)) return; last = now;   /* có bảng che → cầu linh khí nghỉ theo bản đồ */
       var t = calm ? 0 : (Date.now() - T0) / 1000, tgt = force != null ? force : pct($('#bXp'));
       var d = tgt - lvl; if (Math.abs(d) > 0.02) lvl += calm ? d : d * 0.06 + Math.sign(d) * 0.02; else lvl = tgt;
       var vt = tgt >= 99.95 ? 1 : 0; vA += (vt - vA) * 0.07; if (Math.abs(vt - vA) < 0.01) vA = vt;
