@@ -1,16 +1,17 @@
 /* msl-econ.js — Kho máy chủ + Chợ giữa người chơi (chạy trong Durable Object Accounts).
    s = hàng trong kho, c = hạn mức được phép gửi. Hạn mức chỉ sinh ra từ hạ quái / nhiệm vụ / thành tựu,
    số lượng bị chặn theo database của game. Kết quả trận vẫn do máy người chơi báo (chưa mô phỏng trận trên máy chủ). */
+import { trade } from './msl-trade.js';
 const TIERS = ['thuong', 'trung', 'cao', 'sieu'];
 const KILL_GAP = 12000, AGAIN = 36e5, MAX_LIST = 20, BIG = 1e12;
 const out = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 const okId = id => typeof id === 'string' && /^[\w.\-]{1,60}$/.test(id) && !['__proto__', 'constructor', 'prototype'].includes(id);
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const int = v => { v = Math.floor(+v); return isFinite(v) && v > 0 && v <= BIG ? v : 0; };
-const bag = () => ({ st: {}, it: {} });
+export const bag = () => ({ st: {}, it: {} });
 
 /* {st:{loại:n}, it:{id:n}} hợp lệ, không rỗng; sai trả null */
-function goods(g) {
+export function goods(g) {
   if (!g || typeof g !== 'object') return null;
   const r = bag(); let n = 0;
   for (const kind of ['st', 'it']) for (const [k, v] of Object.entries(g[kind] || {})) {
@@ -19,8 +20,8 @@ function goods(g) {
   }
   return n ? r : null;
 }
-const has = (b, g) => ['st', 'it'].every(k => Object.keys(g[k]).every(i => (own(b[k], i) ? b[k][i] : 0) >= g[k][i]));
-function move(b, g, sign) {
+export const has = (b, g) => ['st', 'it'].every(k => Object.keys(g[k]).every(i => (own(b[k], i) ? b[k][i] : 0) >= g[k][i]));
+export function move(b, g, sign) {
   for (const k of ['st', 'it']) for (const i of Object.keys(g[k])) {
     const v = (own(b[k], i) ? b[k][i] : 0) + sign * g[k][i];
     if (v > 0) b[k][i] = v; else delete b[k][i];
@@ -112,6 +113,7 @@ export async function econ(db, env, a, M, p, b) {
     return out({ ok: true, add: g });
   }
 
+  if (M === 'POST' && p === '/api/econ/trade') return trade(db, a, b || {}, load, save);
   if (M === 'GET' && p === '/api/econ') return state(load(a.k));
 
   if (M === 'POST' && (p === '/api/econ/deposit' || p === '/api/econ/withdraw')) {

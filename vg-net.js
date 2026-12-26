@@ -140,6 +140,7 @@
     for (var id in N.peers) { var p = N.peers[id]; if (Math.abs(p.x - p.rx) > 6 || Math.abs(p.y - p.ry) > 6) { p.rx = p.x; p.ry = p.y; } else { p.rx += (p.x - p.rx) * k; p.ry += (p.y - p.ry) * k; } }
   };
   /* người chơi hiển thị trên bản đồ (ẩn khi đang trong bí cảnh) */
+  N.myId = function () { return me || ''; };
   N.list = function () {
     if (N.state !== 'on' || (C && C.inRealm && C.inRealm())) return [];
     return Object.keys(N.peers).map(function (k) { return N.peers[k]; });
