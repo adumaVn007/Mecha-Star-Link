@@ -1,0 +1,241 @@
+{
+  "version": "2.2-flat-render",
+  "canvas": [
+    256,
+    384
+  ],
+  "display": [
+    64,
+    96
+  ],
+  "nominalFootprint": [
+    64,
+    32
+  ],
+  "notes": "Original approved PNG bytes unchanged. Renderer removes baked front walls and registers each tile to the same planar 64×32 footprint. Existing terrain and roads remain immutable. Junction art 26/27 reserved until a matching route exists.",
+  "tiles": [
+    {
+      "id": 1,
+      "file": "01_sand_plain.png",
+      "name": "Cát bằng",
+      "category": "desert",
+      "sha256": "4ba4294a9f212b2ef8b2fdb1f752e725a0a1456c64bd9c8d2ea9354225fda068"
+    },
+    {
+      "id": 2,
+      "file": "02_sand_ripples.png",
+      "name": "Cát gợn sóng",
+      "category": "desert",
+      "sha256": "c320ec3619496883d30a487314616b8ff511715b962b605827deeb841fef3647"
+    },
+    {
+      "id": 3,
+      "file": "03_small_dunes.png",
+      "name": "Đụn cát nhỏ",
+      "category": "desert",
+      "sha256": "1f91badc6612ab36309f963569757e3ac9e285eace20932e25cb5f89ba61f988"
+    },
+    {
+      "id": 4,
+      "file": "04_large_dunes.png",
+      "name": "Đụn cát lớn",
+      "category": "desert",
+      "sha256": "5dff042c5f0c50f7ef388560182f442697880d37042e6312eb0c174d2ccb2daf"
+    },
+    {
+      "id": 5,
+      "file": "05_sand_sea.png",
+      "name": "Biển cát",
+      "category": "desert",
+      "sha256": "e6de757a36581e29f2eaa4df3f701562579b5ea94d8dd49b5b5b5b964bacd8b9"
+    },
+    {
+      "id": 6,
+      "file": "06_cracked_ground.png",
+      "name": "Đất nứt",
+      "category": "desert",
+      "sha256": "13062f232cddd3fb7549dde82d7a6ebfbf7a333440771ad52b0ccfdbd031a28a"
+    },
+    {
+      "id": 7,
+      "file": "07_rocky_desert.png",
+      "name": "Sa mạc đá",
+      "category": "desert",
+      "sha256": "442b96637cbd975045609257ef4da5333dcf7e28481d7dcedc9ee62c4ddaf4af"
+    },
+    {
+      "id": 8,
+      "file": "08_sandstone_stacks.png",
+      "name": "Trụ đá sa thạch",
+      "category": "desert",
+      "sha256": "89069245bd3bd5c2dd281dbb5a88095cf58053dcf9307fdd5d055204f1b04523"
+    },
+    {
+      "id": 9,
+      "file": "09_cactus.png",
+      "name": "Xương rồng",
+      "category": "desert",
+      "sha256": "453d3eef6e13be40881e7fc34ebd5d675d7396ede321d47e4f41a914a974ee71"
+    },
+    {
+      "id": 10,
+      "file": "10_dead_trees_fossils.png",
+      "name": "Cây khô và hóa thạch",
+      "category": "desert",
+      "sha256": "70b7d862069734aed3877ad44fb450dd429ac133f6358b157a302d0fea695646"
+    },
+    {
+      "id": 11,
+      "file": "11_oasis.png",
+      "name": "Ốc đảo",
+      "category": "desert",
+      "sha256": "bc534e9083e8964bc852db960a2254ad534a6a7ee13fc6ea82f5928ec77ef9eb"
+    },
+    {
+      "id": 12,
+      "file": "12_ancient_ruins.png",
+      "name": "Tàn tích",
+      "category": "desert",
+      "sha256": "4a25544dfda150c84d44013024a942453b9b404299496f579e5ac7c67d126754"
+    },
+    {
+      "id": 13,
+      "file": "13_desert_forest.png",
+      "name": "Sa mạc giáp rừng",
+      "category": "desert",
+      "sha256": "5ff4fd506a307724b4518a44a4f0ea0dff19c6178ddbe04b2c40660707a9e976"
+    },
+    {
+      "id": 14,
+      "file": "14_desert_mountain.png",
+      "name": "Sa mạc giáp núi",
+      "category": "desert",
+      "sha256": "5de89c7e86adf365fa0cd00675aee7767e15eb0fd0230f7b2f4bd2b22a508e83"
+    },
+    {
+      "id": 15,
+      "file": "15_desert_coast.png",
+      "name": "Sa mạc giáp biển",
+      "category": "desert",
+      "sha256": "8c41359987bd15cd60742c3956a70badb4ae9392a71c3b35c1dfd42195286177"
+    },
+    {
+      "id": 16,
+      "file": "16_coast_rock.png",
+      "name": "Bờ biển đá",
+      "category": "coast",
+      "sha256": "0d80ceee2e561eada3537371bb12591055683aa8b6f6e543fbffc1d0fd7957ca"
+    },
+    {
+      "id": 17,
+      "file": "17_coast_palm.png",
+      "name": "Bờ biển cọ",
+      "category": "coast",
+      "sha256": "bcb7331c807f21770d2bad2b4c1a172c87d84b4c20382f3c204265f94886c2aa"
+    },
+    {
+      "id": 18,
+      "file": "18_coast_rocky_bay.png",
+      "name": "Vịnh đá",
+      "category": "coast",
+      "sha256": "9a502d403c4d3977953bdd2dcdb5def1bbb0846f45a786a500ae34c349b14d0c"
+    },
+    {
+      "id": 19,
+      "file": "19_coast_arch.png",
+      "name": "Vòm đá bờ biển",
+      "category": "coast",
+      "sha256": "d53de7394089971d7bdf3bf188b3f79b4a25d69c6b49c40ec55522b9ced808f2"
+    },
+    {
+      "id": 20,
+      "file": "20_forest_edge_flowers.png",
+      "name": "Giáp rừng hoa",
+      "category": "forest_transition",
+      "sha256": "0a9e492bcf2d7b412474fa1a7df33c046c835f892becee1251b289776bd30537"
+    },
+    {
+      "id": 21,
+      "file": "21_forest_edge_yellow.png",
+      "name": "Giáp rừng vàng",
+      "category": "forest_transition",
+      "sha256": "727b9f4dd506d18ed85ca25df2bc5ba8e84235eafaa8862b71860af8ce873a6c"
+    },
+    {
+      "id": 22,
+      "file": "22_forest_edge_bamboo.png",
+      "name": "Giáp rừng tre",
+      "category": "forest_transition",
+      "sha256": "97530e13f22f988806c557d539d8989aca58a5f4fab3a12dcec0c00c0eb85514"
+    },
+    {
+      "id": 23,
+      "file": "23_forest_edge_autumn.png",
+      "name": "Giáp rừng thu",
+      "category": "forest_transition",
+      "sha256": "59c081dc76d4f9244716747c48bb9b330ca94d7d35770296b4ebc13e3fa3569f"
+    },
+    {
+      "id": 24,
+      "file": "24_road_straight_a.png",
+      "name": "Đường đất thẳng A",
+      "category": "dirt_road",
+      "sha256": "3f774d3be372d1d964363db3a97c77a4d1f9356d88aaaec9797c72ab38f03ef1"
+    },
+    {
+      "id": 25,
+      "file": "25_road_straight_b.png",
+      "name": "Đường đất thẳng B",
+      "category": "dirt_road",
+      "sha256": "dc8540990388ff580064b12b74081c340c7ded5a0bbd3bb900e3e7e42d2ae782"
+    },
+    {
+      "id": 26,
+      "file": "26_road_crossing.png",
+      "name": "Đường đất ngã tư",
+      "category": "dirt_road",
+      "sha256": "7612dabbdc11898cbdbe9cd2fa580d40345538b787c7b0d0722d54d74df5c075"
+    },
+    {
+      "id": 27,
+      "file": "27_road_t_junction.png",
+      "name": "Đường đất ngã ba",
+      "category": "dirt_road",
+      "sha256": "9d0002620556d18dc71bbab951c62f2366f5e49be504109eb2d0af271e82fe74"
+    }
+  ],
+  "renderGeometry": {
+    "masterCanvas": [
+      256,
+      384
+    ],
+    "groundFootprint": [
+      256,
+      128
+    ],
+    "groundVertices": [
+      [
+        128,
+        256
+      ],
+      [
+        256,
+        320
+      ],
+      [
+        128,
+        384
+      ],
+      [
+        0,
+        320
+      ]
+    ],
+    "engineFootprint": [
+      64,
+      32
+    ],
+    "engineAnchor": "tile top + (0,32) to sprite bottom",
+    "calibration": "js/wm/wm-desert27.js"
+  }
+}

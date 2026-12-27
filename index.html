@@ -145,6 +145,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 <script src="vg-realms.js?v=202612161"></script>
 <script src="js/wm/wm-textures.js?v=20261224"></script>
 <script src="js/wm/wm-ground.js?v=20261224"></script>
+<script src="js/wm/wm-desert27.js?v=20261226flat"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -392,11 +393,11 @@ function applyGround(){
   GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
  catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
 const lastCam={x:0,y:0};   /* camera ở khung trước: biết đang đứng yên hay di chuyển */
-/* Ô rừng 64×96 (đáy 64×32): 12 mẫu; gió đung đưa và hiệu ứng tắt khi đồ họa Thấp. */
-const fPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
+/* Ô rừng master 256×384, kích thước logic 64×96 (đáy 64×32): 12 mẫu; giữ nguyên hiệu ứng gió. */
+const fPath=n=>'assets/worldmap/forest-hd/'+n+'.png',fLegacyPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
 /* Mỗi ô rừng lấy ngẫu nhiên đều 1 trong 12 mẫu; cố định theo tọa độ để không đổi hình khi vẽ lại. */
 const fHash=(x,y)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0};
-function forestImg(x,y){const v=fHash(x,y)%12,im=getImg(fPath(p2(v+1)));return im?{im,v}:null}
+function forestImg(x,y){const v=fHash(x,y)%12,n=p2(v+1),src=fPath(n),im=getImg(src)||(imgs[src]?.bad?getImg(fLegacyPath(n)):null);return im?{im,v}:null}
 function forestFx(o,now){
  const z=zoom,v=o.fi.v,h=fHash(o.x,o.y),cx=o.px,base=o.py+TH/2*z,a0=g.globalAlpha;
  const fall=col=>{g.fillStyle=col;for(let i=0;i<3;i++){const k=(now/2600+i/3+(h%97)/97)%1;g.globalAlpha=a0*(1-k);g.fillRect(cx+(((h>>i)%30)-15+Math.sin(k*9+i)*4)*z,base+(-30+k*40)*z,2.2*z,1.6*z)}};
@@ -409,11 +410,32 @@ function drawForest(o,now){
  const z=zoom,dx=o.x-pv.x,dy=o.y-pv.y,front=dx+dy>.2&&Math.abs(dx)<1.6&&Math.abs(dy)<1.6,sm=g.imageSmoothingEnabled,live=CFG.gfx!=='low'&&z>=.55;
  const left=o.px-TW/2*z,top=o.py+TH*z-96*z,sway=live?Math.sin(now/700+o.x*.7+o.y*.4)*.9*z:0;
  g.imageSmoothingEnabled=CFG.crisp===0;if(front)g.globalAlpha=.4;
- for(const[y,h,k]of[[0,66,1],[66,12,.5],[78,18,0]])g.drawImage(o.fi.im,0,y,64,h,left+sway*k,top+y*z,64*z,h*z+.5);
+ const sx=o.fi.im.naturalWidth/64,sy=o.fi.im.naturalHeight/96;
+  for(const[y,h,k]of[[0,66,1],[66,12,.5],[78,18,0]])g.drawImage(o.fi.im,0,y*sy,64*sx,h*sy,left+sway*k,top+y*z,64*z,h*z+.5);
  if(live)forestFx(o,now);
  g.globalAlpha=1;g.imageSmoothingEnabled=sm;
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle='#ffe08b';g.stroke()}}}
+/* Sa mạc 27 mẫu – chỉ thay hình ảnh trên World Map chính, không thay địa hình hay đường.
+   Cùng anchor 64×32 với rừng; mọi ảnh master được đăng ký mặt phẳng một lần rồi cache. */
+function desertImg(x,y){
+ const D=window.MSLDesert27,T=window.WM&&window.WM.tIndex;
+ if(!D||!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
+ const w=groundWorld(wmap),i=y*w.w+x;
+ if(!wmap._desertSelect)wmap._desertSelect=new Array(w.w*w.h);
+ let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T);wmap._desertSelect[i]=sel}
+ if(!sel)return null;
+ const im=getImg(D.file(sel.id));return im?{im,sel,w}:null;
+}
+function drawDesert(o){
+ const D=window.MSLDesert27,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;
+ g.imageSmoothingEnabled=CFG.crisp===0;
+ D.draw(g,di.im,di.sel,o.px,o.py,z);
+ g.imageSmoothingEnabled=sm;
+ const own=di.w.owner[o.y*di.w.w+o.x];D.borders(g,di.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
+ const sl=sel&&sel.x===o.x&&sel.y===o.y;
+ if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle=blocked(o.t)?'#ff7d70':'#ffe08b';g.stroke()}}
+}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
@@ -446,8 +468,8 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2&&r2.has(x*1000+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null;
-  if(fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,rt:!!r2&&r2.has(x*1000+y)})}
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=useGR&&(t==='sand'||t==='road')?desertImg(x,y):null;
+  if(di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,di,rt:!!r2&&r2.has(x*1000+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
  if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
@@ -464,6 +486,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
+  if(o.di)drawDesert(o);
   if(o.fi)drawForest(o,now);
   if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
   else if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A)A.stamp(o.dc,g,cx,cy)}
@@ -514,7 +537,7 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
-  wmap={ter,owner,cols,names,dec,wh,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  wmap={ter,owner,cols,names,dec,wh,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
  const q=o.peer,z=zoom,px=o.px,py=o.py+TH/2*z,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;
