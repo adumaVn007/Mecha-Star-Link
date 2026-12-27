@@ -482,6 +482,44 @@
     return 'assets/mecha-sprites/' + d.solomonId + '/' + d.modelSlot + '.webp';
   }
 
+  /* Utopia: render the approved full-body idle only when every visible
+     mechanical slot contains its canonical Utopia equipment. Pet/drone are
+     independent companions; partial or mixed sets retain the modular view. */
+  var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/idle-4k.webp';
+  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 9169030];
+  var utopiaIdlePromise = null;
+  /* Assemble the unchanged animated WebP from upload-safe binary
+     chunks. One shared object URL per page; never redownload on rerender. */
+  function loadUtopiaIdle() {
+    if (utopiaIdlePromise) return utopiaIdlePromise;
+    utopiaIdlePromise = (async function () {
+      var parts = [];
+      for (var i = 0; i < UTOPIA_PARTS.length; i++) {
+        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-split1';
+        var response = await g.fetch(path);
+        if (!response.ok) throw new Error('Utopia part ' + (i + 1) + ': HTTP ' + response.status);
+        var part = await response.blob();
+        if (part.size !== UTOPIA_PARTS[i]) throw new Error('Utopia part ' + (i + 1) + ': invalid size');
+        parts.push(part);
+      }
+      var sprite = new g.Blob(parts, {type: 'image/webp'});
+      if (sprite.size !== 103540870) throw new Error('Utopia: invalid total size');
+      return g.URL.createObjectURL(sprite);
+    })().catch(function (err) {
+      utopiaIdlePromise = null;
+      throw err;
+    });
+    return utopiaIdlePromise;
+  }
+  BG.fullSetIdle = function (ST, lib) {
+    if (lib && lib !== LIB) BG.setLib(lib);
+    var eq = (ST && ST.eq) || {};
+    return ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'].every(function (slot) {
+      var id = eq[slot], it = id && BG.findItem(id);
+      return id === 'utopia_' + slot && it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Utopia';
+    }) ? UTOPIA_IDLE : '';
+  };
+
   function renderModularMecha(container, ST, lib, options) {
     if (!container) return;
     options = options || {};
@@ -535,6 +573,35 @@
       baseMechaSvg(eq, findFn, flashSlot, spriteSlots, options.holo) +
       layersHtml +
       '</div>';
+    var idle = BG.fullSetIdle(ST, lib);
+    if (idle) {
+      var wrap = container.querySelector('.mm-wrap'), image = document.createElement('img');
+      image.className = 'mm-full-set-idle';
+      image.alt = 'Utopia';
+      image.draggable = false;
+      image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;opacity:0';
+      if (options.holo) image.style.objectPosition = 'center center'; /* keep feet on the equipment hologram */
+      /* Keep the existing modular render as the loading/error fallback.
+         Hide only mechanical layers after the full sprite has decoded. */
+      image.onload = function () {
+        if (image.parentNode !== wrap || !wrap.isConnected) return;
+        wrap.querySelectorAll('.mm-svg [data-layer], .mm-layer:not(.mm-slot-pet):not(.mm-slot-drone)').forEach(function (layer) {
+          layer.style.visibility = 'hidden';
+        });
+        image.style.opacity = '1';
+        wrap.dataset.fullSet = 'Utopia';
+        /* Combat's configured offset compensates for the old SVG's empty
+           bottom margin; the full-body artwork reaches its canvas edge. */
+        if (options.fullSetOffsetY) image.style.transform = 'translateY(' + (-num(options.fullSetOffsetY)) + 'px)';
+      };
+      image.onerror = function () { image.remove(); };
+      wrap.appendChild(image);
+      loadUtopiaIdle().then(function (url) {
+        if (image.parentNode === wrap && wrap.isConnected) image.src = url;
+      }).catch(function () {
+        image.remove(); /* preserve original modular view if a part is missing */
+      });
+    }
     var grid = container.closest ? container.closest('.stage-grid') : null;
     fitLines(grid);
     if (grid && !container._ro && g.ResizeObserver) {
