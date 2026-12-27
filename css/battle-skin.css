@@ -1,6 +1,6 @@
 /* battle-skin.css — skin khung tranh (assets/ui/battle/*) cho Battle UI. Nạp SAU battle-msl.css.
    Chỉ đổi nền/viền/vị trí chữ; không đụng logic. Khung là tranh vẽ (không phải pixel art) → tắt pixelated cho các khung.
-   Mọi số là px trong khung 640×360 (phóng bằng #game). Gỡ file này (và 2 dòng trong battle-ui.js ghi chú "skin") là về giao diện cũ. */
+   Mọi số là px logic, #game tự mở rộng theo viewport. Gỡ file này (và 2 dòng trong battle-ui.js ghi chú "skin") là về giao diện cũ. */
 :root { --BU: url(../assets/ui/battle); }
 .px, .pxbtn, .chipbar, .sk, .sk-face, .tr-item, #cmd, #turn-rail { image-rendering: auto; }
 
@@ -9,7 +9,7 @@
   width: 176px; padding: 0 2px 1px; background: none; box-shadow: none;
   border: 9px solid transparent; border-image: url(../assets/ui/battle/frame_teal.webp) 78 fill / 9px stretch;
 }
-#enemy-panel { border-image-source: url(../assets/ui/battle/frame_red.webp); left: 412px; }
+#enemy-panel { border-image-source: url(../assets/ui/battle/frame_red.webp); left: auto; right: 52px; }
 #player-panel { left: 6px; top: 26px; } #enemy-panel { top: 26px; }
 #player-panel .st-row:empty, #enemy-panel .st-row:empty { display: none; }
 .pnl-name { height: 12px; }
@@ -33,7 +33,7 @@
 #top-hud { top: 3px; }
 
 /* ---------- Thanh LƯỢT (rail) ---------- */
-#turn-rail { background: url(../assets/ui/battle/rail.webp) 0 0 / 100% 100% no-repeat; width: 44px; right: 5px; top: 5px; height: 244px; }
+#turn-rail { background: url(../assets/ui/battle/rail.webp) 0 0 / 100% 100% no-repeat; width: 44px; right: 5px; top: 5px; height: calc(244px + var(--extra-h)); }
 #turn-rail .rail-line, #turn-rail .rail-title { display: none; }
 .tr-item {
   background: radial-gradient(circle, color-mix(in srgb, var(--team) 38%, #0a1118) 0 56%, transparent 58%), url(../assets/ui/battle/portrait.webp) 0 0 / 100% 100% no-repeat;
@@ -77,7 +77,7 @@
 .sk-nl { left: 3px; top: 1.5px; width: 10px; height: 10px; min-width: 0; padding: 0; font-size: 6px; line-height: 10px; text-align: center; color: #9aeaff; }
 .sk-hl { left: 14px; right: 9px; top: 3px; width: auto; height: 5px; min-width: 0; padding: 0; font-size: 4.6px; line-height: 5px; text-align: center; color: #e6c9ff; }
 .sk-ic { left: 8.5px; top: 10px; width: 33px; height: 33px; background: none; box-shadow: none; font-size: 20px; }
-.sk-ic img { width: 28px; height: 28px; }
+.sk-ic img { width: 28px; height: 28px; image-rendering: auto; }
 .sk-name { left: 6px; right: 6px; top: 47px; height: 9px; overflow: visible; justify-content: center; font: 800 5.6px/9px var(--font); color: #2b1d0e; text-shadow: none; letter-spacing: -.1px; white-space: nowrap; }
 .sk-stars { top: 57.5px; font-size: 5px; line-height: 6px; letter-spacing: 0; }
 .sk-type { left: 6px; right: 6px; top: 64px; height: 7px; background: none; font: 800 4.8px/7px var(--font); letter-spacing: .6px; text-shadow: 0 1px 0 #000; }
