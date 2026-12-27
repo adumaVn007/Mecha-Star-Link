@@ -114,6 +114,7 @@
 <script src="vg-bag.js?v=20261215"></script>
 <script src="vg-loot.js?v=20261214"></script>
 <script src="vg-pill.js?v=20261216"></script>
+<script src="vg-levelup.js?v=20261227"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
 <script src="js/battle-ui.js?v=20261207"></script>
@@ -364,8 +365,8 @@ function finish(type,xp,st){
  if(st)for(const k in st)SV.stones[k]=(SV.stones[k]||0)+st[k];
  if(type==="flee"&&EV.from)SV.pos={x:EV.from.x,y:EV.from.y};
  if(type==="lose"){p.hp=Math.round(G.max);p.en=Math.round(G.enMax);SV.pos={x:EV.spawn.x,y:EV.spawn.y}}
- SV.result={type,uid:EV.uid,id:(EV.def&&EV.def.id)||'',mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};if(type==='win'&&LOOT)SV.result.loot=LOOT;SV.pending=null;GM.save(SV)}
-function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3><div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
+ SV.result={type,uid:EV.uid,id:(EV.def&&EV.def.id)||'',mon:(EV.mon&&EV.mon.id)||'',name:G.e.name,xp:xp||0,stone:st||{}};if(type==='win'&&LOOT)SV.result.loot=LOOT;SV.pending=null;GM.save(SV);if(type==="win"&&VG.lvl)G.note=VG.lvl.battle(G.lv0,G.lv,SV)}
+function box(t,h,b){$("#modal").innerHTML=`<div class="ov"><div class="box"><h3>${t}</h3>${G.note||""}<div class="mut">${h}</div><button class="pri" onclick="toMap()">${b}</button></div></div>`}
 function toMap(){GM.nav("index.html")}
 function lvUp(){G.lv++;VG.stats.rankUp(G.ST.p);refreshStats();G.hp=Math.min(G.max,G.hp+Math.round(G.max*.4));say(`ĐỘT PHÁ: ${rankName(G.lv)}! +${VG.stats.CFG.pointsPerRank} điểm để cộng vào Str/Agi/Int (mở bảng Nhân vật).`);SK.filter(s=>s.lv===G.lv).forEach(s=>say(`Mở khóa kỹ năng: ${s.name}.`))}
 function lose(){G.over=true;finish("lose");box("Mecha bị hạ gục","Bạn giữ nguyên cấp và kinh nghiệm. Hồi sinh tại điểm xuất phát.","Hồi sinh &amp; về bản đồ")}
