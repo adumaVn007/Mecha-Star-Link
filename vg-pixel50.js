@@ -524,9 +524,12 @@ function play(id,ui,g,release=false){
   const p=point(ui.units.get('pm')),e=point(ui.units.get('em'));
   const party=[p,...Array.from(ui.units.values()).filter(u=>u.team==='ally'&&!u.dead&&u!==ui.units.get('pm')).map(point)];
   const elem=window.VG?.element?.T?.tags?.[g.SVeq?.weapon]?.element;
-  const el=document.createElement('canvas');el.width=480;el.height=270;
+  // Tăng backing store theo zoom và DPR, giữ hệ tọa độ hiệu ứng 640×360.
+  // Giới hạn tối đa Full HD mỗi lớp để tránh tăng VRAM không giới hạn (3 lớp đồng thời).
+  const density=Math.min(3,Math.max(1,(ui.scale||1)*(window.devicePixelRatio||1)));
+  const el=document.createElement('canvas');el.width=Math.round(640*density);el.height=Math.round(360*density);
   el.style.cssText='position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none';
-  const ctx=el.getContext('2d');ctx.scale(.75,.75);
+  const ctx=el.getContext('2d');ctx.scale(el.width/640,el.height/360);ctx.imageSmoothingEnabled=false;
   if(active.size>=3)active.values().next().value.remove();
   active.add(el);root.prepend(el);
   const start=performance.now(),duration=(id.startsWith('PAS')?880:1280)/Math.min(3,Math.max(1,g.spdX||1));
