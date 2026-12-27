@@ -18,23 +18,23 @@ CMB_016,Đập Khiên Xung Kích,Shield Bash,Chiến đấu,bát giác,,đậm c
 CMB_017,Bắn Tỉa Chuẩn Xác,Precision Snipe,Chiến đấu,bát giác,,sáng cam,#f0d194,Tiêu hao 1 lượt ngắm bắn hoặc dùng trực tiếp với độ chính xác cực cao.,x
 CMB_018,Đòn Áp Đảo,Overpower Strike,Chiến đấu,bát giác,,xanh lơ nhạt màu,#47d1c8,Tận dụng ưu thế str thuần túy để đè bẹp phòng ngự đối phương.,x
 ELM_001,Cộng Hưởng Nguyên Tố,Elemental Resonance,Nguyên tố,tròn,vũ khí,vàng,#f6b531,Kích hoạt thuộc tính nguyên tố trên vũ khí để tung đòn năng lượng.,x
-ELM_002,Quá Tải Thuộc Tính,Attribute Overcharge,Nguyên tố,tròn,vũ khí,vàng,#df9c16,"Cường hóa tối đa nguyên tố trang bị, đổi lại tăng tải nhiệt Mecha.",
-ELM_003,Kích Nhiệt Bùng Nổ,Thermal Ignition,Nguyên tố,tròn,lửa,đỏ,#f57966,"Kích hoạt hiệu ứng nhiệt từ trang bị hệ fire, rút hp theo lượt.",
-ELM_004,Khóa Đông Lạnh,Cryo Lock,Nguyên tố,tròn,băng,đậm xanh lơ,#0aa9c2,Kích hoạt hàn khí từ trang bị hệ ice làm chậm tốc độ lượt địch.,
-ELM_005,Xung Điện Cao Áp,Voltaic Surge,Nguyên tố,tròn,điện,sáng vàng,#f0ea94,"Phóng điện 2 nhịp từ trang bị hệ electric, gây nhiễu kiểm soát năng lượng.",
-ELM_006,Xé Rách Plasma,Plasma Rupture,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#d147d1,Kích hoạt hồ quang plasma xuyên phá trực tiếp lá chắn năng lượng.,
-ELM_007,Ăn Mòn Hư Không,Void Corrosion,Nguyên tố,tròn,hư không,tím,#8d31f6,Dùng năng lượng void bào mòn đồng thời cả hai loại phòng ngự.,
-ELM_008,Rò Rỉ Phóng Xạ,Radiation Leak,Nguyên tố,tròn,phóng xạ,xanh lá,#74df16,"Phát tán bức xạ từ trang bị radiation, triệt tiêu khả năng hồi phục.",
-ELM_009,Chấn Động Địa Tầng,Terra Shatter,Nguyên tố,tròn,đất,cam,#f5a966,Truyền xung lực qua trang bị hệ ground để phá vỡ giáp nặng.,
-ELM_010,Áp Suất Thủy Lực,Hydro Pressure,Nguyên tố,tròn,nước,đậm xanh dương,#0a47c2,Dùng thuộc tính water tấn công đồng thời làm mát hệ thống Mecha.,
-ELM_011,Hấp Thụ Sinh Học,Bio-Siphon,Nguyên tố,tròn,cỏ,sáng xanh lá,#94f09a,Chuyển hóa năng lượng từ trang bị hệ grass để tự sửa chữa giáp.,
-ELM_012,Tôi Luyện Hợp Kim,Alloy Hardening,Nguyên tố,tròn,thép,xanh dương nhạt màu,#4788d1,Kích hoạt lớp phủ steel tăng mạnh phòng ngự vật lý và kháng chí mạng.,
-ELM_013,Lóe Sáng Quang Tử,Photon Flare,Nguyên tố,tròn,ánh sáng,vàng,#f6cf31,Phát xung ánh sáng chói lòa từ trang bị light làm mù cảm biến địch.,
-ELM_014,Màn Che Bóng Tối,Umbral Veil,Nguyên tố,tròn,bóng tối,tím,#a916df,Bao phủ cơ giáp bằng trường năng lượng dark để né tránh đòn đánh.,
-ELM_015,Chuyển Đổi Thuộc Tính,Element Conversion,Nguyên tố,tròn,,tím hồng,#f566cf,Đồng bộ hóa hệ nguyên tố trang bị để tận dụng điểm yếu mục tiêu. .,
-ELM_016,Phản Hồi Nguyên Tố,Elemental Feedback,Nguyên tố,tròn,,đậm xanh lá,#60c20a,Cường hóa trường kháng nguyên tố dựa trên thuộc tính phòng thủ đang mặc.,
-ELM_017,Bùng Nổ Lăng Kính,Prismatic Burst,Nguyên tố,tròn,ngẫu nhiên,sáng hồng,#f094c5,Giải phóng chuỗi 3 đòn nguyên tố hỗn hợp dựa trên bộ trang bị hiện tại. .,
-ELM_018,Hút Cạn Nguyên Tố,Element Drain,Nguyên tố,tròn,,xanh dương nhạt màu,#475ad1,Rút năng lượng nguyên tố từ mục tiêu để nạp lại mp cho bản thân.,
+ELM_002,Quá Tải Thuộc Tính,Attribute Overcharge,Nguyên tố,tròn,vũ khí,vàng,#df9c16,"Cường hóa tối đa nguyên tố trang bị, đổi lại tăng tải nhiệt Mecha.",x
+ELM_003,Kích Nhiệt Bùng Nổ,Thermal Ignition,Nguyên tố,tròn,lửa,đỏ,#f57966,"Kích hoạt hiệu ứng nhiệt từ trang bị hệ fire, rút hp theo lượt.",x
+ELM_004,Khóa Đông Lạnh,Cryo Lock,Nguyên tố,tròn,băng,đậm xanh lơ,#0aa9c2,Kích hoạt hàn khí từ trang bị hệ ice làm chậm tốc độ lượt địch.,x
+ELM_005,Xung Điện Cao Áp,Voltaic Surge,Nguyên tố,tròn,điện,sáng vàng,#f0ea94,"Phóng điện 2 nhịp từ trang bị hệ electric, gây nhiễu kiểm soát năng lượng.",x
+ELM_006,Xé Rách Plasma,Plasma Rupture,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#d147d1,Kích hoạt hồ quang plasma xuyên phá trực tiếp lá chắn năng lượng.,x
+ELM_007,Ăn Mòn Hư Không,Void Corrosion,Nguyên tố,tròn,hư không,tím,#8d31f6,Dùng năng lượng void bào mòn đồng thời cả hai loại phòng ngự.,x
+ELM_008,Rò Rỉ Phóng Xạ,Radiation Leak,Nguyên tố,tròn,phóng xạ,xanh lá,#74df16,"Phát tán bức xạ từ trang bị radiation, triệt tiêu khả năng hồi phục.",x
+ELM_009,Chấn Động Địa Tầng,Terra Shatter,Nguyên tố,tròn,đất,cam,#f5a966,Truyền xung lực qua trang bị hệ ground để phá vỡ giáp nặng.,x
+ELM_010,Áp Suất Thủy Lực,Hydro Pressure,Nguyên tố,tròn,nước,đậm xanh dương,#0a47c2,Dùng thuộc tính water tấn công đồng thời làm mát hệ thống Mecha.,x
+ELM_011,Hấp Thụ Sinh Học,Bio-Siphon,Nguyên tố,tròn,cỏ,sáng xanh lá,#94f09a,Chuyển hóa năng lượng từ trang bị hệ grass để tự sửa chữa giáp.,x
+ELM_012,Tôi Luyện Hợp Kim,Alloy Hardening,Nguyên tố,tròn,thép,xanh dương nhạt màu,#4788d1,Kích hoạt lớp phủ steel tăng mạnh phòng ngự vật lý và kháng chí mạng.,x
+ELM_013,Lóe Sáng Quang Tử,Photon Flare,Nguyên tố,tròn,ánh sáng,vàng,#f6cf31,Phát xung ánh sáng chói lòa từ trang bị light làm mù cảm biến địch.,x
+ELM_014,Màn Che Bóng Tối,Umbral Veil,Nguyên tố,tròn,bóng tối,tím,#a916df,Bao phủ cơ giáp bằng trường năng lượng dark để né tránh đòn đánh.,x
+ELM_015,Chuyển Đổi Thuộc Tính,Element Conversion,Nguyên tố,tròn,,tím hồng,#f566cf,Đồng bộ hóa hệ nguyên tố trang bị để tận dụng điểm yếu mục tiêu. .,x
+ELM_016,Phản Hồi Nguyên Tố,Elemental Feedback,Nguyên tố,tròn,,đậm xanh lá,#60c20a,Cường hóa trường kháng nguyên tố dựa trên thuộc tính phòng thủ đang mặc.,x
+ELM_017,Bùng Nổ Lăng Kính,Prismatic Burst,Nguyên tố,tròn,ngẫu nhiên,sáng hồng,#f094c5,Giải phóng chuỗi 3 đòn nguyên tố hỗn hợp dựa trên bộ trang bị hiện tại. .,x
+ELM_018,Hút Cạn Nguyên Tố,Element Drain,Nguyên tố,tròn,,xanh dương nhạt màu,#475ad1,Rút năng lượng nguyên tố từ mục tiêu để nạp lại mp cho bản thân.,x
 WPN_SWD_001,Kiếm Vũ Liên Hoàn,Sword Dance,Vũ khí,khiên,,đỏ,#f64c31,Đòn múa kiếm 3 hit chuẩn xác theo ví dụ đặc tả gốc của hệ thống.,x
 WPN_SWD_002,Trảm Kích Tức Thời,Iaijutsu Flash,Vũ khí,khiên,,xanh lá,#16df66,"Rút kiếm chớp nhoáng, hưởng lợi cực lớn từ chỉ số speed.",x
 WPN_SWD_003,Gạt Kiếm Phản Đòn,Blade Parry,Vũ khí,khiên,,tím,#cf66f5,"Dùng thân kiếm đỡ đòn, tăng né tránh và giảm sát thương vật lý.",x
@@ -137,24 +137,24 @@ CMB_033,Đòn Đánh Phủ Đầu,Sucker Punch,Chiến đấu,bát giác,,chàm,
 CMB_034,Lưỡi Cắt Tâm Năng,Psycho Cut,Chiến đấu,bát giác,,đậm cam,#c2540a,Cảm hứng *Psycho Cut*: dùng năng lượng tinh thần cắt xuyên giáp vật lý.,x
 CMB_035,Liên Hoàn Ba Nhịp,Triple Axel,Chiến đấu,bát giác,,sáng xanh ngọc,#94f0d7,Cảm hứng *Triple Axel*: mỗi cú đá sau mạnh hơn cú đá trước nếu trúng liên tiếp.,x
 CMB_036,Đè Nén Trọng Lượng,Body Press,Chiến đấu,bát giác,,tím hồng,#f631f6,Cảm hứng *Body Press*: biến chỉ số phòng ngự khổng lồ thành vũ khí tấn công.,x
-ELM_019,Ma Trận Tam Hợp,Tri-Attack Matrix,Nguyên tố,tròn,,vàng chanh,#b5f631,Cảm hứng *Tri Attack*: kết hợp thuộc tính trang bị gây hiệu ứng bất ngờ.,
-ELM_020,Biến Thiên Thuộc Tính,Weather Ball Flux,Nguyên tố,tròn,,xanh dương,#1666df,Cảm hứng *Weather Ball*: tự chọn thuộc tính mạnh nhất trên bộ giáp đang mặc.,
-ELM_021,Bùng Nổ Xung Điện,Discharge Nova,Nguyên tố,tròn,điện,vàng,#f5ec66,Giải phóng điện năng diện rộng làm tê liệt hệ thống truyền động địch.,
-ELM_022,Tia Nước Siêu Nhiệt,Scald Jet,Nguyên tố,tròn,nước,sáng xanh dương,#94acf0,Cảm hứng *Scald*: dùng thuộc tính water nhưng gây hiệu ứng bỏng làm giảm công địch.,
-ELM_023,Tia Đông Khô Tuyệt Đối,Freeze-Dry Beam,Nguyên tố,tròn,băng,sáng xanh lơ,#94e3f0,Cảm hứng *Freeze-Dry*: đảo ngược quy luật khắc chế thông thường với hệ water.,
-ELM_024,Lõi Hấp Thụ Sinh Năng,Giga Drain Core,Nguyên tố,tròn,cỏ,xanh lá nhạt màu,#47d151,Cảm hứng *Giga Drain*: hút sinh lực quy mô lớn thông qua thuộc tính grass.,
-ELM_025,Địa Chấn Năng Lượng,Earth Power Surge,Nguyên tố,tròn,đất,cam,#f68d31,Cảm hứng *Earth Power*: kích hoạt năng lượng địa tầng phá kháng phép địch.,
-ELM_026,Pháo Quang Kim Loại,Flash Cannon,Nguyên tố,tròn,thép,xanh dương,#1674df,Cảm hứng *Flash Cannon*: hội tụ ánh sáng phản xạ từ lớp giáp steel.,
-ELM_027,Xung Kích Rực Lửa,Flare Blitz,Nguyên tố,tròn,lửa,đậm đỏ,#c2230a,Cảm hứng *Flare Blitz*: đòn đánh vật lý mang lửa cực mạnh có sát thương phản hồi.,
-ELM_028,Ánh Sáng Chói Lòa,Dazzling Gleam,Nguyên tố,tròn,ánh sáng,đậm vàng,#c29d0a,Cảm hứng *Dazzling Gleam*: phát tán luồng quang năng diện rộng lên toàn đội địch.,
-ELM_029,Xung Động Bóng Tối,Dark Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#d794f0,Cảm hứng *Dark Pulse*: phát sóng hắc ám gây nhiễu loạn thần kinh điều khiển.,
-ELM_030,Hồ Quang Nhảy Tầng,Plasma Arcing,Nguyên tố,tròn,plasma,tím hồng,#df16df,Lan truyền tia plasma giữa các bộ phận cơ giáp của mục tiêu.,
-ELM_031,Phân Rã Đồng Vị,Isotope Decay,Nguyên tố,tròn,phóng xạ,xanh lá,#8df631,Gây nhiễm xạ kéo dài khiến lớp giáp địch tự phân rã theo lượt.,
-ELM_032,Khe Nứt Không Gian Rỗng,Null Space Rift,Nguyên tố,tròn,hư không,tím,#a966f5,Xé rách không gian bằng năng lượng void để xuyên thẳng vào lõi địch.,
-ELM_033,Ngụy Trang Thuộc Tính,Elemental Camouflage,Nguyên tố,tròn,,đỏ,#f56679,Cảm hứng *Camouflage*: biến đổi tần số năng lượng toàn thân theo vũ khí.,
-ELM_034,Khai Mở Tiềm Năng Ẩn,Hidden Power Unlock,Nguyên tố,tròn,,đậm xanh lá,#0ac22f,Cảm hứng *Hidden Power*: điều chỉnh bước sóng nguyên tố phù hợp nhất với chỉ số int.,
-ELM_035,Lõi Hấp Thu Nguyên Tố,Absorption Core,Nguyên tố,tròn,,sáng tím,#bf94f0,Cảm hứng *Water/Volt Absorb*: biến đòn đánh cùng thuộc tính thành năng lượng sửa chữa.,
-ELM_036,Quá Tải Cộng Hưởng,Elemental Overload,Nguyên tố,tròn,,vàng nhạt màu,#d1b647,Cộng hưởng đồng nhất giữa hai món trang bị để nhân bội uy lực nguyên tố.,
+ELM_019,Ma Trận Tam Hợp,Tri-Attack Matrix,Nguyên tố,tròn,,vàng chanh,#b5f631,Cảm hứng *Tri Attack*: kết hợp thuộc tính trang bị gây hiệu ứng bất ngờ.,x
+ELM_020,Biến Thiên Thuộc Tính,Weather Ball Flux,Nguyên tố,tròn,,xanh dương,#1666df,Cảm hứng *Weather Ball*: tự chọn thuộc tính mạnh nhất trên bộ giáp đang mặc.,x
+ELM_021,Bùng Nổ Xung Điện,Discharge Nova,Nguyên tố,tròn,điện,vàng,#f5ec66,Giải phóng điện năng diện rộng làm tê liệt hệ thống truyền động địch.,x
+ELM_022,Tia Nước Siêu Nhiệt,Scald Jet,Nguyên tố,tròn,nước,sáng xanh dương,#94acf0,Cảm hứng *Scald*: dùng thuộc tính water nhưng gây hiệu ứng bỏng làm giảm công địch.,x
+ELM_023,Tia Đông Khô Tuyệt Đối,Freeze-Dry Beam,Nguyên tố,tròn,băng,sáng xanh lơ,#94e3f0,Cảm hứng *Freeze-Dry*: đảo ngược quy luật khắc chế thông thường với hệ water.,x
+ELM_024,Lõi Hấp Thụ Sinh Năng,Giga Drain Core,Nguyên tố,tròn,cỏ,xanh lá nhạt màu,#47d151,Cảm hứng *Giga Drain*: hút sinh lực quy mô lớn thông qua thuộc tính grass.,x
+ELM_025,Địa Chấn Năng Lượng,Earth Power Surge,Nguyên tố,tròn,đất,cam,#f68d31,Cảm hứng *Earth Power*: kích hoạt năng lượng địa tầng phá kháng phép địch.,x
+ELM_026,Pháo Quang Kim Loại,Flash Cannon,Nguyên tố,tròn,thép,xanh dương,#1674df,Cảm hứng *Flash Cannon*: hội tụ ánh sáng phản xạ từ lớp giáp steel.,x
+ELM_027,Xung Kích Rực Lửa,Flare Blitz,Nguyên tố,tròn,lửa,đậm đỏ,#c2230a,Cảm hứng *Flare Blitz*: đòn đánh vật lý mang lửa cực mạnh có sát thương phản hồi.,x
+ELM_028,Ánh Sáng Chói Lòa,Dazzling Gleam,Nguyên tố,tròn,ánh sáng,đậm vàng,#c29d0a,Cảm hứng *Dazzling Gleam*: phát tán luồng quang năng diện rộng lên toàn đội địch.,x
+ELM_029,Xung Động Bóng Tối,Dark Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#d794f0,Cảm hứng *Dark Pulse*: phát sóng hắc ám gây nhiễu loạn thần kinh điều khiển.,x
+ELM_030,Hồ Quang Nhảy Tầng,Plasma Arcing,Nguyên tố,tròn,plasma,tím hồng,#df16df,Lan truyền tia plasma giữa các bộ phận cơ giáp của mục tiêu.,x
+ELM_031,Phân Rã Đồng Vị,Isotope Decay,Nguyên tố,tròn,phóng xạ,xanh lá,#8df631,Gây nhiễm xạ kéo dài khiến lớp giáp địch tự phân rã theo lượt.,x
+ELM_032,Khe Nứt Không Gian Rỗng,Null Space Rift,Nguyên tố,tròn,hư không,tím,#a966f5,Xé rách không gian bằng năng lượng void để xuyên thẳng vào lõi địch.,x
+ELM_033,Ngụy Trang Thuộc Tính,Elemental Camouflage,Nguyên tố,tròn,,đỏ,#f56679,Cảm hứng *Camouflage*: biến đổi tần số năng lượng toàn thân theo vũ khí.,x
+ELM_034,Khai Mở Tiềm Năng Ẩn,Hidden Power Unlock,Nguyên tố,tròn,,đậm xanh lá,#0ac22f,Cảm hứng *Hidden Power*: điều chỉnh bước sóng nguyên tố phù hợp nhất với chỉ số int.,x
+ELM_035,Lõi Hấp Thu Nguyên Tố,Absorption Core,Nguyên tố,tròn,,sáng tím,#bf94f0,Cảm hứng *Water/Volt Absorb*: biến đòn đánh cùng thuộc tính thành năng lượng sửa chữa.,x
+ELM_036,Quá Tải Cộng Hưởng,Elemental Overload,Nguyên tố,tròn,,vàng nhạt màu,#d1b647,Cộng hưởng đồng nhất giữa hai món trang bị để nhân bội uy lực nguyên tố.,x
 WPN_SWD_007,Thánh Kiếm Phá Giáp,Sacred Sword,Vũ khí,khiên,,xanh lơ,#31e9f6,Cảm hứng *Sacred Sword*: nhát chém chuẩn mực bỏ qua mọi cường hóa phòng thủ địch.,x
 WPN_SWD_008,Đao Lá Sắc Bén,Leaf Blade,Vũ khí,khiên,,tím hồng,#df169c,"Cảm hứng *Leaf Blade*: đường kiếm nhẹ, sắc và cực kỳ dễ chí mạng.",
 WPN_SWD_009,Thế Thủ Phản Kiếm,False Guard Riposte,Vũ khí,khiên,,xanh lá,#95f566,Nhử đối phương tấn công trước rồi tung nhát chém phản đòn chí mạng.,
@@ -239,15 +239,15 @@ PAS_029,Giáp Đa Lớp Bảo Vệ,Multiscale Armor,Nội tại,vuông bo góc,,
 PAS_030,Kính Ngắm Xạ Thủ,Sniper Optics,Nội tại,vuông bo góc,,sáng cam,#f0b994,Cảm hứng *Sniper*: biến mỗi phát bắn chí mạng thành đòn kết liễu thực sự.,x
 PAS_031,Bộ Phát Áp Suất,Pressure Emitter,Nội tại,vuông bo góc,,sáng xanh ngọc,#94f0d1,Cảm hứng *Pressure*: làm tiêu hao nhanh nguồn năng lượng dự trữ của đối phương.,x
 PAS_032,Mô-đun Tái Tạo Dự Phòng,Regenerator Module,Nội tại,vuông bo góc,,đậm tím hồng,#c20ac2,Cảm hứng *Regenerator*: duy trì khả năng sinh tồn bền bỉ qua nhiều đợt đụng độ liên tiếp.,x
-ELM_037,Trảm Kích Bùng Cháy,Thermal Ignition Slash,Nguyên tố,tròn,lửa,đỏ,#df3116,"Kích hoạt thuộc tính Fire trên vũ khí, chém rực lửa kèm 35% tỷ lệ gây Thiêu đốt.",
-ELM_038,Xung Cộng Hưởng Hỏa Lực,Blaze Resonance Pulse,Nguyên tố,tròn,lửa,đỏ nhạt màu,#d15a47,"Giải phóng sóng nhiệt từ lõi trang bị hệ Fire, tăng 20% sát thương Fire trong 2 lượt.",
-ELM_039,Phun Trào Nhiệt Áp,Magma Vent Eruption,Nguyên tố,tròn,lửa,đỏ,#f58266,"Xả nhiệt lượng từ trang bị hệ Fire lên toàn bộ hàng trước, tăng +15 Overheat Load.",
-ELM_040,Xúc Tác Thiêu Đốt,Scorch Catalyst,Nguyên tố,tròn,lửa,đậm đỏ,#c2160a,"Nếu mục tiêu đang chịu hiệu ứng từ hệ Fire, kích nổ gây thêm 35% sát thương chuẩn.",
+ELM_037,Trảm Kích Bùng Cháy,Thermal Ignition Slash,Nguyên tố,tròn,lửa,đỏ,#df3116,"Kích hoạt thuộc tính Fire trên vũ khí, chém rực lửa kèm 35% tỷ lệ gây Thiêu đốt.",x
+ELM_038,Xung Cộng Hưởng Hỏa Lực,Blaze Resonance Pulse,Nguyên tố,tròn,lửa,đỏ nhạt màu,#d15a47,"Giải phóng sóng nhiệt từ lõi trang bị hệ Fire, tăng 20% sát thương Fire trong 2 lượt.",x
+ELM_039,Phun Trào Nhiệt Áp,Magma Vent Eruption,Nguyên tố,tròn,lửa,đỏ,#f58266,"Xả nhiệt lượng từ trang bị hệ Fire lên toàn bộ hàng trước, tăng +15 Overheat Load.",x
+ELM_040,Xúc Tác Thiêu Đốt,Scorch Catalyst,Nguyên tố,tròn,lửa,đậm đỏ,#c2160a,"Nếu mục tiêu đang chịu hiệu ứng từ hệ Fire, kích nổ gây thêm 35% sát thương chuẩn.",x
 PAS_033,Nội Tại Đồng Điệu Hỏa Lõi,Pyro Core Affinity,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d15147,Tăng 20% hiệu quả kích hoạt và sát thương cộng thêm từ mọi trang bị mang thuộc tính Fire.,x
 PAS_034,Nội Tại Hấp Nhiệt Phục Hồi,Cinder Regeneration,Nội tại,vuông bo góc,lửa,đỏ nhạt màu,#d16347,"Mỗi khi kích hoạt kỹ năng tương tác hệ Fire, hồi phục HP bằng 1.5x hpRegen.",x
 PAS_035,Nội Tại Giáp Kháng Hỏa,Flame Guard Plating,Nội tại,vuông bo góc,lửa,đỏ,#f63f31,Giảm 25% sát thương nhận vào từ thuộc tính Fire và tăng +20% kháng hiệu ứng Thiêu đốt.,x
 PAS_036,Nội Tại Lửa Cháy Lan,Wildfire Momentum,Nội tại,vuông bo góc,lửa,đậm đỏ,#c22f0a,Tăng 25% tỷ lệ gây trạng thái bất lợi khi tấn công bằng vũ khí có thuộc tính Fire.,x
-ELM_041,Thương Áp Suất Thủy Lưu,Hydro Pressure Lance,Nguyên tố,tròn,nước,xanh dương,#668cf5,Nén dòng năng lượng từ trang bị hệ Water thành mũi thương xuyên qua 20% phòng thủ mục tiêu.,
+ELM_041,Thương Áp Suất Thủy Lưu,Hydro Pressure Lance,Nguyên tố,tròn,nước,xanh dương,#668cf5,Nén dòng năng lượng từ trang bị hệ Water thành mũi thương xuyên qua 20% phòng thủ mục tiêu.,x
 ELM_042,Sóng Triều Xung Kích,Tidal Surge Wave,Nguyên tố,tròn,nước,xanh dương nhạt màu,#4775d1,"Quét sóng năng lượng hệ Water lên toàn đội hình địch, giảm 15 speed của chúng trong 2 lượt.",
 ELM_043,Dòng Chảy Thanh Lọc,Aqua Purification Flow,Nguyên tố,tròn,nước,xanh dương,#3173f6,Kích hoạt thuộc tính Water trên giáp để rửa trôi mã độc và phục hồi cấu trúc cơ giáp.,
 ELM_044,Xoáy Nước Kìm Hãm,Whirlpool Anchor,Nguyên tố,tròn,nước,xanh dương,#3166f6,"Tạo trường xoáy áp suất từ trang bị hệ Water, giảm 25% eva của mục tiêu trong 2 lượt.",
