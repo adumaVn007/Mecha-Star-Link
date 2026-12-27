@@ -1,0 +1,2989 @@
+{
+  "count": 50,
+  "base": 20,
+  "road_masks": 15,
+  "river_masks": 15,
+  "ports": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "screen_edge_midpoints_master": {
+    "N": [
+      384,
+      576
+    ],
+    "E": [
+      384,
+      704
+    ],
+    "S": [
+      128,
+      704
+    ],
+    "W": [
+      128,
+      576
+    ]
+  },
+  "port_tests": "All 30 masks validated; every active edge matches same-family gate width and center, inactive ones closed. Fixture graph reciprocal edges verified.",
+  "tiles": [
+    {
+      "id": 1,
+      "name": "muddy_marsh",
+      "file": "01_muddy_marsh.png",
+      "category": "revised_base",
+      "source_sheet": 1,
+      "source_crop_rect": [
+        53,
+        3,
+        737,
+        505
+      ],
+      "source_crop_px": [
+        684,
+        502
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          236,
+          535,
+          2
+        ],
+        [
+          283,
+          560,
+          0
+        ],
+        [
+          183,
+          562,
+          0
+        ],
+        [
+          315,
+          582,
+          1
+        ],
+        [
+          232,
+          583,
+          1
+        ],
+        [
+          76,
+          630,
+          2
+        ],
+        [
+          117,
+          638,
+          2
+        ],
+        [
+          93,
+          660,
+          1
+        ],
+        [
+          343,
+          660,
+          2
+        ],
+        [
+          409,
+          678,
+          2
+        ],
+        [
+          309,
+          685,
+          0
+        ],
+        [
+          370,
+          705,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "reed_margin",
+      "file": "02_reed_margin.png",
+      "category": "revised_base",
+      "source_sheet": 1,
+      "source_crop_rect": [
+        794,
+        3,
+        1484,
+        510
+      ],
+      "source_crop_px": [
+        690,
+        507
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          236,
+          535,
+          0
+        ],
+        [
+          286,
+          560,
+          1
+        ],
+        [
+          185,
+          562,
+          0
+        ],
+        [
+          324,
+          576,
+          2
+        ],
+        [
+          235,
+          588,
+          0
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "flooded_mudflat",
+      "file": "03_flooded_mudflat.png",
+      "category": "revised_base",
+      "source_sheet": 1,
+      "source_crop_rect": [
+        53,
+        500,
+        736,
+        1017
+      ],
+      "source_crop_px": [
+        683,
+        517
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          238,
+          535,
+          0
+        ],
+        [
+          290,
+          558,
+          2
+        ],
+        [
+          186,
+          563,
+          1
+        ],
+        [
+          312,
+          580,
+          2
+        ],
+        [
+          238,
+          587,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "stagnant_pond",
+      "file": "04_stagnant_pond.png",
+      "category": "revised_base",
+      "source_sheet": 1,
+      "source_crop_rect": [
+        793,
+        504,
+        1484,
+        1019
+      ],
+      "source_crop_px": [
+        691,
+        515
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          236,
+          535,
+          2
+        ],
+        [
+          286,
+          560,
+          0
+        ],
+        [
+          184,
+          561,
+          2
+        ],
+        [
+          332,
+          578,
+          1
+        ],
+        [
+          233,
+          586,
+          2
+        ],
+        [
+          69,
+          615,
+          1
+        ],
+        [
+          110,
+          632,
+          1
+        ],
+        [
+          136,
+          647,
+          0
+        ],
+        [
+          82,
+          657,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "flooded_woodland",
+      "file": "05_flooded_woodland.png",
+      "category": "revised_base",
+      "source_sheet": 2,
+      "source_crop_rect": [
+        34,
+        7,
+        736,
+        493
+      ],
+      "source_crop_px": [
+        702,
+        486
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          246,
+          537,
+          2
+        ],
+        [
+          197,
+          562,
+          0
+        ],
+        [
+          297,
+          566,
+          0
+        ],
+        [
+          249,
+          588,
+          2
+        ],
+        [
+          105,
+          611,
+          0
+        ],
+        [
+          396,
+          616,
+          1
+        ],
+        [
+          147,
+          639,
+          2
+        ],
+        [
+          62,
+          642,
+          1
+        ],
+        [
+          352,
+          645,
+          0
+        ],
+        [
+          440,
+          648,
+          1
+        ],
+        [
+          400,
+          676,
+          2
+        ],
+        [
+          187,
+          694,
+          2
+        ],
+        [
+          229,
+          710,
+          1
+        ],
+        [
+          170,
+          722,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "lily_pool",
+      "file": "06_lily_pool.png",
+      "category": "revised_base",
+      "source_sheet": 2,
+      "source_crop_rect": [
+        797,
+        7,
+        1504,
+        496
+      ],
+      "source_crop_px": [
+        707,
+        489
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          244,
+          538,
+          0
+        ],
+        [
+          196,
+          565,
+          0
+        ],
+        [
+          293,
+          565,
+          1
+        ],
+        [
+          151,
+          586,
+          0
+        ],
+        [
+          338,
+          586,
+          1
+        ],
+        [
+          97,
+          608,
+          2
+        ],
+        [
+          391,
+          609,
+          1
+        ],
+        [
+          398,
+          642,
+          2
+        ],
+        [
+          443,
+          643,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "name": "muddy_stumps",
+      "file": "07_muddy_stumps.png",
+      "category": "revised_base",
+      "source_sheet": 2,
+      "source_crop_rect": [
+        33,
+        509,
+        736,
+        1005
+      ],
+      "source_crop_px": [
+        703,
+        496
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          247,
+          537,
+          2
+        ],
+        [
+          194,
+          565,
+          2
+        ],
+        [
+          296,
+          565,
+          2
+        ],
+        [
+          240,
+          588,
+          1
+        ],
+        [
+          101,
+          608,
+          1
+        ],
+        [
+          397,
+          615,
+          2
+        ],
+        [
+          146,
+          639,
+          0
+        ],
+        [
+          61,
+          641,
+          0
+        ],
+        [
+          350,
+          647,
+          1
+        ],
+        [
+          442,
+          651,
+          2
+        ],
+        [
+          191,
+          682,
+          2
+        ],
+        [
+          239,
+          695,
+          1
+        ],
+        [
+          278,
+          719,
+          1
+        ],
+        [
+          219,
+          728,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "poison_marsh",
+      "file": "08_poison_marsh.png",
+      "category": "revised_base",
+      "source_sheet": 2,
+      "source_crop_rect": [
+        796,
+        502,
+        1504,
+        1007
+      ],
+      "source_crop_px": [
+        708,
+        505
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          245,
+          535,
+          0
+        ],
+        [
+          195,
+          563,
+          0
+        ],
+        [
+          296,
+          566,
+          2
+        ],
+        [
+          244,
+          587,
+          1
+        ],
+        [
+          100,
+          613,
+          2
+        ],
+        [
+          396,
+          614,
+          0
+        ],
+        [
+          57,
+          639,
+          2
+        ],
+        [
+          143,
+          639,
+          1
+        ],
+        [
+          350,
+          647,
+          2
+        ],
+        [
+          443,
+          650,
+          2
+        ],
+        [
+          236,
+          703,
+          0
+        ],
+        [
+          194,
+          729,
+          1
+        ],
+        [
+          280,
+          733,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "forest_edge_back_right",
+      "file": "09_forest_edge_back_right.png",
+      "category": "revised_base",
+      "source_sheet": 3,
+      "source_crop_rect": [
+        42,
+        8,
+        732,
+        493
+      ],
+      "source_crop_px": [
+        690,
+        485
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          286,
+          536,
+          2
+        ],
+        [
+          331,
+          558,
+          1
+        ],
+        [
+          240,
+          559,
+          2
+        ],
+        [
+          196,
+          579,
+          1
+        ],
+        [
+          285,
+          583,
+          2
+        ],
+        [
+          380,
+          590,
+          0
+        ],
+        [
+          238,
+          607,
+          0
+        ],
+        [
+          333,
+          610,
+          2
+        ],
+        [
+          428,
+          618,
+          2
+        ],
+        [
+          287,
+          638,
+          0
+        ],
+        [
+          380,
+          647,
+          0
+        ],
+        [
+          445,
+          657,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "name": "forest_edge_back_left",
+      "file": "10_forest_edge_back_left.png",
+      "category": "revised_base",
+      "source_sheet": 3,
+      "source_crop_rect": [
+        800,
+        7,
+        1493,
+        496
+      ],
+      "source_crop_px": [
+        693,
+        489
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          226,
+          536,
+          0
+        ],
+        [
+          177,
+          560,
+          2
+        ],
+        [
+          272,
+          562,
+          2
+        ],
+        [
+          130,
+          583,
+          1
+        ],
+        [
+          224,
+          587,
+          1
+        ],
+        [
+          320,
+          589,
+          2
+        ],
+        [
+          180,
+          609,
+          1
+        ],
+        [
+          87,
+          612,
+          1
+        ],
+        [
+          274,
+          613,
+          1
+        ],
+        [
+          224,
+          640,
+          2
+        ],
+        [
+          62,
+          642,
+          0
+        ],
+        [
+          130,
+          647,
+          0
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "name": "plains_edge_back_right",
+      "file": "11_plains_edge_back_right.png",
+      "category": "revised_base",
+      "source_sheet": 3,
+      "source_crop_rect": [
+        42,
+        505,
+        733,
+        1002
+      ],
+      "source_crop_px": [
+        691,
+        497
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          244,
+          537,
+          0
+        ],
+        [
+          294,
+          563,
+          0
+        ],
+        [
+          194,
+          565,
+          0
+        ],
+        [
+          333,
+          580,
+          1
+        ],
+        [
+          239,
+          587,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "name": "plains_edge_back_left",
+      "file": "12_plains_edge_back_left.png",
+      "category": "revised_base",
+      "source_sheet": 3,
+      "source_crop_rect": [
+        796,
+        502,
+        1489,
+        1007
+      ],
+      "source_crop_px": [
+        693,
+        505
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          248,
+          536,
+          0
+        ],
+        [
+          194,
+          564,
+          2
+        ],
+        [
+          300,
+          564,
+          0
+        ],
+        [
+          342,
+          582,
+          0
+        ],
+        [
+          242,
+          589,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "river_diagonal_art",
+      "file": "13_river_diagonal_art.png",
+      "category": "revised_base",
+      "source_sheet": 4,
+      "source_crop_rect": [
+        41,
+        3,
+        731,
+        500
+      ],
+      "source_crop_px": [
+        690,
+        497
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          246,
+          542,
+          2
+        ],
+        [
+          197,
+          565,
+          2
+        ],
+        [
+          295,
+          565,
+          1
+        ],
+        [
+          340,
+          590,
+          0
+        ],
+        [
+          397,
+          614,
+          0
+        ],
+        [
+          99,
+          617,
+          2
+        ],
+        [
+          57,
+          643,
+          0
+        ],
+        [
+          138,
+          647,
+          2
+        ],
+        [
+          443,
+          649,
+          2
+        ],
+        [
+          231,
+          697,
+          0
+        ],
+        [
+          269,
+          723,
+          0
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "name": "lake_shore",
+      "file": "14_lake_shore.png",
+      "category": "revised_base",
+      "source_sheet": 4,
+      "source_crop_rect": [
+        794,
+        3,
+        1492,
+        502
+      ],
+      "source_crop_px": [
+        698,
+        499
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          248,
+          538,
+          0
+        ],
+        [
+          197,
+          565,
+          0
+        ],
+        [
+          296,
+          565,
+          0
+        ],
+        [
+          149,
+          588,
+          1
+        ],
+        [
+          344,
+          588,
+          1
+        ],
+        [
+          99,
+          609,
+          2
+        ],
+        [
+          63,
+          642,
+          2
+        ],
+        [
+          128,
+          642,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "name": "mud_road_x_art",
+      "file": "15_mud_road_x_art.png",
+      "category": "revised_base",
+      "source_sheet": 4,
+      "source_crop_rect": [
+        34,
+        504,
+        735,
+        1013
+      ],
+      "source_crop_px": [
+        701,
+        509
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          247,
+          537,
+          1
+        ],
+        [
+          198,
+          565,
+          2
+        ],
+        [
+          296,
+          565,
+          1
+        ],
+        [
+          241,
+          587,
+          2
+        ],
+        [
+          345,
+          594,
+          0
+        ],
+        [
+          99,
+          620,
+          1
+        ],
+        [
+          398,
+          623,
+          0
+        ],
+        [
+          55,
+          645,
+          1
+        ],
+        [
+          138,
+          645,
+          0
+        ],
+        [
+          237,
+          707,
+          1
+        ],
+        [
+          286,
+          724,
+          0
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "name": "mud_road_y_art",
+      "file": "16_mud_road_y_art.png",
+      "category": "revised_base",
+      "source_sheet": 4,
+      "source_crop_rect": [
+        792,
+        504,
+        1503,
+        1016
+      ],
+      "source_crop_px": [
+        711,
+        512
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ],
+      "tree_source": "exact approved forest pixel cutouts; fixed master width 87–97px; unchanged scale",
+      "tree_anchors": [
+        [
+          247,
+          537,
+          2
+        ],
+        [
+          297,
+          564,
+          1
+        ],
+        [
+          198,
+          565,
+          0
+        ],
+        [
+          241,
+          587,
+          0
+        ],
+        [
+          88,
+          617,
+          0
+        ],
+        [
+          395,
+          619,
+          2
+        ],
+        [
+          133,
+          646,
+          1
+        ],
+        [
+          354,
+          646,
+          0
+        ],
+        [
+          53,
+          647,
+          1
+        ],
+        [
+          443,
+          648,
+          0
+        ],
+        [
+          221,
+          703,
+          2
+        ],
+        [
+          315,
+          709,
+          0
+        ],
+        [
+          268,
+          726,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "name": "withered_pool",
+      "file": "17_withered_pool.png",
+      "category": "withered",
+      "source_sheet": 5,
+      "source_crop_rect": [
+        37,
+        13,
+        741,
+        498
+      ],
+      "source_crop_px": [
+        704,
+        485
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 18,
+      "name": "withered_woodland",
+      "file": "18_withered_woodland.png",
+      "category": "withered",
+      "source_sheet": 5,
+      "source_crop_rect": [
+        796,
+        3,
+        1499,
+        498
+      ],
+      "source_crop_px": [
+        703,
+        495
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 19,
+      "name": "withered_forest_edge",
+      "file": "19_withered_forest_edge.png",
+      "category": "withered",
+      "source_sheet": 5,
+      "source_crop_rect": [
+        37,
+        501,
+        742,
+        1004
+      ],
+      "source_crop_px": [
+        705,
+        503
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 20,
+      "name": "withered_flooded_trees",
+      "file": "20_withered_flooded_trees.png",
+      "category": "withered",
+      "source_sheet": 5,
+      "source_crop_rect": [
+        795,
+        518,
+        1500,
+        1005
+      ],
+      "source_crop_px": [
+        705,
+        487
+      ],
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 21,
+      "name": "road_N",
+      "file": "21_road_01_N.png",
+      "category": "road_network",
+      "mask": 1,
+      "ports": [
+        "N"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 22,
+      "name": "road_E",
+      "file": "22_road_02_E.png",
+      "category": "road_network",
+      "mask": 2,
+      "ports": [
+        "E"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 23,
+      "name": "road_NE",
+      "file": "23_road_03_NE.png",
+      "category": "road_network",
+      "mask": 3,
+      "ports": [
+        "N",
+        "E"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 24,
+      "name": "road_S",
+      "file": "24_road_04_S.png",
+      "category": "road_network",
+      "mask": 4,
+      "ports": [
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 25,
+      "name": "road_NS",
+      "file": "25_road_05_NS.png",
+      "category": "road_network",
+      "mask": 5,
+      "ports": [
+        "N",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 26,
+      "name": "road_ES",
+      "file": "26_road_06_ES.png",
+      "category": "road_network",
+      "mask": 6,
+      "ports": [
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 27,
+      "name": "road_NES",
+      "file": "27_road_07_NES.png",
+      "category": "road_network",
+      "mask": 7,
+      "ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 28,
+      "name": "road_W",
+      "file": "28_road_08_W.png",
+      "category": "road_network",
+      "mask": 8,
+      "ports": [
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 29,
+      "name": "road_NW",
+      "file": "29_road_09_NW.png",
+      "category": "road_network",
+      "mask": 9,
+      "ports": [
+        "N",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 30,
+      "name": "road_EW",
+      "file": "30_road_10_EW.png",
+      "category": "road_network",
+      "mask": 10,
+      "ports": [
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 31,
+      "name": "road_NEW",
+      "file": "31_road_11_NEW.png",
+      "category": "road_network",
+      "mask": 11,
+      "ports": [
+        "N",
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 32,
+      "name": "road_SW",
+      "file": "32_road_12_SW.png",
+      "category": "road_network",
+      "mask": 12,
+      "ports": [
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 33,
+      "name": "road_NSW",
+      "file": "33_road_13_NSW.png",
+      "category": "road_network",
+      "mask": 13,
+      "ports": [
+        "N",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 34,
+      "name": "road_ESW",
+      "file": "34_road_14_ESW.png",
+      "category": "road_network",
+      "mask": 14,
+      "ports": [
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 35,
+      "name": "road_NESW",
+      "file": "35_road_15_NESW.png",
+      "category": "road_network",
+      "mask": 15,
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 36,
+      "name": "river_N",
+      "file": "36_river_01_N.png",
+      "category": "river_network",
+      "mask": 1,
+      "ports": [
+        "N"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 37,
+      "name": "river_E",
+      "file": "37_river_02_E.png",
+      "category": "river_network",
+      "mask": 2,
+      "ports": [
+        "E"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 38,
+      "name": "river_NE",
+      "file": "38_river_03_NE.png",
+      "category": "river_network",
+      "mask": 3,
+      "ports": [
+        "N",
+        "E"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 39,
+      "name": "river_S",
+      "file": "39_river_04_S.png",
+      "category": "river_network",
+      "mask": 4,
+      "ports": [
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 40,
+      "name": "river_NS",
+      "file": "40_river_05_NS.png",
+      "category": "river_network",
+      "mask": 5,
+      "ports": [
+        "N",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 41,
+      "name": "river_ES",
+      "file": "41_river_06_ES.png",
+      "category": "river_network",
+      "mask": 6,
+      "ports": [
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 42,
+      "name": "river_NES",
+      "file": "42_river_07_NES.png",
+      "category": "river_network",
+      "mask": 7,
+      "ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 43,
+      "name": "river_W",
+      "file": "43_river_08_W.png",
+      "category": "river_network",
+      "mask": 8,
+      "ports": [
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 44,
+      "name": "river_NW",
+      "file": "44_river_09_NW.png",
+      "category": "river_network",
+      "mask": 9,
+      "ports": [
+        "N",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 45,
+      "name": "river_EW",
+      "file": "45_river_10_EW.png",
+      "category": "river_network",
+      "mask": 10,
+      "ports": [
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 46,
+      "name": "river_NEW",
+      "file": "46_river_11_NEW.png",
+      "category": "river_network",
+      "mask": 11,
+      "ports": [
+        "N",
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 47,
+      "name": "river_SW",
+      "file": "47_river_12_SW.png",
+      "category": "river_network",
+      "mask": 12,
+      "ports": [
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 48,
+      "name": "river_NSW",
+      "file": "48_river_13_NSW.png",
+      "category": "river_network",
+      "mask": 13,
+      "ports": [
+        "N",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 49,
+      "name": "river_ESW",
+      "file": "49_river_14_ESW.png",
+      "category": "river_network",
+      "mask": 14,
+      "ports": [
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    },
+    {
+      "id": 50,
+      "name": "river_NESW",
+      "file": "50_river_15_NESW.png",
+      "category": "river_network",
+      "mask": 15,
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0.0
+        ],
+        "E": [
+          1.0,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1.0
+        ],
+        "W": [
+          0.0,
+          0.5
+        ]
+      },
+      "master": [
+        512,
+        768
+      ],
+      "standard": [
+        256,
+        384
+      ],
+      "runtime": [
+        64,
+        96
+      ],
+      "footprint": [
+        64,
+        32
+      ],
+      "anchor": [
+        256,
+        768
+      ]
+    }
+  ],
+  "fixture": [
+    {
+      "x": 0,
+      "y": 1,
+      "mask": 2
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "mask": 10
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "mask": 2
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "mask": 12
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "mask": 11
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "mask": 4
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "mask": 5
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "mask": 15
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "mask": 5
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "mask": 3
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "mask": 10
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "mask": 10
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "mask": 14
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "mask": 3
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "mask": 14
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "mask": 1
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "mask": 8
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "mask": 12
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "mask": 9
+    }
+  ],
+  "note": "Network tiles are technically assembled from actual generated mud/road/river art textures with exact canonical edge ports; no gameplay state or source modified."
+}
