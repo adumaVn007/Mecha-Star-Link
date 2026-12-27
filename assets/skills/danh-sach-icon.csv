@@ -248,93 +248,93 @@ PAS_034,Nội Tại Hấp Nhiệt Phục Hồi,Cinder Regeneration,Nội tại,v
 PAS_035,Nội Tại Giáp Kháng Hỏa,Flame Guard Plating,Nội tại,vuông bo góc,lửa,đỏ,#f63f31,Giảm 25% sát thương nhận vào từ thuộc tính Fire và tăng +20% kháng hiệu ứng Thiêu đốt.,x
 PAS_036,Nội Tại Lửa Cháy Lan,Wildfire Momentum,Nội tại,vuông bo góc,lửa,đậm đỏ,#c22f0a,Tăng 25% tỷ lệ gây trạng thái bất lợi khi tấn công bằng vũ khí có thuộc tính Fire.,x
 ELM_041,Thương Áp Suất Thủy Lưu,Hydro Pressure Lance,Nguyên tố,tròn,nước,xanh dương,#668cf5,Nén dòng năng lượng từ trang bị hệ Water thành mũi thương xuyên qua 20% phòng thủ mục tiêu.,x
-ELM_042,Sóng Triều Xung Kích,Tidal Surge Wave,Nguyên tố,tròn,nước,xanh dương nhạt màu,#4775d1,"Quét sóng năng lượng hệ Water lên toàn đội hình địch, giảm 15 speed của chúng trong 2 lượt.",
-ELM_043,Dòng Chảy Thanh Lọc,Aqua Purification Flow,Nguyên tố,tròn,nước,xanh dương,#3173f6,Kích hoạt thuộc tính Water trên giáp để rửa trôi mã độc và phục hồi cấu trúc cơ giáp.,
-ELM_044,Xoáy Nước Kìm Hãm,Whirlpool Anchor,Nguyên tố,tròn,nước,xanh dương,#3166f6,"Tạo trường xoáy áp suất từ trang bị hệ Water, giảm 25% eva của mục tiêu trong 2 lượt.",
+ELM_042,Sóng Triều Xung Kích,Tidal Surge Wave,Nguyên tố,tròn,nước,xanh dương nhạt màu,#4775d1,"Quét sóng năng lượng hệ Water lên toàn đội hình địch, giảm 15 speed của chúng trong 2 lượt.",x
+ELM_043,Dòng Chảy Thanh Lọc,Aqua Purification Flow,Nguyên tố,tròn,nước,xanh dương,#3173f6,Kích hoạt thuộc tính Water trên giáp để rửa trôi mã độc và phục hồi cấu trúc cơ giáp.,x
+ELM_044,Xoáy Nước Kìm Hãm,Whirlpool Anchor,Nguyên tố,tròn,nước,xanh dương,#3166f6,"Tạo trường xoáy áp suất từ trang bị hệ Water, giảm 25% eva của mục tiêu trong 2 lượt.",x
 PAS_037,Nội Tại Đồng Điệu Thủy Lõi,Hydro Core Affinity,Nội tại,vuông bo góc,nước,xanh dương,#1659df,Tăng 20% sát thương và hiệu ứng khi vũ khí hoặc giáp mang thuộc tính Water.,x
 PAS_038,Nội Tại Thân Pháp Lưu Thủy,Fluid Evasion Matrix,Nội tại,vuông bo góc,nước,xanh dương,#164cdf,Tăng +15% eva và +10 speed khi cơ giáp trang bị ít nhất một món thuộc tính Water.,x
 PAS_039,Nội Tại Tuần Hoàn Làm Mát,Liquid Cooling Loop,Nội tại,vuông bo góc,nước,xanh dương,#669ff5,Giảm 20% lượng nhiệt tích tụ mỗi lượt nhờ hệ thống dẫn truyền thuộc tính Water.,x
-ELM_045,Dây Leo Sinh Học Trói Buộc,Bio-Vine Entangle,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac216,Kích hoạt thuộc tính Grass trên trang bị tạo mạng lưới sợi nano kìm hãm tốc độ địch.,
-ELM_046,Hút Sinh Lực Lõi Thực Vật,Leech Core Siphon,Nguyên tố,tròn,cỏ,xanh lá,#16df23,Chuyển hóa năng lượng từ trang bị hệ Grass để rút sinh lực địch sửa chữa giáp bản thân.,
-ELM_047,Màn Bào Tử Gây Nhiễu,Spore Cloud Interference,Nguyên tố,tròn,cỏ,xanh lá nhạt màu,#47d15a,Phát tán hạt nano sinh học từ lõi hệ Grass làm nhiễu cảm biến toàn bộ kẻ địch.,
-ELM_048,Loạt Phiến Lá Sắc Bén,Razor Leaf Barrage,Nguyên tố,tròn,cỏ,xanh lá,#66f579,Phóng hai đợt lưỡi cắt năng lượng hệ Grass với +20% physCritRate.,
-ELM_049,Quang Hợp Tái Tạo,Synthesis Overgrowth,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac223,Hấp thụ năng lượng môi trường thông qua giáp hệ Grass để tái tạo cấu trúc cơ giáp.,
+ELM_045,Dây Leo Sinh Học Trói Buộc,Bio-Vine Entangle,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac216,Kích hoạt thuộc tính Grass trên trang bị tạo mạng lưới sợi nano kìm hãm tốc độ địch.,x
+ELM_046,Hút Sinh Lực Lõi Thực Vật,Leech Core Siphon,Nguyên tố,tròn,cỏ,xanh lá,#16df23,Chuyển hóa năng lượng từ trang bị hệ Grass để rút sinh lực địch sửa chữa giáp bản thân.,x
+ELM_047,Màn Bào Tử Gây Nhiễu,Spore Cloud Interference,Nguyên tố,tròn,cỏ,xanh lá nhạt màu,#47d15a,Phát tán hạt nano sinh học từ lõi hệ Grass làm nhiễu cảm biến toàn bộ kẻ địch.,x
+ELM_048,Loạt Phiến Lá Sắc Bén,Razor Leaf Barrage,Nguyên tố,tròn,cỏ,xanh lá,#66f579,Phóng hai đợt lưỡi cắt năng lượng hệ Grass với +20% physCritRate.,x
+ELM_049,Quang Hợp Tái Tạo,Synthesis Overgrowth,Nguyên tố,tròn,cỏ,đậm xanh lá,#0ac223,Hấp thụ năng lượng môi trường thông qua giáp hệ Grass để tái tạo cấu trúc cơ giáp.,x
 PAS_040,Nội Tại Đồng Điệu Mộc Lõi,Verdant Core Affinity,Nội tại,vuông bo góc,cỏ,sáng xanh lá,#94f0a0,Tăng 20% hiệu quả sát thương và hồi phục từ các trang bị mang thuộc tính Grass.,x
 PAS_041,Nội Tại Tế Bào Quang Năng,Photosynthesis Cell,Nội tại,vuông bo góc,cỏ,xanh lá nhạt màu,#47d147,Tự động hồi MP và HP mỗi cuối lượt khi cơ giáp mang trang bị thuộc tính Grass.,x
 PAS_042,Nội Tại Giáp Vỏ Bọc Sinh Học,Bark Armor Reinforcement,Nội tại,vuông bo góc,cỏ,xanh lá,#16df16,Tăng phòng thủ vật lý và kháng hiệu ứng cho cơ giáp sử dụng lõi phòng ngự hệ Grass.,x
 PAS_043,Nội Tại Màn Chắn Bào Tử,Pollen Shielding,Nội tại,vuông bo góc,cỏ,xanh lá,#66f566,Giảm nguy cơ dính debuff khi hệ thống trang bị kích hoạt thuộc tính Grass.,x
-ELM_050,Đứt Gãy Địa Chấn,Seismic Fault Rupture,Nguyên tố,tròn,đất,cam,#df7416,"Truyền xung chấn động từ vũ khí hệ Ground xuống bề mặt, gây sát thương toàn bộ địch.",
-ELM_051,Nghiền Ép Kiến Tạo,Tectonic Crush,Nguyên tố,tròn,đất,cam,#df8116,Dồn trọng lực từ trang bị hệ Ground giáng đòn xuyên phá lớp giáp cứng của mục tiêu.,
-ELM_052,Bão Cát Nhiễu Cảm Biến,Sandstorm Radar Screen,Nguyên tố,tròn,đất,cam,#f5b266,Kích hoạt thuộc tính Ground tạo màn bụi khoáng chất làm giảm tầm nhìn đối phương.,
-ELM_053,Lũy Đất Phòng Hộ,Earthen Bulwark,Nguyên tố,tròn,đất,đậm cam,#c26c0a,Dùng năng lượng thuộc tính Ground trên giáp thân dựng lớp lá chắn chống chịu cao.,
-ELM_054,Trọng Lực Neo Giữ,Gravity Anchor Slam,Nguyên tố,tròn,đất,cam nhạt màu,#d18847,"Tăng trọng trường cục bộ từ lõi hệ Ground, kìm hãm mạnh nhịp lượt của mục tiêu.",
+ELM_050,Đứt Gãy Địa Chấn,Seismic Fault Rupture,Nguyên tố,tròn,đất,cam,#df7416,"Truyền xung chấn động từ vũ khí hệ Ground xuống bề mặt, gây sát thương toàn bộ địch.",x
+ELM_051,Nghiền Ép Kiến Tạo,Tectonic Crush,Nguyên tố,tròn,đất,cam,#df8116,Dồn trọng lực từ trang bị hệ Ground giáng đòn xuyên phá lớp giáp cứng của mục tiêu.,x
+ELM_052,Bão Cát Nhiễu Cảm Biến,Sandstorm Radar Screen,Nguyên tố,tròn,đất,cam,#f5b266,Kích hoạt thuộc tính Ground tạo màn bụi khoáng chất làm giảm tầm nhìn đối phương.,x
+ELM_053,Lũy Đất Phòng Hộ,Earthen Bulwark,Nguyên tố,tròn,đất,đậm cam,#c26c0a,Dùng năng lượng thuộc tính Ground trên giáp thân dựng lớp lá chắn chống chịu cao.,x
+ELM_054,Trọng Lực Neo Giữ,Gravity Anchor Slam,Nguyên tố,tròn,đất,cam nhạt màu,#d18847,"Tăng trọng trường cục bộ từ lõi hệ Ground, kìm hãm mạnh nhịp lượt của mục tiêu.",x
 PAS_044,Nội Tại Đồng Điệu Địa Lõi,Terra Core Affinity,Nội tại,vuông bo góc,đất,cam nhạt màu,#d19147,Tăng 20% hiệu quả sát thương và lá chắn từ các trang bị mang thuộc tính Ground.,x
 PAS_045,Nội Tại Mạch Nối Đất,Grounding Circuit,Nội tại,vuông bo góc,đất,cam,#f6a831,Dẫn truyền và tiêu tán năng lượng khi chịu đòn thuộc tính Electric nhờ lõi Ground.,x
 PAS_046,Nội Tại Ổn Định Trọng Tâm,Seismic Stability,Nội tại,vuông bo góc,đất,cam,#df6616,Tăng mạnh khả năng chống chí mạng và chống choáng khi trang bị hệ Ground.,x
 PAS_047,Nội Tại Khoáng Hóa Lớp Giáp,Mineral Hardening,Nội tại,vuông bo góc,đất,cam,#f59f66,Tăng chỉ số phòng thủ cơ bản mỗi khi kích hoạt kỹ năng tương tác hệ Ground.,x
-ELM_055,Trảm Hợp Kim Siêu Cứng,Alloy Edge Cleave,Nguyên tố,tròn,thép,đậm xanh dương,#0a60c2,"Cường hóa lưỡi cắt bằng thuộc tính Steel trên vũ khí, xuyên thủng giáp nặng.",
-ELM_056,Pháo Từ Tính Hợp Kim,Ferromagnetic Railshot,Nguyên tố,tròn,thép,sáng xanh dương,#94b9f0,Bắn đầu đạn kim loại gia tốc từ lõi hệ Steel với độ chính xác cực cao.,
-ELM_057,Giáp Gương Phản Chiếu,Chrome Mirror Guard,Nguyên tố,tròn,thép,xanh dương nhạt màu,#4791d1,Đánh bóng bề mặt năng lượng hệ Steel trên giáp để giảm sát thương vật lý và phép.,
-ELM_058,Giao Thức Pháo Đài Thép,Iron Fortress Protocol,Nguyên tố,tròn,thép,xanh dương,#319af6,Kích hoạt cấu trúc khóa liên động từ trang bị hệ Steel để tăng mạnh pDef.,
-ELM_059,Mảnh Vỡ Hợp Kim Bùng Nổ,Shrapnel Burst,Nguyên tố,tròn,thép,xanh dương,#1681df,Phóng thích mảnh kim loại năng lượng từ trang bị hệ Steel tấn công 3 đợt.,
+ELM_055,Trảm Hợp Kim Siêu Cứng,Alloy Edge Cleave,Nguyên tố,tròn,thép,đậm xanh dương,#0a60c2,"Cường hóa lưỡi cắt bằng thuộc tính Steel trên vũ khí, xuyên thủng giáp nặng.",x
+ELM_056,Pháo Từ Tính Hợp Kim,Ferromagnetic Railshot,Nguyên tố,tròn,thép,sáng xanh dương,#94b9f0,Bắn đầu đạn kim loại gia tốc từ lõi hệ Steel với độ chính xác cực cao.,x
+ELM_057,Giáp Gương Phản Chiếu,Chrome Mirror Guard,Nguyên tố,tròn,thép,xanh dương nhạt màu,#4791d1,Đánh bóng bề mặt năng lượng hệ Steel trên giáp để giảm sát thương vật lý và phép.,x
+ELM_058,Giao Thức Pháo Đài Thép,Iron Fortress Protocol,Nguyên tố,tròn,thép,xanh dương,#319af6,Kích hoạt cấu trúc khóa liên động từ trang bị hệ Steel để tăng mạnh pDef.,x
+ELM_059,Mảnh Vỡ Hợp Kim Bùng Nổ,Shrapnel Burst,Nguyên tố,tròn,thép,xanh dương,#1681df,Phóng thích mảnh kim loại năng lượng từ trang bị hệ Steel tấn công 3 đợt.,x
 PAS_048,Nội Tại Đồng Điệu Kim Lõi,Steel Core Affinity,Nội tại,vuông bo góc,thép,xanh dương,#66b2f5,Tăng 20% hiệu quả tấn công và phòng thủ của các trang bị mang thuộc tính Steel.,x
 PAS_049,Nội Tại Vách Ngăn Titan,Titanium Bulkhead,Nội tại,vuông bo góc,thép,đậm xanh dương,#0a54c2,Gia cố khung sườn bằng hợp kim Steel giúp giảm đáng kể sát thương vật lý.,x
 PAS_050,Nội Tại Lệch Hướng Từ Trường,Magnetic Field Deflection,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#477ed1,Tạo trường từ nhẹ quanh cơ giáp khi mang trang bị thuộc tính Steel.,x
 PAS_051,Nội Tại Rèn Đúc Chuẩn Xác,Precision Forging,Nội tại,vuông bo góc,thép,xanh dương nhạt màu,#479ad1,Tối ưu hóa độ cân bằng vũ khí mang thuộc tính Steel.,x
-ELM_060,Thương Băng Xuyên Thấu,Cryo Lance Pierce,Nguyên tố,tròn,băng,xanh lơ,#31cff6,Ngưng tụ hàn khí từ trang bị hệ Ice thành mũi thương xuyên qua hàng thủ địch.,
-ELM_061,Bão Tuyết Đóng Băng,Blizzard Field,Nguyên tố,tròn,băng,xanh lơ,#16b7df,"Giải phóng luồng khí lạnh diện rộng từ lõi hệ Ice, giảm mạnh tốc độ kẻ địch.",
-ELM_062,Phá Vỡ Băng Giá,Glacial Shatter,Nguyên tố,tròn,băng,xanh lơ nhạt màu,#47b6d1,Đập tan lớp băng tích tụ trên mục tiêu đang bị giảm speed hoặc Đóng băng.,
-ELM_063,Kết Giới Băng Vĩnh Cửu,Permafrost Barrier,Nguyên tố,tròn,băng,đậm xanh lơ,#0ab6c2,Đóng băng lớp năng lượng ngoài giáp hệ Ice tạo khiên bảo vệ cơ giáp.,
-ELM_064,Xả Hàn Khí Làm Mát,Sub-Zero Coolant Vent,Nguyên tố,tròn,băng,sáng xanh lơ,#94eaf0,Dùng năng lượng hệ Ice làm nguội khẩn cấp lò phản ứng của cơ giáp.,
+ELM_060,Thương Băng Xuyên Thấu,Cryo Lance Pierce,Nguyên tố,tròn,băng,xanh lơ,#31cff6,Ngưng tụ hàn khí từ trang bị hệ Ice thành mũi thương xuyên qua hàng thủ địch.,x
+ELM_061,Bão Tuyết Đóng Băng,Blizzard Field,Nguyên tố,tròn,băng,xanh lơ,#16b7df,"Giải phóng luồng khí lạnh diện rộng từ lõi hệ Ice, giảm mạnh tốc độ kẻ địch.",x
+ELM_062,Phá Vỡ Băng Giá,Glacial Shatter,Nguyên tố,tròn,băng,xanh lơ nhạt màu,#47b6d1,Đập tan lớp băng tích tụ trên mục tiêu đang bị giảm speed hoặc Đóng băng.,x
+ELM_063,Kết Giới Băng Vĩnh Cửu,Permafrost Barrier,Nguyên tố,tròn,băng,đậm xanh lơ,#0ab6c2,Đóng băng lớp năng lượng ngoài giáp hệ Ice tạo khiên bảo vệ cơ giáp.,x
+ELM_064,Xả Hàn Khí Làm Mát,Sub-Zero Coolant Vent,Nguyên tố,tròn,băng,sáng xanh lơ,#94eaf0,Dùng năng lượng hệ Ice làm nguội khẩn cấp lò phản ứng của cơ giáp.,x
 PAS_052,Nội Tại Đồng Điệu Băng Lõi,Cryo Core Affinity,Nội tại,vuông bo góc,băng,xanh lơ,#16d1df,Tăng 20% hiệu quả sát thương và khống chế từ các trang bị mang thuộc tính Ice.,x
 PAS_053,Nội Tại Tản Nhiệt Âm Độ,Cryogenic Thermal Sink,Nội tại,vuông bo góc,băng,xanh lơ,#16a9df,Tăng ngưỡng chịu nhiệt tối đa cho cơ giáp khi lắp trang bị thuộc tính Ice.,x
 PAS_054,Nội Tại Hàn Khí Lan Tỏa,Frostbite Aura,Nội tại,vuông bo góc,băng,xanh lơ,#66ecf5,Mọi đòn đánh từ vũ khí hệ Ice có thêm tỷ lệ giảm 10 speed của mục tiêu.,x
 PAS_055,Nội Tại Khúc Xạ Giáp Băng,Ice Armor Refraction,Nội tại,vuông bo góc,băng,xanh lơ,#66cff5,Giảm sát thương nguyên tố nhận vào nhờ lớp tinh thể băng bao phủ giáp.,x
-ELM_065,Loạt Tia Quang Tử,Photon Beam Volley,Nguyên tố,tròn,ánh sáng,vàng,#f5d866,Bắn hai tia ánh sáng hội tụ từ vũ khí hệ Light với độ chính xác vượt trội.,
-ELM_066,Lóa Sáng Thái Dương,Solar Flare Blind,Nguyên tố,tròn,ánh sáng,sáng vàng,#f0d794,Phát chớp sáng cường độ cao từ lõi hệ Light làm giảm độ chính xác toàn bộ địch.,
-ELM_067,Thanh Tẩy Quang Minh,Radiant Purification,Nguyên tố,tròn,ánh sáng,vàng nhạt màu,#d1ac47,Chiếu luồng sáng phục hồi từ trang bị hệ Light lên đồng minh chỉ định.,
-ELM_068,Đòn Đánh Khúc Xạ Lăng Kính,Prism Refraction Strike,Nguyên tố,tròn,ánh sáng,vàng,#f6c231,Tập trung ánh sáng qua thấu kính vũ khí hệ Light gây sát thương xuyên giáp phép.,
+ELM_065,Loạt Tia Quang Tử,Photon Beam Volley,Nguyên tố,tròn,ánh sáng,vàng,#f5d866,Bắn hai tia ánh sáng hội tụ từ vũ khí hệ Light với độ chính xác vượt trội.,x
+ELM_066,Lóa Sáng Thái Dương,Solar Flare Blind,Nguyên tố,tròn,ánh sáng,sáng vàng,#f0d794,Phát chớp sáng cường độ cao từ lõi hệ Light làm giảm độ chính xác toàn bộ địch.,x
+ELM_067,Thanh Tẩy Quang Minh,Radiant Purification,Nguyên tố,tròn,ánh sáng,vàng nhạt màu,#d1ac47,Chiếu luồng sáng phục hồi từ trang bị hệ Light lên đồng minh chỉ định.,x
+ELM_068,Đòn Đánh Khúc Xạ Lăng Kính,Prism Refraction Strike,Nguyên tố,tròn,ánh sáng,vàng,#f6c231,Tập trung ánh sáng qua thấu kính vũ khí hệ Light gây sát thương xuyên giáp phép.,x
 PAS_056,Nội Tại Đồng Điệu Quang Lõi,Lumina Core Affinity,Nội tại,vuông bo góc,ánh sáng,vàng,#dfa916,Tăng 20% hiệu quả sát thương và hỗ trợ từ các trang bị mang thuộc tính Light.,x
 PAS_057,Nội Tại Cảm Biến Quang Học,Optical Sensor Boost,Nội tại,vuông bo góc,ánh sáng,đậm vàng,#c2910a,Tăng độ chính xác cho mọi đòn đánh khi cơ giáp trang bị lõi hệ Light.,x
 PAS_058,Nội Tại Tụ Điện Quang Năng,Solar Capacitor,Nội tại,vuông bo góc,ánh sáng,sáng vàng,#f0e394,Hồi phục MP đều đặn mỗi lượt nhờ hấp thụ quang năng từ trang bị hệ Light.,x
 PAS_059,Nội Tại Hào Quang Hộ Mệnh,Halo Ward,Nội tại,vuông bo góc,ánh sáng,vàng nhạt màu,#d1bf47,Tăng khả năng kháng hiệu ứng khống chế khi giáp mang thuộc tính Light.,x
-ELM_070,Xung Phân Rã Đồng Vị,Isotope Decay Pulse,Nguyên tố,tròn,phóng xạ,sáng xanh lá,#bff094,"Phóng tia đồng vị từ vũ khí hệ Radiation, gây sát thương duy trì mỗi lượt.",
-ELM_071,Kích Nổ Phân Hạch Chuỗi,Chain Fission Detonation,Nguyên tố,tròn,phóng xạ,vàng chanh,#9af631,Tạo phản ứng phân hạch dây chuyền lên mục tiêu đang chịu hiệu ứng hệ Radiation.,
-ELM_072,Tia Gamma Xuyên Thấu,Gamma Ray Penetration,Nguyên tố,tròn,phóng xạ,vàng chanh,#81df16,Bắn chùm tia bức xạ năng lượng cao từ lõi hệ Radiation xuyên qua lá chắn.,
-ELM_073,Bụi Phóng Xạ Ô Nhiễm,Fallout Contamination,Nguyên tố,tròn,phóng xạ,xanh lá,#9ff566,Phát tán hạt phóng xạ từ trang bị hệ Radiation làm ăn mòn giáp toàn bộ địch.,
-ELM_074,Xung Quá Tải Lò Hạt Nhân,Reactor Meltdown Surge,Nguyên tố,tròn,phóng xạ,đậm xanh lá,#54c20a,"Giải phóng năng lượng cực đại từ lõi Radiation, gây sát thương lớn kèm tăng nhiệt.",
-ELM_075,Sóng Nhiễu Bức Xạ,Geiger Jamming Wave,Nguyên tố,tròn,phóng xạ,sáng vàng chanh,#c5f094,Phát sóng bức xạ làm rối loạn cảm biến và khả năng hồi năng lượng của địch.,
+ELM_070,Xung Phân Rã Đồng Vị,Isotope Decay Pulse,Nguyên tố,tròn,phóng xạ,sáng xanh lá,#bff094,"Phóng tia đồng vị từ vũ khí hệ Radiation, gây sát thương duy trì mỗi lượt.",x
+ELM_071,Kích Nổ Phân Hạch Chuỗi,Chain Fission Detonation,Nguyên tố,tròn,phóng xạ,vàng chanh,#9af631,Tạo phản ứng phân hạch dây chuyền lên mục tiêu đang chịu hiệu ứng hệ Radiation.,x
+ELM_072,Tia Gamma Xuyên Thấu,Gamma Ray Penetration,Nguyên tố,tròn,phóng xạ,vàng chanh,#81df16,Bắn chùm tia bức xạ năng lượng cao từ lõi hệ Radiation xuyên qua lá chắn.,x
+ELM_073,Bụi Phóng Xạ Ô Nhiễm,Fallout Contamination,Nguyên tố,tròn,phóng xạ,xanh lá,#9ff566,Phát tán hạt phóng xạ từ trang bị hệ Radiation làm ăn mòn giáp toàn bộ địch.,x
+ELM_074,Xung Quá Tải Lò Hạt Nhân,Reactor Meltdown Surge,Nguyên tố,tròn,phóng xạ,đậm xanh lá,#54c20a,"Giải phóng năng lượng cực đại từ lõi Radiation, gây sát thương lớn kèm tăng nhiệt.",x
+ELM_075,Sóng Nhiễu Bức Xạ,Geiger Jamming Wave,Nguyên tố,tròn,phóng xạ,sáng vàng chanh,#c5f094,Phát sóng bức xạ làm rối loạn cảm biến và khả năng hồi năng lượng của địch.,x
 PAS_060,Nội Tại Đồng Điệu Phóng Xạ,Rad Core Affinity,Nội tại,vuông bo góc,phóng xạ,xanh lá,#80f631,Tăng 20% hiệu quả sát thương và tỷ lệ gây hiệu ứng từ trang bị hệ Radiation.,x
 PAS_061,Nội Tại Chu Kỳ Bán Rã,Half-Life Energy Loop,Nội tại,vuông bo góc,phóng xạ,xanh lá,#66df16,Tự động chuyển hóa bức xạ dư thừa thành MP mỗi lượt cho cơ giáp.,x
 PAS_062,Nội Tại Khung Giáp Chì Chống Xạ,Lead-Lined Chassis,Nội tại,vuông bo góc,phóng xạ,sáng xanh lá,#b9f094,Giảm 30% sát thương từ thuộc tính Radiation và miễn nhiễm hiệu ứng Nhiễm Xạ.,x
 PAS_063,Nội Tại Đột Biến Công Suất,Mutagenic Overclock,Nội tại,vuông bo góc,phóng xạ,đậm vàng chanh,#78c20a,Tăng tỷ lệ chí mạng phép và hiệu ứng phụ khi sử dụng vũ khí hệ Radiation.,x
-ELM_076,Trảm Hồ Quang Plasma,Ionized Arc Slash,Nguyên tố,tròn,plasma,sáng tím hồng,#f094f0,"Phủ lớp plasma ion hóa lên vũ khí cận chiến, gây sát thương hỗn hợp vật lý - năng lượng.",
-ELM_077,Pháo Tinh Cầu Plasma,Plasma Orb Cannon,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#c847d1,Bắn khối cầu plasma siêu nhiệt từ lõi trang bị gây sát thương tập trung cực lớn.,
-ELM_078,Bão Từ Trường Plasma,Magnetoplasma Storm,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#d147c8,Giải phóng 3 đợt xung plasma cao thế quét qua toàn bộ đội hình kẻ địch.,
-ELM_079,Trường Giam Giữ Plasma,Plasma Containment Field,Nguyên tố,tròn,plasma,tím hồng,#e931f6,Dùng từ trường nén thuộc tính Plasma thành lớp lá chắn hấp thụ sát thương mạnh mẽ.,
-ELM_080,Phun Tia Siêu Nhiệt,Superheated Jet,Nguyên tố,tròn,plasma,tím hồng,#d116df,Xả luồng khí plasma từ bộ đẩy để tấn công và gia tăng tốc độ hành động.,
-ELM_081,Quá Tải Phóng Hồ Quang,Arc Discharge Overload,Nguyên tố,tròn,plasma,tím hồng,#ec66f5,Phóng tia hồ quang cao áp từ trang bị hệ Plasma làm rối loạn hệ thống địch.,
+ELM_076,Trảm Hồ Quang Plasma,Ionized Arc Slash,Nguyên tố,tròn,plasma,sáng tím hồng,#f094f0,"Phủ lớp plasma ion hóa lên vũ khí cận chiến, gây sát thương hỗn hợp vật lý - năng lượng.",x
+ELM_077,Pháo Tinh Cầu Plasma,Plasma Orb Cannon,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#c847d1,Bắn khối cầu plasma siêu nhiệt từ lõi trang bị gây sát thương tập trung cực lớn.,x
+ELM_078,Bão Từ Trường Plasma,Magnetoplasma Storm,Nguyên tố,tròn,plasma,tím hồng nhạt màu,#d147c8,Giải phóng 3 đợt xung plasma cao thế quét qua toàn bộ đội hình kẻ địch.,x
+ELM_079,Trường Giam Giữ Plasma,Plasma Containment Field,Nguyên tố,tròn,plasma,tím hồng,#e931f6,Dùng từ trường nén thuộc tính Plasma thành lớp lá chắn hấp thụ sát thương mạnh mẽ.,x
+ELM_080,Phun Tia Siêu Nhiệt,Superheated Jet,Nguyên tố,tròn,plasma,tím hồng,#d116df,Xả luồng khí plasma từ bộ đẩy để tấn công và gia tăng tốc độ hành động.,x
+ELM_081,Quá Tải Phóng Hồ Quang,Arc Discharge Overload,Nguyên tố,tròn,plasma,tím hồng,#ec66f5,Phóng tia hồ quang cao áp từ trang bị hệ Plasma làm rối loạn hệ thống địch.,x
 PAS_064,Nội Tại Đồng Điệu Plasma,Plasma Core Affinity,Nội tại,vuông bo góc,plasma,đậm tím hồng,#c20ab6,Tăng 20% sát thương và độ bền khiên từ các trang bị mang thuộc tính Plasma.,x
 PAS_065,Nội Tại Bình Chứa Từ Trường,Magnetic Bottle Confinement,Nội tại,vuông bo góc,plasma,tím hồng,#f566ec,Mở rộng giới hạn khiên năng lượng và khả năng chịu nhiệt khi trang bị hệ Plasma.,x
 PAS_066,Nội Tại Đồng Bộ Động Cơ Ion,Ion Thruster Sync,Nội tại,vuông bo góc,plasma,tím hồng nhạt màu,#d147bf,Tận dụng dòng ion từ trang bị hệ Plasma để cải thiện tốc độ vận hành.,
 PAS_067,Nội Tại Tụ Năng Cao Thế,High-Energy Capacitance,Nội tại,vuông bo góc,plasma,tím hồng,#dc31f6,Khuếch đại sát thương chí mạng cho các kỹ năng kích hoạt thuộc tính Plasma.,
-ELM_082,Vết Nứt Kỳ Dị,Singularity Rift,Nguyên tố,tròn,hư không,đậm tím,#600ac2,Mở điểm đứt gãy không gian từ vũ khí hệ Void hút và nghiền nát lớp giáp mục tiêu.,
-ELM_083,Sóng Triệt Tiêu Năng Lượng,Nullification Wave,Nguyên tố,tròn,hư không,tím nhạt màu,#8847d1,Phát xung từ lõi hệ Void làm triệt tiêu năng lượng dự trữ và hiệu ứng tăng cường của địch.,
-ELM_084,Giếng Trọng Lực Vực Thẳm,Abyssal Gravity Well,Nguyên tố,tròn,hư không,sáng chàm,#b994f0,Tạo trường hút từ trang bị hệ Void kéo giảm tốc độ và khả năng né tránh toàn bộ địch.,
-ELM_085,Dịch Chuyển Pha Hư Không,Void Phase Shift,Nguyên tố,tròn,hư không,sáng tím,#c594f0,Điều chỉnh tần số giáp hệ Void giúp cơ giáp né tránh đòn đánh (giữ nguyên vị trí ô).,
-ELM_086,Hấp Thụ Hỗn Mang,Entropy Drain,Nguyên tố,tròn,hư không,chàm nhạt màu,#7e47d1,Rút cạn năng lượng của mục tiêu thông qua vũ khí hệ Void để nạp lại MP bản thân.,
+ELM_082,Vết Nứt Kỳ Dị,Singularity Rift,Nguyên tố,tròn,hư không,đậm tím,#600ac2,Mở điểm đứt gãy không gian từ vũ khí hệ Void hút và nghiền nát lớp giáp mục tiêu.,x
+ELM_083,Sóng Triệt Tiêu Năng Lượng,Nullification Wave,Nguyên tố,tròn,hư không,tím nhạt màu,#8847d1,Phát xung từ lõi hệ Void làm triệt tiêu năng lượng dự trữ và hiệu ứng tăng cường của địch.,x
+ELM_084,Giếng Trọng Lực Vực Thẳm,Abyssal Gravity Well,Nguyên tố,tròn,hư không,sáng chàm,#b994f0,Tạo trường hút từ trang bị hệ Void kéo giảm tốc độ và khả năng né tránh toàn bộ địch.,x
+ELM_085,Dịch Chuyển Pha Hư Không,Void Phase Shift,Nguyên tố,tròn,hư không,sáng tím,#c594f0,Điều chỉnh tần số giáp hệ Void giúp cơ giáp né tránh đòn đánh (giữ nguyên vị trí ô).,x
+ELM_086,Hấp Thụ Hỗn Mang,Entropy Drain,Nguyên tố,tròn,hư không,chàm nhạt màu,#7e47d1,Rút cạn năng lượng của mục tiêu thông qua vũ khí hệ Void để nạp lại MP bản thân.,x
 PAS_068,Nội Tại Đồng Điệu Hư Không,Void Core Affinity,Nội tại,vuông bo góc,hư không,chàm,#8031f6,Tăng 20% hiệu quả sát thương và triệt tiêu năng lượng từ trang bị hệ Void.,
 PAS_069,Nội Tại Hấp Thụ Điểm Không,Zero-Point Absorption,Nội tại,vuông bo góc,hư không,tím,#8116df,Hấp thụ một phần năng lượng phép tấn công vào để gia tăng MP tối đa.,
 PAS_070,Nội Tại Bóp Méo Không Gian,Dimensional Distortion,Nội tại,vuông bo góc,hư không,tím,#b266f5,Tạo lớp nhiễu không gian quanh cơ giáp khi lắp trang bị thuộc tính Void.,
 PAS_071,Nội Tại Cộng Hưởng Vực Thẳm,Abyssal Resonance,Nội tại,vuông bo góc,hư không,đậm chàm,#470ac2,Giúp đòn đánh từ vũ khí hệ Void bỏ qua một phần kháng tính của mục tiêu.,
-ELM_087,Xung Sét Cao Áp,Thunderbolt Strike,Nguyên tố,tròn,điện,vàng,#f6e931,Phóng luồng điện cao thế từ vũ khí hệ Electric gây sát thương mạnh và làm tê liệt hệ thống.,
-ELM_088,Sét Chuyền Liên Hoàn,Arc Chain Lightning,Nguyên tố,tròn,điện,vàng,#f6f631,Bắn tia điện từ lõi hệ Electric nhảy liên tiếp qua 3 mục tiêu trên sân.,
-ELM_089,Kích Xung Tụ Điện,Overclock Capacitor,Nguyên tố,tròn,điện,vàng,#dfdf16,Xả năng lượng từ tụ điện hệ Electric để cường hóa tốc độ và sát thương.,
+ELM_087,Xung Sét Cao Áp,Thunderbolt Strike,Nguyên tố,tròn,điện,vàng,#f6e931,Phóng luồng điện cao thế từ vũ khí hệ Electric gây sát thương mạnh và làm tê liệt hệ thống.,x
+ELM_088,Sét Chuyền Liên Hoàn,Arc Chain Lightning,Nguyên tố,tròn,điện,vàng,#f6f631,Bắn tia điện từ lõi hệ Electric nhảy liên tiếp qua 3 mục tiêu trên sân.,x
+ELM_089,Kích Xung Tụ Điện,Overclock Capacitor,Nguyên tố,tròn,điện,vàng,#dfdf16,Xả năng lượng từ tụ điện hệ Electric để cường hóa tốc độ và sát thương.,x
 PAS_072,Nội Tại Đồng Điệu Lôi Lõi,Volt Core Affinity,Nội tại,vuông bo góc,điện,vàng,#f5f566,Tăng 20% sát thương và tỷ lệ gây Tê liệt từ các trang bị mang thuộc tính Electric.,
 PAS_073,Nội Tại Mạch Siêu Dẫn,Superconductor Wiring,Nội tại,vuông bo góc,điện,đậm vàng,#c2b60a,Tối ưu hóa đường truyền điện năng trên khung cơ giáp mang thuộc tính Electric.,
-ELM_090,Ám Kích Bóng Tối,Shadow Ambush Slash,Nguyên tố,tròn,bóng tối,tím,#c231f6,Tận dụng thuộc tính Dark trên vũ khí tung đòn hiểm hóc vào điểm mù cảm biến địch.,
-ELM_091,Xung Ám Ảnh Suy Yếu,Dread Curse Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#dd94f0,Phát sóng nhiễu tâm lý/hệ thống từ lõi hệ Dark làm giảm mạnh sức tấn công của mục tiêu.,
-ELM_092,Màn Sương Đêm Tối,Nightfall Miasma,Nguyên tố,tròn,bóng tối,tím nhạt màu,#b647d1,Giải phóng trường năng lượng tối làm suy giảm độ chính xác và kháng hiệu ứng toàn đội địch.,
+ELM_090,Ám Kích Bóng Tối,Shadow Ambush Slash,Nguyên tố,tròn,bóng tối,tím,#c231f6,Tận dụng thuộc tính Dark trên vũ khí tung đòn hiểm hóc vào điểm mù cảm biến địch.,x
+ELM_091,Xung Ám Ảnh Suy Yếu,Dread Curse Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#dd94f0,Phát sóng nhiễu tâm lý/hệ thống từ lõi hệ Dark làm giảm mạnh sức tấn công của mục tiêu.,x
+ELM_092,Màn Sương Đêm Tối,Nightfall Miasma,Nguyên tố,tròn,bóng tối,tím nhạt màu,#b647d1,Giải phóng trường năng lượng tối làm suy giảm độ chính xác và kháng hiệu ứng toàn đội địch.,x
 ELM_093,Trảm Hút Tinh Hoa,Soul Siphon Strike,Nguyên tố,tròn,bóng tối,tím,#b716df,Rút năng lượng vận hành của mục tiêu thông qua vũ khí hệ Dark để tự sửa chữa.,
 ELM_094,Màn Che Nhật Thực,Eclipse Veil,Nguyên tố,tròn,bóng tối,tím,#d866f5,Kích hoạt lớp ngụy trang năng lượng hệ Dark trên giáp để tránh đòn chí mạng.,
 ELM_095,Loạt Đạn Ác Ý,Malice Barrage,Nguyên tố,tròn,bóng tối,đậm tím,#9d0ac2,"Bắn 2 luồng năng lượng hệ Dark, mỗi debuff trên mục tiêu tăng +15% sát thương.",
