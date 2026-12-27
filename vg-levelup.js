@@ -151,7 +151,8 @@
   }
   L.isOpen = function () { return !!box; };
   L.open = function (ctx) {
-    if (box) return; css(); X = ctx; pow = 0; var S = X.get(), art = VG.char && S.char ? VG.char.art(S.char) : null;
+    if (box) return; css(); X = ctx; pow = 0; q.length = 0; [].forEach.call(D.querySelectorAll('.vlup'), function (e) { e.remove(); });   /* dải chữ cũ không đè lên màn này */
+    var S = X.get(), art = VG.char && S.char ? VG.char.art(S.char) : null;
     box = D.createElement('div'); box.id = 'vlvl'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Đột phá cảnh giới');
     box.innerHTML = HILL + '<canvas aria-hidden="true"></canvas><div class="vl-st"><div class="vl-ring">' + RING + '</div><i class="vl-pil"></i>' + (art ? '<div class="vl-me"><img src="' + esc(art.img) + '" alt=""></div>' : '') + '</div><div class="vl-in"></div><i class="vl-fl"></i><button class="vl-x" data-v="x" aria-label="Đóng">✕</button>';
     box.addEventListener('click', function (e) {
