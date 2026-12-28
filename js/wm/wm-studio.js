@@ -83,8 +83,9 @@
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, q3 = g2s(p.x + .5, p.y + .5); if (q3[0] < -90 || q3[0] > v.cw + 90 || q3[1] < -50 || q3[1] > v.ch + 130) return;
         var col = p.country ? (st.world.countries.filter(function (cc) { return cc.id === p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6', zz = Math.max(z, .28);
-        if (!S.drawAsset(c, 'k_' + p.kind, q3[0], q3[1], zz, p.img) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
-        labels.push({ p: p, px: q3[0], py: q3[1] - (p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, col: col }); return; }
+        var H16=g.MSLHome16, ht=H16&&H16.select(p,st.assets), hi=ht&&S.getImg(ht.path), homeDrawn=hi&&H16.draw(c,hi,q3[0],q3[1],z);
+        if (!homeDrawn && !S.drawAsset(c, 'k_' + p.kind, q3[0], q3[1], zz, H16&&H16.byPath(p.img)?null:p.img) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
+        labels.push({ p: p, px: q3[0], py: q3[1] - (ht?30*z:(p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz), col: col }); return; }
       if (o.sp) { var q4 = g2s(w.spawn.x + .5, w.spawn.y + .5), zz2 = Math.max(z, .5); c.fillStyle = '#8fe3cf'; c.beginPath(); c.moveTo(q4[0], q4[1] - 22 * zz2); c.lineTo(q4[0] + 7 * zz2, q4[1] - 18 * zz2); c.lineTo(q4[0] - 7 * zz2, q4[1] - 18 * zz2); c.fill(); c.strokeStyle = '#8fe3cf'; c.lineWidth = 2; c.beginPath(); c.ellipse(q4[0], q4[1], 10 * zz2, 5 * zz2, 0, 0, 7); c.stroke(); }
     });
     WMR.FX.drawSwamp(c, { w: w, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z: z, proj: g2s }, performance.now());
