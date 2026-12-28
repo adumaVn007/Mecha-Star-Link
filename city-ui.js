@@ -370,8 +370,42 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
 .cu-market>.cu-wal,.cu-market>.cu-nt{display:none}
 .cu-market>.cu-bd{display:flex;min-height:0;overflow:hidden}
 .cu-market .mk-root{display:flex;flex:1;min-width:0;min-height:0;width:100%}
-@media(max-width:639px){.cu-box.cu-market{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.cu-market>.cu-hd{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;min-height:52px}.cu-market>.cu-hd h2{font-size:13px}}`; document.head.appendChild(s); }
+@media(max-width:639px){.cu-box.cu-market{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.cu-market>.cu-hd{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;min-height:52px}.cu-market>.cu-hd h2{font-size:13px}}
+.cu-ov.cu-city-scene{background:#101c26 center center/cover no-repeat}
+.cu-ov.cu-city-scene.cu-home{justify-content:flex-end}
+.cu-city-scene.cu-home>.cu-box{margin-right:max(2vw,env(safe-area-inset-right));width:min(560px,48vw);max-height:calc(96% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media(orientation:portrait){
+ .cu-ov.cu-city-scene{background-position:33% center}
+ .cu-ov.cu-city-scene.cu-home{align-items:flex-end;justify-content:center}
+ .cu-city-scene.cu-home>.cu-box{margin:0 0 max(2vh,env(safe-area-inset-bottom));width:96vw;max-height:65%}
+}
+`; document.head.appendChild(s); }
+
+const cityScenes=["assets/city/ThanhVan/morning.webp", "assets/city/ThanhVan/noon.webp", "assets/city/ThanhVan/dusk.webp", "assets/city/ThanhVan/night.webp"];
+const sceneAt=h=>h<5||h>=19?3:h<11?0:h<16?1:2;
+let cityTimer;
+function stopCityClock(){
+ clearTimeout(cityTimer);
+ document.removeEventListener('visibilitychange',syncCityScene);
+}
+function syncCityScene(){
+ clearTimeout(cityTimer);
+ if(!root||cfg.type!=='city')return;
+ const view=root,now=new Date(),slot=sceneAt(now.getHours());
+ if(view.dataset.scene!==String(slot)){
+  view.dataset.scene=String(slot);
+  const image=new Image();
+  image.onload=()=>{
+   if(view===root&&view.dataset.scene===String(slot))
+    view.style.backgroundImage='url("'+cityScenes[slot]+'")';
+  };
+  image.onerror=()=>{if(view.dataset.scene===String(slot))delete view.dataset.scene};
+  image.src=cityScenes[slot];
+ }
+ cityTimer=setTimeout(syncCityScene,60020-now.getSeconds()*1000-now.getMilliseconds());
+}
 function render(keep) {
+  root.classList.toggle('cu-home',cfg.type==='city'&&stack.length===1);
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
@@ -388,7 +422,7 @@ const ACT = {
   stlx() { A.openStalls && A.openStalls(cfg); },
   minix() { A.openMini && A.openMini(cfg); },
   nclose() { note = ''; render(true); },
-  close() { unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
+  close() { stopCityClock(); unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
@@ -418,8 +452,13 @@ const ACT = {
   cbet(d) { CS.bet = d.v === 'max' ? MAXBET : d.v === '/2' ? Math.max(1, Math.floor(CS.bet / 2)) : Math.min(MAXBET, CS.bet * 2); render(true); },
   play(d) { play(d.v); if (CS.game !== 'the') CS.cards = null; render(true); }
 };
-function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
+function open(c) { stopCityClock(); unmountMarket(); cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
   root = document.createElement('div'); root.className = 'cu-ov';
+  if(cfg.type==='city'){
+   root.classList.add('cu-city-scene');
+   document.addEventListener('visibilitychange',syncCityScene);
+   syncCityScene();
+  }
   root.innerHTML = '<div class="cu-box"><div class="cu-hd"><button class="cu-back" data-a="back">‹</button><h2></h2><button class="cu-x" data-a="close">✕</button></div><div class="cu-wal"></div><div class="cu-nt"></div><div class="cu-bd"></div></div>';
   const openedAt = Date.now(); /* chạm ô thành mở bảng ngay lúc nhấc tay; cú click theo sau sẽ rơi trúng nút bên dưới ngón tay (vd. Đấu giá) → bỏ qua click trong 600ms đầu */
   root.addEventListener('click', e => { if (Date.now() - openedAt < 600) { e.preventDefault(); e.stopPropagation(); return; } const t = e.target.closest('[data-a]'); if (!t || t.disabled) return; const f = ACT[t.dataset.a]; f && f(t.dataset); });
