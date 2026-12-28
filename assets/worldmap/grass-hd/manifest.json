@@ -1,0 +1,210 @@
+{
+  "revision": "V7",
+  "master": [
+    256,
+    384
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "anchor": [
+    128,
+    384
+  ],
+  "selection": "deterministic seed/coordinate; shared by game and Studio",
+  "tiles": [
+    {
+      "id": 1,
+      "file": "01.png",
+      "name": "meadow_gold_flower",
+      "sha256": "28d715c232818d74af7cb7a92917dbbd97bd67de6bba07967064c694dbbe4c51"
+    },
+    {
+      "id": 2,
+      "file": "02.png",
+      "name": "meadow_white_flower",
+      "sha256": "4e6b57f6c7d33acd3ecfe6c3806aa03668ab79474f3fb816033d742e595c50a7"
+    },
+    {
+      "id": 3,
+      "file": "03.png",
+      "name": "meadow_pink_flower",
+      "sha256": "033fffbef134e5649c38f9419e5de2052d4160fdc81b34007a2838591f1e94ef"
+    },
+    {
+      "id": 4,
+      "file": "04.png",
+      "name": "meadow_two_trees",
+      "sha256": "0fbf1098c94b0522cb9dda20cd2594f4daae0b169391d9d54b1e66f2ae48d661"
+    },
+    {
+      "id": 5,
+      "file": "05.png",
+      "name": "meadow_blue_flower",
+      "sha256": "a7dda7aca011ac9e3ecb7b26347b99e1c05c13fd7c2fff17a0ba5b1c42c4ec98"
+    },
+    {
+      "id": 6,
+      "file": "06.png",
+      "name": "meadow_scattered_tree",
+      "sha256": "ce48471f4d9fdb41f44bc443d3c0fd3f4da194c98133c252a9cf909ce3175c83"
+    },
+    {
+      "id": 7,
+      "file": "07.png",
+      "name": "meadow_tree_cluster",
+      "sha256": "120da179132f0ee57328cd4d265cc11801c776a5bf9d1432df2ca53d2ab6d038"
+    },
+    {
+      "id": 8,
+      "file": "08.png",
+      "name": "meadow_rock",
+      "sha256": "b31e1b1d44fb6aa380fc2a839164e0f10489b289b7a7d0a558db3c1c638f366e"
+    },
+    {
+      "id": 9,
+      "file": "09.png",
+      "name": "meadow_sparse_forest",
+      "sha256": "6ab49f45402435edc809cceec6281b5548209974be46630004e192e589c3c7ac"
+    },
+    {
+      "id": 10,
+      "file": "10.png",
+      "name": "meadow_mixed_flowers",
+      "sha256": "a3d8eac2422339fed12bae57d55a0d38934f7a5f3edc66a586bc09b516fedd82"
+    },
+    {
+      "id": 11,
+      "file": "11.png",
+      "name": "meadow_two_trees_white",
+      "sha256": "ecb048637045161804f28d05d5883e49c9cda9d86ee2da5a08506d755ae6b849"
+    },
+    {
+      "id": 12,
+      "file": "12.png",
+      "name": "rice_green_rows",
+      "sha256": "990604f4e81c4cf20f0354075ac9d1ee22f014d364b50e5cdda2f088d0b7b868"
+    },
+    {
+      "id": 13,
+      "file": "13.png",
+      "name": "rice_green_paths",
+      "sha256": "8007979877d35a6b3e6925271f3d84e9752abb0aeeede09606bf2b740c791893"
+    },
+    {
+      "id": 14,
+      "file": "14.png",
+      "name": "rice_green_varied",
+      "sha256": "9dd8752acd0a0e188f727f475334c232abf622838eeeb745164f51acd9f1fb70"
+    },
+    {
+      "id": 15,
+      "file": "15.png",
+      "name": "rice_flooded",
+      "sha256": "8f1b4bede942766b70344e6cb7c3566cda4eea4c8394e3af7d3eeecb64cf047a"
+    },
+    {
+      "id": 16,
+      "file": "16.png",
+      "name": "rice_flooded_divided",
+      "sha256": "eb2add171543ae5284bdc0d2b7393f1c68a3861c4105b03ff1139b5c17daf95b"
+    },
+    {
+      "id": 17,
+      "file": "17.png",
+      "name": "rice_green_rows_trees",
+      "sha256": "f8d94ccd4eb58c36be92db8737768d94ad7f55242babe6b43d5c054435e39d83"
+    },
+    {
+      "id": 18,
+      "file": "18.png",
+      "name": "meadow_open_trees",
+      "sha256": "3c8ff73c0c27de8a20ac94bdcfd1e0dfaacf7db402a07d9677fa006db34bee66"
+    },
+    {
+      "id": 19,
+      "file": "19.png",
+      "name": "rice_mixed_green_gold",
+      "sha256": "effb2fcc50685ecaa3a8304767c4b3c1db8b1543c560f3ceb06d43152fecc0ac"
+    },
+    {
+      "id": 20,
+      "file": "20.png",
+      "name": "rice_ripe_gold",
+      "sha256": "42e64d8416cba4c3c3adcbf39cad999591f34b3e0a1a9879580e49eb77e81f58"
+    },
+    {
+      "id": 21,
+      "file": "21.png",
+      "name": "rice_flooded_terraces",
+      "sha256": "36da6664679d90a7a9825df8a3ae3269cda1b3855a08ad6be64351a31ed01bf9"
+    },
+    {
+      "id": 22,
+      "file": "22.png",
+      "name": "rice_ripe_dense",
+      "sha256": "f7c965fb619eb8c8b8f6a8b46b319fc8ec379b0680c315183206feb94ad54192"
+    },
+    {
+      "id": 23,
+      "file": "23.png",
+      "name": "rice_ripe_terraces",
+      "sha256": "6e85821fdae8e96620889e384dec449ccf59192517fee1855ead70449ec3685e"
+    },
+    {
+      "id": 24,
+      "file": "24.png",
+      "name": "rice_green_terraces",
+      "sha256": "17ea7e82698201102fae0f5d4a6e9aa9d203cbea8ded2b6077077b862ed36df3"
+    },
+    {
+      "id": 25,
+      "file": "25.png",
+      "name": "rice_flooded_young",
+      "sha256": "caba417eaf848e46a812962ab1cc041ed09a5e7a6880d9f723ab350c351c341d"
+    },
+    {
+      "id": 26,
+      "file": "26.png",
+      "name": "rice_flooded_rows",
+      "sha256": "c86a56b8061f217ce7be6288cbfe5889105a97f9cee705341893b45f7321cd08"
+    },
+    {
+      "id": 27,
+      "file": "27.png",
+      "name": "rice_small_gold_plot",
+      "sha256": "8e6cf83a6cdec1c42ce7ce2f5d631cb5f99b48b3655008a9757af2b8dc0b655a"
+    },
+    {
+      "id": 28,
+      "file": "28.png",
+      "name": "rice_mixed_rows",
+      "sha256": "e00adc8f7bfa75d37f6280d37b2d732f3cc570e50c2c8738e1ec26805bb4cd92"
+    },
+    {
+      "id": 29,
+      "file": "29.png",
+      "name": "rice_flooded_mixed",
+      "sha256": "69486d349c1301e8aaa8acd378a30bc61a68369faf1f49da9e86ec9b275074c2"
+    },
+    {
+      "id": 30,
+      "file": "30.png",
+      "name": "meadow_white_yellow",
+      "sha256": "50103c7e8ecf33396e8b6af7720908de5af574d284e545fa3219020e31ed0d94"
+    },
+    {
+      "id": 31,
+      "file": "31.png",
+      "name": "meadow_yellow",
+      "sha256": "da7309f7bede3d6987e5e405c15bfbf1b9983bd31e134b98b4b70478cf48e15a"
+    },
+    {
+      "id": 32,
+      "file": "32.png",
+      "name": "meadow_pink_sparse",
+      "sha256": "65eb63d5400fbcc47742743f8bba6ea1bffdac88924c050abd7904b4090c839d"
+    }
+  ]
+}
