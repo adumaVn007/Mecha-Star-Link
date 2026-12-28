@@ -1,12 +1,14 @@
 /* msl-world.js — Cloudflare Worker + Durable Object cho Vân Giáp.
    (1) World: thế giới chung tối đa 50 người, đồng bộ vị trí + tên + quốc gia, chat thế giới (giữ nguyên, không lưu đĩa).
    (2) Accounts: tài khoản + lưu tiến trình (/api/register, login, logout, password, me, save). Mật khẩu băm PBKDF2, không lưu mật khẩu thô. */
-import { econ, econInit } from './msl-econ.js';
+import { econ, econInit, data as gameData } from './msl-econ.js';
+import { checkSave, suspicious } from './msl-guard.js';
+import { evInit, evLoad, evHandle, evWelcome, electHost } from './msl-events.js';
 import { clan, clanInit } from './msl-clan.js';
 import { stall, stallInit } from './msl-stall.js';
 import { social, socialInit } from './msl-social.js';
 import { noticeInit, noticeHandle } from './msl-notice.js';
-const MAX = 50, W = 300, H = 600;
+const MAX = 50, W = 300, H = 600, IP_MAX = 10, BIG_MSG = 200000;
 const MV_MIN_MS = 90, CHAT_MIN_MS = 1500, CHAT_MAX = 120;
 const ORIGINS = ['https://mecha-star-link.pages.dev', 'https://adumavn007.github.io'];
 
@@ -73,7 +75,7 @@ export class World {
   constructor(state, env) {
     this.ctx = state;
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); /* giữ kết nối, không đánh thức DO */
-    this.env = env; noticeInit(state.storage.sql);
+    this.env = env; noticeInit(state.storage.sql); evInit(state.storage.sql); this.ev = evLoad(state.storage.sql);
   }
   peers() {
     return this.ctx.getWebSockets().map(ws => ({ ws, a: ws.deserializeAttachment() })).filter(p => p.a && p.a.joined);
@@ -83,13 +85,22 @@ export class World {
     this.peers().forEach(p => { if (p.ws !== except) { try { p.ws.send(s); } catch (e) {} } });
   }
   async fetch(req) {
-    const url = new URL(req.url), n = this.ctx.getWebSockets().length;
+    const url = new URL(req.url);
     if (url.pathname === '/api/notice') return noticeHandle(req, this.ctx.storage.sql, this.env, o => this.bcast(o));
     if (url.pathname === '/count') return new Response(JSON.stringify({ online: this.peers().length, max: MAX }), { headers: cors });
-    if (n >= MAX) return new Response('Server đầy (' + MAX + '/' + MAX + ')', { status: 503 });
+    /* dọn kết nối treo không gửi 'hi' và giới hạn số kết nối mỗi IP */
+    const ip = req.headers.get('CF-Connecting-IP') || '?', now = Date.now();
+    let live = 0, same = 0;
+    for (const w of this.ctx.getWebSockets()) {
+      const at = w.deserializeAttachment() || {};
+      if (!at.joined && now - (at.at || 0) > 10000) { try { w.close(4002, 'Hết thời gian chờ'); } catch (e) {} continue; }
+      live++; if (at.ip === ip) same++;
+    }
+    if (same >= IP_MAX) return new Response('Quá nhiều kết nối từ một địa chỉ', { status: 429 });
+    if (live >= MAX) return new Response('Server đầy (' + MAX + '/' + MAX + ')', { status: 503 });
     const pair = new WebSocketPair(), c = pair[0], s = pair[1];
     this.ctx.acceptWebSocket(s);
-    s.serializeAttachment({ joined: false });
+    s.serializeAttachment({ joined: false, at: now, ip });
     return new Response(null, { status: 101, webSocket: c });
   }
   /* ===== Du Hí Quán: ghép phòng và chuyển tiếp nước đi ===== */
@@ -104,24 +115,41 @@ export class World {
     if (a.room) this.peers().forEach(p => { if (p.ws !== ws && p.a.room === a.room) { try { p.ws.send(JSON.stringify({ t: 'pleft', seat: a.seat })); } catch (e) {} } });
     a.q = a.room = null; ws.serializeAttachment(a);
   }
-  webSocketMessage(ws, raw) {
-    if (typeof raw !== 'string' || raw.length > 400) return;
+  /* hỏi Durable Object Accounts xem token thuộc tài khoản nào, đồng thời gắn mã trong thế giới cho tài khoản đó */
+  async verify(tok, wid) {
+    if (!/^[0-9a-f]{64}$/.test(tok || '')) return null;
+    try {
+      const stub = this.env.ACCT.get(this.env.ACCT.idFromName('accounts-1'));
+      const r = await stub.fetch('https://internal/internal/ws', { method: 'POST', headers: { Authorization: 'Bearer ' + tok }, body: JSON.stringify({ wid }) });
+      return r.ok ? (await r.json()).k : null;
+    } catch (e) { return null; }
+  }
+  async webSocketMessage(ws, raw) {
+    if (typeof raw !== 'string' || raw.length > BIG_MSG) return;
     let m; try { m = JSON.parse(raw); } catch (e) { return; }
     if (!m || typeof m !== 'object') return;
+    if (raw.length > 400 && ['evseed', 'evadd', 'evmv'].indexOf(m.t) < 0) return;
     let a = ws.deserializeAttachment() || {}; const now = Date.now();
     if (m.t === 'hi') {
-      if (a.joined) return;
+      if (a.joined || a.busy) return;
       const pid = txt(m.pid, 40), x = ci(m.x, 0, W - 1), y = ci(m.y, 0, H - 1);
       if (!pid || x === null || y === null) return ws.close(4001, 'Dữ liệu không hợp lệ');
-      this.peers().forEach(p => { if (p.a.pid === pid) { try { p.ws.close(4000, 'Đăng nhập ở nơi khác'); } catch (e) {} } });
-      a = { joined: true, id: crypto.randomUUID().slice(0, 8), pid, name: txt(m.name, 20, 'Vô danh'), c: ci(m.c, 0, 3) || 0, x, y, lm: 0, lc: 0 };
+      const id = crypto.randomUUID().slice(0, 8);
+      ws.serializeAttachment(Object.assign(a, { busy: true }));
+      const k = await this.verify(m.tok, id); /* không có / sai token = khách, vẫn vào chơi được */
+      if (ws.readyState !== 1) return; /* đã đóng trong lúc chờ */
+      const old = this.peers().filter(p => p.a.pid === pid || (k && p.a.k === k));
+      old.forEach(p => { p.ws.serializeAttachment(Object.assign(p.a, { joined: false, at: 0 })); try { p.ws.close(4000, 'Đăng nhập ở nơi khác'); } catch (e) {} this.bcast({ t: 'leave', id: p.a.id }, p.ws); });
+      a = { joined: true, id, pid, k, ip: a.ip, since: now, name: txt(m.name, 20, 'Vô danh'), c: ci(m.c, 0, 3) || 0, x, y, lm: 0, lc: 0 };
       ws.serializeAttachment(a);
       const others = this.peers().filter(p => p.ws !== ws && p.a.pid !== pid).map(p => pub(p.a));
-      ws.send(JSON.stringify({ t: 'welcome', id: a.id, players: others, online: others.length + 1, max: MAX }));
+      ws.send(JSON.stringify(Object.assign({ t: 'welcome', id: a.id, players: others, online: others.length + 1, max: MAX }, evWelcome(this))));
       this.bcast({ t: 'join', p: pub(a) }, ws);
+      if (old.length) this.bcast({ t: 'host', id: electHost(this) }, ws);
       return;
     }
     if (!a.joined) return;
+    if (String(m.t).indexOf('ev') === 0) return evHandle(this, ws, a, m);
     if (m.t === 'pq') {
       if (['xq', 'cw', 'mj'].indexOf(m.g) < 0) return;
       this.pvpLeave(ws); a = ws.deserializeAttachment(); a.q = m.g; ws.serializeAttachment(a); return this.pvpMatch(m.g, false);
@@ -155,7 +183,10 @@ export class World {
     this.pvpLeave(ws);
     const a = ws.deserializeAttachment();
     try { ws.close(1000, 'bye'); } catch (e) {}
-    if (a && a.joined) this.bcast({ t: 'leave', id: a.id }, ws);
+    if (a && a.joined) {
+      this.bcast({ t: 'leave', id: a.id }, ws);
+      const h = electHost(this, ws); if (h) this.bcast({ t: 'host', id: h }, ws);
+    }
   }
   webSocketError(ws) { this.webSocketClose(ws); }
 }
@@ -175,6 +206,7 @@ function same(a, b) { if (a.length !== b.length) return false; let d = 0; for (l
 export class Accounts {
   constructor(state, env) {
     this.env = env; this.sql = state.storage.sql; econInit(this.sql); socialInit(this.sql); clanInit(this.sql); stallInit(this.sql); this.fails = new Map(); this.regs = new Map();
+    this.sql.exec('CREATE TABLE IF NOT EXISTS wsid (k TEXT PRIMARY KEY, wid TEXT NOT NULL)');
     const q = s => this.sql.exec(s);
     q('CREATE TABLE IF NOT EXISTS users (k TEXT PRIMARY KEY, name TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, iters INTEGER NOT NULL, created INTEGER NOT NULL)');
     q('CREATE TABLE IF NOT EXISTS sessions (h TEXT PRIMARY KEY, k TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER NOT NULL)');
@@ -207,6 +239,14 @@ export class Accounts {
     const url = new URL(req.url), p = url.pathname.replace(/\/+$/, ''), M = req.method, ip = req.headers.get('X-IP') || '?';
     let b = {};
     if (M === 'POST' || M === 'PUT') { try { b = JSON.parse(await req.text() || '{}'); } catch (e) { return J({ err: 'Dữ liệu không hợp lệ.' }, 400); } if (!b || typeof b !== 'object') return J({ err: 'Dữ liệu không hợp lệ.' }, 400); }
+
+    /* chỉ Durable Object World gọi được: đường dẫn ngoài /api/ không được chuyển tiếp từ internet vào đây */
+    if (M === 'POST' && p === '/internal/ws') {
+      const u = await this.auth(req);
+      if (!u || !/^[0-9a-f]{8}$/.test(b.wid || '')) return J({ err: 'no' }, 401);
+      this.sql.exec('INSERT OR REPLACE INTO wsid (k, wid) VALUES (?, ?)', u.k, b.wid);
+      return J({ k: u.k });
+    }
 
     if (M === 'POST' && p === '/api/register') {
       const u = typeof b.user === 'string' ? b.user.trim() : '', pw = b.pass;
@@ -275,6 +315,22 @@ export class Accounts {
       if (enc.encode(data).length > SAVE_MAX) return J({ err: 'Bản lưu quá lớn (tối đa khoảng 1.9 MB).' }, 413);
       const cur = this.rows('SELECT ver, name, lv FROM saves WHERE k = ? ORDER BY ver DESC LIMIT 1', a.k)[0], cv = cur ? cur.ver : 0;
       if (!b.force && (+b.base | 0) !== cv) return J({ err: 'Bản trên máy chủ mới hơn bản của bạn.', ver: cv, name: cur ? cur.name : '', lv: cur ? cur.lv : 0 }, 409);
+      let table = null; try { table = await gameData(this.env, 'stat-formula'); } catch (e) {}
+      /* GUARD = "log" trong wrangler.toml: chỉ ghi log, không chặn */
+      const why = checkSave(sv, table);
+      if (why) {
+        console.warn('GUARD', a.k, why);
+        if (this.env.GUARD !== 'log') return J({ err: 'Máy chủ từ chối bản lưu: dữ liệu không hợp lệ (' + why + '). Tiến trình trên máy bạn vẫn còn.' }, 422);
+      }
+      /* đọc lại phiên bản sau await để không ghi trùng */
+      const last = this.rows('SELECT ver FROM saves WHERE k = ? ORDER BY ver DESC LIMIT 1', a.k)[0];
+      if ((last ? last.ver : 0) !== cv) return J({ err: 'Bản trên máy chủ vừa thay đổi, hãy thử lại.', ver: last.ver }, 409);
+      if (cur) {
+        try {
+          const sus = suspicious(sv, JSON.parse(this.rows('SELECT data FROM saves WHERE k = ? AND ver = ?', a.k, cv)[0].data));
+          if (sus.length) console.warn('GUARD nghi ngờ', a.k, sus.join('; '));
+        } catch (e) {}
+      }
       const nv = cv + 1, nm = sv.char && typeof sv.char.name === 'string' ? sv.char.name.slice(0, 30) : '', lv = sv.p && isFinite(+sv.p.lv) ? Math.round(+sv.p.lv) : 0;
       this.sql.exec('INSERT INTO saves (k, ver, ts, name, lv, data) VALUES (?, ?, ?, ?, ?, ?)', a.k, nv, Date.now(), nm, lv, data);
       this.sql.exec('DELETE FROM saves WHERE k = ? AND ver <= ?', a.k, nv - KEEP);
