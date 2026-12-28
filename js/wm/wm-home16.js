@@ -22,6 +22,8 @@
     ['16_pasture_sheep.png','16 · Đồng cỏ chăn cừu']
   ].map((x,i)=>Object.freeze({id:i+1,path:dir+x[0],label:x[1]}));
   const byPath=new Map(tiles.map(t=>[t.path,t]));
+  const byDeco=new Map(tiles.map(t=>['home_hd_'+String(t.id).padStart(2,'0'),t]));
+  if(g.WM)for(const [k,t] of byDeco)g.WM.DECOS.push({k,name:'Home HD · '+t.label});
   const groups={village:[1,2,3,4,5],city:[6,7,8,10],fortress:[9],sect:[11,12,13,14,15],farm:[16]};
   function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),16777619)}return h>>>0}
   function select(p,assets){
@@ -36,5 +38,5 @@
     // y is CENTER of 64x32 diamond. Bottom tip = y+16*z.
     ctx.drawImage(im,x-32*z,y-80*z,64*z,96*z);return true;
   }
-  g.MSLHome16=Object.freeze({tiles:Object.freeze(tiles),byPath:path=>byPath.get(path)||null,select,draw});
+  g.MSLHome16=Object.freeze({tiles:Object.freeze(tiles),byPath:path=>byPath.get(path)||null,byDeco:key=>byDeco.get(key)||null,select,draw});
 })(typeof window!=='undefined'?window:globalThis);
