@@ -339,7 +339,8 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="js/wm/wm-desert27.js?v=20261226flat"></script>
-<script src="js/wm/wm-home16.js?v=20261228"></script>
+<script src="js/wm/wm-home16.js?v=20261228map"></script>
+<script src="js/wm/wm-tile-hd.js?v=20261228map"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -577,7 +578,7 @@ function groundWorld(wm){
  for(let i=0;i<tiles.length;i++){const k=T[wm.ter[i]];tiles[i]=k===undefined?0:k}
  const wallH=new Uint8Array(W*H);if(wm.wh)for(const k in wm.wh){const x=Math.floor(k/1000),y=k%1000;if(x<W&&y<H)wallH[y*W+x]=wm.wh[k]}
  const countries=[];for(let id=1;id<wm.cols.length;id++)if(wm.cols[id])countries.push({id,name:wm.names[id]||'',color:wm.cols[id]});
- return wm._gw={w:W,h:H,tiles,wallH,owner:wm.owner,countries,dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
+ return wm._gw={w:W,h:H,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
 function applyGround(){
  const gl=$('#gl');
  if(!wmap||wmap.theme||!window.WMR||!WMR.Ground){gl.style.display='none';return}
@@ -588,10 +589,10 @@ function applyGround(){
   GR.wallLink=(x,y)=>{const d=wmap&&wmap.dec[x*1000+y];return d==='gate_x'||d==='gate_y'||d==='tower'}}
  catch(e){console.error('Ground',e);GR=null;gl.style.display='none'}}
 /* Ô rừng master 256×384, kích thước logic 64×96 (đáy 64×32): 12 mẫu; giữ nguyên hiệu ứng gió. */
-const fPath=n=>'assets/worldmap/forest-hd/'+n+'.png',fLegacyPath=n=>'assets/worldmap/forest/'+n+'.png',p2=n=>String(n).padStart(2,'0');
+
 /* Mỗi ô rừng lấy ngẫu nhiên đều 1 trong 12 mẫu; cố định theo tọa độ để không đổi hình khi vẽ lại. */
-const fHash=(x,y)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0};
-function forestImg(x,y){const v=fHash(x,y)%12,n=p2(v+1),src=fPath(n),im=getImg(src)||(imgs[src]?.bad?getImg(fLegacyPath(n)):null);return im?{im,v}:null}
+const fHash=(x,y)=>MSLTileHD.hash(x,y);
+function forestImg(x,y){const id=MSLTileHD.forestId(x,y),v=id-1,src=MSLTileHD.forestPath(id),im=getImg(src)||(imgs[src]?.bad?getImg(MSLTileHD.forestLegacy(id)):null);return im?{im,v}:null}
 function forestFx(o,now){
  const z=zoom,v=o.fi.v,h=fHash(o.x,o.y),cx=o.px,base=o.py+TH/2*z,a0=g.globalAlpha;
  const fall=col=>{g.fillStyle=col;for(let i=0;i<3;i++){const k=(now/2600+i/3+(h%97)/97)%1;g.globalAlpha=a0*(1-k);g.fillRect(cx+(((h>>i)%30)-15+Math.sin(k*9+i)*4)*z,base+(-30+k*40)*z,2.2*z,1.6*z)}};
@@ -631,31 +632,14 @@ function drawDesert(o){
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle=blocked(o.t)?'#ff7d70':'#ffe08b';g.stroke()}}
 }
 /* Đầm lầy HD V6: 256×384 PNG gốc, mặt ô 64×32. Chỉ thay phần render trên bản đồ chính. */
-const swampFiles=['',"01_muddy_marsh.png","02_reed_margin.png","03_flooded_mudflat.png","04_stagnant_pond.png","05_flooded_woodland.png","06_lily_pool.png","07_muddy_stumps.png","08_poison_marsh.png","09_forest_edge_back_right.png","10_forest_edge_back_left.png","11_plains_edge_back_right.png","12_plains_edge_back_left.png","13_river_diagonal_art.png","14_lake_shore.png","15_mud_road_x_art.png","16_mud_road_y_art.png","17_withered_pool.png","18_withered_woodland.png","19_withered_forest_edge.png","20_withered_flooded_trees.png","21_road_01_N.png","22_road_02_E.png","23_road_03_NE.png","24_road_04_S.png","25_road_05_NS.png","26_road_06_ES.png","27_road_07_NES.png","28_road_08_W.png","29_road_09_NW.png","30_road_10_EW.png","31_road_11_NEW.png","32_road_12_SW.png","33_road_13_NSW.png","34_road_14_ESW.png","35_road_15_NESW.png","36_river_01_N.png","37_river_02_E.png","38_river_03_NE.png","39_river_04_S.png","40_river_05_NS.png","41_river_06_ES.png","42_river_07_NES.png","43_river_08_W.png","44_river_09_NW.png","45_river_10_EW.png","46_river_11_NEW.png","47_river_12_SW.png","48_river_13_NSW.png","49_river_14_ESW.png","50_river_15_NESW.png"];
-function swampTileId(w,x,y,seed,T){
- const at=(a,b)=>a<0||b<0||a>=w.w||b>=w.h?-1:w.tiles[b*w.w+a];
- const t=at(x,y),n=[at(x,y-1),at(x+1,y),at(x,y+1),at(x-1,y)],h=fHash(x^(seed|0),y);
- if(t===T.road){
-  if(n.includes(T.sand))return 0;
-  let mask=0;for(let j=0;j<4;j++)if(n[j]===T.road)mask|=1<<j;
-  const crossing=mask===15&&[at(x-1,y-1),at(x+1,y-1),at(x+1,y+1),at(x-1,y+1)].includes(T.swamp);
-  if(!n.includes(T.swamp)&&!crossing)return 0;
-  return mask?20+mask:0;
- }
- if(t!==T.swamp)return 0;
- if(n[0]===T.forest||n[3]===T.forest)return h%5===0?19:(n[0]===T.forest?9:10);
- if(n.includes(T.water))return 14;
- if(n[0]===T.grass||n[3]===T.grass)return n[0]===T.grass?11:12;
- const pool=[1,2,3,4,5,6,7,8,17,18,20];return pool[h%pool.length];
-}
 function swampImg(x,y){
  const T=window.WM&&window.WM.tIndex;
  if(!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
  const w=groundWorld(wmap),i=y*w.w+x;
  if(!wmap._swampSelect)wmap._swampSelect=new Int8Array(w.w*w.h).fill(-1);
  let id=wmap._swampSelect[i];
- if(id<0){id=swampTileId(w,x,y,wmap.seed>>>0,T);wmap._swampSelect[i]=id}
- if(!id)return null;const im=getImg('assets/worldmap/swamp-hd/'+swampFiles[id]);return im?{im,w,id}:null;
+ if(id<0){id=MSLTileHD.swampTileId(w,x,y,wmap.seed>>>0,T);wmap._swampSelect[i]=id}
+ if(!id)return null;const im=getImg(MSLTileHD.swampPath(id));return im?{im,w,id}:null;
 }
 function drawSwampHD(o){
  const z=zoom,sm=g.imageSmoothingEnabled,si=o.si;
@@ -702,7 +686,7 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=useGR&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null;
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null;
   if(si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,di,si,rt:r2.has(x+','+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
@@ -723,8 +707,10 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.di)drawDesert(o);
   if(o.si)drawSwampHD(o);
   if(o.fi)drawForest(o,now);
-  if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
-  else if(WM&&o.dc&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
+  if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z)}
+  else if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
+  else if(WM&&o.dc&&!homeDeco&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&(!WM||wmap.theme))block(px,py,13,(wmap&&wmap.theme&&wmap.theme.colors.rock)||COL.rock);
   else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,(wmap&&wmap.theme&&wmap.theme.colors.wall)||COL.wall)}
