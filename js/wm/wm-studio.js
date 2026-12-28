@@ -77,7 +77,7 @@
       for(y=r.y0;y<=Math.min(w.h-1,r.y1+5);y++)for(x=r.x0;x<=Math.min(w.w-1,r.x1+5);x++){
         var t=HD.choose(w,x,y);if(!t)continue;
         var q=g2s(x,y);if(q[0]<-32*z||q[0]>v.cw+32*z||q[1]<-32*z||q[1]>v.ch+64*z)continue;
-        var im=S.getImg(t.path)||(t.legacy&&S.imgBad(t.path)?S.getImg(t.legacy):null);
+        var url=HD.spriteURL(t.path),im=S.getImg(url)||(t.legacy&&S.imgBad(url)?S.getImg(t.legacy):null);
         if(im){objs.push({k:x+y+x*.001,hd:t,im:im,x:x,y:y});hdReady.add(y*w.w+x);}
       }
     }

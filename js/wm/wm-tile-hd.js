@@ -23,9 +23,15 @@ function swampTileId(w,x,y,seed,T){
 const forestPath=id=>'assets/worldmap/forest-hd/'+String(id).padStart(2,'0')+'.png';
 const forestLegacy=id=>'assets/worldmap/forest/'+String(id).padStart(2,'0')+'.png';
 const forestId=(x,y)=>fHash(x,y)%12+1;
+const grassId=(x,y,seed)=>fHash(x^(seed|0),y)%32+1;
+const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png':null;
+const grassAllowed=deco=>!(g.MSLHome16&&g.MSLHome16.byDeco(typeof deco==='string'?deco:deco&&deco.t));
+// V7 replaces existing swamp files in place; use a versioned fetch URL without changing canonical paths.
+const spriteURL=path=>path&&path.indexOf('assets/worldmap/swamp-hd/')===0?path+'?v=20261228v7':path;
 const swampPath=id=>id>0&&id<swampFiles.length?'assets/worldmap/swamp-hd/'+swampFiles[id]:null;
 function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
+ if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;const id=grassId(x,y,seed);return {kind:'grass',id,path:grassPath(id)}}
  if(t===T.forest){const id=forestId(x,y);return {kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)}}
  const d=g.MSLDesert27.choose(w,x,y,seed,T);
  if(d)return {kind:'desert',id:d.id,path:g.MSLDesert27.file(d.id),selection:d};
@@ -36,5 +42,5 @@ function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesert27.draw(c,im,t.selection,px,py,z);
  c.drawImage(im,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hash:fHash,forestId,forestPath,forestLegacy,swampTileId,swampPath,choose,draw};
+g.MSLTileHD={hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);
