@@ -136,6 +136,7 @@
         '<div class="row2"><div><label class="f">X</label><input type="number" data-pf="x" value="' + p.x + '"></div><div><label class="f">Y</label><input type="number" data-pf="y" value="' + p.y + '"></div></div><div class="hint">Ô ' + esc(tc.name) + (tc.block ? ' <b class="bad">⛔ chặn đường</b>' : '') + ' · chủ ô: ' + (w.owner[p.y * w.w + p.x] ? esc(w.countries[w.owner[p.y * w.w + p.x] - 1].name) : 'vô chủ') + '</div>' +
         '<label class="f">Phụ thuộc (thành chủ)</label><select data-pf="parent"><option value="">— Không —</option>' + par.map(function (q) { return '<option value="' + esc(q.id) + '"' + (q.id === p.parent ? ' selected' : '') + '>' + esc(q.name) + '</option>'; }).join('') + '</select>' +
         '<label class="f">Mô tả</label><textarea data-pf="desc">' + esc(p.desc || '') + '</textarea>' + (p.kind === 'realm' ? realmForm(p) : '') +
+        (g.MSLHome16 ? '<div class="sec">Home · 16 mẫu</div><label class="f">Mẫu nhà / công trình</label><select data-home16="1"><option value=""' + (!p.img ? ' selected' : '') + '>Tự động theo loại địa điểm</option>' + (p.img && !g.MSLHome16.byPath(p.img) ? '<option value="__custom" selected>Giữ ảnh riêng hiện tại</option>' : '') + g.MSLHome16.tiles.map(function(t){return '<option value="' + esc(t.path) + '"' + (p.img===t.path?' selected':'') + '>' + esc(t.label) + '</option>';}).join('') + '</select><div class="hint">Chỉ đổi hình địa điểm, không đổi địa hình hay luật di chuyển.</div>' : '') +
         '<div class="sec">Hình riêng</div><div class="row2" style="align-items:center"><div class="hint" style="margin:0">' + (p.img ? (p.img.indexOf('data:') === 0 ? 'Ảnh tải lên (chưa lưu)' : esc(p.img)) : 'Đang dùng hình theo loại') + '</div></div><div class="chips"><button data-pa="img">🖼 Chọn ảnh…</button>' + (p.img ? '<button data-pa="imgx">Gỡ ảnh</button>' : '') + '</div><input type="file" id="fPlaceImg" accept="image/png,image/webp,image/jpeg" style="display:none">' +
         '<div class="chips" style="margin-top:8px"><button data-pa="focus">🎯 Tới</button><button data-pa="spawn">⚑ Xuất phát</button><button class="dng" data-pa="del">Xoá</button></div>';
     } else if (s.items.length > 1) {
@@ -163,6 +164,11 @@
   document.addEventListener('change', function (e) {
     var t = e.target, w = st.world; if (!t.closest('#pDetails')) return;
     var it = st.sel.items.length === 1 ? st.sel.items[0] : null;
+    if (t.dataset.home16 && it && it.t === 'place' && g.MSLHome16) {
+      if(t.value==='__custom')return;
+      if(t.value && !g.MSLHome16.byPath(t.value))return;
+      w.begin('Đổi mẫu Home');w.editPlace(it.o,{img:t.value||undefined});w.commit();S.selChangedAll();return;
+    }
     if (t.dataset.pf && it && it.t === 'place') {
       var p = it.o, f = t.dataset.pf, v = t.value, patch = {};
       if (f === 'x' || f === 'y') { var nx = f === 'x' ? +v : p.x, ny = f === 'y' ? +v : p.y; if (!w.inb(nx, ny) || WM.isBlocked(w.tiles[ny * w.w + nx]) || (w.placeAt(nx, ny) && w.placeAt(nx, ny) !== p)) { S.toast('Ô đích không hợp lệ (ngoài bản đồ / chặn đường / đã có địa điểm)'); P.details(); return; } patch.x = nx; patch.y = ny; }
