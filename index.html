@@ -339,6 +339,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="js/wm/wm-desert27.js?v=20261226flat"></script>
+<script src="js/wm/wm-home16.js?v=20261228"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -664,6 +665,13 @@ function drawSwampHD(o){
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle=blocked(o.t)?'#ff7d70':'#ffe08b';g.stroke()}}
 }
+/* Home graphics, separate from ground terrain. Existing place kinds and footprints are unchanged. */
+function homeTile(pl){const H=window.MSLHome16;return H&&wmap&&!wmap.theme&&wmap.zone&&wmap.zone.id==='the_gioi_van_giap'?H.select(pl,wmap.assets):null}
+function drawHome(pl,cx,cy,z){
+ const tile=homeTile(pl);if(!tile)return false;const im=getImg(tile.path);if(!im)return false;
+ const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z);g.imageSmoothingEnabled=sm;return ok;
+}
+function placeImg(pl){return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
@@ -716,7 +724,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.si)drawSwampHD(o);
   if(o.fi)drawForest(o,now);
   if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
-  else if(WM&&o.dc){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
+  else if(WM&&o.dc&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
   else if(t==='rock'&&(!WM||wmap.theme))block(px,py,13,(wmap&&wmap.theme&&wmap.theme.colors.rock)||COL.rock);
   else if(t==='wall'){if(useGR)GR.drawWall(g,px,py,z,o.x,o.y);else block(px,py,10,(wmap&&wmap.theme&&wmap.theme.colors.wall)||COL.wall)}
@@ -728,8 +736,8 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
    else if(pl&&pl.fp){const f=pl.fp,Wz=TW/2*z,Hz=TH/2*z,tx=toSX(wx(f.x,f.y)),ty=toSY(wy(f.x,f.y)),rx=toSX(wx(f.x+f.w-1,f.y)),ry=toSY(wy(f.x+f.w-1,f.y)),bx=toSX(wx(f.x+f.w-1,f.y+f.h-1)),by2=toSY(wy(f.x+f.w-1,f.y+f.h-1)),lx=toSX(wx(f.x,f.y+f.h-1)),ly=toSY(wy(f.x,f.y+f.h-1)),col=pl.country?wmap.cols[pl.country]:'#9a9a92';
     g.beginPath();g.moveTo(tx,ty);g.lineTo(rx+Wz,ry+Hz);g.lineTo(bx,by2+2*Hz);g.lineTo(lx-Wz,ly+Hz);g.closePath();g.fillStyle=col+'30';g.fill();g.lineWidth=Math.max(2,3*z);g.strokeStyle=col;g.stroke();
     const fk=fpK(pl),zz=Math.max(z,.28)*fk,ccx=cx+((pl.fp.x+(f.w-1)/2-pl.x)-(pl.fp.y+(f.h-1)/2-pl.y))*TW/2*z,ccy=cy+((pl.fp.x+(f.w-1)/2-pl.x)+(pl.fp.y+(f.h-1)/2-pl.y))*TH/2*z;
-    if(!drawAsset('k_'+pl.kind,ccx,ccy,zz,pl.img)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,ccx,ccy,zz,pl.country?wmap.cols[pl.country]:null)}
-   else if(pl){const zz=Math.max(z,.28);if(!drawAsset('k_'+pl.kind,cx,cy,zz,pl.img)&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
+    if(!drawHome(pl,ccx,ccy,z)&&!drawAsset('k_'+pl.kind,ccx,ccy,zz,placeImg(pl))&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,ccx,ccy,zz,pl.country?wmap.cols[pl.country]:null)}
+   else if(pl){const zz=Math.max(z,.28);if(!drawHome(pl,cx,cy,z)&&!drawAsset('k_'+pl.kind,cx,cy,zz,placeImg(pl))&&A&&A.KDRAW[pl.kind])A.KDRAW[pl.kind](g,cx,cy,zz,pl.country?wmap.cols[pl.country]:null)}
    else if(t==='city'){block(px,py,5,COL.city);g.fillStyle='#7a5a34';g.fillRect(cx-9*z,cy-14*z,18*z,12*z);g.fillStyle='#2f7d6f';g.beginPath();g.moveTo(cx-14*z,cy-13*z);g.lineTo(cx,cy-24*z);g.lineTo(cx+14*z,cy-13*z);g.closePath();g.fill();g.fillStyle='#e4c27b';g.fillRect(cx-1.5*z,cy-27*z,3*z,5*z)}
    else{const r=(11+3*pulse)*z;g.strokeStyle='#8fe3cf';g.lineWidth=2.5*z;g.beginPath();g.ellipse(cx,cy-8*z,r*.7,r,0,0,7);g.stroke();g.fillStyle='#8fe3cf33';g.fill()}}
   if(ev){const T=tierOf(ev),m=monOf(ev),sc=m?GM.monScale(m):1,fr=m?GM.monFoot(m):0,boss=!!(m&&m.boss),col=boss?'#e0453a':T.color,bob=Math.sin(now/300+o.x)*2.5*z;
@@ -745,7 +753,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
  /* nhãn tên nổi: để người chơi biết thành / tông môn / hang động ở đâu */
  if(WM&&A){const pr={capital:0,city:1,fortress:2,sect:3,realm:4,cave:5,village:6,farm:6,other:7},minZ={capital:.3,city:.45,fortress:.55,sect:.5,realm:.5,cave:.55,village:.8,farm:.8,other:.8},zz=Math.max(z,.28),s=Math.max(.75,Math.min(1.25,z+.3)),L=[];
   for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH/2*z;if(px<-90||px>cw+90||py<-30||py>ch+130)continue;
-   L.push({p,px,py:py-(p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz*fpK(p)+(p.fp?TH/2*z:0),col:p.country?wmap.cols[p.country]:(p.kind==='fortress'?'#9a9a92':'#77c5a6')})}
+   L.push({p,px,py:homeTile(p)?py-30*z:py-(p.kind==='capital'?56:p.kind==='realm'?40:p.kind==='village'?16:34)*zz*fpK(p)+(p.fp?TH/2*z:0),col:p.country?wmap.cols[p.country]:(p.kind==='fortress'?'#9a9a92':'#77c5a6')})}
   L.sort((a,b)=>pr[a.p.kind]-pr[b.p.kind]);const taken=[];
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false)}}
