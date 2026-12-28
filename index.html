@@ -338,9 +338,9 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-realms.js?v=202612161"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
-<script src="js/wm/wm-desert27.js?v=20261226flat"></script>
+<script src="js/wm/wm-desert27.js?v=20261228water54"></script>
 <script src="js/wm/wm-home16.js?v=20261228map"></script>
-<script src="js/wm/wm-tile-hd.js?v=20261228v7"></script>
+<script src="js/wm/wm-tile-hd.js?v=20261228water54"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -618,7 +618,7 @@ function desertImg(x,y){
  if(!D||!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
  const w=groundWorld(wmap),i=y*w.w+x;
  if(!wmap._desertSelect)wmap._desertSelect=new Array(w.w*w.h);
- let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T);wmap._desertSelect[i]=sel}
+ let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,true);wmap._desertSelect[i]=sel}
  if(!sel)return null;
  const im=getImg(D.file(sel.id));return im?{im,sel,w}:null;
 }
@@ -645,6 +645,15 @@ function swampImg(x,y){
 function grassImg(x,y,dc){
  if(!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap'||!MSLTileHD.grassAllowed(dc))return null;
  const id=MSLTileHD.grassId(x,y,wmap.seed>>>0),im=getImg(MSLTileHD.grassPath(id));return im?{im,w:groundWorld(wmap),id}:null;
+}
+/* Water-HD uses the same master selector and anchor in the game and editor. */
+function waterImg(x,y){
+ const HD=window.MSLTileHD,T=window.WM&&WM.tIndex;
+ if(!HD||!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
+ const w=groundWorld(wmap),i=y*w.w+x;
+ if(!wmap._waterSelect)wmap._waterSelect=new Array(w.w*w.h);
+ const t=wmap._waterSelect[i]||(wmap._waterSelect[i]=HD.waterSelection(w,x,y,T));
+ if(!t)return null;const im=HD.waterImage(t,getImg);return im?{im,w,id:t.id}:null;
 }
 function drawGroundHD(o,si){
  const z=zoom,sm=g.imageSmoothingEnabled;
@@ -691,8 +700,8 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null;
-  if(gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,di,si,gi,rt:r2.has(x+','+y)})}
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
+  if(wi||gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,di,si,gi,wi,rt:r2.has(x+','+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
  if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
@@ -710,7 +719,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
   if(o.di)drawDesert(o);
-  if(o.si||o.gi)drawGroundHD(o,o.si||o.gi);
+  if(o.wi||o.si||o.gi)drawGroundHD(o,o.wi||o.si||o.gi);
   if(o.fi)drawForest(o,now);
   const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
   if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z)}
