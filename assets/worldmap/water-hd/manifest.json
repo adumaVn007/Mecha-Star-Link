@@ -1,0 +1,2918 @@
+{
+  "schema": "msl.terrain-hd.water.v1.1",
+  "status": "runtime_integrated",
+  "master": [
+    256,
+    384
+  ],
+  "runtime": [
+    64,
+    96
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "anchor": [
+    128,
+    384
+  ],
+  "logic_anchor": [
+    32,
+    96
+  ],
+  "ground_vertices_master": {
+    "top": [
+      128,
+      256
+    ],
+    "right": [
+      256,
+      320
+    ],
+    "bottom": [
+      128,
+      384
+    ],
+    "left": [
+      0,
+      320
+    ]
+  },
+  "uv_ports": {
+    "N": [
+      0.5,
+      0
+    ],
+    "E": [
+      1,
+      0.5
+    ],
+    "S": [
+      0.5,
+      1
+    ],
+    "W": [
+      0,
+      0.5
+    ]
+  },
+  "bitmask": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "edge_profiles_note": "t increases with u on N/S and v on E/W; matches V7. Land band width at joins .32. Interior shore natural curvature. Convex corner records two corner edges, not full land edges.",
+  "excluded": [
+    "farm (linh điền)",
+    "snow",
+    "volcanic"
+  ],
+  "compatibility_note": "Road/Home use grass shore; rock/ruin/wall use rocky shore. Linh điền/herb, snow and volcanic terrain are excluded. Lake corners use neutral grass bank. Mixed shores compose the existing master images at runtime.",
+  "reference": {
+    "file": "MSL-Approved-12-Forest-Tiles.webp",
+    "sha256": "0fefbfabd162643e0697d9f1c30ea51a9e088f1d3e8371c64eab5bf6e588c6b7"
+  },
+  "tiles": [
+    {
+      "id": 1,
+      "terrain_id": "water_hd_01",
+      "file": "01_sea_deep.png",
+      "name": "sea_deep",
+      "label_vi": "Biển sâu",
+      "category": "sea",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "49055544f135533168b9ce2dcc943ea0888b43a99fdb30678aa2b4423fe27346"
+    },
+    {
+      "id": 2,
+      "terrain_id": "water_hd_02",
+      "file": "02_sea_open.png",
+      "name": "sea_open",
+      "label_vi": "Biển khơi",
+      "category": "sea",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf"
+    },
+    {
+      "id": 3,
+      "terrain_id": "water_hd_03",
+      "file": "03_sea_shallow.png",
+      "name": "sea_shallow",
+      "label_vi": "Biển nông",
+      "category": "sea",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "3983c5319b00dc9401c34f85bc07754780464c7a1594de261775987e2903ee16"
+    },
+    {
+      "id": 4,
+      "terrain_id": "water_hd_04",
+      "file": "04_lake_calm.png",
+      "name": "lake_calm",
+      "label_vi": "Hồ tĩnh",
+      "category": "lake",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "12657c2291c3ff30795e1634a8cca4c6ab8d832d72f7fd1bf474ff2b94acffdb"
+    },
+    {
+      "id": 5,
+      "terrain_id": "water_hd_05",
+      "file": "05_lake_lotus.png",
+      "name": "lake_lotus",
+      "label_vi": "Hồ sen",
+      "category": "lake",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "d7b58d874756642f00900127ba30fce991da5565c7c19782298cd8ff75e77391"
+    },
+    {
+      "id": 6,
+      "terrain_id": "water_hd_06",
+      "file": "06_river_pool.png",
+      "name": "river_pool",
+      "label_vi": "Lòng sông",
+      "category": "lake",
+      "form": "open",
+      "land_material": null,
+      "land_edges": [],
+      "corner_edges": [],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "water"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "fd4b81b06d6430b03a13271e31d27f3e4764e603cd0b763f12f40a311b8ed39f"
+    },
+    {
+      "id": 7,
+      "terrain_id": "water_hd_07",
+      "file": "07_sea_sand_edge_N.png",
+      "name": "sea_sand_edge_N",
+      "label_vi": "Bờ biển cát N",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "a0854a6dc6695c202ab4605666ba97839a56192c3169a73e7e8bb9e55d7d2906"
+    },
+    {
+      "id": 8,
+      "terrain_id": "water_hd_08",
+      "file": "08_sea_sand_edge_E.png",
+      "name": "sea_sand_edge_E",
+      "label_vi": "Bờ biển cát E",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "27859da63d4250c512ee23d3cff71b4e986cbecf5224eb6058f65c200a5319d0"
+    },
+    {
+      "id": 9,
+      "terrain_id": "water_hd_09",
+      "file": "09_sea_sand_edge_S.png",
+      "name": "sea_sand_edge_S",
+      "label_vi": "Bờ biển cát S",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "3547c2cc56a6149dee0d2e27cb743b5437f985e5d082e7f85a72a03a10585b64"
+    },
+    {
+      "id": 10,
+      "terrain_id": "water_hd_10",
+      "file": "10_sea_sand_edge_W.png",
+      "name": "sea_sand_edge_W",
+      "label_vi": "Bờ biển cát W",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "d5d6c3327bb72d092165703712c4dbcdd37e7cf109008467c0cdac0baf268456"
+    },
+    {
+      "id": 11,
+      "terrain_id": "water_hd_11",
+      "file": "11_sea_sand_bay_NE.png",
+      "name": "sea_sand_bay_NE",
+      "label_vi": "Vịnh cát NE",
+      "category": "sea",
+      "form": "concave",
+      "land_material": "sand",
+      "land_edges": [
+        "N",
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 3,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "ee9adad30348dcf7c460e5268c2d11f6c3f7e532ce93b3778ad6b4feeae09d97"
+    },
+    {
+      "id": 12,
+      "terrain_id": "water_hd_12",
+      "file": "12_sea_sand_bay_ES.png",
+      "name": "sea_sand_bay_ES",
+      "label_vi": "Vịnh cát ES",
+      "category": "sea",
+      "form": "concave",
+      "land_material": "sand",
+      "land_edges": [
+        "E",
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 6,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "da4b754f4300ca38c07ea86c233f21cb6fcc509d39313d9d4cb492716ce8906f"
+    },
+    {
+      "id": 13,
+      "terrain_id": "water_hd_13",
+      "file": "13_sea_sand_bay_SW.png",
+      "name": "sea_sand_bay_SW",
+      "label_vi": "Vịnh cát SW",
+      "category": "sea",
+      "form": "concave",
+      "land_material": "sand",
+      "land_edges": [
+        "S",
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 12,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "249615e47ed8b477c64f000eba193843998b1c19339ec11e2d5b96ffd34d7923"
+    },
+    {
+      "id": 14,
+      "terrain_id": "water_hd_14",
+      "file": "14_sea_sand_bay_NW.png",
+      "name": "sea_sand_bay_NW",
+      "label_vi": "Vịnh cát NW",
+      "category": "sea",
+      "form": "concave",
+      "land_material": "sand",
+      "land_edges": [
+        "N",
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 9,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "ffd9528f9e1377d2167bb018b3260024f22b872c90c053969e9ba74e76f5393a"
+    },
+    {
+      "id": 15,
+      "terrain_id": "water_hd_15",
+      "file": "15_sea_sand_tip_NE.png",
+      "name": "sea_sand_tip_NE",
+      "label_vi": "Mũi cát NE",
+      "category": "sea",
+      "form": "convex",
+      "land_material": "sand",
+      "land_edges": [],
+      "corner_edges": [
+        "N",
+        "E"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "0bb196600dba327da9d7ce866093702be623e550ff7fa55b0ed8a469dbdf2721"
+    },
+    {
+      "id": 16,
+      "terrain_id": "water_hd_16",
+      "file": "16_sea_sand_tip_ES.png",
+      "name": "sea_sand_tip_ES",
+      "label_vi": "Mũi cát ES",
+      "category": "sea",
+      "form": "convex",
+      "land_material": "sand",
+      "land_edges": [],
+      "corner_edges": [
+        "E",
+        "S"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "e18dbd416b6e64ff5a9f96941fde6d5b254dc510cae9efa504dff2072a79f6ba"
+    },
+    {
+      "id": 17,
+      "terrain_id": "water_hd_17",
+      "file": "17_sea_sand_tip_SW.png",
+      "name": "sea_sand_tip_SW",
+      "label_vi": "Mũi cát SW",
+      "category": "sea",
+      "form": "convex",
+      "land_material": "sand",
+      "land_edges": [],
+      "corner_edges": [
+        "S",
+        "W"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "42dc9f88d090be5e45285600282086aec5832b6d13e4cf1c86c736814afdc93e"
+    },
+    {
+      "id": 18,
+      "terrain_id": "water_hd_18",
+      "file": "18_sea_sand_tip_NW.png",
+      "name": "sea_sand_tip_NW",
+      "label_vi": "Mũi cát NW",
+      "category": "sea",
+      "form": "convex",
+      "land_material": "sand",
+      "land_edges": [],
+      "corner_edges": [
+        "N",
+        "W"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "b87dd94dfa61362e9bae47f6630cec51d838b50a6b3b46b55056902620a2f0e3"
+    },
+    {
+      "id": 19,
+      "terrain_id": "water_hd_19",
+      "file": "19_sea_grass_N.png",
+      "name": "sea_grass_N",
+      "label_vi": "Bờ biển đồng cỏ N",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "ceda00ecd8de9d33599aeee92937657c35a0d00a89120e98fc9b2744070463c8"
+    },
+    {
+      "id": 20,
+      "terrain_id": "water_hd_20",
+      "file": "20_sea_grass_E.png",
+      "name": "sea_grass_E",
+      "label_vi": "Bờ biển đồng cỏ E",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "ea9572e948805520afde7626d0b52624230f2d97395a9bd29abbb1c8c1d2427b"
+    },
+    {
+      "id": 21,
+      "terrain_id": "water_hd_21",
+      "file": "21_sea_grass_S.png",
+      "name": "sea_grass_S",
+      "label_vi": "Bờ biển đồng cỏ S",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "22eb53067bfa35253b5b1f59e583c932ccdd4a47f727ab37a75792fddf8a79f9"
+    },
+    {
+      "id": 22,
+      "terrain_id": "water_hd_22",
+      "file": "22_sea_grass_W.png",
+      "name": "sea_grass_W",
+      "label_vi": "Bờ biển đồng cỏ W",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "a0c624f1e60d80d031d14452245e781b2b3b4a10291159e21e50ba9dd0282cd7"
+    },
+    {
+      "id": 23,
+      "terrain_id": "water_hd_23",
+      "file": "23_sea_rock_N.png",
+      "name": "sea_rock_N",
+      "label_vi": "Bờ biển đá N",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "1365c35cd664ac042819f3ae7385aaa22bc799f01822c3f14162de1d7214b0a8"
+    },
+    {
+      "id": 24,
+      "terrain_id": "water_hd_24",
+      "file": "24_sea_rock_E.png",
+      "name": "sea_rock_E",
+      "label_vi": "Bờ biển đá E",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "acd996d82bbc47db6658c4c4094fbe4edf6d00eab32c5c75f3d40bff5661685d"
+    },
+    {
+      "id": 25,
+      "terrain_id": "water_hd_25",
+      "file": "25_sea_rock_S.png",
+      "name": "sea_rock_S",
+      "label_vi": "Bờ biển đá S",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "36f618e4c30b1bef4a0696a5c31cde9413efdd9137e85b941a40b6601e4f585e"
+    },
+    {
+      "id": 26,
+      "terrain_id": "water_hd_26",
+      "file": "26_sea_rock_W.png",
+      "name": "sea_rock_W",
+      "label_vi": "Bờ biển đá W",
+      "category": "sea",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "e5e418da5aab9538a485ac43b3974f8967dd53598ef83c6b5e0512b731601630"
+    },
+    {
+      "id": 27,
+      "terrain_id": "water_hd_27",
+      "file": "27_lake_grass_N.png",
+      "name": "lake_grass_N",
+      "label_vi": "Bờ hồ đồng cỏ N",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "grass",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "4dcd764ce1a3d670f0c737bd2d50aa1b143f078c8cf6f9dcfa2358c91550403e"
+    },
+    {
+      "id": 28,
+      "terrain_id": "water_hd_28",
+      "file": "28_lake_grass_E.png",
+      "name": "lake_grass_E",
+      "label_vi": "Bờ hồ đồng cỏ E",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "grass",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "280c9e696d5a2af2ce1ada293f96b3cf490518a94297e41ef70ad782d26305f4"
+    },
+    {
+      "id": 29,
+      "terrain_id": "water_hd_29",
+      "file": "29_lake_grass_S.png",
+      "name": "lake_grass_S",
+      "label_vi": "Bờ hồ đồng cỏ S",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "grass",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "d72d9ab20b9079d0c7f1ab92cdf517b25e5db3461739ac91f590bc11030c9ad8"
+    },
+    {
+      "id": 30,
+      "terrain_id": "water_hd_30",
+      "file": "30_lake_grass_W.png",
+      "name": "lake_grass_W",
+      "label_vi": "Bờ hồ đồng cỏ W",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "grass",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "grass",
+        "road",
+        "herb",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "ca4f157919fb86bf856e9bc9839eb9adcdcb322a7a8cbb86384306ad555599fc"
+    },
+    {
+      "id": 31,
+      "terrain_id": "water_hd_31",
+      "file": "31_lake_forest_N.png",
+      "name": "lake_forest_N",
+      "label_vi": "Bờ hồ rừng N",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "forest",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "forest"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "0fa69c94f7aa56ea6ad27d252e0fb02a97ba6f04a51433afe561650d36b2d9e3"
+    },
+    {
+      "id": 32,
+      "terrain_id": "water_hd_32",
+      "file": "32_lake_forest_E.png",
+      "name": "lake_forest_E",
+      "label_vi": "Bờ hồ rừng E",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "forest",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "forest"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "c5aebabaa8c0a4f078529e5a5c890d6452ec79488cd74d78e0830ea865459943"
+    },
+    {
+      "id": 33,
+      "terrain_id": "water_hd_33",
+      "file": "33_lake_forest_S.png",
+      "name": "lake_forest_S",
+      "label_vi": "Bờ hồ rừng S",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "forest",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "forest"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "1d87bf77f157c4561049c6f0092816e58606ee66474a94c1eedfd40efba4a09c"
+    },
+    {
+      "id": 34,
+      "terrain_id": "water_hd_34",
+      "file": "34_lake_forest_W.png",
+      "name": "lake_forest_W",
+      "label_vi": "Bờ hồ rừng W",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "forest",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "forest"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "af9700b0da4a7904a0739cc95b2ed0790e7dcb893419685115196db2093f0f5a"
+    },
+    {
+      "id": 35,
+      "terrain_id": "water_hd_35",
+      "file": "35_lake_swamp_N.png",
+      "name": "lake_swamp_N",
+      "label_vi": "Bờ hồ đầm lầy N",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "swamp",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "swamp"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "9906eedcfad727155f1784da2e1fc54aa330009431df9e6874d39f0e7aa7822d"
+    },
+    {
+      "id": 36,
+      "terrain_id": "water_hd_36",
+      "file": "36_lake_swamp_E.png",
+      "name": "lake_swamp_E",
+      "label_vi": "Bờ hồ đầm lầy E",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "swamp",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "swamp"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "a79b851462eb3199c83e62bd33cef3468a320dc7479a9dcf86686c4e5ff0ccfd"
+    },
+    {
+      "id": 37,
+      "terrain_id": "water_hd_37",
+      "file": "37_lake_swamp_S.png",
+      "name": "lake_swamp_S",
+      "label_vi": "Bờ hồ đầm lầy S",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "swamp",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "swamp"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "6b46db8146ea9032e1e8110632f746d30e1f558b7d4311ded15a52263ef5a60b"
+    },
+    {
+      "id": 38,
+      "terrain_id": "water_hd_38",
+      "file": "38_lake_swamp_W.png",
+      "name": "lake_swamp_W",
+      "label_vi": "Bờ hồ đầm lầy W",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "swamp",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "swamp"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "3ffe7334d91875e1db5446f74d0de91b31c86b939728e4b92219115346bf2649"
+    },
+    {
+      "id": 39,
+      "terrain_id": "water_hd_39",
+      "file": "39_lake_sand_N.png",
+      "name": "lake_sand_N",
+      "label_vi": "Bờ hồ cát N",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "1245ccf04496729093150532df1a4628fdfcbcaa52dc11027f6da8bb56f35427"
+    },
+    {
+      "id": 40,
+      "terrain_id": "water_hd_40",
+      "file": "40_lake_sand_E.png",
+      "name": "lake_sand_E",
+      "label_vi": "Bờ hồ cát E",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "bd2ab7c5692c8ca8e9733d568e3d1dfc06a5f9f0f386bd1ea3482d09bface9cb"
+    },
+    {
+      "id": 41,
+      "terrain_id": "water_hd_41",
+      "file": "41_lake_sand_S.png",
+      "name": "lake_sand_S",
+      "label_vi": "Bờ hồ cát S",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "fbe2524f54ffd7171e47ac33d2b340319ced0cf5082f0157ad8453bd2f97e39d"
+    },
+    {
+      "id": 42,
+      "terrain_id": "water_hd_42",
+      "file": "42_lake_sand_W.png",
+      "name": "lake_sand_W",
+      "label_vi": "Bờ hồ cát W",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "sand",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "sand"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "b0f59a622ff1033e46d83f49327ffc17bc87b26d509bda7283ad0cba08504b2b"
+    },
+    {
+      "id": 43,
+      "terrain_id": "water_hd_43",
+      "file": "43_lake_rock_N.png",
+      "name": "lake_rock_N",
+      "label_vi": "Bờ hồ đá N",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "mask": 1,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "3a5d5ad5d2cf5e70328d99127d34579644660436b5323fb9bb109d016fc200d1"
+    },
+    {
+      "id": 44,
+      "terrain_id": "water_hd_44",
+      "file": "44_lake_rock_E.png",
+      "name": "lake_rock_E",
+      "label_vi": "Bờ hồ đá E",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 2,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "b0d656b39450548ebe9845fbbe91fab35b837b4cb390282a384127c13a336c4d"
+    },
+    {
+      "id": 45,
+      "terrain_id": "water_hd_45",
+      "file": "45_lake_rock_S.png",
+      "name": "lake_rock_S",
+      "label_vi": "Bờ hồ đá S",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 4,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "a59784a2a9d3f9cafef1b8de090db77ce0749b99a910e8d276f33254102c3d3e"
+    },
+    {
+      "id": 46,
+      "terrain_id": "water_hd_46",
+      "file": "46_lake_rock_W.png",
+      "name": "lake_rock_W",
+      "label_vi": "Bờ hồ đá W",
+      "category": "lake",
+      "form": "edge",
+      "land_material": "rock",
+      "land_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 8,
+      "neighbor_terrain_keys": [
+        "rock",
+        "ruin",
+        "wall"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "e10bf627bbdfed14b7d9796ef79488feef94ef3a5cea6b2d5c92dd2232311565"
+    },
+    {
+      "id": 47,
+      "terrain_id": "water_hd_47",
+      "file": "47_lake_corner_NE.png",
+      "name": "lake_corner_NE",
+      "label_vi": "Góc hồ NE",
+      "category": "lake",
+      "form": "concave",
+      "land_material": "grass",
+      "land_edges": [
+        "N",
+        "E"
+      ],
+      "corner_edges": [],
+      "mask": 3,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "13cee2f4f5b05b28d0999267e389dc5709241f09cb80474ecb4a36361ff65ed8"
+    },
+    {
+      "id": 48,
+      "terrain_id": "water_hd_48",
+      "file": "48_lake_corner_ES.png",
+      "name": "lake_corner_ES",
+      "label_vi": "Góc hồ ES",
+      "category": "lake",
+      "form": "concave",
+      "land_material": "grass",
+      "land_edges": [
+        "E",
+        "S"
+      ],
+      "corner_edges": [],
+      "mask": 6,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "85bc60e1eea3a8348810b68f44789ac10cd3fca3f53d3e412ac45f399a1ae454"
+    },
+    {
+      "id": 49,
+      "terrain_id": "water_hd_49",
+      "file": "49_lake_corner_SW.png",
+      "name": "lake_corner_SW",
+      "label_vi": "Góc hồ SW",
+      "category": "lake",
+      "form": "concave",
+      "land_material": "grass",
+      "land_edges": [
+        "S",
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 12,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "0ba285e471a894ff034af73acba395a1d1d8b6a8466a463985afa95283107720"
+    },
+    {
+      "id": 50,
+      "terrain_id": "water_hd_50",
+      "file": "50_lake_corner_NW.png",
+      "name": "lake_corner_NW",
+      "label_vi": "Góc hồ NW",
+      "category": "lake",
+      "form": "concave",
+      "land_material": "grass",
+      "land_edges": [
+        "N",
+        "W"
+      ],
+      "corner_edges": [],
+      "mask": 9,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "profile": "land"
+        }
+      },
+      "sha256": "97c19fe2934f4642cff7278178504f1a3d245f7fa297b46dc8181ea93a2918ee"
+    },
+    {
+      "id": 51,
+      "terrain_id": "water_hd_51",
+      "file": "51_lake_tip_NE.png",
+      "name": "lake_tip_NE",
+      "label_vi": "Góc ngoài hồ NE",
+      "category": "lake",
+      "form": "convex",
+      "land_material": "grass",
+      "land_edges": [],
+      "corner_edges": [
+        "N",
+        "E"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "e5a8588411edc86bbe4d5a605ae351c911ceede7cbaa92d1e2c086bc27cea5d4"
+    },
+    {
+      "id": 52,
+      "terrain_id": "water_hd_52",
+      "file": "52_lake_tip_ES.png",
+      "name": "lake_tip_ES",
+      "label_vi": "Góc ngoài hồ ES",
+      "category": "lake",
+      "form": "convex",
+      "land_material": "grass",
+      "land_edges": [],
+      "corner_edges": [
+        "E",
+        "S"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [],
+          "profile": "water"
+        }
+      },
+      "sha256": "d66e8126d2f50c3a2271ef2931ab10ec962098f5260e0fdfc55dd63f724645e8"
+    },
+    {
+      "id": 53,
+      "terrain_id": "water_hd_53",
+      "file": "53_lake_tip_SW.png",
+      "name": "lake_tip_SW",
+      "label_vi": "Góc ngoài hồ SW",
+      "category": "lake",
+      "form": "convex",
+      "land_material": "grass",
+      "land_edges": [],
+      "corner_edges": [
+        "S",
+        "W"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.68,
+              1.0
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "ccd5dba8fc38b8f5a49e612cead29b6846fd4c14a492cd12f0079ec77337f1d5"
+    },
+    {
+      "id": 54,
+      "terrain_id": "water_hd_54",
+      "file": "54_lake_tip_NW.png",
+      "name": "lake_tip_NW",
+      "label_vi": "Góc ngoài hồ NW",
+      "category": "lake",
+      "form": "convex",
+      "land_material": "grass",
+      "land_edges": [],
+      "corner_edges": [
+        "N",
+        "W"
+      ],
+      "mask": 0,
+      "neighbor_terrain_keys": [
+        "grass",
+        "forest",
+        "swamp",
+        "sand",
+        "rock",
+        "road",
+        "ruin",
+        "herb",
+        "wall",
+        "home"
+      ],
+      "edge_profiles": {
+        "N": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        },
+        "E": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "S": {
+          "land_intervals_t": [],
+          "profile": "water"
+        },
+        "W": {
+          "land_intervals_t": [
+            [
+              0.0,
+              0.32
+            ]
+          ],
+          "profile": "mixed"
+        }
+      },
+      "sha256": "f87ff20fac524a9db231224a22d4d2c9a8d5f9ce6d354f6c67b4cdb580ace9f4"
+    }
+  ],
+  "runtime_selection": "Connected water touching the map perimeter = sea; enclosed water = lake. N/E/S/W edges and diagonal tips: shared MSLTileHD selector, compound shores composed from masters; no terrain data changed."
+}

@@ -15,12 +15,12 @@
   function at(w,x,y){
     return x<0||y<0||x>=w.w||y>=w.h?-1:w.tiles[y*w.w+x];
   }
-  function choose(w,x,y,seed,T){
+  function choose(w,x,y,seed,T,waterHD){
     const t=at(w,x,y),n=[at(w,x-1,y),at(w,x+1,y),at(w,x,y-1),at(w,x,y+1)];
     const h=hash(x,y,seed);
     if(t===T.sand){
       // The source coast artwork faces one front edge. Mirror only between front edges.
-      if(n[1]===T.water||n[3]===T.water){
+      if(!waterHD&&(n[1]===T.water||n[3]===T.water)){
         const both=n[1]===T.water&&n[3]===T.water;
         const pool=both?[18,19]:COAST;
         return {id:pool[h%pool.length],flip:n[1]!==T.water,kind:'coast'};

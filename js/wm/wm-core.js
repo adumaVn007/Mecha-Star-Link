@@ -23,7 +23,7 @@
   function World(m) {
     Emitter.call(this);
     this.hist = []; this.hcur = 0; this.maxHist = 400; this.maxHistCost = 96e6; this.histCost = 0;
-    this.rev = 0; this.savedPos = 0; this._tx = null; this._depth = 0;
+    this.rev = 0; this.waterRev = 0; this.savedPos = 0; this._tx = null; this._depth = 0;
     this.dirty = null;                 // {x0,y0,x1,y1} vùng ô đã đổi, GPU lấy bằng consumeDirty()
     this._loadMap(m);
   }
@@ -112,6 +112,7 @@
   World.prototype.setTileI = function (i, code) {
     var old = this.tiles[i]; if (old === code) return false;
     var a = this._auto(); var o = this._arrOp('tiles'); o.idx.push(i); o.old.push(old); o.neu.push(code); this._tx.cost += 12;
+    if (old === g.WM.tIndex.water || code === g.WM.tIndex.water) this.waterRev++;
     this.tiles[i] = code; this._mark(i % this.w, (i / this.w) | 0);
     if (a) this.commit(); return true;
   };
@@ -188,6 +189,7 @@
     var o1 = this._arrOp('tiles'), o2, i, n = this.w * this.h;
     for (i = 0; i < n; i++) if (this.tiles[i] !== tiles[i]) { o1.idx.push(i); o1.old.push(this.tiles[i]); o1.neu.push(tiles[i]); this.tiles[i] = tiles[i]; }
     if (owner) { this._tx.ops.push(o2 = { k: 'owner', idx: [], old: [], neu: [] }); for (i = 0; i < n; i++) if (this.owner[i] !== owner[i]) { o2.idx.push(i); o2.old.push(this.owner[i]); o2.neu.push(owner[i]); this.owner[i] = owner[i]; } }
+    if(o1.idx.length)this.waterRev++;
     this._tx.cost += (o1.idx.length + (o2 ? o2.idx.length : 0)) * 12; this.markAll(); this.emit('change', 'tiles'); this.commit();
   };
 
@@ -195,7 +197,7 @@
   World.prototype._apply = function (o) {   // làm lại
     var i, W = this.w;
     switch (o.k) {
-      case 'tiles': for (i = 0; i < o.idx.length; i++) { this.tiles[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'tiles': this.waterRev++; for (i = 0; i < o.idx.length; i++) { this.tiles[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = 0; i < o.idx.length; i++) { this.owner[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'wh': for (i = 0; i < o.idx.length; i++) { this.wallH[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': this.decos.push(o.d); this._dIdx(o.d); break;
@@ -211,7 +213,7 @@
   World.prototype._revert = function (o) {  // hoàn tác
     var i, W = this.w;
     switch (o.k) {
-      case 'tiles': for (i = o.idx.length - 1; i >= 0; i--) { this.tiles[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'tiles': this.waterRev++; for (i = o.idx.length - 1; i >= 0; i--) { this.tiles[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = o.idx.length - 1; i >= 0; i--) { this.owner[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'wh': for (i = o.idx.length - 1; i >= 0; i--) { this.wallH[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': i = this.decos.indexOf(o.d); if (i >= 0) this.decos.splice(i, 1); this._dUn(o.d); break;
