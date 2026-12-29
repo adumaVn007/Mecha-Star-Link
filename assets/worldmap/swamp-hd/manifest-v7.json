@@ -1,0 +1,868 @@
+{
+  "revision": "V7",
+  "master": [
+    256,
+    384
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "anchor": [
+    128,
+    384
+  ],
+  "selection": "preserves existing Swamp base and road masks; river assets remain catalogued",
+  "tiles": [
+    {
+      "id": 1,
+      "name": "muddy_marsh",
+      "file": "01_muddy_marsh.png",
+      "category": "revised_base",
+      "sha256": "631f140b17480a59b4e771aa8341bbdb36201996d3314b4d056d19edf97c0f97"
+    },
+    {
+      "id": 2,
+      "name": "reed_margin",
+      "file": "02_reed_margin.png",
+      "category": "revised_base",
+      "sha256": "82247bcbc17b04e0befb45202fbd9717725427a00bc72f33faebce3ea05bc081"
+    },
+    {
+      "id": 3,
+      "name": "flooded_mudflat",
+      "file": "03_flooded_mudflat.png",
+      "category": "revised_base",
+      "sha256": "444ff5e7b9c612cb3053a68eb18c535310a0cebb7ea471a98bed2e8133de34ba"
+    },
+    {
+      "id": 4,
+      "name": "stagnant_pond",
+      "file": "04_stagnant_pond.png",
+      "category": "revised_base",
+      "sha256": "952a2fa70095333d705b4a894e0a12a43a21c1c0f4d0ea5d572aa06d7080e160"
+    },
+    {
+      "id": 5,
+      "name": "flooded_woodland",
+      "file": "05_flooded_woodland.png",
+      "category": "revised_base",
+      "sha256": "313fce80e2ac34658c19dca530b5ff3593964b6654e6fd0cfd87970dc5531fa8"
+    },
+    {
+      "id": 6,
+      "name": "lily_pool",
+      "file": "06_lily_pool.png",
+      "category": "revised_base",
+      "sha256": "40aee9bdc04f7ac2178619c536931c2bd2792536298a7e551a233928490a3345"
+    },
+    {
+      "id": 7,
+      "name": "muddy_stumps",
+      "file": "07_muddy_stumps.png",
+      "category": "revised_base",
+      "sha256": "69829f6784fc456e0f8920a5446b2d315759ccf4fdbdeaf517c4b081db88b137"
+    },
+    {
+      "id": 8,
+      "name": "poison_marsh",
+      "file": "08_poison_marsh.png",
+      "category": "revised_base",
+      "sha256": "223f1c557df09fcd30cc637cb90529eb377cf2d0114cfe74a0ed3e050c8a6c33"
+    },
+    {
+      "id": 9,
+      "name": "forest_edge_back_right",
+      "file": "09_forest_edge_back_right.png",
+      "category": "revised_base",
+      "sha256": "6b20d712cb4a466094606b1eaada793ac5a6c6518b393248aab67468cd2814af"
+    },
+    {
+      "id": 10,
+      "name": "forest_edge_back_left",
+      "file": "10_forest_edge_back_left.png",
+      "category": "revised_base",
+      "sha256": "900a6675d5ad7385780c26350c234e56399f1cccc71bb40433b7c94cc4614a5c"
+    },
+    {
+      "id": 11,
+      "name": "plains_edge_back_right",
+      "file": "11_plains_edge_back_right.png",
+      "category": "revised_base",
+      "sha256": "d976311eb4c167cf893c259487bad840852bc1b30e3c358596d429072243a811"
+    },
+    {
+      "id": 12,
+      "name": "plains_edge_back_left",
+      "file": "12_plains_edge_back_left.png",
+      "category": "revised_base",
+      "sha256": "0bd4204ae2bb6560498d981822b8f8787c2a29b56df9afa8b9254949a39c14c2"
+    },
+    {
+      "id": 13,
+      "name": "river_diagonal_art",
+      "file": "13_river_diagonal_art.png",
+      "category": "revised_base",
+      "sha256": "d2f4636fdd02c93949af1b43ec355b5b06e17a586020a88aaed4b8df0dcce5df"
+    },
+    {
+      "id": 14,
+      "name": "lake_shore",
+      "file": "14_lake_shore.png",
+      "category": "revised_base",
+      "sha256": "f9803d9508a2218776443fffd1e3c88fe9028a7b7fbba92627b64a419f359374"
+    },
+    {
+      "id": 15,
+      "name": "mud_road_x_art",
+      "file": "15_mud_road_x_art.png",
+      "category": "revised_base",
+      "sha256": "fc9b86c679dd1eaf13ebe1998bab8f968e5d1667d88cab09e331d113f8598fca"
+    },
+    {
+      "id": 16,
+      "name": "mud_road_y_art",
+      "file": "16_mud_road_y_art.png",
+      "category": "revised_base",
+      "sha256": "e860a8024f1736248c112fe8046f75d1ad45b7cc6c778c8446ff6665228e4bee"
+    },
+    {
+      "id": 17,
+      "name": "withered_pool",
+      "file": "17_withered_pool.png",
+      "category": "withered",
+      "sha256": "37d1e6959006772f8e4103825e8c5b0eb62d7607124d286399476d440257086b"
+    },
+    {
+      "id": 18,
+      "name": "withered_woodland",
+      "file": "18_withered_woodland.png",
+      "category": "withered",
+      "sha256": "2e0b73233fb0fa9f9629e783b3e6935c55acd08dc4a873951d62382926f39bdd"
+    },
+    {
+      "id": 19,
+      "name": "withered_forest_edge",
+      "file": "19_withered_forest_edge.png",
+      "category": "withered",
+      "sha256": "d22c81bd134bd764a5e045e03f0da2009ce6cb20393342ed89c13382c4f6780f"
+    },
+    {
+      "id": 20,
+      "name": "withered_flooded_trees",
+      "file": "20_withered_flooded_trees.png",
+      "category": "withered",
+      "sha256": "9ba0d901e9ece6d7fba32eb1a8b5cab2ca24d1ebbf7528cdd87951d46a590731"
+    },
+    {
+      "id": 21,
+      "name": "road_N",
+      "file": "21_road_01_N.png",
+      "category": "road_network",
+      "mask": 1,
+      "ports": [
+        "N"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ]
+      },
+      "sha256": "14ca85374e5350911215f1f12aaeeea724941a63e732c3b037b74c3213df12da"
+    },
+    {
+      "id": 22,
+      "name": "road_E",
+      "file": "22_road_02_E.png",
+      "category": "road_network",
+      "mask": 2,
+      "ports": [
+        "E"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ]
+      },
+      "sha256": "61f39c3f3946801a186ec0c772c98e9d551a1bb395cdfe7d4686eae992a3b8f8"
+    },
+    {
+      "id": 23,
+      "name": "road_NE",
+      "file": "23_road_03_NE.png",
+      "category": "road_network",
+      "mask": 3,
+      "ports": [
+        "N",
+        "E"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ]
+      },
+      "sha256": "c768b21eccfc779e4b9211f34b2593a35bbe668c806d2a6bcd0f56c6793fe42a"
+    },
+    {
+      "id": 24,
+      "name": "road_S",
+      "file": "24_road_04_S.png",
+      "category": "road_network",
+      "mask": 4,
+      "ports": [
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "83aa2a1188379f3e0c79fb47591de3fe17bbac945d2a4d1c4dd984e42cb9bc71"
+    },
+    {
+      "id": 25,
+      "name": "road_NS",
+      "file": "25_road_05_NS.png",
+      "category": "road_network",
+      "mask": 5,
+      "ports": [
+        "N",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "d1d12489f8e8892e6034e8e46643b4730c7b9f9e35a202788efd0e9fb8d6f66a"
+    },
+    {
+      "id": 26,
+      "name": "road_ES",
+      "file": "26_road_06_ES.png",
+      "category": "road_network",
+      "mask": 6,
+      "ports": [
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "2dcd0d376089510b7665ea212931a6f76a8a49d939330ef7cc22372b4ff928ff"
+    },
+    {
+      "id": 27,
+      "name": "road_NES",
+      "file": "27_road_07_NES.png",
+      "category": "road_network",
+      "mask": 7,
+      "ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "c50e63bf8615eeab84a8297d8f8e796e8936417e8f30325c1fe00329cad16472"
+    },
+    {
+      "id": 28,
+      "name": "road_W",
+      "file": "28_road_08_W.png",
+      "category": "road_network",
+      "mask": 8,
+      "ports": [
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "75d9c86f87b8bffbf73d3f58427ed294facbac1372e672dd49284cc3199727e0"
+    },
+    {
+      "id": 29,
+      "name": "road_NW",
+      "file": "29_road_09_NW.png",
+      "category": "road_network",
+      "mask": 9,
+      "ports": [
+        "N",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "d30a1cb9d2deb7636cb3b46faea61c62e4ff04f6621b9bd6e42e4bf022093664"
+    },
+    {
+      "id": 30,
+      "name": "road_EW",
+      "file": "30_road_10_EW.png",
+      "category": "road_network",
+      "mask": 10,
+      "ports": [
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "7a452a86be17fdbf200d8a22f65c26c00be3b82a02702bfb427e4df18a3d7597"
+    },
+    {
+      "id": 31,
+      "name": "road_NEW",
+      "file": "31_road_11_NEW.png",
+      "category": "road_network",
+      "mask": 11,
+      "ports": [
+        "N",
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "b94a3994e8100a8e52c07b1b45383af380421303a7ede9dc96f4788a5d4c357e"
+    },
+    {
+      "id": 32,
+      "name": "road_SW",
+      "file": "32_road_12_SW.png",
+      "category": "road_network",
+      "mask": 12,
+      "ports": [
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "2e5d6eecb4b925839c45508ec2b7e4875e8248ea4ad6ce0d13784dead0ac7e91"
+    },
+    {
+      "id": 33,
+      "name": "road_NSW",
+      "file": "33_road_13_NSW.png",
+      "category": "road_network",
+      "mask": 13,
+      "ports": [
+        "N",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "4f2842c46dec43b1ff674cfb0cbf279245121afc365627ea6ddff7d8b66db010"
+    },
+    {
+      "id": 34,
+      "name": "road_ESW",
+      "file": "34_road_14_ESW.png",
+      "category": "road_network",
+      "mask": 14,
+      "ports": [
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "b18421a121eab23311242fd514e9e0d6fa2e2bd793565a7eb17950cafb8ab69d"
+    },
+    {
+      "id": 35,
+      "name": "road_NESW",
+      "file": "35_road_15_NESW.png",
+      "category": "road_network",
+      "mask": 15,
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.19,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "b70b241e8d3ce0a8591168f66bea6cfe69d2f654c189af58fc01c3d974c4c839"
+    },
+    {
+      "id": 36,
+      "name": "river_N",
+      "file": "36_river_01_N.png",
+      "category": "river_network",
+      "mask": 1,
+      "ports": [
+        "N"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ]
+      },
+      "sha256": "42a89465cadced3691745b74f46ff947e5cf7f3d55aa1201798a3609b3d50909"
+    },
+    {
+      "id": 37,
+      "name": "river_E",
+      "file": "37_river_02_E.png",
+      "category": "river_network",
+      "mask": 2,
+      "ports": [
+        "E"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ]
+      },
+      "sha256": "649e0ca5a8dcbbf77da0dcb560ad75c0ac17a9dd6baeeb1a3190cbad7c1100f8"
+    },
+    {
+      "id": 38,
+      "name": "river_NE",
+      "file": "38_river_03_NE.png",
+      "category": "river_network",
+      "mask": 3,
+      "ports": [
+        "N",
+        "E"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ]
+      },
+      "sha256": "5e6bafb4dd3396378a61d3d0c6fc8b8de39e0f51f01dbebe7b1d1e9865b64047"
+    },
+    {
+      "id": 39,
+      "name": "river_S",
+      "file": "39_river_04_S.png",
+      "category": "river_network",
+      "mask": 4,
+      "ports": [
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "9d8091bd3383d43d5e552fc6568b3b2bf57e214f8596f0483e9f91ce4a12c83b"
+    },
+    {
+      "id": 40,
+      "name": "river_NS",
+      "file": "40_river_05_NS.png",
+      "category": "river_network",
+      "mask": 5,
+      "ports": [
+        "N",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "e25b541ec29b05edde7a9d5fb3309678914d2b27c109c0f3222df12c94737096"
+    },
+    {
+      "id": 41,
+      "name": "river_ES",
+      "file": "41_river_06_ES.png",
+      "category": "river_network",
+      "mask": 6,
+      "ports": [
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "de9e54c40abb891a9468bebb86d6371e053a79af9545acd97d709e1fac835c14"
+    },
+    {
+      "id": 42,
+      "name": "river_NES",
+      "file": "42_river_07_NES.png",
+      "category": "river_network",
+      "mask": 7,
+      "ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ]
+      },
+      "sha256": "b95ea651533f321030a9238fe988e3815deb881eb227b6cae4bc6475eed610cb"
+    },
+    {
+      "id": 43,
+      "name": "river_W",
+      "file": "43_river_08_W.png",
+      "category": "river_network",
+      "mask": 8,
+      "ports": [
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "bd82ef1fdddc3dd1e6769cafb55ed54f20f30b15698c93cf9bdf36e15525069b"
+    },
+    {
+      "id": 44,
+      "name": "river_NW",
+      "file": "44_river_09_NW.png",
+      "category": "river_network",
+      "mask": 9,
+      "ports": [
+        "N",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "fec4f874ae7817e96ee5f8a6adf37299d65fdea2757dddd1bfe3400e642c8351"
+    },
+    {
+      "id": 45,
+      "name": "river_EW",
+      "file": "45_river_10_EW.png",
+      "category": "river_network",
+      "mask": 10,
+      "ports": [
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "5facdbadeb395db154c6949efa52fdfc271686837bec6f358c5fa37ec5671d24"
+    },
+    {
+      "id": 46,
+      "name": "river_NEW",
+      "file": "46_river_11_NEW.png",
+      "category": "river_network",
+      "mask": 11,
+      "ports": [
+        "N",
+        "E",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "1c1cecccb8721bc2a65a087eda655c3e7bcec3096c065acda6d13be659a7722b"
+    },
+    {
+      "id": 47,
+      "name": "river_SW",
+      "file": "47_river_12_SW.png",
+      "category": "river_network",
+      "mask": 12,
+      "ports": [
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "a10c67c6f2161b764f0451bfa76715e10763f66e3ca11cdb9c6a8cbc08135e37"
+    },
+    {
+      "id": 48,
+      "name": "river_NSW",
+      "file": "48_river_13_NSW.png",
+      "category": "river_network",
+      "mask": 13,
+      "ports": [
+        "N",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "1a566ce565570908c317a903410dc424d36c7e4863d8cc1bbebef5181bcc5e3b"
+    },
+    {
+      "id": 49,
+      "name": "river_ESW",
+      "file": "49_river_14_ESW.png",
+      "category": "river_network",
+      "mask": 14,
+      "ports": [
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "071e1951c3ec108e3db2525db618bf4265941c63d326e745d32419b1f0986d3e"
+    },
+    {
+      "id": 50,
+      "name": "river_NESW",
+      "file": "50_river_15_NESW.png",
+      "category": "river_network",
+      "mask": 15,
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "port_width_uv": 0.29,
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ],
+        "E": [
+          1,
+          0.5
+        ],
+        "S": [
+          0.5,
+          1
+        ],
+        "W": [
+          0,
+          0.5
+        ]
+      },
+      "sha256": "7ab198310246b9bc552ca698b04763d6f30701184371df0f336a5322fad257b1"
+    }
+  ]
+}

@@ -6,9 +6,10 @@ export function trade(db, a, b, load, save) {
   const sql = db.sql, now = Date.now();
   sql.exec('CREATE TABLE IF NOT EXISTS trade (id TEXT PRIMARY KEY, a TEXT, b TEXT, ap TEXT, bp TEXT, d TEXT, ts INTEGER)');
   sql.exec('DELETE FROM trade WHERE ts < ?', now - TTL);
-  const me = String(b.me || '').slice(0, 40), op = b.op;
+  /* không tin b.me: mã trong thế giới lấy từ bản ghi máy chủ đã xác thực bằng token */
+  const me = (db.rows('SELECT wid FROM wsid WHERE k = ?', a.k)[0] || {}).wid || '', op = b.op;
   let t = db.rows('SELECT * FROM trade WHERE a = ? OR b = ?', a.k, a.k)[0];
-  if (!t) t = db.rows("SELECT * FROM trade WHERE b = '' AND bp = ?", me)[0]; /* lời mời gửi tới mình */
+  if (!t && me) t = db.rows("SELECT * FROM trade WHERE b = '' AND bp = ?", me)[0]; /* lời mời gửi tới mình */
   const side = t && t.a === a.k ? 0 : 1, d = t && JSON.parse(t.d);
   const put = () => sql.exec('UPDATE trade SET b = ?, d = ?, ts = ? WHERE id = ?', t.b, JSON.stringify(d), Date.now(), t.id);
   const view = msg => {
@@ -21,7 +22,8 @@ export function trade(db, a, b, load, save) {
   if (op === 'invite') {
     const to = String(b.to || '').slice(0, 40);
     if (t && !d.done) return view('Bạn đang có một giao dịch khác.');
-    if (!me || !to || me === to) return out({ err: 'Người chơi không hợp lệ.' }, 400);
+    if (!me) return out({ err: 'Hãy kết nối lại Thế giới chung sau khi đăng nhập rồi thử lại.' }, 409);
+    if (!to || me === to) return out({ err: 'Người chơi không hợp lệ.' }, 400);
     if (db.rows('SELECT 1 AS n FROM trade WHERE ap = ? OR bp = ?', to, to)[0]) return out({ err: 'Người này đang bận giao dịch.' }, 409);
     if (t) sql.exec('DELETE FROM trade WHERE id = ?', t.id);
     const nd = { n: [a.name, ''], o: [bag(), bag()], l: [0, 0], c: [0, 0], rev: 1, done: 0 };

@@ -302,6 +302,7 @@
       if (R() > o.density) return;
       var tc = WM.TERRAIN[w.tiles[i]]; if (tc.k === 'wall') return;
       var t = o.decoAuto ? WMT.autoDeco(w, i, R) : o.deco; if (!t) return;
+      if (g.MSLHome16&&g.MSLHome16.byDeco(t)&&tc.k!=='grass') return;
       if (tc.k === 'water' && t !== 'lotus' && t !== 'spring') return;
       var big = isBig(t), spc = big ? Math.max(o.spacing, 3) : o.spacing;
       var clashAt = function (spc, big) { if (spc <= 1) return false; var r = spc - 1, nd, dy, dx; for (dy = -r; dy <= r; dy++) for (dx = -r; dx <= r; dx++) { if (!(dx || dy) || !w.inb(x + dx, y + dy)) continue; nd = w.decoMap.get(i + dy * w.w + dx); if (nd && (!big || isBig(nd.t))) return true; } return false; };

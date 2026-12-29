@@ -335,11 +335,23 @@ function pillRows(d) {
     '<button class="cu-sm" data-a="pcraft" data-v="' + esc(r.id) + '"' + (r.lock || !d.learned ? ' disabled' : '') + '>⚗ Luyện</button></div>').join('') || '<p class="cu-note">Không có bản vẽ phù hợp.</p>';
   return h;
 }
+/* Wallpaper thumbnails on the city menu; preserve existing action IDs. */
+const facilityCard = (art, action, label, detail, key='', disabled=false) =>
+  '<button class="cu-b cu-facility" data-art="'+art+'"'+(action?' data-a="'+action+'"':'')+(key?' data-v="'+key+'"':'')+(disabled?' disabled aria-disabled="true"':'')+' aria-label="'+esc(label+(disabled?' — '+detail:''))+'" title="'+esc(label+' — '+detail)+'"><span class="cu-facility-art"><img src="assets/city/facilities/'+art+'.webp" srcset="assets/city/facilities/'+art+'-icon.webp 768w, assets/city/facilities/'+art+'.webp 4096w" sizes="(orientation:portrait) 39vw, 24vw" alt="" decoding="async"></span></button>';
 function menuHtml() {
   const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
-  return '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>' +
-    f.filter(k => FEAT[k]).map(k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>').join('') +
-    ((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + ((A.miniEntry && A.miniEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'; }
+  const rest = '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>';
+  const regular = k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>';
+  let h;
+  if(cfg.type==='city'){
+    h='<div class="cu-city-services" role="group" aria-label="Tác vụ trong thành"><div class="cu-facility-grid">'+facilityCard('tavern','rest','Tửu lâu','Nghỉ miễn phí · hồi phục · qua ngày');
+    if(f.includes('su_vu'))h+=facilityCard('governor','feat','Thành chủ phủ','Sự vụ · nhiệm vụ','su_vu');
+    if(f.includes('phuong_thi'))h+=facilityCard('merchant','feat','Thương hội','Phường thị · Chợ Skill','phuong_thi');
+    h+=facilityCard('arena','','Lôi đài Mecha','Chưa mở','',true)+'</div><div class="cu-service-grid">';
+    h+=f.filter(k=>FEAT[k]&&k!=='su_vu'&&k!=='phuong_thi').map(regular).join('');
+  }else h=rest+f.filter(k=>FEAT[k]).map(regular).join('');
+  return h+((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + ((A.miniEntry && A.miniEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'+(cfg.type==='city'?'</div></div>':'');
+}
 function css() { if (document.getElementById('cu-css')) return; const s = document.createElement('style'); s.id = 'cu-css'; s.textContent = `
 .cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:"VGVi",Georgia,'Times New Roman',serif}
 .cu-box{width:min(96vw,560px);max-height:94vh;display:flex;flex-direction:column;background:linear-gradient(#1b3a4a,#14283a);border:2px solid #c9a24d;border-radius:18px;color:#d9d2bd;padding:14px;box-sizing:border-box}
@@ -370,8 +382,93 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
 .cu-market>.cu-wal,.cu-market>.cu-nt{display:none}
 .cu-market>.cu-bd{display:flex;min-height:0;overflow:hidden}
 .cu-market .mk-root{display:flex;flex:1;min-width:0;min-height:0;width:100%}
-@media(max-width:639px){.cu-box.cu-market{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.cu-market>.cu-hd{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;min-height:52px}.cu-market>.cu-hd h2{font-size:13px}}`; document.head.appendChild(s); }
+@media(max-width:639px){.cu-box.cu-market{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.cu-market>.cu-hd{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;min-height:52px}.cu-market>.cu-hd h2{font-size:13px}}
+
+
+/* City home: all facility and service shortcuts in one right-hand grid. */
+.cu-ov.cu-city-scene{background:#101c26 center center/cover no-repeat}
+.cu-ov.cu-city-scene.cu-home{align-items:stretch;justify-content:stretch}
+.cu-city-scene.cu-home>.cu-box{position:relative;width:100%;height:100%;max-height:none;margin:0;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border:0;border-radius:0;background:linear-gradient(180deg,rgba(5,20,26,.78) 0%,rgba(5,20,26,.08) 19%,transparent 40%);color:#fff0cf}
+.cu-home .cu-hd{flex:none;min-height:40px;gap:12px}
+.cu-home .cu-hd h2{font-size:clamp(21px,3vw,36px);letter-spacing:.04em;color:#ffe2a3;text-shadow:0 2px 5px #081820,0 1px 2px #000}
+.cu-home .cu-x{width:42px;height:42px;border-radius:50%;border:1px solid #d2b77c;background:#11252de6;color:#ffe2a3;flex:none}
+.cu-home .cu-wal{flex:none;width:max-content;max-width:100%;font-size:12px;line-height:1.4;color:#fff1d0;margin:2px 0 6px;padding:4px 9px;border:1px solid #c9a66b66;border-radius:6px;background:#091d25c9;box-sizing:border-box;opacity:1}
+.cu-home .cu-nt.show{position:absolute;top:74px;left:16px;z-index:3;width:min(380px,58%);box-sizing:border-box;background:#152a30f2;color:#fff1d0}
+.cu-home .cu-bd{position:absolute;top:max(60px,calc(env(safe-area-inset-top) + 48px));right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:50%;min-width:0;overflow:hidden}
+.cu-city-services{display:flex;flex-direction:column;gap:7px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b89153 #142b32;box-sizing:border-box;height:100%;padding:7px;background:linear-gradient(110deg,rgba(9,25,31,.48),rgba(9,25,31,.88));border:1px solid #b8995d80;border-radius:9px;box-shadow:0 5px 20px #0004}
+.cu-facility-grid,.cu-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.cu-facility-grid{flex:none;grid-auto-rows:clamp(108px,24vh,240px)}
+.cu-service-grid{flex:1 1 0;min-height:0;grid-auto-rows:minmax(46px,1fr)}
+.cu-city-services .cu-b{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;width:100%;min-height:0;box-sizing:border-box;margin:0;padding:6px 9px;border-radius:5px;border:1px solid #b8995d99;background:linear-gradient(165deg,#213b3eea,#10262cf2);color:#ffe6b0;font-size:clamp(13px,1.2vw,17px);line-height:1.22;text-align:left;overflow:hidden}
+.cu-city-services .cu-b b{display:block;max-width:100%;overflow-wrap:anywhere}
+.cu-city-services .cu-b small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;color:#e6d2a8;font-size:11px;line-height:1.2;opacity:.85}
+.cu-city-services .cu-b:not(:disabled):hover,.cu-city-services .cu-b:focus-visible{outline:1px solid #f0cc88;outline-offset:-2px;border-color:#ffe6ab}
+.cu-city-services .cu-facility{position:relative;display:block;padding:0;line-height:0;box-shadow:0 2px 7px #0006;background:#10262c}
+.cu-facility-art{display:block;width:100%;height:100%;overflow:hidden;border-radius:4px}
+.cu-facility-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.cu-city-services .cu-facility:not(:disabled):hover img{filter:brightness(1.12)}
+.cu-city-services [data-art="arena"]{opacity:1;cursor:not-allowed}
+.cu-city-services [data-art="arena"] img{filter:brightness(.79) saturate(.8)}
+.cu-city-services [data-art="arena"]::after{content:'🔒';position:absolute;top:6px;right:6px;display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#10262ce8;border:1px solid #b8995d99;font-size:13px;line-height:1}
+.cu-city-services [data-a="close"]{align-items:center;text-align:center;background:#192b30e8}
+@media(orientation:portrait){
+ .cu-ov.cu-city-scene{background-position:42% center}
+ .cu-home .cu-hd h2{font-size:24px}
+ .cu-home .cu-bd{top:max(84px,calc(env(safe-area-inset-top) + 76px));right:max(8px,env(safe-area-inset-right));width:80%;bottom:max(8px,env(safe-area-inset-bottom))}
+ .cu-city-services{gap:5px;padding:5px}
+ .cu-facility-grid,.cu-service-grid{gap:5px}
+ .cu-facility-grid{grid-auto-rows:auto}
+ .cu-facility-grid .cu-facility{aspect-ratio:16/9}
+ .cu-service-grid{grid-auto-rows:minmax(44px,1fr)}
+ .cu-city-services .cu-b{font-size:13px;padding:6px}
+ .cu-city-services .cu-b small{display:none}
+ .cu-city-services .cu-facility{padding:0}
+ .cu-home .cu-nt.show{top:84px;width:calc(100% - 32px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cu-city-scene.cu-home>.cu-box{padding:max(4px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+ .cu-home .cu-hd{min-height:32px}
+ .cu-home .cu-hd h2{font-size:21px}
+ .cu-home .cu-x{height:34px;width:34px}
+ .cu-home .cu-wal{font-size:10px;margin:0 0 2px;padding:2px 6px}
+ .cu-home .cu-bd{top:max(40px,calc(env(safe-area-inset-top) + 38px));right:max(8px,env(safe-area-inset-right));bottom:max(5px,env(safe-area-inset-bottom));width:50%}
+ .cu-city-services{gap:4px;padding:4px;border-radius:6px}
+ .cu-facility-grid,.cu-service-grid{gap:4px}
+ .cu-facility-grid{grid-auto-rows:clamp(70px,24vh,125px)}
+ .cu-service-grid{grid-auto-rows:minmax(26px,1fr)}
+ .cu-city-services .cu-b{font-size:12px;padding:4px 5px;line-height:1.15}
+ .cu-city-services .cu-b small{display:none}
+ .cu-city-services .cu-facility{padding:0}
+ .cu-city-services [data-art="arena"]::after{width:20px;height:20px;top:4px;right:4px;font-size:11px}
+ .cu-home .cu-nt.show{top:43px}
+}
+`; document.head.appendChild(s); }
+
+const cityScenes=["assets/city/ThanhVan/morning.webp", "assets/city/ThanhVan/noon.webp", "assets/city/ThanhVan/dusk.webp", "assets/city/ThanhVan/night.webp"];
+const sceneAt=h=>h<5||h>=19?3:h<11?0:h<16?1:2;
+let cityTimer;
+function stopCityClock(){
+ clearTimeout(cityTimer);
+ document.removeEventListener('visibilitychange',syncCityScene);
+}
+function syncCityScene(){
+ clearTimeout(cityTimer);
+ if(!root||cfg.type!=='city')return;
+ const view=root,now=new Date(),slot=sceneAt(now.getHours());
+ if(view.dataset.scene!==String(slot)){
+  view.dataset.scene=String(slot);
+  const image=new Image();
+  image.onload=()=>{
+   if(view===root&&view.dataset.scene===String(slot))
+    view.style.backgroundImage='url("'+cityScenes[slot]+'")';
+  };
+  image.onerror=()=>{if(view.dataset.scene===String(slot))delete view.dataset.scene};
+  image.src=cityScenes[slot];
+ }
+ cityTimer=setTimeout(syncCityScene,60020-now.getSeconds()*1000-now.getMilliseconds());
+}
 function render(keep) {
+  root.classList.toggle('cu-home',cfg.type==='city'&&stack.length===1);
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
@@ -388,7 +485,7 @@ const ACT = {
   stlx() { A.openStalls && A.openStalls(cfg); },
   minix() { A.openMini && A.openMini(cfg); },
   nclose() { note = ''; render(true); },
-  close() { unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
+  close() { stopCityClock(); unmountMarket(); root.remove(); root = null; stack = []; A.onLeave && A.onLeave(); },
   back() { note = ''; if (AU && AU.consigning) AU.consigning = false; else if (stack.length > 1) stack.pop(); render(); },
   rest() { ok(A.onRest() + ' Không tốn linh thạch.'); render(true); },
   feat(d) { FEAT[d.v][3](); },
@@ -418,8 +515,13 @@ const ACT = {
   cbet(d) { CS.bet = d.v === 'max' ? MAXBET : d.v === '/2' ? Math.max(1, Math.floor(CS.bet / 2)) : Math.min(MAXBET, CS.bet * 2); render(true); },
   play(d) { play(d.v); if (CS.game !== 'the') CS.cards = null; render(true); }
 };
-function open(c) { unmountMarket(); cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
+function open(c) { stopCityClock(); unmountMarket(); cfg = Object.assign({name:'Thành', type:'city'}, c || {}); if (root) root.remove(); css();
   root = document.createElement('div'); root.className = 'cu-ov';
+  if(cfg.type==='city'){
+   root.classList.add('cu-city-scene');
+   document.addEventListener('visibilitychange',syncCityScene);
+   syncCityScene();
+  }
   root.innerHTML = '<div class="cu-box"><div class="cu-hd"><button class="cu-back" data-a="back">‹</button><h2></h2><button class="cu-x" data-a="close">✕</button></div><div class="cu-wal"></div><div class="cu-nt"></div><div class="cu-bd"></div></div>';
   const openedAt = Date.now(); /* chạm ô thành mở bảng ngay lúc nhấc tay; cú click theo sau sẽ rơi trúng nút bên dưới ngón tay (vd. Đấu giá) → bỏ qua click trong 600ms đầu */
   root.addEventListener('click', e => { if (Date.now() - openedAt < 600) { e.preventDefault(); e.stopPropagation(); return; } const t = e.target.closest('[data-a]'); if (!t || t.disabled) return; const f = ACT[t.dataset.a]; f && f(t.dataset); });

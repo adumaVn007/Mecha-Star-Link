@@ -1,0 +1,28 @@
+{
+  "version": "20261229cityspatial4k",
+  "width": 4096,
+  "height": 2298,
+  "format": "WebP lossless",
+  "icons": {
+    "width": 768,
+    "height": 431
+  },
+  "facilities": [
+    {
+      "id": "tavern",
+      "action": "rest"
+    },
+    {
+      "id": "governor",
+      "action": "su_vu"
+    },
+    {
+      "id": "merchant",
+      "action": "phuong_thi"
+    },
+    {
+      "id": "arena",
+      "action": null
+    }
+  ]
+}
