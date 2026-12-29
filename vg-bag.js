@@ -1534,7 +1534,7 @@
     var petUsed = cnt(ST.petBag), petMode = S.sub === 'pet';
 
     var h = '<div class="bx">' +
-      '<header class="hd"><div class="hd-t"><b>TRANG BỊ &amp; TÚI ĐỒ</b><small>MECHA MODULAR BUILDER</small></div></header>';
+      '<header class="hd"><div class="hd-t"><b>TRANG BỊ &amp; TÚI ĐỒ</b><small>MECHA MODULAR BUILDER</small></div><button type="button" class="x" data-b="close" aria-label="Đóng">✕</button></header>';
 
     h += '<div class="main">';
     /* Left Column: Equipment + Modular Mecha Stage */
@@ -1581,7 +1581,6 @@
         return '<button type="button" data-b="btab" data-v="' + t[0] + '" class="' + (!petMode && S.bagTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') +
       '<button type="button" data-b="petbag" class="pet-sw' + (petMode ? ' on' : '') + '">🐾 Túi Pet ' + petUsed + '/' + BG.PETCAP + '</button>' +
-      '<button type="button" class="x" data-b="close" aria-label="Đóng">✕</button>' +
       '</div>';
 
     h += '<div class="flt">' +
