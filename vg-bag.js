@@ -486,7 +486,7 @@
      mechanical slot contains its canonical Utopia equipment. Pet/drone are
      independent companions; partial or mixed sets retain the modular view. */
   var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/idle-4k.webp';
-  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 9169030];
+  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 2382298];
   var utopiaIdlePromise = null;
   /* Assemble the unchanged animated WebP from upload-safe binary
      chunks. One shared object URL per page; never redownload on rerender. */
@@ -495,7 +495,7 @@
     utopiaIdlePromise = (async function () {
       var parts = [];
       for (var i = 0; i < UTOPIA_PARTS.length; i++) {
-        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-split1';
+        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-alpha2';
         var response = await g.fetch(path);
         if (!response.ok) throw new Error('Utopia part ' + (i + 1) + ': HTTP ' + response.status);
         var part = await response.blob();
@@ -503,7 +503,7 @@
         parts.push(part);
       }
       var sprite = new g.Blob(parts, {type: 'image/webp'});
-      if (sprite.size !== 103540870) throw new Error('Utopia: invalid total size');
+      if (sprite.size !== 117725658) throw new Error('Utopia: invalid total size');
       return g.URL.createObjectURL(sprite);
     })().catch(function (err) {
       utopiaIdlePromise = null;
