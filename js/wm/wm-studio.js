@@ -72,19 +72,33 @@
   function wallBlock(c, px, py, z, x, y) { st.ground.drawWall(c, px, py, z, x, y); }
   function drawLabelsAndObjects() {
     var w = st.world, z = v.zoom, r = visRect(), objs = [], A = VG.art, i, x, y, c = g2, sh = 16 * z;
-    if (st.layers.decos.visible && z >= .3) w.queryDecos(r.x0, r.y0, r.x1 + 9, r.y1 + 9, function (d) { objs.push({ k: d.x + d.y, d: d }); });
+    var HD=g.MSLTileHD,H16=g.MSLHome16,hdReady=new Set();
+    if(HD && st.mode===0 && st.layers.terrain.visible){
+      for(y=r.y0;y<=Math.min(w.h-1,r.y1+5);y++)for(x=r.x0;x<=Math.min(w.w-1,r.x1+5);x++){
+        var t=HD.choose(w,x,y);if(!t)continue;
+        var q=g2s(x,y);if(q[0]<-32*z||q[0]>v.cw+32*z||q[1]<-32*z||q[1]>v.ch+64*z)continue;
+        var url=HD.spriteURL(t.path),im=t.kind==='water'?HD.waterImage(t,S.getImg):(S.getImg(url)||(t.legacy&&S.imgBad(url)?S.getImg(t.legacy):null));
+        if(im){objs.push({k:x+y+x*.001,hd:t,im:im,x:x,y:y});hdReady.add(y*w.w+x);}
+      }
+    }
+    if (st.layers.decos.visible && z >= .3) w.queryDecos(r.x0, r.y0, r.x1 + 9, r.y1 + 9, function (d) { objs.push({ k: d.x + d.y + d.x*.001 + .0001, d: d }); });
     if (z >= .12) { var WL = WM.tIndex.wall, nwl = 0; for (y = r.y0; y <= Math.min(w.h - 1, r.y1 + 10) && nwl < 12000; y++) for (x = r.x0; x <= Math.min(w.w - 1, r.x1 + 10); x++) if (w.tiles[y * w.w + x] === WL) { objs.push({ k: x + y - .05, wl: 1, x: x, y: y }); nwl++; } }   /* zoom xa vẫn vẽ tường 3D (trước đây <0.4 chỉ còn mảng xám phẳng) */
-    if (st.layers.places.visible) w.queryPlaces(r.x0 - 3, r.y0 - 3, r.x1 + 3, r.y1 + 6, function (p) { objs.push({ k: p.x + p.y + .2, p: p }); });
+    if (st.layers.places.visible) w.queryPlaces(r.x0 - 3, r.y0 - 3, r.x1 + 3, r.y1 + 6, function (p) { objs.push({ k: p.x + p.y + p.x*.001 + .0002, p: p }); });
     if (w.inb(w.spawn.x, w.spawn.y)) objs.push({ k: w.spawn.x + w.spawn.y + .1, sp: 1 });
     objs.sort(function (a, b) { return a.k - b.k; });
     var labels = [], selSet = new Set(st.sel.items.map(function (s) { return s.o; }));
     objs.forEach(function (o) {
+      if(o.hd){var qp=g2s(o.x,o.y);HD.draw(c,o.im,o.hd,qp[0],qp[1],z);
+        if(st.flags.borders && o.hd.kind!=='forest'){var own=w.owner[o.y*w.w+o.x],co=w.countries.find(function(a){return a.id===own});g.MSLDesert27.borders(c,w,o.x,o.y,qp[0],qp[1],z,co&&co.color,WM.tIndex);}return;}
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
-      if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
+      if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; var home=H16&&H16.byDeco(d.t);if(home){if(w.terrainAt(d.x,d.y)===WM.tIndex.grass&&!w.placeAt(d.x,d.y)){var hi=S.getImg(home.path);if(hi)H16.draw(c,hi,q2[0],q2[1],z);}return;}
+        if(hdReady.has(d.y*w.w+d.x)&&w.terrainAt(d.x,d.y)===WM.tIndex.forest&&(d.t==='tree'||d.t==='pine'))return;
+        if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, q3 = g2s(p.x + .5, p.y + .5); if (q3[0] < -90 || q3[0] > v.cw + 90 || q3[1] < -50 || q3[1] > v.ch + 130) return;
         var col = p.country ? (st.world.countries.filter(function (cc) { return cc.id === p.country; })[0] || { color: '#77c5a6' }).color : '#77c5a6', zz = Math.max(z, .28);
-        if (!S.drawAsset(c, 'k_' + p.kind, q3[0], q3[1], zz, p.img) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
-        labels.push({ p: p, px: q3[0], py: q3[1] - (p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz, col: col }); return; }
+        var H16=g.MSLHome16, ht=H16&&H16.select(p,st.assets), hi=ht&&S.getImg(ht.path), homeDrawn=hi&&H16.draw(c,hi,q3[0],q3[1],z);
+        if (!homeDrawn && !S.drawAsset(c, 'k_' + p.kind, q3[0], q3[1], zz, H16&&H16.byPath(p.img)?null:p.img) && A && A.KDRAW[p.kind]) A.KDRAW[p.kind](c, q3[0], q3[1], zz, p.country ? shade(col, .85) : null);
+        labels.push({ p: p, px: q3[0], py: q3[1] - (ht?30*z:(p.kind === 'capital' ? 56 : p.kind === 'realm' ? 40 : p.kind === 'village' ? 16 : 34) * zz), col: col }); return; }
       if (o.sp) { var q4 = g2s(w.spawn.x + .5, w.spawn.y + .5), zz2 = Math.max(z, .5); c.fillStyle = '#8fe3cf'; c.beginPath(); c.moveTo(q4[0], q4[1] - 22 * zz2); c.lineTo(q4[0] + 7 * zz2, q4[1] - 18 * zz2); c.lineTo(q4[0] - 7 * zz2, q4[1] - 18 * zz2); c.fill(); c.strokeStyle = '#8fe3cf'; c.lineWidth = 2; c.beginPath(); c.ellipse(q4[0], q4[1], 10 * zz2, 5 * zz2, 0, 0, 7); c.stroke(); }
     });
     WMR.FX.drawSwamp(c, { w: w, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z: z, proj: g2s }, performance.now());

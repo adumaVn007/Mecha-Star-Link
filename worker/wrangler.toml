@@ -17,3 +17,7 @@ new_sqlite_classes = ["World"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Accounts"]
+
+# Kiểm tra bản lưu: "log" = chỉ ghi log; xóa 2 dòng dưới để chặn hẳn
+[vars]
+GUARD = "log"
