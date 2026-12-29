@@ -31,7 +31,7 @@
     droneCtl: 'Điều khiển Drone', droneHangar: 'Sức chứa Drone', ohCap: 'Giới hạn quá nhiệt', ohThr: 'Ngưỡng quá nhiệt', bagCap: 'Tải trọng', radar: 'Radar'
   };
   var SLN = { head: 'Giáp đầu', body: 'Giáp thân', shoulder: 'Giáp vai', arm: 'Giáp tay', glove: 'Găng tay', leg: 'Giáp chân', boot: 'Giày', weapon: 'Vũ khí', backpack: 'Ba lô', wing: 'Cánh', pet: 'Pet', drone: 'Drone' };
-  var WKN = { sword: 'Kiếm', bow: 'Cung', hammer: 'Búa' };
+  var WKN = { sword: 'Kiếm', bow: 'Cung', hammer: 'Búa', claw: 'Trảo' };
   var WHO = { self: 'bản thân', enemy: 'mục tiêu', enemies: 'toàn bộ địch', team: 'toàn đội', ally: 'đồng minh' };
   var STAT_KIND = { pAtk: 'p', pDef: 'p', physPen: 'p', physCritRate: 'p', physCritDmg: 'p', physDmgRed: 'p', armorPenRate: 'p', meleeAcc: 'p', mAtk: 'm', mDef: 'm', magAcc: 'm', magCritRate: 'm', magCritDmg: 'm', magDmgRed: 'm' };
   var COND = { armorBroken: 'mục tiêu hết lá chắn hoặc đang bị giảm P.DEF', actsBeforeTarget: 'bạn hành động trước mục tiêu', targetHpBelow30: 'HP mục tiêu dưới 30%', 'distinctElements>=3': 'bạn mặc đồ có từ 3 hệ nguyên tố trở lên' };

@@ -511,13 +511,23 @@
     });
     return utopiaIdlePromise;
   }
+  var FENRIR_IDLE = 'assets/mecha-sprites/fenrir/combat.webp';
+  var FENRIR_EYES = 'assets/mecha-sprites/fenrir/eyes.webp';
   BG.fullSetIdle = function (ST, lib) {
     if (lib && lib !== LIB) BG.setLib(lib);
     var eq = (ST && ST.eq) || {};
-    return ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'].every(function (slot) {
+    var mechanical = ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'];
+    if (mechanical.every(function (slot) {
       var id = eq[slot], it = id && BG.findItem(id);
       return id === 'utopia_' + slot && it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Utopia';
-    }) ? UTOPIA_IDLE : '';
+    })) return UTOPIA_IDLE;
+    if (mechanical.every(function (slot) {
+      var id = eq[slot], it = id && BG.findItem(id);
+      return it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Fenrir' &&
+        Number.isInteger(+it.d.tier) && +it.d.tier >= 1 && +it.d.tier <= 6 &&
+        id === 'fenrir_' + slot + '_t' + it.d.tier;
+    })) return FENRIR_IDLE;
+    return '';
   };
 
   function renderModularMecha(container, ST, lib, options) {
@@ -577,7 +587,8 @@
     if (idle) {
       var wrap = container.querySelector('.mm-wrap'), image = document.createElement('img');
       image.className = 'mm-full-set-idle';
-      image.alt = 'Utopia';
+      var fenrir = idle === FENRIR_IDLE;
+      image.alt = fenrir ? 'Fenrir' : 'Utopia';
       image.draggable = false;
       image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;opacity:0';
       if (options.holo) image.style.objectPosition = 'center center'; /* keep feet on the equipment hologram */
@@ -589,14 +600,30 @@
           layer.style.visibility = 'hidden';
         });
         image.style.opacity = '1';
-        wrap.dataset.fullSet = 'Utopia';
+        wrap.dataset.fullSet = fenrir ? 'Fenrir' : 'Utopia';
         /* Combat's configured offset compensates for the old SVG's empty
            bottom margin; the full-body artwork reaches its canvas edge. */
         if (options.fullSetOffsetY) image.style.transform = 'translateY(' + (-num(options.fullSetOffsetY)) + 'px)';
+        if (fenrir) {
+          // Eye layer shares the exact same canvas and anchor as the base sprite.
+          // No animation of body, head, held weapon, tail or core.
+          if (!document.getElementById('fenrir-eye-style')) {
+            var style = document.createElement('style'); style.id = 'fenrir-eye-style';
+            style.textContent = '@keyframes fenrir-eye{0%,38%,47%,76%,100%{opacity:0;filter:brightness(1)}40%{opacity:1;filter:brightness(.2)}42%{opacity:1;filter:brightness(.2)}45%{opacity:.5;filter:brightness(.65)}78%{opacity:1;filter:brightness(1.28)}82%{opacity:0;filter:brightness(1)}} .mm-fenrir-eye{animation:fenrir-eye 5s linear infinite}@media(prefers-reduced-motion:reduce){.mm-fenrir-eye{animation:none!important;opacity:0!important}}';
+            document.head.appendChild(style);
+          }
+          var eye = document.createElement('img'); eye.alt = ''; eye.draggable = false;
+          eye.className = 'mm-fenrir-eye'; eye.setAttribute('aria-hidden', 'true');
+          eye.style.cssText = image.style.cssText;
+          eye.style.zIndex = '10'; eye.style.opacity = '0';
+          eye.onerror = function () { eye.remove(); };
+          wrap.appendChild(eye); eye.src = FENRIR_EYES;
+        }
       };
       image.onerror = function () { image.remove(); };
       wrap.appendChild(image);
-      loadUtopiaIdle().then(function (url) {
+      if (fenrir) image.src = FENRIR_IDLE;
+      else loadUtopiaIdle().then(function (url) {
         if (image.parentNode === wrap && wrap.isConnected) image.src = url;
       }).catch(function () {
         image.remove(); /* preserve original modular view if a part is missing */

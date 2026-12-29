@@ -152,6 +152,34 @@
       },
       "lab": "prime-mecha-lab.html?base=thien-van-phao-co",
       "rarity": 5
+    },
+    {
+      "id": "fenrir",
+      "code": "FENRIR",
+      "name": "Fenrir",
+      "type": "melee",
+      "type_vi": "Cận chiến",
+      "role": "Tấn công · Tốc độ",
+      "design": "Cơ giáp sói Fenrir 2D 4K; đuôi cơ khí, vũ khí trảo. Chưa có GLB hoặc góc nhìn sau.",
+      "slots": [
+        "head",
+        "torso",
+        "shoulder",
+        "arm",
+        "glove",
+        "leg",
+        "boot",
+        "backpack",
+        "wing",
+        "weapon",
+        "drone",
+        "pet"
+      ],
+      "files": {
+        "concept": "assets/mecha-sprites/fenrir/fenrir-4k.webp",
+        "preview_3quarter": "assets/mecha-sprites/fenrir/combat.webp"
+      },
+      "rarity": 3
     }
   ]
 }
