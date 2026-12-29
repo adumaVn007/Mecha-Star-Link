@@ -67,7 +67,8 @@
   "source_sha256": {
     "desert-settlements-v7.3.png": "90e134c3a25e76cb534a4ce0d99efc7a2438159ebe18acc3b3997af856d464b7",
     "desert-coastal-dry-art-v7.3.png": "f16ca339a5de1a1396707b277082efc38bb97c7298364e63d342ea89f2e6f4a5",
-    "desert-house-tent-v7.4.png": "439f22ae6fa090710fc7fbbe02d9989201703de23b2492f8c8126a15a931ece1"
+    "desert-house-tent-v7.4.png": "439f22ae6fa090710fc7fbbe02d9989201703de23b2492f8c8126a15a931ece1",
+    "desert-tent-v7.4.1.png": "b95c2722b1afc8d22cb3871eb2b97bd39d4350b1dd33f2cf5931fa5629c8591d"
   },
   "reference": {
     "file": "MSL-Approved-12-Forest-Tiles.webp",
@@ -1486,24 +1487,24 @@
       "category": "desert_settlement",
       "name": "desert_tent",
       "label_vi": "Túp lều sa mạc",
-      "source_art": "desert-house-tent-v7.4.png",
+      "source_art": "desert-tent-v7.4.1.png",
       "source_cell": 2,
       "road_connections": [],
       "registration": {
         "source_bbox": [
           22,
           221,
-          862,
+          861,
           664
         ],
         "front_slope": [
           0.528,
-          0.528
+          0.53
         ],
-        "source_footprint_width": 840,
-        "pixels_completed": 67
+        "source_footprint_width": 839,
+        "pixels_completed": 81
       },
-      "sha256": "47de8ed36c7a6e2e60f4f1795cbd48f4a4669474c56a823c61050bbe1b69c50b",
+      "sha256": "e304fc7add1ba22513273cf25e178e0b44fbfe8d8c19f9e5020bba95c13486f6",
       "atlas_cell": [
         3,
         4
@@ -1554,7 +1555,7 @@
     "settlements": 4,
     "masters": 41,
     "runtime": 41,
-    "unchanged_active_art_byte_identical": 39,
+    "unchanged_active_art_byte_identical": 40,
     "ground_coverage": "PASS",
     "alpha": "PASS"
   },
@@ -1705,6 +1706,7 @@
     63,
     64,
     65,
+    66,
     67,
     69
   ],
@@ -1727,5 +1729,7 @@
     51,
     52,
     53
-  ]
+  ],
+  "revision": "v7.4.1",
+  "change_note": "Tile 68: main tent enlarged to approximately the size of tile 66 house; small side tents, crates, barrels and fence retained. No other active art changed."
 }
