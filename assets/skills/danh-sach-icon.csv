@@ -53,23 +53,23 @@ WPN_HAM_003,Thiên Thạch Giáng Thế,Meteor Impact,Vũ khí,khiên,,xanh lá,
 WPN_HAM_004,Quét Sóng Xung Kích,Shockwave Swing,Vũ khí,khiên,,đậm tím,#6c0ac2,Dư chấn từ cú vung búa làm giảm lực đánh của đối phương.,x
 WPN_HAM_005,Tích Tụ Động Năng,Kinetic Charge,Vũ khí,khiên,,sáng vàng,#f0dd94,Nạp năng lượng vào đầu búa để tung đòn hủy diệt ở lượt sau.,x
 WPN_HAM_006,Thiết Ý Công Phá,Iron Will Smash,Vũ khí,khiên,,xanh lơ nhạt màu,#47c8d1,Vừa tấn công vừa cường hóa kháng khống chế cho bản thân.,x
-MCH_001,Drone Bầy Đàn Công Kích,Drone Swarm Strike,Cơ giáp,lục giác,,tím hồng,#f631a8,Điều khiển phi đội Drone xả hỏa lực dựa trên Điều khiển Drone.,
-MCH_002,Giao Thức Đánh Chặn,Interceptor Protocol,Cơ giáp,lục giác,,xanh lá,#59df16,"Drone bay quanh bảo vệ, đánh chặn đạn và hỗ trợ ngắm bắn.",
-MCH_003,Xả Nhiệt Khẩn Cấp,Thermal Venting,Cơ giáp,lục giác,,chàm,#666ff5,Xả toàn bộ nhiệt tích tụ thành luồng hơi nóng gây sát thương xung quanh.,
-MCH_004,Giới Hạn Quá Nhiệt,Overheat Limiter,Cơ giáp,lục giác,,đậm cam,#c23b0a,Mở rộng ngưỡng chịu nhiệt của lò phản ứng Mecha.,
-MCH_005,Khóa Mục Tiêu Radar,Radar Lock-On,Cơ giáp,lục giác,,sáng xanh ngọc,#94f0c5,"Sử dụng radar quét toàn diện, triệt tiêu khả năng né tránh của địch.",
-MCH_006,Gây Nhiễu Điện Tử,ECM Jamming,Cơ giáp,lục giác,,tím hồng nhạt màu,#bf47d1,Phát sóng gây nhiễu cảm biến và hệ thống điều khiển hỏa lực địch.,
-MCH_007,Tự Sửa Chữa Khẩn Cấp,Emergency Repair,Cơ giáp,lục giác,,vàng chanh,#dcf631,Kích hoạt nano-bot từ khoang chứa để vá giáp ngay lập tức.,
-MCH_008,Tăng Áp Động Cơ,Thruster Boost,Cơ giáp,lục giác,,xanh dương,#168edf,Đẩy công suất động cơ để giành quyền ưu tiên lượt hành động (không dịch chuyển ô).,
-MCH_009,Thả Hỏa Lực Hạng Nặng,Heavy Payload Drop,Cơ giáp,lục giác,,hồng,#f5668c,Xả kho đạn dự trữ từ Backpack gây sát thương vật lý diện rộng.,
-MCH_010,Liên Kết Drone Sửa Chữa,Drone Repair Link,Cơ giáp,lục giác,,đậm xanh lá,#0ac20a,Cử Drone hỗ trợ bám theo đồng minh để hồi phục liên tục.,
-MCH_011,Quá Tải Lò Phản Ứng,Core Overdrive,Cơ giáp,lục giác,,sáng chàm,#ac94f0,Đẩy toàn bộ thông số chiến đấu lên cực hạn với rủi ro chạm ngưỡng quá nhiệt.,
-MCH_012,Trường Lực Aegis,Aegis Field,Cơ giáp,lục giác,,cam nhạt màu,#d19a47,Dựng rào chắn năng lượng hấp thụ sát thương cho cơ giáp.,
-MCH_013,Đèn Chỉ Thị Laser,Laser Designator,Cơ giáp,lục giác,,xanh ngọc,#31f6dc,Đánh dấu điểm yếu bằng laser giúp đồng đội dồn sát thương hiệu quả. .,
-MCH_014,Cân Bằng Con Quay Hồi Chuyển,Gyro Stabilizer,Cơ giáp,lục giác,,tím hồng,#df16b7,"Ổn định trọng tâm Mecha, chống chịu tốt trước các đòn chí mạng và hiệu ứng xấu.",
-MCH_015,Thống Trị Không Trung,Aerial Dominance,Cơ giáp,lục giác,,vàng chanh,#b2f566,Tận dụng lợi thế bộ cánh Wing để tấn công từ trên cao và tăng né tránh.,
-MCH_016,Tự Hủy Drone Cảm Tử,Drone Self-Destruct,Cơ giáp,lục giác,,đậm xanh dương,#0a3bc2,Hy sinh một Drone lao thẳng vào mục tiêu gây nổ năng lượng lớn. .,
-MCH_017,Tái Chế Năng Lượng,Energy Recycler,Cơ giáp,lục giác,,sáng đỏ,#f09a94,Thu hồi nhiệt năng dư thừa để nạp lại mp cho hệ thống.,
+MCH_001,Drone Bầy Đàn Công Kích,Drone Swarm Strike,Cơ giáp,lục giác,,tím hồng,#f631a8,Điều khiển phi đội Drone xả hỏa lực dựa trên Điều khiển Drone.,x
+MCH_002,Giao Thức Đánh Chặn,Interceptor Protocol,Cơ giáp,lục giác,,xanh lá,#59df16,"Drone bay quanh bảo vệ, đánh chặn đạn và hỗ trợ ngắm bắn.",x
+MCH_003,Xả Nhiệt Khẩn Cấp,Thermal Venting,Cơ giáp,lục giác,,chàm,#666ff5,Xả toàn bộ nhiệt tích tụ thành luồng hơi nóng gây sát thương xung quanh.,x
+MCH_004,Giới Hạn Quá Nhiệt,Overheat Limiter,Cơ giáp,lục giác,,đậm cam,#c23b0a,Mở rộng ngưỡng chịu nhiệt của lò phản ứng Mecha.,x
+MCH_005,Khóa Mục Tiêu Radar,Radar Lock-On,Cơ giáp,lục giác,,sáng xanh ngọc,#94f0c5,"Sử dụng radar quét toàn diện, triệt tiêu khả năng né tránh của địch.",x
+MCH_006,Gây Nhiễu Điện Tử,ECM Jamming,Cơ giáp,lục giác,,tím hồng nhạt màu,#bf47d1,Phát sóng gây nhiễu cảm biến và hệ thống điều khiển hỏa lực địch.,x
+MCH_007,Tự Sửa Chữa Khẩn Cấp,Emergency Repair,Cơ giáp,lục giác,,vàng chanh,#dcf631,Kích hoạt nano-bot từ khoang chứa để vá giáp ngay lập tức.,x
+MCH_008,Tăng Áp Động Cơ,Thruster Boost,Cơ giáp,lục giác,,xanh dương,#168edf,Đẩy công suất động cơ để giành quyền ưu tiên lượt hành động (không dịch chuyển ô).,x
+MCH_009,Thả Hỏa Lực Hạng Nặng,Heavy Payload Drop,Cơ giáp,lục giác,,hồng,#f5668c,Xả kho đạn dự trữ từ Backpack gây sát thương vật lý diện rộng.,x
+MCH_010,Liên Kết Drone Sửa Chữa,Drone Repair Link,Cơ giáp,lục giác,,đậm xanh lá,#0ac20a,Cử Drone hỗ trợ bám theo đồng minh để hồi phục liên tục.,x
+MCH_011,Quá Tải Lò Phản Ứng,Core Overdrive,Cơ giáp,lục giác,,sáng chàm,#ac94f0,Đẩy toàn bộ thông số chiến đấu lên cực hạn với rủi ro chạm ngưỡng quá nhiệt.,x
+MCH_012,Trường Lực Aegis,Aegis Field,Cơ giáp,lục giác,,cam nhạt màu,#d19a47,Dựng rào chắn năng lượng hấp thụ sát thương cho cơ giáp.,x
+MCH_013,Đèn Chỉ Thị Laser,Laser Designator,Cơ giáp,lục giác,,xanh ngọc,#31f6dc,Đánh dấu điểm yếu bằng laser giúp đồng đội dồn sát thương hiệu quả. .,x
+MCH_014,Cân Bằng Con Quay Hồi Chuyển,Gyro Stabilizer,Cơ giáp,lục giác,,tím hồng,#df16b7,"Ổn định trọng tâm Mecha, chống chịu tốt trước các đòn chí mạng và hiệu ứng xấu.",x
+MCH_015,Thống Trị Không Trung,Aerial Dominance,Cơ giáp,lục giác,,vàng chanh,#b2f566,Tận dụng lợi thế bộ cánh Wing để tấn công từ trên cao và tăng né tránh.,x
+MCH_016,Tự Hủy Drone Cảm Tử,Drone Self-Destruct,Cơ giáp,lục giác,,đậm xanh dương,#0a3bc2,Hy sinh một Drone lao thẳng vào mục tiêu gây nổ năng lượng lớn. .,x
+MCH_017,Tái Chế Năng Lượng,Energy Recycler,Cơ giáp,lục giác,,sáng đỏ,#f09a94,Thu hồi nhiệt năng dư thừa để nạp lại mp cho hệ thống.,x
 SUP_001,Hồi Phục Nano,Nano-Heal,Hỗ trợ,thoi,,xanh lá nhạt màu,#47d175,Bơm dung dịch nano sửa chữa hư tổn cho một đồng minh.,x
 SUP_002,Xung Sửa Chữa Diện Rộng,Mass Repair Pulse,Hỗ trợ,thoi,,tím,#a831f6,Phát xung năng lượng phục hồi sinh lực cho cả đội hình.,x
 SUP_003,Dẫn Truyền Năng Lượng,Mana Conduit,Hỗ trợ,thoi,,vàng,#dfd116,Tiếp tế năng lượng vận hành kỹ năng cho đồng đội.,x
@@ -87,22 +87,22 @@ SUP_014,Ma Trận Giải Trừ,Dispel Matrix,Hỗ trợ,thoi,,xanh lá,#31f64c,V
 SUP_015,Liên Kết Hộ Vệ,Guardian Link,Hỗ trợ,thoi,,chàm,#6616df,Chia sẻ gánh nặng sát thương để cứu đồng đội nguy kịch.  (Share Damage).,x
 SUP_016,Xung Câm Lặng,Silence Pulse,Hỗ trợ,thoi,,vàng,#f5cf66,Ngắt kết nối hệ thống kích hoạt kỹ năng của mục tiêu..,x
 SUP_017,Nạp Lại Chiến Thuật,Tactical Recharge,Hỗ trợ,thoi,,đậm xanh lơ,#0ac2c2,Tối ưu hóa chu kỳ sử dụng kỹ năng của đồng đội.  (CD Reduce).,x
-SPC_001,Tinh Quang Hủy Diệt,Starlight Annihilation,Tuyệt kỹ,sao 8 cánh,,sáng tím hồng,#f094d1,Tuyệt kỹ hội tụ năng lượng sao bắn chùm tia hủy diệt đơn mục tiêu.,
-SPC_002,Bão Kiếm Omega,Omega Blade Storm,Tuyệt kỹ,sao 8 cánh,,xanh lá nhạt màu,#7ed147,Chuỗi 6 nhát chém tốc độ cao gây sát thương combo khổng lồ.,
-SPC_003,Pháo Điện Từ Quỹ Đạo,Orbital Railgun,Tuyệt kỹ,sao 8 cánh,,xanh dương,#314cf6,Bắn đạn siêu thanh xuyên thủng hoàn toàn lá chắn và một nửa giáp.,
-SPC_004,Đại Địa Chấn,Cataclysmic Quake,Tuyệt kỹ,sao 8 cánh,,đỏ,#df3e16,Đập nát mặt đất tạo dư chấn diện rộng làm suy yếu toàn đội địch.,
-SPC_005,Cộng Hưởng Tam Nguyên,Trinity Resonance,Tuyệt kỹ,sao 8 cánh,,xanh lá,#66f5a9,Kỹ năng kết hợp dành cho các bộ giáp phối nhiều nguyên tố. .,
-SPC_006,Phá Giới Hạn: Cuồng Nộ,Limit Break: Berserk,Tuyệt kỹ,sao 8 cánh,,đậm tím,#910ac2,Hy sinh độ bền cơ giáp để tung đòn đánh vượt ngưỡng giới hạn.,
-SPC_007,Điểm Kỳ Dị Không Độ,Zero-Point Singularity,Tuyệt kỹ,sao 8 cánh,,sáng vàng,#eaf094,Tạo trường hấp dẫn cục bộ làm tê liệt khả năng né tránh của địch.,
-SPC_008,Giao Thức Phượng Hoàng,Phoenix Protocol,Tuyệt kỹ,sao 8 cánh,,xanh lơ nhạt màu,#47a3d1,Kích hoạt một lần mỗi trận khi hp về 0..,
-SPC_009,Độ Không Tuyệt Đối,Absolute Zero,Tuyệt kỹ,sao 8 cánh,băng,xanh lơ,#31dcf6,Đóng băng hoàn toàn hệ thống vận hành của mục tiêu..,
-SPC_010,Siêu Tân Tinh Tan Chảy,Supernova Meltdown,Tuyệt kỹ,sao 8 cánh,,hồng,#df1659,Giải phóng toàn bộ nhiệt năng tích tụ thành vụ nổ hủy diệt toàn sân.,
-SPC_011,Ngưng Đọng Thời Gian,Chrono Stasis,Tuyệt kỹ,sao 8 cánh,,xanh lá,#6ff566,Ép xung bộ xử lý trung tâm để giành thêm một lượt hành động. .,
-SPC_012,Thần Chết Đoạt Hồn,Soul Reaper,Tuyệt kỹ,sao 8 cánh,,đậm chàm,#2f0ac2,Gây sát thương hỗn hợp và khóa chặt khả năng sửa chữa của địch.  (Anti-Heal).,
-SPC_013,Đồng Bộ Cơ Giáp: Toàn Hỏa Lực,Mecha Sync: Full Burst,Tuyệt kỹ,sao 8 cánh,,sáng cam,#f0c594,Khai hỏa đồng loạt tất cả hệ thống vũ khí trên cơ giáp.,
-SPC_014,Thánh Vực Bất Khả Xâm Phạm,Divine Sanctuary,Tuyệt kỹ,sao 8 cánh,,xanh ngọc nhạt màu,#47d1b6,Dựng kết giới phòng thủ tối thượng bảo vệ cả đội qua lượt công kích mạnh của địch.,
-SPC_015,Hư Không Diệt Thế,Void Annihilation,Tuyệt kỹ,sao 8 cánh,hư không,tím,#7416df,Xóa sổ mọi lớp bảo vệ năng lượng trước khi gây sát thương.,
-SPC_016,Màn Hạ Màn Tuyệt Đối,Grand Finale,Tuyệt kỹ,sao 8 cánh,,tím hồng,#df16d1,Đòn kết thúc chuỗi liên kích của cả đội hình. .,
+SPC_001,Tinh Quang Hủy Diệt,Starlight Annihilation,Tuyệt kỹ,sao 8 cánh,,sáng tím hồng,#f094d1,Tuyệt kỹ hội tụ năng lượng sao bắn chùm tia hủy diệt đơn mục tiêu.,x
+SPC_002,Bão Kiếm Omega,Omega Blade Storm,Tuyệt kỹ,sao 8 cánh,,xanh lá nhạt màu,#7ed147,Chuỗi 6 nhát chém tốc độ cao gây sát thương combo khổng lồ.,x
+SPC_003,Pháo Điện Từ Quỹ Đạo,Orbital Railgun,Tuyệt kỹ,sao 8 cánh,,xanh dương,#314cf6,Bắn đạn siêu thanh xuyên thủng hoàn toàn lá chắn và một nửa giáp.,x
+SPC_004,Đại Địa Chấn,Cataclysmic Quake,Tuyệt kỹ,sao 8 cánh,,đỏ,#df3e16,Đập nát mặt đất tạo dư chấn diện rộng làm suy yếu toàn đội địch.,x
+SPC_005,Cộng Hưởng Tam Nguyên,Trinity Resonance,Tuyệt kỹ,sao 8 cánh,,xanh lá,#66f5a9,Kỹ năng kết hợp dành cho các bộ giáp phối nhiều nguyên tố. .,x
+SPC_006,Phá Giới Hạn: Cuồng Nộ,Limit Break: Berserk,Tuyệt kỹ,sao 8 cánh,,đậm tím,#910ac2,Hy sinh độ bền cơ giáp để tung đòn đánh vượt ngưỡng giới hạn.,x
+SPC_007,Điểm Kỳ Dị Không Độ,Zero-Point Singularity,Tuyệt kỹ,sao 8 cánh,,sáng vàng,#eaf094,Tạo trường hấp dẫn cục bộ làm tê liệt khả năng né tránh của địch.,x
+SPC_008,Giao Thức Phượng Hoàng,Phoenix Protocol,Tuyệt kỹ,sao 8 cánh,,xanh lơ nhạt màu,#47a3d1,Kích hoạt một lần mỗi trận khi hp về 0..,x
+SPC_009,Độ Không Tuyệt Đối,Absolute Zero,Tuyệt kỹ,sao 8 cánh,băng,xanh lơ,#31dcf6,Đóng băng hoàn toàn hệ thống vận hành của mục tiêu..,x
+SPC_010,Siêu Tân Tinh Tan Chảy,Supernova Meltdown,Tuyệt kỹ,sao 8 cánh,,hồng,#df1659,Giải phóng toàn bộ nhiệt năng tích tụ thành vụ nổ hủy diệt toàn sân.,x
+SPC_011,Ngưng Đọng Thời Gian,Chrono Stasis,Tuyệt kỹ,sao 8 cánh,,xanh lá,#6ff566,Ép xung bộ xử lý trung tâm để giành thêm một lượt hành động. .,x
+SPC_012,Thần Chết Đoạt Hồn,Soul Reaper,Tuyệt kỹ,sao 8 cánh,,đậm chàm,#2f0ac2,Gây sát thương hỗn hợp và khóa chặt khả năng sửa chữa của địch.  (Anti-Heal).,x
+SPC_013,Đồng Bộ Cơ Giáp: Toàn Hỏa Lực,Mecha Sync: Full Burst,Tuyệt kỹ,sao 8 cánh,,sáng cam,#f0c594,Khai hỏa đồng loạt tất cả hệ thống vũ khí trên cơ giáp.,x
+SPC_014,Thánh Vực Bất Khả Xâm Phạm,Divine Sanctuary,Tuyệt kỹ,sao 8 cánh,,xanh ngọc nhạt màu,#47d1b6,Dựng kết giới phòng thủ tối thượng bảo vệ cả đội qua lượt công kích mạnh của địch.,x
+SPC_015,Hư Không Diệt Thế,Void Annihilation,Tuyệt kỹ,sao 8 cánh,hư không,tím,#7416df,Xóa sổ mọi lớp bảo vệ năng lượng trước khi gây sát thương.,x
+SPC_016,Màn Hạ Màn Tuyệt Đối,Grand Finale,Tuyệt kỹ,sao 8 cánh,,tím hồng,#df16d1,Đòn kết thúc chuỗi liên kích của cả đội hình. .,x
 PAS_001,Khung Giáp Khổng Lồ,Titan Frame,Nội tại,vuông bo góc,,vàng chanh,#bcf566,"Gia cường khung xương cơ giáp, tăng trực tiếp sinh lực và sức mạnh.",x
 PAS_002,Ép Xung Thần Kinh,Neural Overclock,Nội tại,vuông bo góc,,sáng xanh dương,#94b2f0,Mở rộng băng thông xử lý năng lượng và trí tuệ.,x
 PAS_003,Phản Xạ Thủy Lực,Hydraulic Reflex,Nội tại,vuông bo góc,,sáng đỏ,#f09494,Tối ưu hóa khớp nối chân giúp tăng độ linh hoạt và thứ tự lượt.,x
@@ -173,23 +173,23 @@ WPN_HAM_009,San Phẳng Địa Hình,Bulldoze Quake,Vũ khí,khiên,,tím hồng
 WPN_HAM_010,Búa Tạ Ngàn Tấn,Gigaton Hammer,Vũ khí,khiên,,đậm vàng chanh,#6cc20a,Cảm hứng *Gigaton Hammer*: đòn búa siêu trọng có thời gian hồi phục cơ học 1 lượt.,x
 WPN_HAM_011,Thế Thủ Thiết Bích,Iron Defense Brace,Vũ khí,khiên,,xanh dương nhạt màu,#476cd1,Cảm hứng *Iron Defense*: dựng thân búa khổng lồ làm lá chắn che chắn toàn bộ cơ giáp.,x
 WPN_HAM_012,Đập Rơi Mục Tiêu,Smack Down,Vũ khí,khiên,,đỏ nhạt màu,#d14747,Cảm hứng *Smack Down*: cú đập từ trên xuống ép mục tiêu mất thế cân bằng.,x
-MCH_018,Ma Trận Khiên Drone,Drone Shield Matrix,Cơ giáp,lục giác,,xanh lá,#31f673,Triển khai các Drone tạo thành lưới năng lượng bảo vệ cả đội hình.,
-MCH_019,Xả Két Tản Nhiệt,Heat Sink Purge,Cơ giáp,lục giác,,tím,#8e16df,Kích hoạt bình làm mát nitơ lỏng đưa nhiệt độ lò phản ứng về mức an toàn.,
-MCH_020,Kích Nổ Dư Chấn,Aftermath Detonation,Cơ giáp,lục giác,,vàng,#f5e266,Cảm hứng *Aftermath*: hệ thống tự hủy lõi phụ gây tổn thất lớn cho kẻ kết liễu.,
-MCH_021,Xung Nhiễu Radar Diện Rộng,Radar Jamming Pulse,Cơ giáp,lục giác,,đậm xanh lơ,#0a9dc2,Làm mù hệ thống định vị của đối phương dựa trên chỉ số radar bản thân.,
-MCH_022,Loạt Laser Drone Đồng Bộ,Drone Laser Volley,Cơ giáp,lục giác,,hồng,#f6319a,Các Drone phóng tia laser hội tụ vào một điểm yếu duy nhất.,
-MCH_023,Phóng Khoang Tiếp Tế,Cargo Ballistics,Cơ giáp,lục giác,,xanh lá nhạt màu,#63d147,Cảm hứng *Fling*: phóng thẳng container hàng nặng từ Backpack vào đầu địch.,
-MCH_024,Xả Đạn Quá Nhiệt,Overheat Barrage,Cơ giáp,lục giác,,chàm,#3f31f6,Tận dụng nhiệt năng dư thừa trong lò để cường hóa hỏa lực pháo năng lượng.,
-MCH_025,Pháo Sáng Đánh Lạc Hướng,Wing Flare Decoy,Cơ giáp,lục giác,,cam,#df5916,Thả mồi bẫy nhiệt từ bộ cánh Wing để làm lệch hướng đạn tầm xa.,
-MCH_026,Khởi Động Lại Hệ Thống Phụ,Sub-System Reboot,Cơ giáp,lục giác,,xanh ngọc,#66f5c5,Đưa các thông số vận hành cơ giáp trở về trạng thái chuẩn ban đầu.,
-MCH_027,Drone Xung Điện Từ,Drone EMP Strike,Cơ giáp,lục giác,,đậm tím hồng,#b60ac2,Drone áp sát phóng xung điện làm sập hệ thống điều tiết năng lượng địch.,
-MCH_028,Quá Mô-Men Thủy Lực,Hydraulic Over-Torque,Cơ giáp,lục giác,,sáng vàng chanh,#ddf094,Ép áp suất dầu thủy lực lên mức tối đa để tung cú đánh ngàn cân.,
-MCH_029,Thuật Toán Dự Đoán Quỹ Đạo,Predictive Targeting,Cơ giáp,lục giác,,xanh dương,#66a9f5,Máy tính trung tâm tính toán trước hướng né tránh của mục tiêu.,
-MCH_030,Xuất Kích Toàn Bộ Hangar,Drone Hangar Launch,Cơ giáp,lục giác,,đỏ,#f63159,Huy động 100% số lượng Drone trong khoang droneHangar cùng tham chiến.,
-MCH_031,Kích Nổ Giáp Phản Ứng,Reactive Armor Blast,Cơ giáp,lục giác,,xanh lá,#16df31,Cho nổ lớp gạch giáp phản ứng bên ngoài để đẩy lùi sát thương cận chiến.,
-MCH_032,Bộ Chuyển Đổi Nhiên Liệu,Bio-Fuel Converter,Cơ giáp,lục giác,,chàm,#9f66f5,Rút năng lượng từ khung giáp phụ để cấp nguồn khẩn cấp cho lò phản ứng.,
-MCH_033,Khoang Tên Lửa Siêu Nhỏ,Micro-Missile Pod,Cơ giáp,lục giác,,đậm vàng,#c2850a,Khai hỏa 6 quả tên lửa dẫn đường tầm ngắn tích hợp trên vai/lưng.,
-MCH_034,Chế Độ Pháo Đài Cố Định,Mecha Fortress Mode,Cơ giáp,lục giác,,sáng xanh lơ,#94f0f0,Khóa chặt khớp chân xuống mặt đất để tối ưu độ ổn định và phòng thủ.,
+MCH_018,Ma Trận Khiên Drone,Drone Shield Matrix,Cơ giáp,lục giác,,xanh lá,#31f673,Triển khai các Drone tạo thành lưới năng lượng bảo vệ cả đội hình.,x
+MCH_019,Xả Két Tản Nhiệt,Heat Sink Purge,Cơ giáp,lục giác,,tím,#8e16df,Kích hoạt bình làm mát nitơ lỏng đưa nhiệt độ lò phản ứng về mức an toàn.,x
+MCH_020,Kích Nổ Dư Chấn,Aftermath Detonation,Cơ giáp,lục giác,,vàng,#f5e266,Cảm hứng *Aftermath*: hệ thống tự hủy lõi phụ gây tổn thất lớn cho kẻ kết liễu.,x
+MCH_021,Xung Nhiễu Radar Diện Rộng,Radar Jamming Pulse,Cơ giáp,lục giác,,đậm xanh lơ,#0a9dc2,Làm mù hệ thống định vị của đối phương dựa trên chỉ số radar bản thân.,x
+MCH_022,Loạt Laser Drone Đồng Bộ,Drone Laser Volley,Cơ giáp,lục giác,,hồng,#f6319a,Các Drone phóng tia laser hội tụ vào một điểm yếu duy nhất.,x
+MCH_023,Phóng Khoang Tiếp Tế,Cargo Ballistics,Cơ giáp,lục giác,,xanh lá nhạt màu,#63d147,Cảm hứng *Fling*: phóng thẳng container hàng nặng từ Backpack vào đầu địch.,x
+MCH_024,Xả Đạn Quá Nhiệt,Overheat Barrage,Cơ giáp,lục giác,,chàm,#3f31f6,Tận dụng nhiệt năng dư thừa trong lò để cường hóa hỏa lực pháo năng lượng.,x
+MCH_025,Pháo Sáng Đánh Lạc Hướng,Wing Flare Decoy,Cơ giáp,lục giác,,cam,#df5916,Thả mồi bẫy nhiệt từ bộ cánh Wing để làm lệch hướng đạn tầm xa.,x
+MCH_026,Khởi Động Lại Hệ Thống Phụ,Sub-System Reboot,Cơ giáp,lục giác,,xanh ngọc,#66f5c5,Đưa các thông số vận hành cơ giáp trở về trạng thái chuẩn ban đầu.,x
+MCH_027,Drone Xung Điện Từ,Drone EMP Strike,Cơ giáp,lục giác,,đậm tím hồng,#b60ac2,Drone áp sát phóng xung điện làm sập hệ thống điều tiết năng lượng địch.,x
+MCH_028,Quá Mô-Men Thủy Lực,Hydraulic Over-Torque,Cơ giáp,lục giác,,sáng vàng chanh,#ddf094,Ép áp suất dầu thủy lực lên mức tối đa để tung cú đánh ngàn cân.,x
+MCH_029,Thuật Toán Dự Đoán Quỹ Đạo,Predictive Targeting,Cơ giáp,lục giác,,xanh dương,#66a9f5,Máy tính trung tâm tính toán trước hướng né tránh của mục tiêu.,x
+MCH_030,Xuất Kích Toàn Bộ Hangar,Drone Hangar Launch,Cơ giáp,lục giác,,đỏ,#f63159,Huy động 100% số lượng Drone trong khoang droneHangar cùng tham chiến.,x
+MCH_031,Kích Nổ Giáp Phản Ứng,Reactive Armor Blast,Cơ giáp,lục giác,,xanh lá,#16df31,Cho nổ lớp gạch giáp phản ứng bên ngoài để đẩy lùi sát thương cận chiến.,x
+MCH_032,Bộ Chuyển Đổi Nhiên Liệu,Bio-Fuel Converter,Cơ giáp,lục giác,,chàm,#9f66f5,Rút năng lượng từ khung giáp phụ để cấp nguồn khẩn cấp cho lò phản ứng.,x
+MCH_033,Khoang Tên Lửa Siêu Nhỏ,Micro-Missile Pod,Cơ giáp,lục giác,,đậm vàng,#c2850a,Khai hỏa 6 quả tên lửa dẫn đường tầm ngắn tích hợp trên vai/lưng.,x
+MCH_034,Chế Độ Pháo Đài Cố Định,Mecha Fortress Mode,Cơ giáp,lục giác,,sáng xanh lơ,#94f0f0,Khóa chặt khớp chân xuống mặt đất để tối ưu độ ổn định và phòng thủ.,x
 SUP_018,Tiếng Gầm Uy Hiếp,Intimidating Roar,Hỗ trợ,thoi,,tím hồng nhạt màu,#d147ac,Cảm hứng *Intimidate*: phát sóng âm tần số thấp làm suy giảm nhuệ khí và lực đánh địch.,x
 SUP_019,Luồng Gió Thuận Chiều,Tailwind Surge,Hỗ trợ,thoi,,xanh lá,#a9f566,Cảm hứng *Tailwind*: tạo luồng khí động học đẩy nhanh thứ tự lượt của cả đội.,x
 SUP_020,Đảo Ngược Không Gian,Trick Room Inversion,Hỗ trợ,thoi,,xanh dương,#1631df,"Cảm hứng *Trick Room*: bẻ cong trường thời gian chiến thuật, cực mạnh cho đội hình giáp nặng.",x
@@ -207,21 +207,21 @@ SUP_031,Đánh Cắp Cường Hóa,Snatch Protocol,Hỗ trợ,thoi,,tím hồng,
 SUP_032,Xung Hồi Phục Tập Trung,Heal Pulse,Hỗ trợ,thoi,,vàng chanh,#9cdf16,Cảm hứng *Heal Pulse*: tập trung toàn bộ năng lượng sửa chữa vào một mục tiêu.,x
 SUP_033,Hoán Đổi Công Suất,Power Swap,Hỗ trợ,thoi,,xanh dương,#6695f5,Cảm hứng *Power Swap*: đảo ngược lợi thế tấn công của kẻ địch.,x
 SUP_034,Hoán Đổi Phòng Ngự,Guard Swap,Hỗ trợ,thoi,,đậm đỏ,#c20a16,Cảm hứng *Guard Swap*: tước đoạt khả năng chống chịu vừa được buff của địch.,x
-SPC_017,Đại Pháo Siêu Năng Lượng,Hyper Beam Cannon,Tuyệt kỹ,sao 8 cánh,,sáng xanh lá,#94f0a6,Cảm hứng *Hyper Beam*: hỏa lực hủy diệt tối thượng nhưng gây quá tải 1 lượt.,
-SPC_018,Xung Kích Khổng Lồ,Giga Impact Rush,Tuyệt kỹ,sao 8 cánh,,tím nhạt màu,#9147d1,Cảm hứng *Giga Impact*: phiên bản vật lý của đại pháo siêu năng lượng.,
-SPC_019,Cận Chiến Cuồng Bạo,Close Combat Fury,Tuyệt kỹ,sao 8 cánh,,vàng,#dfb716,"Cảm hứng *Close Combat*: dồn toàn lực áp sát tấn công, bỏ qua phòng thủ bản thân.",
-SPC_020,Mưa Thiên Thạch Hủy Diệt,Draco Meteor Shower,Tuyệt kỹ,sao 8 cánh,,xanh lơ,#16c4df,Cảm hứng *Draco Meteor*: triệu hồi mưa năng lượng diện rộng cực mạnh.,
-SPC_021,Tần Số Khúc Hát Diệt Vong,Perish Song Frequency,Tuyệt kỹ,sao 8 cánh,,tím hồng,#f566bc,Cảm hứng *Perish Song*: đòn tâm lý/chiến thuật đếm ngược thời gian trận đấu.,
-SPC_022,Liên Kết Định Mệnh,Destiny Bond Link,Tuyệt kỹ,sao 8 cánh,,đậm xanh lá,#47c20a,Cảm hứng *Destiny Bond*: khóa chặt lõi năng lượng với kẻ tấn công chí mạng.,
-SPC_023,Phá Vỏ Bứt Phá,Shell Smash Protocol,Tuyệt kỹ,sao 8 cánh,,sáng chàm,#9494f0,Cảm hứng *Shell Smash*: tháo bỏ lớp giáp nặng bên ngoài để giải phóng tốc độ và hỏa lực.,
-SPC_024,Cộng Hưởng Địa Mạch,Geomancy Resonance,Tuyệt kỹ,sao 8 cánh,,cam nhạt màu,#d16c47,Cảm hứng *Geomancy*: hấp thụ năng lượng trường lực để bứt phá toàn diện.,
-SPC_025,Phán Quyết Tinh Tú,Judgment Starfall,Tuyệt kỹ,sao 8 cánh,,xanh ngọc,#31f69a,Cảm hứng *Judgment*: đòn phán quyết tối thượng tự thích ứng với điểm yếu địch.,
-SPC_026,Canh Bạc Cuối Cùng,Final Gambit,Tuyệt kỹ,sao 8 cánh,,tím hồng,#c416df,Cảm hứng *Final Gambit*: dồn toàn bộ sinh mệnh cơ giáp vào một đòn duy nhất.,
-SPC_027,Trống Trận Cực Hạn,Belly Drum Overclock,Tuyệt kỹ,sao 8 cánh,,vàng chanh,#e2f566,Cảm hứng *Belly Drum*: đẩy công suất tấn công vật lý lên ngưỡng tối đa ngay lập tức.,
-SPC_028,Máy Chém Tuyệt Mệnh,Guillotine Sever,Tuyệt kỹ,sao 8 cánh,,đậm xanh dương,#0a6cc2,Cảm hứng *Guillotine*: nhát chém nhắm thẳng vào khoang lái.,
-SPC_029,Ma Trận Hàn Băng Tuyệt Đối,Sheer Cold Matrix,Tuyệt kỹ,sao 8 cánh,băng,xanh lơ nhạt màu,#47bfd1,Cảm hứng *Sheer Cold*: đóng băng hoàn toàn lõi năng lượng đối phương.,
-SPC_030,Siêu Xung Kích Chữ V,V-Create Overdrive,Tuyệt kỹ,sao 8 cánh,,hồng,#f63166,Cảm hứng *V-create*: đòn lao công phá bùng nổ nhiệt năng cực đại.,
-SPC_031,Loạt Đạn Tinh Vân,Astral Barrage,Tuyệt kỹ,sao 8 cánh,,xanh lá,#31f631,Cảm hứng *Astral Barrage*: cơn bão năng lượng càng đánh càng mạnh.,
+SPC_017,Đại Pháo Siêu Năng Lượng,Hyper Beam Cannon,Tuyệt kỹ,sao 8 cánh,,sáng xanh lá,#94f0a6,Cảm hứng *Hyper Beam*: hỏa lực hủy diệt tối thượng nhưng gây quá tải 1 lượt.,x
+SPC_018,Xung Kích Khổng Lồ,Giga Impact Rush,Tuyệt kỹ,sao 8 cánh,,tím nhạt màu,#9147d1,Cảm hứng *Giga Impact*: phiên bản vật lý của đại pháo siêu năng lượng.,x
+SPC_019,Cận Chiến Cuồng Bạo,Close Combat Fury,Tuyệt kỹ,sao 8 cánh,,vàng,#dfb716,"Cảm hứng *Close Combat*: dồn toàn lực áp sát tấn công, bỏ qua phòng thủ bản thân.",x
+SPC_020,Mưa Thiên Thạch Hủy Diệt,Draco Meteor Shower,Tuyệt kỹ,sao 8 cánh,,xanh lơ,#16c4df,Cảm hứng *Draco Meteor*: triệu hồi mưa năng lượng diện rộng cực mạnh.,x
+SPC_021,Tần Số Khúc Hát Diệt Vong,Perish Song Frequency,Tuyệt kỹ,sao 8 cánh,,tím hồng,#f566bc,Cảm hứng *Perish Song*: đòn tâm lý/chiến thuật đếm ngược thời gian trận đấu.,x
+SPC_022,Liên Kết Định Mệnh,Destiny Bond Link,Tuyệt kỹ,sao 8 cánh,,đậm xanh lá,#47c20a,Cảm hứng *Destiny Bond*: khóa chặt lõi năng lượng với kẻ tấn công chí mạng.,x
+SPC_023,Phá Vỏ Bứt Phá,Shell Smash Protocol,Tuyệt kỹ,sao 8 cánh,,sáng chàm,#9494f0,Cảm hứng *Shell Smash*: tháo bỏ lớp giáp nặng bên ngoài để giải phóng tốc độ và hỏa lực.,x
+SPC_024,Cộng Hưởng Địa Mạch,Geomancy Resonance,Tuyệt kỹ,sao 8 cánh,,cam nhạt màu,#d16c47,Cảm hứng *Geomancy*: hấp thụ năng lượng trường lực để bứt phá toàn diện.,x
+SPC_025,Phán Quyết Tinh Tú,Judgment Starfall,Tuyệt kỹ,sao 8 cánh,,xanh ngọc,#31f69a,Cảm hứng *Judgment*: đòn phán quyết tối thượng tự thích ứng với điểm yếu địch.,x
+SPC_026,Canh Bạc Cuối Cùng,Final Gambit,Tuyệt kỹ,sao 8 cánh,,tím hồng,#c416df,Cảm hứng *Final Gambit*: dồn toàn bộ sinh mệnh cơ giáp vào một đòn duy nhất.,x
+SPC_027,Trống Trận Cực Hạn,Belly Drum Overclock,Tuyệt kỹ,sao 8 cánh,,vàng chanh,#e2f566,Cảm hứng *Belly Drum*: đẩy công suất tấn công vật lý lên ngưỡng tối đa ngay lập tức.,x
+SPC_028,Máy Chém Tuyệt Mệnh,Guillotine Sever,Tuyệt kỹ,sao 8 cánh,,đậm xanh dương,#0a6cc2,Cảm hứng *Guillotine*: nhát chém nhắm thẳng vào khoang lái.,x
+SPC_029,Ma Trận Hàn Băng Tuyệt Đối,Sheer Cold Matrix,Tuyệt kỹ,sao 8 cánh,băng,xanh lơ nhạt màu,#47bfd1,Cảm hứng *Sheer Cold*: đóng băng hoàn toàn lõi năng lượng đối phương.,x
+SPC_030,Siêu Xung Kích Chữ V,V-Create Overdrive,Tuyệt kỹ,sao 8 cánh,,hồng,#f63166,Cảm hứng *V-create*: đòn lao công phá bùng nổ nhiệt năng cực đại.,x
+SPC_031,Loạt Đạn Tinh Vân,Astral Barrage,Tuyệt kỹ,sao 8 cánh,,xanh lá,#31f631,Cảm hứng *Astral Barrage*: cơn bão năng lượng càng đánh càng mạnh.,x
 SPC_032,Thánh Kiếm Cự Thú,Behemoth Blade,Tuyệt kỹ,sao 8 cánh,,chàm,#9566f5,Cảm hứng *Behemoth Blade*: khắc tinh của các đơn vị khổng lồ hoặc đang bật khiên.,x
 PAS_017,Quang Học Mắt Ưng,Keen Eye Optics,Nội tại,vuông bo góc,,cam,#f5bc66,Cảm hứng *Keen Eye*: hệ thống khóa mục tiêu không bao giờ bị làm mù hay giảm chuẩn xác.,x
 PAS_018,Khung Gầm Kiên Cố,Sturdy Chassis,Nội tại,vuông bo góc,,sáng xanh lơ,#94f0ea,Cảm hứng *Sturdy*: bảo vệ phi công khỏi các đòn sát thương sốc chết người.,x
@@ -335,9 +335,9 @@ PAS_073,Nội Tại Mạch Siêu Dẫn,Superconductor Wiring,Nội tại,vuông 
 ELM_090,Ám Kích Bóng Tối,Shadow Ambush Slash,Nguyên tố,tròn,bóng tối,tím,#c231f6,Tận dụng thuộc tính Dark trên vũ khí tung đòn hiểm hóc vào điểm mù cảm biến địch.,x
 ELM_091,Xung Ám Ảnh Suy Yếu,Dread Curse Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#dd94f0,Phát sóng nhiễu tâm lý/hệ thống từ lõi hệ Dark làm giảm mạnh sức tấn công của mục tiêu.,x
 ELM_092,Màn Sương Đêm Tối,Nightfall Miasma,Nguyên tố,tròn,bóng tối,tím nhạt màu,#b647d1,Giải phóng trường năng lượng tối làm suy giảm độ chính xác và kháng hiệu ứng toàn đội địch.,x
-ELM_093,Trảm Hút Tinh Hoa,Soul Siphon Strike,Nguyên tố,tròn,bóng tối,tím,#b716df,Rút năng lượng vận hành của mục tiêu thông qua vũ khí hệ Dark để tự sửa chữa.,
-ELM_094,Màn Che Nhật Thực,Eclipse Veil,Nguyên tố,tròn,bóng tối,tím,#d866f5,Kích hoạt lớp ngụy trang năng lượng hệ Dark trên giáp để tránh đòn chí mạng.,
-ELM_095,Loạt Đạn Ác Ý,Malice Barrage,Nguyên tố,tròn,bóng tối,đậm tím,#9d0ac2,"Bắn 2 luồng năng lượng hệ Dark, mỗi debuff trên mục tiêu tăng +15% sát thương.",
+ELM_093,Trảm Hút Tinh Hoa,Soul Siphon Strike,Nguyên tố,tròn,bóng tối,tím,#b716df,Rút năng lượng vận hành của mục tiêu thông qua vũ khí hệ Dark để tự sửa chữa.,x
+ELM_094,Màn Che Nhật Thực,Eclipse Veil,Nguyên tố,tròn,bóng tối,tím,#d866f5,Kích hoạt lớp ngụy trang năng lượng hệ Dark trên giáp để tránh đòn chí mạng.,x
+ELM_095,Loạt Đạn Ác Ý,Malice Barrage,Nguyên tố,tròn,bóng tối,đậm tím,#9d0ac2,"Bắn 2 luồng năng lượng hệ Dark, mỗi debuff trên mục tiêu tăng +15% sát thương.",x
 PAS_074,Nội Tại Đồng Điệu Ám Lõi,Umbra Core Affinity,Nội tại,vuông bo góc,bóng tối,tím nhạt màu,#a347d1,Tăng 20% hiệu quả sát thương và suy yếu từ các trang bị mang thuộc tính Dark.,
 PAS_075,Nội Tại Ma Trận Tàng Hình,Stealth Cloak Matrix,Nội tại,vuông bo góc,bóng tối,tím,#b531f6,Tăng độ ẩn mình và khả năng né tránh khi cơ giáp mang trang bị thuộc tính Dark.,
 PAS_076,Nội Tại Bản Năng Chớp Thời Cơ,Opportunist Instinct,Nội tại,vuông bo góc,bóng tối,tím,#9c16df,Tăng mạnh tỷ lệ chí mạng khi tấn công kẻ địch đang chịu bất kỳ hiệu ứng bất lợi nào.,
