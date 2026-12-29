@@ -92,6 +92,7 @@
         if(st.flags.borders && o.hd.kind!=='forest'){var own=w.owner[o.y*w.w+o.x],co=w.countries.find(function(a){return a.id===own});g.MSLDesert27.borders(c,w,o.x,o.y,qp[0],qp[1],z,co&&co.color,WM.tIndex);}return;}
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; var home=H16&&H16.byDeco(d.t);if(home){if(w.terrainAt(d.x,d.y)===WM.tIndex.grass&&!w.placeAt(d.x,d.y)){var hi=S.getImg(home.path);if(hi)H16.draw(c,hi,q2[0],q2[1],z);}return;}
+        if(hdReady.has(d.y*w.w+d.x)&&w.terrainAt(d.x,d.y)===WM.tIndex.rock&&HD.mountainDeco(d.t))return;
         if(hdReady.has(d.y*w.w+d.x)&&w.terrainAt(d.x,d.y)===WM.tIndex.forest&&(d.t==='tree'||d.t==='pine'))return;
         if (!S.drawAsset(c, 'd_' + d.t, q2[0], q2[1], z, null, d.x, d.y) && A && A.DRAW[d.t]) A.DRAW[d.t](c, q2[0], q2[1], z); return; }
       if (o.p) { var p = o.p, q3 = g2s(p.x + .5, p.y + .5); if (q3[0] < -90 || q3[0] > v.cw + 90 || q3[1] < -50 || q3[1] > v.ch + 130) return;

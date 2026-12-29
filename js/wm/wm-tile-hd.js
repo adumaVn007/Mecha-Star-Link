@@ -130,8 +130,15 @@ function waterImage(t,getImg){
  return c;
 }
 
+const mountainPath=id=>'assets/worldmap/mountain-hd/'+String(id).padStart(2,'0')+'.png';
+const mountainDeco=t=>['peak','boulder','mount','mount_snow','mount_fire','mount_warm'].includes(t);
+function mountain(x,y){
+ const id=1+fHash(x,y)%30;
+ return {kind:'mountain',id,path:mountainPath(id)};
+}
 function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
+ if(t===T.rock)return mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
  if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;const id=grassId(x,y,seed);return {kind:'grass',id,path:grassPath(id)}}
  if(t===T.forest){const id=forestId(x,y);return {kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)}}
@@ -144,5 +151,5 @@ function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
  c.drawImage(im,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);
