@@ -24,7 +24,7 @@ const forestPath=id=>'assets/worldmap/forest-hd/'+String(id).padStart(2,'0')+'.p
 const forestLegacy=id=>'assets/worldmap/forest/'+String(id).padStart(2,'0')+'.png';
 const forestId=(x,y)=>fHash(x,y)%12+1;
 const grassId=(x,y,seed)=>fHash(x^(seed|0),y)%32+1;
-const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png':null;
+const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png?v=grass32v8':null;
 const grassAllowed=deco=>!(g.MSLHome16&&g.MSLHome16.byDeco(typeof deco==='string'?deco:deco&&deco.t));
 // V7 replaces existing swamp files in place; use a versioned fetch URL without changing canonical paths.
 const spriteURL=path=>path&&path.indexOf('assets/worldmap/swamp-hd/')===0?path+'?v=20261228v7':path;
