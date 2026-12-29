@@ -339,8 +339,9 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
+<script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
 <script src="js/wm/wm-home16.js?v=20261228map"></script>
-<script src="js/wm/wm-tile-hd.js?v=20261228water54"></script>
+<script src="js/wm/wm-tile-hd.js?v=20261229v74"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -578,7 +579,7 @@ function groundWorld(wm){
  for(let i=0;i<tiles.length;i++){const k=T[wm.ter[i]];tiles[i]=k===undefined?0:k}
  const wallH=new Uint8Array(W*H);if(wm.wh)for(const k in wm.wh){const x=Math.floor(k/1000),y=k%1000;if(x<W&&y<H)wallH[y*W+x]=wm.wh[k]}
  const countries=[];for(let id=1;id<wm.cols.length;id++)if(wm.cols[id])countries.push({id,name:wm.names[id]||'',color:wm.cols[id]});
- return wm._gw={w:W,h:H,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
+ return wm._gw={w:W,h:H,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,places:wm.zone&&wm.zone.places||[],decoAt(x,y){return wm.dec&&wm.dec[x*1000+y]},dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
 function applyGround(){
  const gl=$('#gl');
  if(!wmap||wmap.theme||!window.WMR||!WMR.Ground){gl.style.display='none';return}
@@ -611,23 +612,22 @@ function drawForest(o,now){
  g.globalAlpha=1;g.imageSmoothingEnabled=sm;
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle='#ffe08b';g.stroke()}}}
-/* Sa mạc 27 mẫu – chỉ thay hình ảnh trên World Map chính, không thay địa hình hay đường.
-   Cùng anchor 64×32 với rừng; mọi ảnh master được đăng ký mặt phẳng một lần rồi cache. */
+/* Desert-HD V7.4 — 41 mẫu, cùng selector và anchor với Worldmap Studio. */
 function desertImg(x,y){
- const D=window.MSLDesert27,T=window.WM&&window.WM.tIndex;
+ const D=window.MSLDesertHD,T=window.WM&&window.WM.tIndex;
  if(!D||!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
  const w=groundWorld(wmap),i=y*w.w+x;
  if(!wmap._desertSelect)wmap._desertSelect=new Array(w.w*w.h);
- let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,true);wmap._desertSelect[i]=sel}
+ let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,window.MSLTileHD.oceanMask(w,T));wmap._desertSelect[i]=sel}
  if(!sel)return null;
  const im=getImg(D.file(sel.id));return im?{im,sel,w}:null;
 }
 function drawDesert(o){
- const D=window.MSLDesert27,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;
+ const D=window.MSLDesertHD,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;
  g.imageSmoothingEnabled=CFG.crisp===0;
  D.draw(g,di.im,di.sel,o.px,o.py,z);
  g.imageSmoothingEnabled=sm;
- const own=di.w.owner[o.y*di.w.w+o.x];D.borders(g,di.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
+ const own=di.w.owner[o.y*di.w.w+o.x];window.MSLDesert27.borders(g,di.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle=blocked(o.t)?'#ff7d70':'#ffe08b';g.stroke()}}
 }
