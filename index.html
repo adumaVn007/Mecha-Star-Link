@@ -340,7 +340,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
 <script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
-<script src="js/wm/wm-home16.js?v=20261228map"></script>
+<script src="js/wm/wm-home16.js?v=home10v2"></script>
 <script src="js/wm/wm-tile-hd.js?v=grass32v8"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
@@ -673,7 +673,7 @@ function drawHome(pl,cx,cy,z){
  const tile=homeTile(pl);if(!tile)return false;const im=getImg(tile.path);if(!im)return false;
  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z);g.imageSmoothingEnabled=sm;return ok;
 }
-function placeImg(pl){return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
+function placeImg(pl){if(/^assets\/worldmap\/home-hd\/1[1-6]_/.test(pl.img))return null;return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
