@@ -316,86 +316,86 @@ ELM_080,Phun Tia Siêu Nhiệt,Superheated Jet,Nguyên tố,tròn,plasma,tím h�
 ELM_081,Quá Tải Phóng Hồ Quang,Arc Discharge Overload,Nguyên tố,tròn,plasma,tím hồng,#ec66f5,Phóng tia hồ quang cao áp từ trang bị hệ Plasma làm rối loạn hệ thống địch.,x
 PAS_064,Nội Tại Đồng Điệu Plasma,Plasma Core Affinity,Nội tại,vuông bo góc,plasma,đậm tím hồng,#c20ab6,Tăng 20% sát thương và độ bền khiên từ các trang bị mang thuộc tính Plasma.,x
 PAS_065,Nội Tại Bình Chứa Từ Trường,Magnetic Bottle Confinement,Nội tại,vuông bo góc,plasma,tím hồng,#f566ec,Mở rộng giới hạn khiên năng lượng và khả năng chịu nhiệt khi trang bị hệ Plasma.,x
-PAS_066,Nội Tại Đồng Bộ Động Cơ Ion,Ion Thruster Sync,Nội tại,vuông bo góc,plasma,tím hồng nhạt màu,#d147bf,Tận dụng dòng ion từ trang bị hệ Plasma để cải thiện tốc độ vận hành.,
-PAS_067,Nội Tại Tụ Năng Cao Thế,High-Energy Capacitance,Nội tại,vuông bo góc,plasma,tím hồng,#dc31f6,Khuếch đại sát thương chí mạng cho các kỹ năng kích hoạt thuộc tính Plasma.,
+PAS_066,Nội Tại Đồng Bộ Động Cơ Ion,Ion Thruster Sync,Nội tại,vuông bo góc,plasma,tím hồng nhạt màu,#d147bf,Tận dụng dòng ion từ trang bị hệ Plasma để cải thiện tốc độ vận hành.,x
+PAS_067,Nội Tại Tụ Năng Cao Thế,High-Energy Capacitance,Nội tại,vuông bo góc,plasma,tím hồng,#dc31f6,Khuếch đại sát thương chí mạng cho các kỹ năng kích hoạt thuộc tính Plasma.,x
 ELM_082,Vết Nứt Kỳ Dị,Singularity Rift,Nguyên tố,tròn,hư không,đậm tím,#600ac2,Mở điểm đứt gãy không gian từ vũ khí hệ Void hút và nghiền nát lớp giáp mục tiêu.,x
 ELM_083,Sóng Triệt Tiêu Năng Lượng,Nullification Wave,Nguyên tố,tròn,hư không,tím nhạt màu,#8847d1,Phát xung từ lõi hệ Void làm triệt tiêu năng lượng dự trữ và hiệu ứng tăng cường của địch.,x
 ELM_084,Giếng Trọng Lực Vực Thẳm,Abyssal Gravity Well,Nguyên tố,tròn,hư không,sáng chàm,#b994f0,Tạo trường hút từ trang bị hệ Void kéo giảm tốc độ và khả năng né tránh toàn bộ địch.,x
 ELM_085,Dịch Chuyển Pha Hư Không,Void Phase Shift,Nguyên tố,tròn,hư không,sáng tím,#c594f0,Điều chỉnh tần số giáp hệ Void giúp cơ giáp né tránh đòn đánh (giữ nguyên vị trí ô).,x
 ELM_086,Hấp Thụ Hỗn Mang,Entropy Drain,Nguyên tố,tròn,hư không,chàm nhạt màu,#7e47d1,Rút cạn năng lượng của mục tiêu thông qua vũ khí hệ Void để nạp lại MP bản thân.,x
-PAS_068,Nội Tại Đồng Điệu Hư Không,Void Core Affinity,Nội tại,vuông bo góc,hư không,chàm,#8031f6,Tăng 20% hiệu quả sát thương và triệt tiêu năng lượng từ trang bị hệ Void.,
-PAS_069,Nội Tại Hấp Thụ Điểm Không,Zero-Point Absorption,Nội tại,vuông bo góc,hư không,tím,#8116df,Hấp thụ một phần năng lượng phép tấn công vào để gia tăng MP tối đa.,
-PAS_070,Nội Tại Bóp Méo Không Gian,Dimensional Distortion,Nội tại,vuông bo góc,hư không,tím,#b266f5,Tạo lớp nhiễu không gian quanh cơ giáp khi lắp trang bị thuộc tính Void.,
-PAS_071,Nội Tại Cộng Hưởng Vực Thẳm,Abyssal Resonance,Nội tại,vuông bo góc,hư không,đậm chàm,#470ac2,Giúp đòn đánh từ vũ khí hệ Void bỏ qua một phần kháng tính của mục tiêu.,
+PAS_068,Nội Tại Đồng Điệu Hư Không,Void Core Affinity,Nội tại,vuông bo góc,hư không,chàm,#8031f6,Tăng 20% hiệu quả sát thương và triệt tiêu năng lượng từ trang bị hệ Void.,x
+PAS_069,Nội Tại Hấp Thụ Điểm Không,Zero-Point Absorption,Nội tại,vuông bo góc,hư không,tím,#8116df,Hấp thụ một phần năng lượng phép tấn công vào để gia tăng MP tối đa.,x
+PAS_070,Nội Tại Bóp Méo Không Gian,Dimensional Distortion,Nội tại,vuông bo góc,hư không,tím,#b266f5,Tạo lớp nhiễu không gian quanh cơ giáp khi lắp trang bị thuộc tính Void.,x
+PAS_071,Nội Tại Cộng Hưởng Vực Thẳm,Abyssal Resonance,Nội tại,vuông bo góc,hư không,đậm chàm,#470ac2,Giúp đòn đánh từ vũ khí hệ Void bỏ qua một phần kháng tính của mục tiêu.,x
 ELM_087,Xung Sét Cao Áp,Thunderbolt Strike,Nguyên tố,tròn,điện,vàng,#f6e931,Phóng luồng điện cao thế từ vũ khí hệ Electric gây sát thương mạnh và làm tê liệt hệ thống.,x
 ELM_088,Sét Chuyền Liên Hoàn,Arc Chain Lightning,Nguyên tố,tròn,điện,vàng,#f6f631,Bắn tia điện từ lõi hệ Electric nhảy liên tiếp qua 3 mục tiêu trên sân.,x
 ELM_089,Kích Xung Tụ Điện,Overclock Capacitor,Nguyên tố,tròn,điện,vàng,#dfdf16,Xả năng lượng từ tụ điện hệ Electric để cường hóa tốc độ và sát thương.,x
-PAS_072,Nội Tại Đồng Điệu Lôi Lõi,Volt Core Affinity,Nội tại,vuông bo góc,điện,vàng,#f5f566,Tăng 20% sát thương và tỷ lệ gây Tê liệt từ các trang bị mang thuộc tính Electric.,
-PAS_073,Nội Tại Mạch Siêu Dẫn,Superconductor Wiring,Nội tại,vuông bo góc,điện,đậm vàng,#c2b60a,Tối ưu hóa đường truyền điện năng trên khung cơ giáp mang thuộc tính Electric.,
+PAS_072,Nội Tại Đồng Điệu Lôi Lõi,Volt Core Affinity,Nội tại,vuông bo góc,điện,vàng,#f5f566,Tăng 20% sát thương và tỷ lệ gây Tê liệt từ các trang bị mang thuộc tính Electric.,x
+PAS_073,Nội Tại Mạch Siêu Dẫn,Superconductor Wiring,Nội tại,vuông bo góc,điện,đậm vàng,#c2b60a,Tối ưu hóa đường truyền điện năng trên khung cơ giáp mang thuộc tính Electric.,x
 ELM_090,Ám Kích Bóng Tối,Shadow Ambush Slash,Nguyên tố,tròn,bóng tối,tím,#c231f6,Tận dụng thuộc tính Dark trên vũ khí tung đòn hiểm hóc vào điểm mù cảm biến địch.,x
 ELM_091,Xung Ám Ảnh Suy Yếu,Dread Curse Pulse,Nguyên tố,tròn,bóng tối,sáng tím,#dd94f0,Phát sóng nhiễu tâm lý/hệ thống từ lõi hệ Dark làm giảm mạnh sức tấn công của mục tiêu.,x
 ELM_092,Màn Sương Đêm Tối,Nightfall Miasma,Nguyên tố,tròn,bóng tối,tím nhạt màu,#b647d1,Giải phóng trường năng lượng tối làm suy giảm độ chính xác và kháng hiệu ứng toàn đội địch.,x
 ELM_093,Trảm Hút Tinh Hoa,Soul Siphon Strike,Nguyên tố,tròn,bóng tối,tím,#b716df,Rút năng lượng vận hành của mục tiêu thông qua vũ khí hệ Dark để tự sửa chữa.,x
 ELM_094,Màn Che Nhật Thực,Eclipse Veil,Nguyên tố,tròn,bóng tối,tím,#d866f5,Kích hoạt lớp ngụy trang năng lượng hệ Dark trên giáp để tránh đòn chí mạng.,x
 ELM_095,Loạt Đạn Ác Ý,Malice Barrage,Nguyên tố,tròn,bóng tối,đậm tím,#9d0ac2,"Bắn 2 luồng năng lượng hệ Dark, mỗi debuff trên mục tiêu tăng +15% sát thương.",x
-PAS_074,Nội Tại Đồng Điệu Ám Lõi,Umbra Core Affinity,Nội tại,vuông bo góc,bóng tối,tím nhạt màu,#a347d1,Tăng 20% hiệu quả sát thương và suy yếu từ các trang bị mang thuộc tính Dark.,
-PAS_075,Nội Tại Ma Trận Tàng Hình,Stealth Cloak Matrix,Nội tại,vuông bo góc,bóng tối,tím,#b531f6,Tăng độ ẩn mình và khả năng né tránh khi cơ giáp mang trang bị thuộc tính Dark.,
-PAS_076,Nội Tại Bản Năng Chớp Thời Cơ,Opportunist Instinct,Nội tại,vuông bo góc,bóng tối,tím,#9c16df,Tăng mạnh tỷ lệ chí mạng khi tấn công kẻ địch đang chịu bất kỳ hiệu ứng bất lợi nào.,
-PAS_077,Nội Tại Hộ Vệ Bóng Tối,Shadow Ward,Nội tại,vuông bo góc,bóng tối,tím,#c566f5,Giảm sát thương nhận vào từ hai hệ đối nghịch Light và Dark.,
+PAS_074,Nội Tại Đồng Điệu Ám Lõi,Umbra Core Affinity,Nội tại,vuông bo góc,bóng tối,tím nhạt màu,#a347d1,Tăng 20% hiệu quả sát thương và suy yếu từ các trang bị mang thuộc tính Dark.,x
+PAS_075,Nội Tại Ma Trận Tàng Hình,Stealth Cloak Matrix,Nội tại,vuông bo góc,bóng tối,tím,#b531f6,Tăng độ ẩn mình và khả năng né tránh khi cơ giáp mang trang bị thuộc tính Dark.,x
+PAS_076,Nội Tại Bản Năng Chớp Thời Cơ,Opportunist Instinct,Nội tại,vuông bo góc,bóng tối,tím,#9c16df,Tăng mạnh tỷ lệ chí mạng khi tấn công kẻ địch đang chịu bất kỳ hiệu ứng bất lợi nào.,x
+PAS_077,Nội Tại Hộ Vệ Bóng Tối,Shadow Ward,Nội tại,vuông bo góc,bóng tối,tím,#c566f5,Giảm sát thương nhận vào từ hai hệ đối nghịch Light và Dark.,x
 PAS_078,Nội Tại Thu Kiếm Tĩnh Tâm,Iaido Sheathe Discipline,Nội tại,vuông bo góc,,vàng chanh,#a9df16,"Nếu cơ giáp không tấn công ở lượt trước, đòn kiếm tiếp theo nhận +35% physCritRate và +25% physCritDmg.",
 PAS_079,Nội Tại Song Kiếm Luân Chuyển,Dual-Edge Blade Rhythm,Nội tại,vuông bo góc,,đậm xanh dương,#0a78c2,"Khi thực hiện kỹ năng kiếm từ 2 hit trở lên, mỗi hit sau gây thêm +12% sát thương cộng dồn.",
-PAS_080,Nội Tại Hiệu Chỉnh Gió Đạn Đạo,Ballistic Windage Calculation,Nội tại,vuông bo góc,,đậm đỏ,#c20a23,Tăng mạnh độ chính xác vũ khí tầm xa và khả năng xuyên giáp dựa trên chỉ số AGI.,
-PAS_081,Nội Tại Nạp Tiễn Tự Động,Quiver Auto-Loader,Nội tại,vuông bo góc,,xanh lá nhạt màu,#47d163,"Sau khi sử dụng kỹ năng thuộc nhóm Cung (Bow), tăng +15 speed cho lượt hành động kế tiếp.",
-PAS_082,Nội Tại Con Quay Quán Tính Búa,Seismic Momentum Gyro,Nội tại,vuông bo góc,,chàm nhạt màu,#7547d1,Chuyển hóa 20% chỉ số STR thành physPen khi trang bị vũ khí nhóm Búa (Hammer).,
-PAS_083,Nội Tại Giảm Chấn Phản Lực,Impact Shock Absorber,Nội tại,vuông bo góc,,cam nhạt màu,#d1a347,Giảm một nửa sát thương tự gây ra hoặc phản chấn khi sử dụng các kỹ năng cận chiến uy lực lớn.,
-PAS_084,Nội Tại Đối Trọng Vũ Khí Nặng,Heavy Weapon Counterweight,Nội tại,vuông bo góc,,xanh lơ,#16dfdf,Ngăn chặn hiệu ứng tự giảm SPEED của bản thân sau khi thi triển các đòn đánh hạng nặng.,
-PAS_085,Nội Tại Mở Rộng Nhịp Đỡ Gạt,Parry Window Extension,Nội tại,vuông bo góc,,tím hồng,#f566c5,"Khi đang trong trạng thái phòng thủ hoặc đỡ gạt, giảm 20% sát thương nhận vào và phản kích chuẩn xác.",
-PAS_086,Nội Tại Lò Xo Kéo Căng Cực Đại,Overdraw Tension Spring,Nội tại,vuông bo góc,,sáng xanh lá,#b2f094,Tăng 30% sát thương cho các kỹ năng vũ khí chỉ gây 1 hit duy nhất nhưng tiêu hao nhiều năng lượng hơn.,
-PAS_087,Nội Tại Chuyển Đổi Khí Tài Tinh Thông,Arsenal Mastery Switch,Nội tại,vuông bo góc,,sáng chàm,#949af0,"Nếu kỹ năng sử dụng ở lượt này khác ID với lượt trước, nhận thêm +15% tổng sát thương.",
-PAS_088,Nội Tại Động Cơ Trễ Nhiệt,Thermal Hysteresis Engine,Nội tại,vuông bo góc,,đỏ,#f65931,"Khi mức Overheat Load vượt trên 60% giới hạn chịu nhiệt, toàn bộ đòn tấn công tăng +30% sát thương.",
-PAS_089,Nội Tại Cánh Tản Nhiệt Lõi Lạnh,Cryo-Core Radiator Fin,Nội tại,vuông bo góc,,xanh lá,#31f68d,"Cuối mỗi lượt hành động, tự động giảm 20 điểm Overheat Load mà không cần tốn lượt xả nhiệt.",
-PAS_090,Nội Tại Mạng Lưới Bầy Đàn Drone,Swarm Hive Link,Nội tại,vuông bo góc,,đậm tím hồng,#a90ac2,Mỗi đơn vị Drone đang triển khai trên sân giúp tăng +12% sát thương và +5% độ chính xác cho toàn đội Drone.,
-PAS_091,Nội Tại Drone Đánh Chặn Tự Động,Autonomous Intercept Drone,Nội tại,vuông bo góc,,vàng,#ecf566,"Khi cơ giáp bị nhắm bởi đòn tấn công đơn mục tiêu, Drone tự động bay ra cản phá giảm 20% sát thương.",
-PAS_092,Nội Tại Thu Hồi Năng Lượng Drone,Drone Salvage Protocol,Nội tại,vuông bo góc,,đậm xanh lơ,#0a85c2,"Mỗi lượt có kỹ năng Drone kích hoạt thành công, lò phản ứng thu hồi lại 15 điểm MP.",
-PAS_093,Nội Tại Radar Mảng Pha Tầm Xa,Long-Range Phased Radar,Nội tại,vuông bo góc,,sáng hồng,#f094b2,"Mở rộng dải quét radar, giúp toàn bộ đòn đánh bỏ qua 25% chỉ số EVA của đối phương.",
-PAS_094,Nội Tại Tác Chiến Điện Tử ECM,Electronic Countermeasures (ECM),Nội tại,vuông bo góc,,xanh lá nhạt màu,#51d147,"Phát sóng gây nhiễu liên tục, khiến các đòn đánh tầm xa của kẻ địch giảm 20% độ chính xác.",
-PAS_095,Nội Tại Phân Bổ Tải Trọng Khoang Chứa,Cargo Weight Distribution,Nội tại,vuông bo góc,,chàm,#6631f6,"Tối ưu hóa trọng tâm khung gầm, cộng thêm tốc độ hành động dựa trên chỉ số bagCap hiện có.",
-PAS_096,Nội Tại Dàn Tụ Điện Dự Phòng,Auxiliary Capacitor Bank,Nội tại,vuông bo góc,,cam,#df8e16,"Khi lượng MP hiện tại giảm xuống dưới 30%, tự động kích hoạt mạch tiết kiệm giảm 30% chi phí MP.",
-PAS_097,Nội Tại Tinh Chỉnh Khí Động Cánh,Aerodynamic Wing Trim,Nội tại,vuông bo góc,,xanh ngọc,#66f5d8,Tăng mạnh tốc độ hành động trong 2 lượt đầu tiên của trận đấu để giành quyền phủ đầu.,
-PAS_098,Nội Tại Con Quay Ổn Định Lõi,Gyroscopic Core Stabilizer,Nội tại,vuông bo góc,,đậm tím hồng,#c20aa9,"Ổn định tư thế cơ giáp, giảm mạnh khả năng bị địch đánh trúng điểm yếu chí mạng.",
-PAS_099,Nội Tại Đường Truyền Ép Xung Socket,Socket Overclock Bus,Nội tại,vuông bo góc,,sáng vàng chanh,#cbf094,Tăng 4% hiệu quả chỉ số cơ bản cho mỗi viên ngọc Skill đang hoạt động trên món trang bị này.,
-PAS_100,Nội Tại Tiên Phát Chế Nhân,First-Strike Initiative,Nội tại,vuông bo góc,,xanh dương nhạt màu,#4763d1,Gây thêm 25% sát thương nếu mục tiêu chưa thực hiện lượt hành động nào trong vòng đấu hiện tại.,
-PAS_101,Nội Tại Hậu Phát Chế Nhân,Patient Counter-Tempo,Nội tại,vuông bo góc,,đỏ,#df1616,"Nếu bản thân đã nhận sát thương từ kẻ địch trong cùng vòng đấu, đòn tấn công tiếp theo tăng +25% sát thương.",
-PAS_102,Nội Tại Gia Tốc Chuỗi Liên Kết,Chain Link Accelerator,Nội tại,vuông bo góc,,xanh lá,#66f58c,"Mỗi khi thực hiện kỹ năng từ 3 hit trở lên, nhận thêm +10 speed cho vòng đấu kế tiếp.",
-PAS_103,Nội Tại Bản Năng Kết Liễu,Execute Opportunist,Nội tại,vuông bo góc,,đậm tím,#780ac2,"Khi tấn công mục tiêu có lượng HP dưới 35%, sát thương chí mạng được khuếch đại thêm +35%.",
-PAS_104,Nội Tại Thác Đổ Quán Tính,Momentum Cascade,Nội tại,vuông bo góc,,vàng,#f6dc31,"Mỗi khi hạ gục một kẻ địch, lập tức hồi phục 20 MP và tăng +15 speed trong 2 lượt.",
-PAS_105,Nội Tại Hỏa Lực Đồng Bộ Đội Hình,Synchronized Volley,Nội tại,vuông bo góc,,đậm xanh lơ,#0a91c2,Gây thêm 18% sát thương nếu mục tiêu đã chịu sát thương từ một đồng minh khác ngay trước lượt của bạn.,
-PAS_106,Nội Tại Giao Thức Rút Lui Chiến Thuật,Tactical Retreat Protocol,Nội tại,vuông bo góc,,hồng,#df1681,"Kích hoạt một lần mỗi trận khi HP giảm xuống dưới 40%, tăng mạnh né tránh để sống sót qua lượt.",
-PAS_107,Nội Tại Nhịp Điệu Quá Tải,Overdrive Rhythm,Nội tại,vuông bo góc,,xanh lá,#4cdf16,"Ở các lượt đấu số chẵn (2, 4, 6...), công suất năng lượng tăng vọt giúp +20% M.ATK.",
-PAS_108,Nội Tại Tiên Phong Mở Đường,Vanguard Opening,Nội tại,vuông bo góc,,chàm,#1616df,Gia cố toàn bộ trường phòng ngự trong lượt đầu tiên của trận chiến để bảo vệ đội hình.,
-PAS_109,Nội Tại Leo Thang Tàn Cuộc,Endgame Escalation,Nội tại,vuông bo góc,,đậm cam,#c2470a,"Mỗi vòng đấu trôi qua, hệ thống tối ưu dữ liệu chiến trường giúp tăng +5% P.ATK và M.ATK (tối đa 6 tầng).",
-PAS_110,Nội Tại Truy Kích Chuẩn Xác,Precision Follow-Up,Nội tại,vuông bo góc,,sáng xanh ngọc,#94f0cb,"Nếu kỹ năng ở lượt trước bị đối phương né tránh, kỹ năng lượt này nhận +40% acc và +20% sát thương.",
-PAS_111,Nội Tại Tái Nạp Khiên Khẩn Cấp,Aegis Emergency Recharge,Nội tại,vuông bo góc,,sáng tím hồng,#e394f0,"Lần đầu tiên lớp Shield bị phá vỡ trong trận, tự động tái tạo ngay một lớp khiên mới bằng 50% shieldCap.",
-PAS_112,Nội Tại Tụ Điện Quá Tải Khiên,Shield Overload Capacitor,Nội tại,vuông bo góc,,vàng chanh,#cff631,"Chừng nào cơ giáp vẫn còn điểm Shield, toàn bộ kỹ năng tấn công được cộng thêm +20% sát thương.",
-PAS_113,Nội Tại Pháo Thủy Tinh Xả Thân,Glass Cannon Override,Nội tại,vuông bo góc,,xanh dương,#31a8f6,Tắt các giao thức bảo vệ giáp để dồn toàn bộ công suất vào vũ khí chính.,
-PAS_114,Nội Tại Pháo Đài Bất Động,Juggernaut Bastion,Nội tại,vuông bo góc,,đỏ,#f56682,"Tăng cường tối đa độ dày khung gầm và khả năng giảm sát thương vật lý, đổi lại giảm tốc độ lượt.",
-PAS_115,Nội Tại Giao Thức Tử Chiến,Last Stand Protocol,Nội tại,vuông bo góc,,xanh lá,#31f659,"Khi HP tụt xuống dưới 30%, kích hoạt chế độ sinh tồn khẩn cấp giảm 30% mọi sát thương gánh chịu.",
-PAS_116,Nội Tại Chuyển Hóa Sinh Lực Thành Năng Lượng,Blood-Energy Converter,Nội tại,vuông bo góc,,sáng chàm,#b394f0,Chuyển hóa động năng từ các đòn đánh của kẻ địch thành nguồn sạc MP khẩn cấp.,
-PAS_117,Nội Tại Ép Xung Robot Tự Sửa,Nano-Regen Overclock,Nội tại,vuông bo góc,,sáng cam,#f0cb94,"Khi HP dưới một nửa, các robot nano hoạt động gấp đôi công suất để vá lại khung giáp.",
-PAS_118,Nội Tại Giáp Phản Hồi Xung Lực,Deflection Plating,Nội tại,vuông bo góc,,xanh lơ,#31f6e9,"Tán xạ sóng năng lượng từ các kỹ năng đánh lan (AoE), giảm 25% sát thương nhận vào.",
-PAS_119,Nội Tại Vách Ngăn Chống Chí Mạng,Crit-Proof Bulkhead,Nội tại,vuông bo góc,,tím hồng,#f631c2,"Gia cố các điểm khớp nối trọng yếu, giảm tối đa nguy cơ hứng chịu đòn đánh chí mạng.",
-PAS_120,Nội Tại Lò Phản Ứng Kích Thích,Adrenaline Reactor,Nội tại,vuông bo góc,,xanh lá nhạt màu,#75d147,"Ngay khi chịu một đòn chí mạng từ kẻ địch, hệ thống bơm năng lượng giúp tăng tốc độ và kháng chí mạng.",
-PAS_121,Nội Tại Lõi Dự Phòng Phượng Hoàng,Phoenix Backup Core,Nội tại,vuông bo góc,,xanh dương,#6682f5,"Khi bị hạ gục lần đầu tiên trong trận, lõi dự phòng tự kích hoạt khôi phục cơ giáp với 20% HP.",
-PAS_122,Nội Tại Cộng Sinh Lá Chắn,Barrier Symbiosis,Nội tại,vuông bo góc,,đậm đỏ,#c20a0a,"Mỗi khi bản thân được cấp hiệu ứng Shield, đồng thời nhận một lượng hồi phục HP tương ứng.",
-PAS_123,Nội Tại Đèn Hiệu Chỉ Huy Đội Hình,Command Relay Beacon,Nội tại,vuông bo góc,,sáng xanh lá,#94f0b9,Phát tín hiệu đồng bộ tác chiến giúp tăng nhẹ sức tấn công cho tất cả đồng minh trên sân.,
-PAS_124,Nội Tại Hào Quang Đội Hình Hộ Vệ,Aegis Formation Aura,Nội tại,vuông bo góc,,tím nhạt màu,#9a47d1,Tạo trường liên kết phòng ngự giúp toàn bộ đồng minh tăng khả năng chống chịu.,
-PAS_125,Nội Tại Mạng Lưới Cảm Biến Chung,Tactical Sensor Network,Nội tại,vuông bo góc,,vàng,#e9f631,"Kết nối dữ liệu radar với đồng minh, cải thiện độ chính xác của toàn bộ đội hình.",
-PAS_126,Nội Tại Ma Trận Khai Thác Điểm Yếu,Debuff Exploitation Matrix,Nội tại,vuông bo góc,,xanh lơ,#169cdf,Mỗi trạng thái bất lợi đang tồn tại trên kẻ địch giúp đòn tấn công của bạn gây thêm +12% sát thương (tối đa 36%).,
-PAS_127,Nội Tại Giao Thức Lây Lan Mã Độc,Contagion Protocol,Nội tại,vuông bo góc,,hồng,#f5669f,"Khi áp đặt thành công debuff lên mục tiêu chính, có 35% cơ hội lây lan hiệu ứng đó sang một kẻ địch khác.",
-PAS_128,Nội Tại Cộng Hưởng Thanh Lọc,Purifying Resonance,Nội tại,vuông bo góc,,đậm xanh lá,#23c20a,"Mỗi lần cơ giáp kháng thành công hiệu ứng xấu hoặc được giải trừ debuff, lập tức hồi 15 MP.",
-PAS_129,Nội Tại Thu Thập Dữ Liệu Chiến Trường,Blueprint Scavenger,Nội tại,vuông bo góc,,sáng chàm,#a094f0,Cảm biến quét phế liệu giúp tăng cơ hội thu thập nguyên liệu nâng cấp và mảnh bản vẽ sau giao tranh.,
-PAS_130,Nội Tại Tối Ưu Hóa Vật Tư Tiêu Hao,Consumable Efficiency,Nội tại,vuông bo góc,,cam nhạt màu,#d17e47,Hệ thống bơm dẫn thông minh giúp tăng 25% hiệu quả của các vật phẩm hỗ trợ sử dụng trong trận.,
-PAS_131,Nội Tại Liên Kết Hộ Vệ Hy Sinh,Guardian Martyr Link,Nội tại,vuông bo góc,,xanh ngọc,#31f6c2,"Khi một đồng minh có HP dưới 30% chịu sát thương, tự động chuyển 20% sát thương đó sang bản thân.",
-PAS_132,Nội Tại Hào Quang Hút Năng Lượng,Energy Leech Aura,Nội tại,vuông bo góc,,tím hồng,#df16c4,"Phát trường hấp thụ nhẹ vào cuối mỗi lượt, rút 8 MP của kẻ địch đối diện để nạp cho bản thân.",
-PAS_133,Nội Tại Lõi Độc Hành Chiến,Lone Wolf Core,Nội tại,vuông bo góc,,vàng chanh,#c5f566,"Khi toàn bộ đồng minh khác đã bị vô hiệu hóa, mở khóa toàn bộ giới hạn công suất chiến đấu.",
-PAS_134,Nội Tại Trung Tâm Cộng Hưởng Chiến Thuật,Tactical Synergy Hub,Nội tại,vuông bo góc,,đậm xanh dương,#0a2fc2,"Tối ưu hóa giao tiếp giữa các Socket trên cơ giáp, tăng +15% hiệu quả thưởng của các tổ hợp kỹ năng.",
+PAS_080,Nội Tại Hiệu Chỉnh Gió Đạn Đạo,Ballistic Windage Calculation,Nội tại,vuông bo góc,,đậm đỏ,#c20a23,Tăng mạnh độ chính xác vũ khí tầm xa và khả năng xuyên giáp dựa trên chỉ số AGI.,x
+PAS_081,Nội Tại Nạp Tiễn Tự Động,Quiver Auto-Loader,Nội tại,vuông bo góc,,xanh lá nhạt màu,#47d163,"Sau khi sử dụng kỹ năng thuộc nhóm Cung (Bow), tăng +15 speed cho lượt hành động kế tiếp.",x
+PAS_082,Nội Tại Con Quay Quán Tính Búa,Seismic Momentum Gyro,Nội tại,vuông bo góc,,chàm nhạt màu,#7547d1,Chuyển hóa 20% chỉ số STR thành physPen khi trang bị vũ khí nhóm Búa (Hammer).,x
+PAS_083,Nội Tại Giảm Chấn Phản Lực,Impact Shock Absorber,Nội tại,vuông bo góc,,cam nhạt màu,#d1a347,Giảm một nửa sát thương tự gây ra hoặc phản chấn khi sử dụng các kỹ năng cận chiến uy lực lớn.,x
+PAS_084,Nội Tại Đối Trọng Vũ Khí Nặng,Heavy Weapon Counterweight,Nội tại,vuông bo góc,,xanh lơ,#16dfdf,Ngăn chặn hiệu ứng tự giảm SPEED của bản thân sau khi thi triển các đòn đánh hạng nặng.,x
+PAS_085,Nội Tại Mở Rộng Nhịp Đỡ Gạt,Parry Window Extension,Nội tại,vuông bo góc,,tím hồng,#f566c5,"Khi đang trong trạng thái phòng thủ hoặc đỡ gạt, giảm 20% sát thương nhận vào và phản kích chuẩn xác.",x
+PAS_086,Nội Tại Lò Xo Kéo Căng Cực Đại,Overdraw Tension Spring,Nội tại,vuông bo góc,,sáng xanh lá,#b2f094,Tăng 30% sát thương cho các kỹ năng vũ khí chỉ gây 1 hit duy nhất nhưng tiêu hao nhiều năng lượng hơn.,x
+PAS_087,Nội Tại Chuyển Đổi Khí Tài Tinh Thông,Arsenal Mastery Switch,Nội tại,vuông bo góc,,sáng chàm,#949af0,"Nếu kỹ năng sử dụng ở lượt này khác ID với lượt trước, nhận thêm +15% tổng sát thương.",x
+PAS_088,Nội Tại Động Cơ Trễ Nhiệt,Thermal Hysteresis Engine,Nội tại,vuông bo góc,,đỏ,#f65931,"Khi mức Overheat Load vượt trên 60% giới hạn chịu nhiệt, toàn bộ đòn tấn công tăng +30% sát thương.",x
+PAS_089,Nội Tại Cánh Tản Nhiệt Lõi Lạnh,Cryo-Core Radiator Fin,Nội tại,vuông bo góc,,xanh lá,#31f68d,"Cuối mỗi lượt hành động, tự động giảm 20 điểm Overheat Load mà không cần tốn lượt xả nhiệt.",x
+PAS_090,Nội Tại Mạng Lưới Bầy Đàn Drone,Swarm Hive Link,Nội tại,vuông bo góc,,đậm tím hồng,#a90ac2,Mỗi đơn vị Drone đang triển khai trên sân giúp tăng +12% sát thương và +5% độ chính xác cho toàn đội Drone.,x
+PAS_091,Nội Tại Drone Đánh Chặn Tự Động,Autonomous Intercept Drone,Nội tại,vuông bo góc,,vàng,#ecf566,"Khi cơ giáp bị nhắm bởi đòn tấn công đơn mục tiêu, Drone tự động bay ra cản phá giảm 20% sát thương.",x
+PAS_092,Nội Tại Thu Hồi Năng Lượng Drone,Drone Salvage Protocol,Nội tại,vuông bo góc,,đậm xanh lơ,#0a85c2,"Mỗi lượt có kỹ năng Drone kích hoạt thành công, lò phản ứng thu hồi lại 15 điểm MP.",x
+PAS_093,Nội Tại Radar Mảng Pha Tầm Xa,Long-Range Phased Radar,Nội tại,vuông bo góc,,sáng hồng,#f094b2,"Mở rộng dải quét radar, giúp toàn bộ đòn đánh bỏ qua 25% chỉ số EVA của đối phương.",x
+PAS_094,Nội Tại Tác Chiến Điện Tử ECM,Electronic Countermeasures (ECM),Nội tại,vuông bo góc,,xanh lá nhạt màu,#51d147,"Phát sóng gây nhiễu liên tục, khiến các đòn đánh tầm xa của kẻ địch giảm 20% độ chính xác.",x
+PAS_095,Nội Tại Phân Bổ Tải Trọng Khoang Chứa,Cargo Weight Distribution,Nội tại,vuông bo góc,,chàm,#6631f6,"Tối ưu hóa trọng tâm khung gầm, cộng thêm tốc độ hành động dựa trên chỉ số bagCap hiện có.",x
+PAS_096,Nội Tại Dàn Tụ Điện Dự Phòng,Auxiliary Capacitor Bank,Nội tại,vuông bo góc,,cam,#df8e16,"Khi lượng MP hiện tại giảm xuống dưới 30%, tự động kích hoạt mạch tiết kiệm giảm 30% chi phí MP.",x
+PAS_097,Nội Tại Tinh Chỉnh Khí Động Cánh,Aerodynamic Wing Trim,Nội tại,vuông bo góc,,xanh ngọc,#66f5d8,Tăng mạnh tốc độ hành động trong 2 lượt đầu tiên của trận đấu để giành quyền phủ đầu.,x
+PAS_098,Nội Tại Con Quay Ổn Định Lõi,Gyroscopic Core Stabilizer,Nội tại,vuông bo góc,,đậm tím hồng,#c20aa9,"Ổn định tư thế cơ giáp, giảm mạnh khả năng bị địch đánh trúng điểm yếu chí mạng.",x
+PAS_099,Nội Tại Đường Truyền Ép Xung Socket,Socket Overclock Bus,Nội tại,vuông bo góc,,sáng vàng chanh,#cbf094,Tăng 4% hiệu quả chỉ số cơ bản cho mỗi viên ngọc Skill đang hoạt động trên món trang bị này.,x
+PAS_100,Nội Tại Tiên Phát Chế Nhân,First-Strike Initiative,Nội tại,vuông bo góc,,xanh dương nhạt màu,#4763d1,Gây thêm 25% sát thương nếu mục tiêu chưa thực hiện lượt hành động nào trong vòng đấu hiện tại.,x
+PAS_101,Nội Tại Hậu Phát Chế Nhân,Patient Counter-Tempo,Nội tại,vuông bo góc,,đỏ,#df1616,"Nếu bản thân đã nhận sát thương từ kẻ địch trong cùng vòng đấu, đòn tấn công tiếp theo tăng +25% sát thương.",x
+PAS_102,Nội Tại Gia Tốc Chuỗi Liên Kết,Chain Link Accelerator,Nội tại,vuông bo góc,,xanh lá,#66f58c,"Mỗi khi thực hiện kỹ năng từ 3 hit trở lên, nhận thêm +10 speed cho vòng đấu kế tiếp.",x
+PAS_103,Nội Tại Bản Năng Kết Liễu,Execute Opportunist,Nội tại,vuông bo góc,,đậm tím,#780ac2,"Khi tấn công mục tiêu có lượng HP dưới 35%, sát thương chí mạng được khuếch đại thêm +35%.",x
+PAS_104,Nội Tại Thác Đổ Quán Tính,Momentum Cascade,Nội tại,vuông bo góc,,vàng,#f6dc31,"Mỗi khi hạ gục một kẻ địch, lập tức hồi phục 20 MP và tăng +15 speed trong 2 lượt.",x
+PAS_105,Nội Tại Hỏa Lực Đồng Bộ Đội Hình,Synchronized Volley,Nội tại,vuông bo góc,,đậm xanh lơ,#0a91c2,Gây thêm 18% sát thương nếu mục tiêu đã chịu sát thương từ một đồng minh khác ngay trước lượt của bạn.,x
+PAS_106,Nội Tại Giao Thức Rút Lui Chiến Thuật,Tactical Retreat Protocol,Nội tại,vuông bo góc,,hồng,#df1681,"Kích hoạt một lần mỗi trận khi HP giảm xuống dưới 40%, tăng mạnh né tránh để sống sót qua lượt.",x
+PAS_107,Nội Tại Nhịp Điệu Quá Tải,Overdrive Rhythm,Nội tại,vuông bo góc,,xanh lá,#4cdf16,"Ở các lượt đấu số chẵn (2, 4, 6...), công suất năng lượng tăng vọt giúp +20% M.ATK.",x
+PAS_108,Nội Tại Tiên Phong Mở Đường,Vanguard Opening,Nội tại,vuông bo góc,,chàm,#1616df,Gia cố toàn bộ trường phòng ngự trong lượt đầu tiên của trận chiến để bảo vệ đội hình.,x
+PAS_109,Nội Tại Leo Thang Tàn Cuộc,Endgame Escalation,Nội tại,vuông bo góc,,đậm cam,#c2470a,"Mỗi vòng đấu trôi qua, hệ thống tối ưu dữ liệu chiến trường giúp tăng +5% P.ATK và M.ATK (tối đa 6 tầng).",x
+PAS_110,Nội Tại Truy Kích Chuẩn Xác,Precision Follow-Up,Nội tại,vuông bo góc,,sáng xanh ngọc,#94f0cb,"Nếu kỹ năng ở lượt trước bị đối phương né tránh, kỹ năng lượt này nhận +40% acc và +20% sát thương.",x
+PAS_111,Nội Tại Tái Nạp Khiên Khẩn Cấp,Aegis Emergency Recharge,Nội tại,vuông bo góc,,sáng tím hồng,#e394f0,"Lần đầu tiên lớp Shield bị phá vỡ trong trận, tự động tái tạo ngay một lớp khiên mới bằng 50% shieldCap.",x
+PAS_112,Nội Tại Tụ Điện Quá Tải Khiên,Shield Overload Capacitor,Nội tại,vuông bo góc,,vàng chanh,#cff631,"Chừng nào cơ giáp vẫn còn điểm Shield, toàn bộ kỹ năng tấn công được cộng thêm +20% sát thương.",x
+PAS_113,Nội Tại Pháo Thủy Tinh Xả Thân,Glass Cannon Override,Nội tại,vuông bo góc,,xanh dương,#31a8f6,Tắt các giao thức bảo vệ giáp để dồn toàn bộ công suất vào vũ khí chính.,x
+PAS_114,Nội Tại Pháo Đài Bất Động,Juggernaut Bastion,Nội tại,vuông bo góc,,đỏ,#f56682,"Tăng cường tối đa độ dày khung gầm và khả năng giảm sát thương vật lý, đổi lại giảm tốc độ lượt.",x
+PAS_115,Nội Tại Giao Thức Tử Chiến,Last Stand Protocol,Nội tại,vuông bo góc,,xanh lá,#31f659,"Khi HP tụt xuống dưới 30%, kích hoạt chế độ sinh tồn khẩn cấp giảm 30% mọi sát thương gánh chịu.",x
+PAS_116,Nội Tại Chuyển Hóa Sinh Lực Thành Năng Lượng,Blood-Energy Converter,Nội tại,vuông bo góc,,sáng chàm,#b394f0,Chuyển hóa động năng từ các đòn đánh của kẻ địch thành nguồn sạc MP khẩn cấp.,x
+PAS_117,Nội Tại Ép Xung Robot Tự Sửa,Nano-Regen Overclock,Nội tại,vuông bo góc,,sáng cam,#f0cb94,"Khi HP dưới một nửa, các robot nano hoạt động gấp đôi công suất để vá lại khung giáp.",x
+PAS_118,Nội Tại Giáp Phản Hồi Xung Lực,Deflection Plating,Nội tại,vuông bo góc,,xanh lơ,#31f6e9,"Tán xạ sóng năng lượng từ các kỹ năng đánh lan (AoE), giảm 25% sát thương nhận vào.",x
+PAS_119,Nội Tại Vách Ngăn Chống Chí Mạng,Crit-Proof Bulkhead,Nội tại,vuông bo góc,,tím hồng,#f631c2,"Gia cố các điểm khớp nối trọng yếu, giảm tối đa nguy cơ hứng chịu đòn đánh chí mạng.",x
+PAS_120,Nội Tại Lò Phản Ứng Kích Thích,Adrenaline Reactor,Nội tại,vuông bo góc,,xanh lá nhạt màu,#75d147,"Ngay khi chịu một đòn chí mạng từ kẻ địch, hệ thống bơm năng lượng giúp tăng tốc độ và kháng chí mạng.",x
+PAS_121,Nội Tại Lõi Dự Phòng Phượng Hoàng,Phoenix Backup Core,Nội tại,vuông bo góc,,xanh dương,#6682f5,"Khi bị hạ gục lần đầu tiên trong trận, lõi dự phòng tự kích hoạt khôi phục cơ giáp với 20% HP.",x
+PAS_122,Nội Tại Cộng Sinh Lá Chắn,Barrier Symbiosis,Nội tại,vuông bo góc,,đậm đỏ,#c20a0a,"Mỗi khi bản thân được cấp hiệu ứng Shield, đồng thời nhận một lượng hồi phục HP tương ứng.",x
+PAS_123,Nội Tại Đèn Hiệu Chỉ Huy Đội Hình,Command Relay Beacon,Nội tại,vuông bo góc,,sáng xanh lá,#94f0b9,Phát tín hiệu đồng bộ tác chiến giúp tăng nhẹ sức tấn công cho tất cả đồng minh trên sân.,x
+PAS_124,Nội Tại Hào Quang Đội Hình Hộ Vệ,Aegis Formation Aura,Nội tại,vuông bo góc,,tím nhạt màu,#9a47d1,Tạo trường liên kết phòng ngự giúp toàn bộ đồng minh tăng khả năng chống chịu.,x
+PAS_125,Nội Tại Mạng Lưới Cảm Biến Chung,Tactical Sensor Network,Nội tại,vuông bo góc,,vàng,#e9f631,"Kết nối dữ liệu radar với đồng minh, cải thiện độ chính xác của toàn bộ đội hình.",x
+PAS_126,Nội Tại Ma Trận Khai Thác Điểm Yếu,Debuff Exploitation Matrix,Nội tại,vuông bo góc,,xanh lơ,#169cdf,Mỗi trạng thái bất lợi đang tồn tại trên kẻ địch giúp đòn tấn công của bạn gây thêm +12% sát thương (tối đa 36%).,x
+PAS_127,Nội Tại Giao Thức Lây Lan Mã Độc,Contagion Protocol,Nội tại,vuông bo góc,,hồng,#f5669f,"Khi áp đặt thành công debuff lên mục tiêu chính, có 35% cơ hội lây lan hiệu ứng đó sang một kẻ địch khác.",x
+PAS_128,Nội Tại Cộng Hưởng Thanh Lọc,Purifying Resonance,Nội tại,vuông bo góc,,đậm xanh lá,#23c20a,"Mỗi lần cơ giáp kháng thành công hiệu ứng xấu hoặc được giải trừ debuff, lập tức hồi 15 MP.",x
+PAS_129,Nội Tại Thu Thập Dữ Liệu Chiến Trường,Blueprint Scavenger,Nội tại,vuông bo góc,,sáng chàm,#a094f0,Cảm biến quét phế liệu giúp tăng cơ hội thu thập nguyên liệu nâng cấp và mảnh bản vẽ sau giao tranh.,x
+PAS_130,Nội Tại Tối Ưu Hóa Vật Tư Tiêu Hao,Consumable Efficiency,Nội tại,vuông bo góc,,cam nhạt màu,#d17e47,Hệ thống bơm dẫn thông minh giúp tăng 25% hiệu quả của các vật phẩm hỗ trợ sử dụng trong trận.,x
+PAS_131,Nội Tại Liên Kết Hộ Vệ Hy Sinh,Guardian Martyr Link,Nội tại,vuông bo góc,,xanh ngọc,#31f6c2,"Khi một đồng minh có HP dưới 30% chịu sát thương, tự động chuyển 20% sát thương đó sang bản thân.",x
+PAS_132,Nội Tại Hào Quang Hút Năng Lượng,Energy Leech Aura,Nội tại,vuông bo góc,,tím hồng,#df16c4,"Phát trường hấp thụ nhẹ vào cuối mỗi lượt, rút 8 MP của kẻ địch đối diện để nạp cho bản thân.",x
+PAS_133,Nội Tại Lõi Độc Hành Chiến,Lone Wolf Core,Nội tại,vuông bo góc,,vàng chanh,#c5f566,"Khi toàn bộ đồng minh khác đã bị vô hiệu hóa, mở khóa toàn bộ giới hạn công suất chiến đấu.",x
+PAS_134,Nội Tại Trung Tâm Cộng Hưởng Chiến Thuật,Tactical Synergy Hub,Nội tại,vuông bo góc,,đậm xanh dương,#0a2fc2,"Tối ưu hóa giao tiếp giữa các Socket trên cơ giáp, tăng +15% hiệu quả thưởng của các tổ hợp kỹ năng.",x
