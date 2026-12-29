@@ -341,7 +341,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
 <script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
 <script src="js/wm/wm-home16.js?v=20261228map"></script>
-<script src="js/wm/wm-tile-hd.js?v=mountain30r1"></script>
+<script src="js/wm/wm-tile-hd.js?v=snow30v2"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261214b"></script>
@@ -642,8 +642,8 @@ function swampImg(x,y){
  if(!id)return null;const im=getImg(MSLTileHD.spriteURL(MSLTileHD.swampPath(id)));return im?{im,w,id}:null;
 }
 /* Grass V7: visual-only on main world; same ID and anchor as Studio. */
-function mountainImg(x,y){
- const tile=MSLTileHD.mountain(x,y),im=getImg(tile.path);
+function reliefImg(x,y,t){
+ const tile=t==='snow'?MSLTileHD.snow(x,y):MSLTileHD.mountain(x,y),im=getImg(tile.path);
  return im?{im,w:groundWorld(wmap),id:tile.id}:null;
 }
 function grassImg(x,y,dc){
@@ -704,7 +704,7 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  const mi=WM&&!wmap.theme&&t==='rock'?mountainImg(x,y):null;
+  const mi=WM&&!wmap.theme&&(t==='rock'||t==='snow')?reliefImg(x,y,t):null;
   const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
   if(mi||wi||gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,mi,fi,di,si,gi,wi,rt:r2.has(x+','+y)})}
  /* viền 3 màu phạm vi quốc gia */
@@ -728,7 +728,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.fi)drawForest(o,now);
   const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
   if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z)}
-  else if(o.mi&&MSLTileHD.mountainDeco(o.dc)){}
+  else if(o.mi&&(t==='snow'?o.dc==='pine':MSLTileHD.mountainDeco(o.dc))){}
   else if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
   else if(WM&&o.dc&&!homeDeco&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
