@@ -133,6 +133,7 @@
     if (a) this.commit(); return true;
   };
   World.prototype.addDeco = function (t, x, y) {
+    if(g.MSLHome16&&!g.MSLHome16.fits(this,t,x,y))return null;
     if (!this.inb(x, y) || this.decoAt(x, y)) return null;
     var a = this._auto(), d = { t: t, x: x, y: y }; this.decos.push(d); this._dIdx(d); this._rec({ k: 'dadd', d: d }); this.emit('change', 'decos'); if (a) this.commit(); return d;
   };
@@ -141,6 +142,7 @@
     var a = this._auto(); this.decos.splice(j, 1); this._dUn(d); this._rec({ k: 'ddel', d: d }); this.emit('change', 'decos'); if (a) this.commit(); return true;
   };
   World.prototype.moveDeco = function (d, x, y) {
+    if(g.MSLHome16&&!g.MSLHome16.fits(this,d.t,x,y,d))return false;
     if (!this.inb(x, y) || (d.x === x && d.y === y)) return false; var o = this.decoAt(x, y); if (o && o !== d) return false;
     var a = this._auto(), ox = d.x, oy = d.y; this._dUn(d); d.x = x; d.y = y; this._dIdx(d); this._rec({ k: 'dmove', d: d, ox: ox, oy: oy, nx: x, ny: y }); this.emit('change', 'decos'); if (a) this.commit(); return true;
   };
