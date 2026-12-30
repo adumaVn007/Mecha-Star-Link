@@ -133,7 +133,7 @@ function waterImage(t,getImg){
 const herbIds=Array.from({length:24},(_,i)=>i+1);
 function herb(id,x,y,seed){
  if(!herbIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
- return {kind:'herb',id,path:'assets/worldmap/herb-hd/'+String(id).padStart(2,'0')+'.png'};
+ return {kind:'herb',id,path:'assets/worldmap/herb-hd/'+String(id).padStart(2,'0')+'.png?v=0fbbe70'};
 }
 const volcanoIds=Array.from({length:35},(_,i)=>i+2).filter(id=>id!==19);
 function volcano(id){
