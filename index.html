@@ -673,7 +673,7 @@ function drawGroundHD(o,si){
 function homeTile(pl){const H=window.MSLHome16;return H&&wmap&&!wmap.theme&&wmap.zone&&wmap.zone.id==='the_gioi_van_giap'?H.select(pl,wmap.assets):null}
 function drawHome(pl,cx,cy,z){
  const tile=homeTile(pl);if(!tile)return false;const im=getImg(tile.path);if(!im)return false;
- const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z,homeDeco);g.imageSmoothingEnabled=sm;return ok;
+ const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z,tile);g.imageSmoothingEnabled=sm;return ok;
 }
 function placeImg(pl){if(/^assets\/worldmap\/home-hd\/1[1-6]_/.test(pl.img))return null;return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
 function draw(now){
@@ -718,12 +718,10 @@ function draw(now){
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  if(VG.net)for(const q of VG.net.list()){const px=toSX(wx(q.rx,q.ry)),py=toSY(wy(q.rx,q.ry));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:q.rx+q.ry+.49,peer:q,px,py})}
  for(const m of VG.clan.spots()){const px=toSX(wx(m.x,m.y)),py=toSY(wy(m.x,m.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:m.x+m.y+.2,mine:m,px,py})}
- objs.push({k:pv.x+pv.y+.5,me:true});
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
   if(o.mine){const cx=o.px,cy=o.py+TH/2*z,zz=Math.max(z,.4),A2=VG.art;A2.DRAW.boulder(g,cx-8*zz,cy,zz);A2.DRAW.crystal(g,cx+3*zz,cy,zz*1.2);A2.banner(g,cx,cy-30*zz,'⛏ '+o.mine.name,'#e4c27b',.8,false);continue}
-  if(o.me){drawMe(now);continue}
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
@@ -731,7 +729,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   if(o.mi||o.wi||o.si||o.gi)drawGroundHD(o,o.mi||o.wi||o.si||o.gi);
   if(o.fi)drawForest(o,now);
   const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
-  if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z)}
+  if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z,homeDeco)}
   else if(o.gi&&t==='herb'&&(!o.dc||o.dc==='spring')){}
   else if(o.mi&&(t==='snow'?o.dc==='pine':MSLTileHD.mountainDeco(o.dc))){}
   else if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
@@ -769,7 +767,10 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false)}}
  else if(z>=.75){g.font='bold '+(11*z)+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
-  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}}
+  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}
+ // Keep the local player visible over terrain, buildings and labels during movement.
+ drawMe(now);
+}
 /* ===== Nạp bản đồ thế giới (database/worldmap.json). Không có file -> dùng khu 22×22 cũ trong world-events.json ===== */
 const TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall'};
 function loadMap(){
