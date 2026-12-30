@@ -86,7 +86,7 @@
   function applyIdx(ctx, idxs) {
     var o = ctx.opt, n = 0, code = WM.tIndex[o.terrain], i;
     if (o.layer === 'owner') { for (i = 0; i < idxs.length; i++) if (setOwner(ctx, idxs[i], o.country)) n++; }
-    else for (i = 0; i < idxs.length; i++) if (setTerrain(ctx, idxs[i], code, o.volcano)) n++;
+    else for (i = 0; i < idxs.length; i++) if (setTerrain(ctx, idxs[i], code, o.herb || o.volcano)) n++;
     return n;
   }
   function layerName(ctx) { var o = ctx.opt; return o.layer === 'owner' ? 'quốc gia ' + (o.country ? (WM.COUNTRIES[o.country - 1] || {}).name : 'vô chủ') : (WM.TERRAIN[WM.tIndex[o.terrain]] || {}).name; }
@@ -248,9 +248,10 @@
     down: function (ctx, c, ev) {
       var w = ctx.world, o = ctx.opt; if (!cellOK(w, c) || locked(ctx, layerKey(ctx))) return;
       var own = o.layer === 'owner', src = own ? w.owner : w.tiles, nv = own ? o.country : WM.tIndex[o.terrain], from = src[c.y * w.w + c.x];
-      var variant = w.volcano[c.y*w.w+c.x];
-      function matches(i){return src[i]===from && (own || w.volcano[i]===variant);}
-      if (from === nv && (own || variant===(o.volcano||0))) { ctx.toast('Ô này đã đúng loại rồi'); return; }
+      var variants = from===WM.tIndex.herb ? w.herb : w.volcano;
+      var variant = variants[c.y*w.w+c.x];
+      function matches(i){return src[i]===from && (own || variants[i]===variant);}
+      if (from === nv && (own || variant===(o.herb||o.volcano||0))) { ctx.toast('Ô này đã đúng loại rồi'); return; }
       var N = w.w * w.h, hit = [], i;
       if (ev.shiftKey) { for (i = 0; i < N; i++) if (matches(i)) hit.push(i); }
       else {
@@ -273,7 +274,7 @@
     var d = w.decoAt(c.x, c.y);
     if ((ev && ev.ctrlKey) || (d && o.layer === 'deco')) { if (d) { o.deco = d.t; ctx.toast('Hút icon: ' + d.t); ctx.paletteChanged(); } return; }
     if (o.layer === 'owner') { o.country = w.owner[c.y * w.w + c.x]; ctx.toast('Hút quốc gia: ' + (o.country ? WM.COUNTRIES[o.country - 1].name : 'Vô chủ')); }
-    else { o.volcano = w.volcano[c.y*w.w+c.x]; o.terrain = WM.TERRAIN[w.tiles[c.y * w.w + c.x]].k; ctx.toast('Hút địa hình: ' + WM.TERRAIN[w.tiles[c.y * w.w + c.x]].name); }
+    else { o.herb = w.herb[c.y*w.w+c.x]; o.volcano = w.volcano[c.y*w.w+c.x]; o.terrain = WM.TERRAIN[w.tiles[c.y * w.w + c.x]].k; ctx.toast('Hút địa hình: ' + WM.TERRAIN[w.tiles[c.y * w.w + c.x]].name); }
     ctx.paletteChanged();
   };
   TOOLS.picker = { name: 'Hút mẫu', key: 'I', icon: '💧', hint: 'Bấm để lấy loại đất/quốc gia tại ô (Ctrl = lấy icon) · Alt+bấm hoạt động ở mọi tool', down: function (ctx, c, ev) { WMT.pick(ctx, c, ev); }, move: function () { }, up: function () { }, cancel: function () { }, preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; } };
@@ -336,21 +337,21 @@
 
   /* ---------- Copy / Paste vùng ---------- */
   WMT.copyRegion = function (w, r) {
-    var cw = r.x1 - r.x0 + 1, chh = r.y1 - r.y0 + 1, c = { w: cw, h: chh, tiles: new Uint8Array(cw * chh), owner: new Uint8Array(cw * chh), volcano: new Uint8Array(cw*chh), wh: new Uint8Array(cw * chh), decos: [] };
-    for (var y = 0; y < chh; y++) for (var x = 0; x < cw; x++) { var i = (r.y0 + y) * w.w + r.x0 + x; c.tiles[y * cw + x] = w.tiles[i]; c.owner[y * cw + x] = w.owner[i]; c.volcano[y*cw+x] = w.volcano[i]; c.wh[y * cw + x] = w.wallH[i]; var d = w.decoMap.get(i); if (d) c.decos.push({ t: d.t, x: x, y: y }); }
+    var cw = r.x1 - r.x0 + 1, chh = r.y1 - r.y0 + 1, c = { w: cw, h: chh, tiles: new Uint8Array(cw * chh), owner: new Uint8Array(cw * chh), variant: new Uint8Array(cw*chh), wh: new Uint8Array(cw * chh), decos: [] };
+    for (var y = 0; y < chh; y++) for (var x = 0; x < cw; x++) { var i = (r.y0 + y) * w.w + r.x0 + x; c.tiles[y * cw + x] = w.tiles[i]; c.owner[y * cw + x] = w.owner[i]; c.variant[y*cw+x] = w.herb[i] || w.volcano[i]; c.wh[y * cw + x] = w.wallH[i]; var d = w.decoMap.get(i); if (d) c.decos.push({ t: d.t, x: x, y: y }); }
     return c;
   };
   WMT.transformClip = function (c, how) {
     var nw = how === 'rot' ? c.h : c.w, nh = how === 'rot' ? c.w : c.h, t = new Uint8Array(nw * nh), o = new Uint8Array(nw * nh), v = new Uint8Array(nw*nh), q = new Uint8Array(nw * nh), map;
     if (how === 'rot') map = function (x, y) { return [c.h - 1 - y, x]; }; else if (how === 'flipx') map = function (x, y) { return [c.w - 1 - x, y]; }; else map = function (x, y) { return [x, c.h - 1 - y]; };
-    for (var y = 0; y < c.h; y++) for (var x = 0; x < c.w; x++) { var m = map(x, y); t[m[1] * nw + m[0]] = c.tiles[y * c.w + x]; o[m[1] * nw + m[0]] = c.owner[y * c.w + x]; v[m[1]*nw+m[0]] = c.volcano ? c.volcano[y*c.w+x] : 0; q[m[1] * nw + m[0]] = c.wh ? c.wh[y * c.w + x] : 0; }
-    return { w: nw, h: nh, tiles: t, owner: o, volcano: v, wh: q, decos: c.decos.map(function (d) { var m = map(d.x, d.y); return { t: d.t, x: m[0], y: m[1] }; }) };
+    for (var y = 0; y < c.h; y++) for (var x = 0; x < c.w; x++) { var m = map(x, y); t[m[1] * nw + m[0]] = c.tiles[y * c.w + x]; o[m[1] * nw + m[0]] = c.owner[y * c.w + x]; v[m[1]*nw+m[0]] = c.variant ? c.variant[y*c.w+x] : 0; q[m[1] * nw + m[0]] = c.wh ? c.wh[y * c.w + x] : 0; }
+    return { w: nw, h: nh, tiles: t, owner: o, variant: v, wh: q, decos: c.decos.map(function (d) { var m = map(d.x, d.y); return { t: d.t, x: m[0], y: m[1] }; }) };
   };
   WMT.paste = function (ctx, clip, ox, oy) {
     var w = ctx.world; w.begin('Dán vùng ' + clip.w + '×' + clip.h);
     for (var y = 0; y < clip.h; y++) for (var x = 0; x < clip.w; x++) {
       var gx = ox + x, gy = oy + y; if (!w.inb(gx, gy)) continue; var i = gy * w.w + gx;
-      if (!ctx.layers.terrain.locked) { var o0 = ctx.opt.wallH; ctx.opt.wallH = clip.wh ? clip.wh[y * clip.w + x] / 10 : 0; setTerrain(ctx, i, clip.tiles[y * clip.w + x], clip.volcano && clip.volcano[y*clip.w+x]); ctx.opt.wallH = o0; }
+      if (!ctx.layers.terrain.locked) { var o0 = ctx.opt.wallH; ctx.opt.wallH = clip.wh ? clip.wh[y * clip.w + x] / 10 : 0; setTerrain(ctx, i, clip.tiles[y * clip.w + x], clip.variant && clip.variant[y*clip.w+x]); ctx.opt.wallH = o0; }
       if (!ctx.layers.owner.locked) w.setOwnerI(i, clip.owner[y * clip.w + x]);
       if (!ctx.layers.decos.locked) { var d = w.decoMap.get(i); if (d) w.removeDeco(d); }
     }
