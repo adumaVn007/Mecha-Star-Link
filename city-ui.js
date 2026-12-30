@@ -311,8 +311,8 @@ const fullMsg = what => 'Túi đã đầy (0 ô trống), không thể ' + what 
 const FEAT = {
   su_vu:['📋','Sự vụ','Nhận nhiệm vụ của ' , () => go({title:'Sự vụ', html:questHtml})],
   phuong_thi:['🏮','Marketplace · Phường thị','Mua bán vật phẩm, Chợ Skill · hàng có hạn, làm mới mỗi 3 giờ', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
-  dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
-  van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
+  dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({art:'trade',title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
+  van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({art:'trade',title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
   lo_dan:['⚗️','Lò luyện đan','Chế 130 loại đan dược từ bản vẽ · cấp Luyện đan càng cao càng dễ thành · thất bại vẫn nhận EXP nghề', () => { PF.g = PF.g || ''; go({title:'Lò luyện đan · '+cfg.name, html:pillHtml}); }],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
   thu_vien:['📚','Thư viện','Tra cứu Đan dược, Linh thảo, Vật phẩm...', () => go({title:'Thư viện', html:libHtml})]
@@ -497,7 +497,9 @@ function render(keep) {
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
   root.dataset.art = s.html === pillHtml || s.html === alchHtml ? 'elixir'
-    : s.html === libHtml || s.html === questHtml ? 'study' : '';
+    : s.html === libHtml || s.html === questHtml ? 'study'
+    : s.html === casinoHtml ? 'games'
+    : s.market || s.html === vbHtml ? 'trade' : s.art || '';
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
   root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);
