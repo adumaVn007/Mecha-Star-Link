@@ -54,8 +54,8 @@
     C = ctx;
     btn = document.createElement('button'); btn.textContent = '🤝 Giao dịch';
     btn.style.cssText = 'display:none;position:fixed;z-index:8;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 14px;border-radius:10px;border:1px solid #e4c27b;background:#263e47;color:#f3e7c9;font:bold 14px system-ui';
-    box = document.createElement('div');
-    box.style.cssText = 'display:none;position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,94vw);max-height:86dvh;overflow:auto;padding:12px;border-radius:12px;border:1px solid #e4c27b;background:#14242d;color:#f3e7c9;font:14px system-ui';
+    box = document.createElement('div'); box.id = 'vg-player-trade';
+    box.style.display = 'none';
     btn.onclick = function () { open = true; msg = ''; draw(); }; box.onclick = click;
     document.body.appendChild(btn); document.body.appendChild(box); setInterval(tick, 1000);
   } };

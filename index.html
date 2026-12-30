@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/vn-font.css?v=1">
 <link rel="stylesheet" href="css/marketplace.css?v=202612063">
 <link rel="stylesheet" href="css/marketplace-skin.css?v=11">
-<link rel="stylesheet" href="css/folio-art.css?v=2">
+<link rel="stylesheet" href="css/folio-art.css?v=3">
 <link rel="stylesheet" href="css/toolbar-v1.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
@@ -348,7 +348,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script>
 <script src="vg-market.js?v=20261216"></script>
-<script src="vg-trade.js?v=1"></script>
+<script src="vg-trade.js?v=2"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -357,7 +357,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-minigame2.js?v=20261221mg2"></script>
 <script src="vg-minigame3.js?v=20261222b"></script>
 <script src="vg-minigame-help.js?v=20261222"></script>
-<script src="city-ui.js?v=20261231folio2"></script>
+<script src="city-ui.js?v=20261231folio3"></script>
 <script src="vg-notice.js?v=20261224"></script>
 <script src="vg-net.js?v=trade1"></script>
 <script src="vg-account.js?v=20261215"></script>
@@ -969,7 +969,7 @@ function openEvent(ev){
  openModal('Sự kiện '+T.name,`<p><span class="tag" style="background:${T.color}">${T.icon} ${T.name}</span><b style="color:var(--gold)">${esc(d.name)}</b></p><p>${esc(d.desc||'')}</p>
  <div class="row"><span>Dị thú</span><span>${esc(m?m.name:'?')}</span></div><div class="row"><span>Cảnh giới địch</span><span>${esc(GM.rankName(lv))}</span></div>
  <div class="row"><span>Thưởng kinh nghiệm</span><span>+${d.xp||0}</span></div>
- <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`)}
+ <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`,'',true,'atlas')}
 function fight(){
  const ev=evAt(ST.pos.x,ST.pos.y);if(!ev)return closeModal();
  ST.pending={uid:ev.uid,id:ev.id,mon:ev.mon,x:ev.x,y:ev.y,from:ST.prev||{x:ev.x,y:ev.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;
@@ -1138,15 +1138,15 @@ function realmLose(){
 function realmLabel(){if(ST&&ST.realm&&ST.realm.explore)return '🌀 '+ST.realm.name+' · Khám phá';return ST&&ST.realm?'🌀 '+ST.realm.name+' · '+realmName(ST.realm.danger)+' · còn '+ST.events.length+'/'+(ST.realm.total||'?'):null}
 function openRealm(pl){
   if(pl.theme){const t=pl.theme,r=(a,b)=>`<div class="row"><span>${a}</span><span style="text-align:right">${esc(b)}</span></div>`;
-   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
+   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'peaks')}
  if(pl.kind==='realm'){const d=realmDanger(pl),W=realmSize(d);
   return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Địa hình</span><span>${BIOMEN[realmBiome(d,pl)]}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d,pl.rewards))}</span></div>
   <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Hoàn thành hoặc bỏ cuộc đều đưa bạn về đúng ô cổng bí cảnh trên worldmap ban đầu.</div>
-  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
+  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'peaks')}
  modalWithMusic(pl.kind)(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
 const modalWithMusic=scene=>(t,h)=>openModal(t,h,scene);
-const folioArt={market:'trade',map:'atlas',cultivation:'peaks',quest:'peaks',qs:'peaks',sect:'peaks',ach:'study',farm:'elixir',craft:'elixir'};
+const folioArt={tinhchu:'sky',market:'trade',map:'atlas',cultivation:'peaks',quest:'peaks',qs:'peaks',sect:'peaks',ach:'study',farm:'elixir',craft:'elixir'};
 function openModal(t,h,scene='',folio=false,art=folioArt[scene]){
  modal=true;
  $('#ov').dataset.art=art||'';
@@ -1501,7 +1501,7 @@ function cfgAct(a){const p=a.split(':'),k=p[1],v=p[2];
   if(!confirm('Quay về bản lưu lúc '+ago(ms.t)+'? Tiến trình hiện tại sẽ bị thay thế (có bản dự phòng tự động).'))return;
   GM.setSave(ms.st);location.reload();return}
  if(k==='refresh'){persist();location.reload();return}
- if(k==='howto')return openModal('Cách chơi',`<div class="row"><span>Di chuyển</span><span>Chạm một ô trên bản đồ</span></div><div class="row"><span>Xem bản đồ</span><span>Kéo để di chuyển camera</span></div><div class="row"><span>Phóng to / thu nhỏ</span><span>Chụm hai ngón hoặc nút + −</span></div><div class="row"><span>Về nhân vật</span><span>Nút ◎</span></div><div class="row"><span>Gặp sự kiện / dị thú</span><span>Đi vào ô có biểu tượng</span></div><div class="row"><span>Thanh chức năng</span><span>Bấm tiêu đề để thu gọn</span></div><div class="row"><span>Khung nhân vật</span><span>Chạm avatar để thu gọn</span></div><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`);
+ if(k==='howto')return openModal('Cách chơi',`<div class="row"><span>Di chuyển</span><span>Chạm một ô trên bản đồ</span></div><div class="row"><span>Xem bản đồ</span><span>Kéo để di chuyển camera</span></div><div class="row"><span>Phóng to / thu nhỏ</span><span>Chụm hai ngón hoặc nút + −</span></div><div class="row"><span>Về nhân vật</span><span>Nút ◎</span></div><div class="row"><span>Gặp sự kiện / dị thú</span><span>Đi vào ô có biểu tượng</span></div><div class="row"><span>Thanh chức năng</span><span>Bấm tiêu đề để thu gọn</span></div><div class="row"><span>Khung nhân vật</span><span>Chạm avatar để thu gọn</span></div><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'study');
  if(k==='log')return openModal('Nhật ký hành trình',(ST.log.slice(0,30).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'atlas');
  if(k==='feedback'){window.open('https://github.com/adumaVn007/Mecha-Star-Link/issues','_blank','noopener');return}}
 $('#ov').addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol;CFG.vol[k]=+r.value;if(k!=='sfx')syncBgm();const l=$('#vv_'+k);if(l)l.textContent=r.value;saveCfg()});
@@ -1697,8 +1697,8 @@ const netOkEv=e=>world.events.some(v=>v.id===e.id)&&world.monsters.some(m=>m.id=
 /* ===== Tài khoản + lưu lên máy chủ (vg-account.js) ===== */
 const INP='min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text;width:100%;margin-bottom:8px';
 const when=t=>t?new Date(t).toLocaleString('vi-VN'):'—';
-function acctForm(mode,msg){const reg=mode==='reg';openModal(reg?'📝 Đăng ký':'🔑 Đăng nhập',`${msg?'<div class="note" style="margin:0 0 8px;color:var(--gold)">'+esc(msg)+'</div>':''}<input id="acU" type="text" maxlength="20" autocomplete="username" placeholder="Tên đăng nhập (3–20 ký tự: chữ, số, _ . -)" style="${INP}"><input id="acP" type="password" maxlength="100" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mật khẩu (từ 8 ký tự)" style="${INP}">${reg?`<input id="acP2" type="password" maxlength="100" autocomplete="new-password" placeholder="Nhập lại mật khẩu" style="${INP}"><div class="note">Chưa có khôi phục mật khẩu qua email: quên mật khẩu sẽ mất bản lưu trên máy chủ (bản trên máy bạn vẫn còn).</div>`:''}<button class="btn pri" data-a="acct:go:${mode}">${reg?'Tạo tài khoản':'Đăng nhập'}</button><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`)}
-function acctChoose(m,why){const l=ST.p.lv;openModal('☁ Chọn bản tiến trình',`${why?'<p>'+esc(why)+'</p>':''}<div class="row"><span>Trên máy chủ (v${m.ver})</span><span>${esc(m.name||'?')} · ${esc(GM.rankName(m.lv|0))}</span></div><div class="row"><span>Cập nhật</span><span>${esc(when(m.updated))}</span></div><div class="row"><span>Trên máy này</span><span>${esc((ST.char&&ST.char.name)||'?')} · ${esc(GM.rankName(l))}</span></div><button class="btn pri" data-a="acct:usecloud">Dùng bản máy chủ<small>Thay bản trên máy này (bản hiện tại được sao lưu tự động)</small></button><button class="btn" data-a="acct:uselocal">Giữ bản trên máy này<small>Ghi đè bản trên máy chủ</small></button><button class="btn" data-a="cfg:tab:gen">Để sau</button>`)}
+function acctForm(mode,msg){const reg=mode==='reg';openModal(reg?'📝 Đăng ký':'🔑 Đăng nhập',`${msg?'<div class="note" style="margin:0 0 8px;color:var(--gold)">'+esc(msg)+'</div>':''}<input id="acU" type="text" maxlength="20" autocomplete="username" placeholder="Tên đăng nhập (3–20 ký tự: chữ, số, _ . -)" style="${INP}"><input id="acP" type="password" maxlength="100" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mật khẩu (từ 8 ký tự)" style="${INP}">${reg?`<input id="acP2" type="password" maxlength="100" autocomplete="new-password" placeholder="Nhập lại mật khẩu" style="${INP}"><div class="note">Chưa có khôi phục mật khẩu qua email: quên mật khẩu sẽ mất bản lưu trên máy chủ (bản trên máy bạn vẫn còn).</div>`:''}<button class="btn pri" data-a="acct:go:${mode}">${reg?'Tạo tài khoản':'Đăng nhập'}</button><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'signal')}
+function acctChoose(m,why){const l=ST.p.lv;openModal('☁ Chọn bản tiến trình',`${why?'<p>'+esc(why)+'</p>':''}<div class="row"><span>Trên máy chủ (v${m.ver})</span><span>${esc(m.name||'?')} · ${esc(GM.rankName(m.lv|0))}</span></div><div class="row"><span>Cập nhật</span><span>${esc(when(m.updated))}</span></div><div class="row"><span>Trên máy này</span><span>${esc((ST.char&&ST.char.name)||'?')} · ${esc(GM.rankName(l))}</span></div><button class="btn pri" data-a="acct:usecloud">Dùng bản máy chủ<small>Thay bản trên máy này (bản hiện tại được sao lưu tự động)</small></button><button class="btn" data-a="acct:uselocal">Giữ bản trên máy này<small>Ghi đè bản trên máy chủ</small></button><button class="btn" data-a="cfg:tab:gen">Để sau</button>`,'',true,'signal')}
 function afterLogin(){VG.net.reconnect();VG.acct.me().then(m=>{if(!m||!m.ok){toast((m&&m.err)||'Không lấy được thông tin tài khoản.');return openCfg('gen')}
  if(m.ver>0)return acctChoose(m,'Tài khoản này đã có tiến trình trên máy chủ. Chọn bản muốn dùng:');
  VG.acct.upload(true).then(j=>{toast(j.ok?'Đã lưu tiến trình lên máy chủ.':(j.err||'Lưu thất bại.'));openCfg('gen')})})}

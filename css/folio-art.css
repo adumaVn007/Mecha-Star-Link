@@ -8,24 +8,24 @@
 #vgb#vgb#vgb .bx,
 #pmk#pmk#pmk .cu-box,
 #vgnBox#vgnBox .bx,
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"])>.cu-box {
+.cu-ov[data-art]:not([data-art=""])>.cu-box {
  background:linear-gradient(#fff8e94d,#fff8e94d),var(--folio-art) center / 100% 100% no-repeat,#f2eddf;
 }
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"])>.cu-box {
+.cu-ov[data-art]:not([data-art=""])>.cu-box {
  width:100%; height:100%; max-height:none; border:0; border-radius:0;
  padding:calc(10px + env(safe-area-inset-top)) calc(3vw + env(safe-area-inset-right))
          calc(12px + env(safe-area-inset-bottom)) calc(3vw + env(safe-area-inset-left));
  color:#202f2e;
 }
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) :is(.cu-bd,.cu-hd,.cu-wal) {
+.cu-ov[data-art]:not([data-art=""]) :is(.cu-bd,.cu-hd,.cu-wal) {
  background:#fffaf0d9; padding:5px 10px; min-width:0; overflow-wrap:anywhere;
 }
 .cu-ov[data-art]:not([data-art=""]) .cu-hd h2 {color:#165f57}
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) .cu-bd {min-height:0}
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) .cu-r {flex-wrap:wrap}
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) .cu-r span {white-space:normal}
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) .ok {color:#196041}
-.cu-ov:is([data-art="study"],[data-art="elixir"],[data-art="trade"],[data-art="games"]) .no {color:#953c25}
+.cu-ov[data-art]:not([data-art=""]) .cu-bd {min-height:0}
+.cu-ov[data-art]:not([data-art=""]) .cu-r {flex-wrap:wrap}
+.cu-ov[data-art]:not([data-art=""]) .cu-r span {white-space:normal}
+.cu-ov[data-art]:not([data-art=""]) .ok {color:#196041}
+.cu-ov[data-art]:not([data-art=""]) .no {color:#953c25}
 
 #pmk,[data-art="trade"] { --folio-art:url("../assets/ui/folio/trade.webp") }
 #vgmg,[data-art="games"] { --folio-art:url("../assets/ui/folio/games.webp") }
@@ -49,3 +49,32 @@
 .cu-ov[data-art="trade"]>.cu-box.cu-market .mk-root {background:#162c32dc}
 .cu-ov:is([data-art="trade"],[data-art="games"]) .cu-b small {color:#415851}
 #pmk#pmk .cu-box {max-height:none}
+
+/* Short encounters and quest dialogue stay on top of the world. */
+#ov:not(.folio):not([data-music="cultivation"]) .box,
+#vgg#vgg .gc,#vlvl#vlvl,.vlup.vlup,#vgmgh#vgmgh .c {
+ background:linear-gradient(#112834dc,#0d212de8),var(--scene-paper,url("../assets/ui/folio/peaks.webp")) center/cover;
+}
+#vgg .gc {--scene-paper:url("../assets/ui/folio/study.webp")}
+#vlvl#vlvl {
+ background:radial-gradient(60% 70% at 32% 60%,color-mix(in srgb,var(--c) 36%,#0b141bbd),#0a1118ed 82%),
+            url("../assets/ui/folio/sky.webp") center/cover;
+}
+#vgmgh#vgmgh {z-index:10051;padding:0}
+#vgmgh#vgmgh .c {
+ --scene-paper:url("../assets/ui/folio/games.webp");
+ max-width:none;width:100%;height:100%;border-radius:0;
+ padding:calc(12px + var(--sat)) max(4vw,calc(50vw - 420px),var(--sar))
+         calc(12px + var(--sab)) max(4vw,calc(50vw - 420px),var(--sal));
+}
+#vgmgh#vgmgh .s {flex:1}
+#vg-player-trade {
+ position:fixed;z-index:70;overflow:auto;color:#f3e7c9;font:14px system-ui;
+ border:1px solid #e4c27b;
+
+ inset:0;width:100%;height:100%;
+ max-height:none;border-radius:0;
+ padding:calc(16px + var(--sat)) max(4vw,calc(50vw - 380px),var(--sar))
+         calc(16px + var(--sab)) max(4vw,calc(50vw - 380px),var(--sal));
+ background:linear-gradient(#112834cc,#0d212dea),url("../assets/ui/folio/trade.webp") center/100% 100% no-repeat;
+}
