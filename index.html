@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/vn-font.css?v=1">
 <link rel="stylesheet" href="css/marketplace.css?v=202612063">
 <link rel="stylesheet" href="css/marketplace-skin.css?v=11">
+<link rel="stylesheet" href="css/folio-art.css?v=1">
 <link rel="stylesheet" href="css/toolbar-v1.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
@@ -356,7 +357,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-minigame2.js?v=20261221mg2"></script>
 <script src="vg-minigame3.js?v=20261222b"></script>
 <script src="vg-minigame-help.js?v=20261222"></script>
-<script src="city-ui.js?v=20261229cityfacility13"></script>
+<script src="city-ui.js?v=20261231folio"></script>
 <script src="vg-notice.js?v=20261224"></script>
 <script src="vg-net.js?v=trade1"></script>
 <script src="vg-account.js?v=20261215"></script>
@@ -1145,7 +1146,12 @@ function openRealm(pl){
  modalWithMusic(pl.kind)(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
 const modalWithMusic=scene=>(t,h)=>openModal(t,h,scene);
-function openModal(t,h,scene='',folio=false){modal=true;$('#ov').dataset.music=scene;$('#ov').classList.toggle('folio',folio||['quest','qs','ach','map','sect','craft','tinhchu'].includes(scene));$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0;if(scene==='cultivation'&&$('.ch-page'))refreshChar()}
+const folioArt={cultivation:'peaks',quest:'peaks',qs:'peaks',sect:'peaks',ach:'study',farm:'elixir',craft:'elixir'};
+function openModal(t,h,scene='',folio=false,art=folioArt[scene]){
+ modal=true;
+ $('#ov').dataset.art=art||'';
+ folio=folio||scene==='farm';
+ $('#ov').dataset.music=scene;$('#ov').classList.toggle('folio',folio||['quest','qs','ach','map','sect','craft','tinhchu'].includes(scene));$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0;if(scene==='cultivation'&&$('.ch-page'))refreshChar()}
 function closeModal(){if(ambushing&&!window.__vgGoed){ambushing=false;if(ST){ST.pending=null;ST.aggroCd=Date.now()+15000;persist()}}modal=false;$('#ov').classList.remove('show');renderHUD();if(ST&&ST.realm&&ST.realm.paid&&!ST.events.length)setTimeout(realmClear,0)}
 const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
 const soon=d=>`<p>${d}</p><div class="note">⚠ Chưa kết nối hệ thống thật: mục này chưa có dữ liệu trong database nên chưa hoạt động. Không dùng số liệu giả.</div>`;
@@ -1680,7 +1686,7 @@ function boot(){
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
+VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal:(t,h,scene,full)=>openModal(t,h,scene,full,full?(t==='Thành tựu'?'study':'peaks'):''),closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 /* ===== Thế giới chung (vg-net.js?v=trade1 + Cloudflare Worker) ===== */
 const netLog=()=>{const L=VG.net.chat.slice(-30);return L.length?L.map(e=>`<div class="row" style="display:block"><b style="color:${(wmap&&wmap.cols[e.c])||'var(--gold)'}">${esc(e.name)}</b>: <span style="color:var(--txt)">${esc(e.text)}</span></div>`).join(''):'<p>Chưa có tin nhắn.</p>'};
 function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?(N.tries()>1?'Chưa kết nối được máy chủ (đã thử '+N.tries()+' lần). Kiểm tra Worker đã deploy và binding WORLD; game vẫn chơi bình thường.':'Đang kết nối máy chủ…'):'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`,'',true);const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
@@ -1711,7 +1717,7 @@ VG.acct.init({ST:()=>ST,persist,onExpire:()=>{toast('Phiên đăng nhập đã h
 VG.acct.autoStart();
 /* Tiền quốc gia + thể lực + phi thuyền / truyền tống */
 VG.wallet.bind({ST:()=>ST,persist,renderHUD,toast});
-VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal,closeModal,
+VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal:(t,h)=>openModal(t,h,'',true,'sky'),closeModal,
  relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
  enter:()=>{closeModal();arrive()}});VG.transport.load();
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
@@ -1744,7 +1750,7 @@ VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,token:()=>VG.acct.toke
  onChat:e=>{const l=$('#netLog');if(l){l.innerHTML=netLog();l.scrollTop=l.scrollHeight}else if(!e.me)toast('💬 '+e.name+': '+e.text)}});
 $('#pNet').onclick=()=>{if(!modal)openNetChat()};
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
-$('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1],'',true)};
+$('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1],'',true,'peaks')};
 VG.farm.init({ST:()=>ST,openModal:modalWithMusic('farm'),say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();VG.skillitem&&VG.skillitem.load();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.realms.load()).then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);

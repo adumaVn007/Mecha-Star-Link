@@ -496,6 +496,8 @@ function render(keep) {
   root.classList.toggle('cu-home',cfg.type==='city'&&stack.length===1);
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
+  root.dataset.art = s.html === pillHtml || s.html === alchHtml ? 'elixir'
+    : s.html === libHtml || s.html === questHtml ? 'study' : '';
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
   root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);
