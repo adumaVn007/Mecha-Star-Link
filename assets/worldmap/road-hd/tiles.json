@@ -1,0 +1,227 @@
+{
+  "sprite": [
+    256,
+    384
+  ],
+  "display": [
+    64,
+    96
+  ],
+  "anchor": [
+    128,
+    384
+  ],
+  "center": [
+    128,
+    320
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "widthRatio": 0.3,
+  "ports": {
+    "NW": [
+      64,
+      288
+    ],
+    "NE": [
+      192,
+      288
+    ],
+    "SE": [
+      192,
+      352
+    ],
+    "SW": [
+      64,
+      352
+    ]
+  },
+  "tiles": [
+    {
+      "id": "01",
+      "file": "01.png",
+      "connections": [
+        "NW",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 27
+    },
+    {
+      "id": "02",
+      "file": "02.png",
+      "connections": [
+        "NE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 25
+    },
+    {
+      "id": "03",
+      "file": "03.png",
+      "connections": [
+        "NW",
+        "NE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 21
+    },
+    {
+      "id": "04",
+      "file": "04.png",
+      "connections": [
+        "NE",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 31
+    },
+    {
+      "id": "05",
+      "file": "05.png",
+      "connections": [
+        "SE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": true,
+      "grass": 22,
+      "trees": 23
+    },
+    {
+      "id": "06",
+      "file": "06.png",
+      "connections": [
+        "NW",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 29
+    },
+    {
+      "id": "07",
+      "file": "07.png",
+      "connections": [
+        "NE",
+        "SE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 22
+    },
+    {
+      "id": "08",
+      "file": "08.png",
+      "connections": [
+        "NW",
+        "SE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 22
+    },
+    {
+      "id": "09",
+      "file": "09.png",
+      "connections": [
+        "NW",
+        "NE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 16
+    },
+    {
+      "id": "10",
+      "file": "10.png",
+      "connections": [
+        "NW",
+        "NE",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 20
+    },
+    {
+      "id": "16",
+      "file": "16.png",
+      "connections": [
+        "NW",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 27
+    },
+    {
+      "id": "17",
+      "file": "17.png",
+      "connections": [
+        "NE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 26
+    },
+    {
+      "id": "18",
+      "file": "18.png",
+      "connections": [
+        "NW",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": true,
+      "grass": 22,
+      "trees": 20
+    },
+    {
+      "id": "19",
+      "file": "19.png",
+      "connections": [
+        "NE",
+        "SW"
+      ],
+      "surface": "dirt",
+      "house": true,
+      "grass": 22,
+      "trees": 20
+    },
+    {
+      "id": "21",
+      "file": "21.png",
+      "connections": [
+        "NW",
+        "SE"
+      ],
+      "surface": "dirt",
+      "house": false,
+      "grass": 22,
+      "trees": 22
+    }
+  ]
+}
