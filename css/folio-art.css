@@ -4,7 +4,7 @@
 #vgb,[data-art="sky"] { --folio-art:url("../assets/ui/folio/sky.webp") }
 
 /* Keep the full illustrated border visible at every aspect ratio. */
-#ov#ov:is([data-art="peaks"],[data-art="study"],[data-art="elixir"],[data-art="sky"],[data-art="signal"],[data-art="trade"],[data-art="atlas"]) .box,
+#ov#ov:is([data-art="peaks"],[data-art="study"],[data-art="elixir"],[data-art="sky"],[data-art="signal"],[data-art="trade"],[data-art="atlas"],[data-art="realm"],[data-art="encounter"]) .box,
 #vgb#vgb#vgb .bx,
 #pmk#pmk#pmk .cu-box,
 #vgnBox#vgnBox .bx,
@@ -57,8 +57,8 @@
 }
 #vgg .gc {--scene-paper:url("../assets/ui/folio/study.webp")}
 #vlvl#vlvl {
- background:radial-gradient(60% 70% at 32% 60%,color-mix(in srgb,var(--c) 36%,#0b141bbd),#0a1118ed 82%),
-            url("../assets/ui/folio/sky.webp") center/cover;
+ background:radial-gradient(60% 70% at 32% 60%,color-mix(in srgb,var(--c,#638989) 18%,#0b141ba8),#0a1118bb 82%),
+            url("../assets/ui/folio/tribulation.webp") center/100% 100% no-repeat;
 }
 #vgmgh#vgmgh {z-index:10051;padding:0}
 #vgmgh#vgmgh .c {
@@ -78,3 +78,7 @@
          calc(16px + var(--sab)) max(4vw,calc(50vw - 380px),var(--sal));
  background:linear-gradient(#112834cc,#0d212dea),url("../assets/ui/folio/trade.webp") center/100% 100% no-repeat;
 }
+
+[data-art="realm"] { --folio-art:url("../assets/ui/folio/realm.webp") }
+[data-art="village"] { --folio-art:url("../assets/ui/folio/village.webp") }
+[data-art="encounter"] { --folio-art:url("../assets/ui/folio/encounter.webp") }

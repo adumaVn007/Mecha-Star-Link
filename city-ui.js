@@ -500,7 +500,7 @@ function render(keep) {
     : s.html === libHtml || s.html === questHtml ? 'study'
     : s.html === casinoHtml ? 'games'
      : s.market || s.html === vbHtml ? 'trade'
-    : s.html === menuHtml && cfg.type !== 'city' ? 'peaks' : s.art || '';
+    : s.html === menuHtml && cfg.type === 'village' ? 'village' : s.art || '';
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
   root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/vn-font.css?v=1">
 <link rel="stylesheet" href="css/marketplace.css?v=202612063">
 <link rel="stylesheet" href="css/marketplace-skin.css?v=11">
-<link rel="stylesheet" href="css/folio-art.css?v=3">
+<link rel="stylesheet" href="css/folio-art.css?v=4">
 <link rel="stylesheet" href="css/toolbar-v1.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
@@ -357,7 +357,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-minigame2.js?v=20261221mg2"></script>
 <script src="vg-minigame3.js?v=20261222b"></script>
 <script src="vg-minigame-help.js?v=20261222"></script>
-<script src="city-ui.js?v=20261231folio3"></script>
+<script src="city-ui.js?v=20261231folio4"></script>
 <script src="vg-notice.js?v=20261224"></script>
 <script src="vg-net.js?v=trade1"></script>
 <script src="vg-account.js?v=20261215"></script>
@@ -969,7 +969,7 @@ function openEvent(ev){
  openModal('Sự kiện '+T.name,`<p><span class="tag" style="background:${T.color}">${T.icon} ${T.name}</span><b style="color:var(--gold)">${esc(d.name)}</b></p><p>${esc(d.desc||'')}</p>
  <div class="row"><span>Dị thú</span><span>${esc(m?m.name:'?')}</span></div><div class="row"><span>Cảnh giới địch</span><span>${esc(GM.rankName(lv))}</span></div>
  <div class="row"><span>Thưởng kinh nghiệm</span><span>+${d.xp||0}</span></div>
- <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`,'',true,'atlas')}
+ <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`,'',true,'encounter')}
 function fight(){
  const ev=evAt(ST.pos.x,ST.pos.y);if(!ev)return closeModal();
  ST.pending={uid:ev.uid,id:ev.id,mon:ev.mon,x:ev.x,y:ev.y,from:ST.prev||{x:ev.x,y:ev.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;
@@ -1138,11 +1138,11 @@ function realmLose(){
 function realmLabel(){if(ST&&ST.realm&&ST.realm.explore)return '🌀 '+ST.realm.name+' · Khám phá';return ST&&ST.realm?'🌀 '+ST.realm.name+' · '+realmName(ST.realm.danger)+' · còn '+ST.events.length+'/'+(ST.realm.total||'?'):null}
 function openRealm(pl){
   if(pl.theme){const t=pl.theme,r=(a,b)=>`<div class="row"><span>${a}</span><span style="text-align:right">${esc(b)}</span></div>`;
-   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'peaks')}
+   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'realm')}
  if(pl.kind==='realm'){const d=realmDanger(pl),W=realmSize(d);
   return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Địa hình</span><span>${BIOMEN[realmBiome(d,pl)]}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d,pl.rewards))}</span></div>
   <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Hoàn thành hoặc bỏ cuộc đều đưa bạn về đúng ô cổng bí cảnh trên worldmap ban đầu.</div>
-  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'peaks')}
+  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'realm')}
  modalWithMusic(pl.kind)(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
 const modalWithMusic=scene=>(t,h)=>openModal(t,h,scene);
