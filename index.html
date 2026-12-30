@@ -342,7 +342,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
 <script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
 <script src="js/wm/wm-home16.js?v=building14v3"></script>
-<script src="js/wm/wm-tile-hd.js?v=grass32v8"></script>
+<script src="js/wm/wm-tile-hd.js?v=volcano34v4"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script>
@@ -644,7 +644,8 @@ function swampImg(x,y){
 }
 /* Grass V7: visual-only on main world; same ID and anchor as Studio. */
 function reliefImg(x,y,t){
- const tile=t==='snow'?MSLTileHD.snow(x,y):MSLTileHD.mountain(x,y),im=getImg(tile.path);
+ const id=wmap.volcano?.[y*wmap.zone.w+x];
+ const tile=t==='snow'?MSLTileHD.snow(x,y):(id&&MSLTileHD.volcano(id))||MSLTileHD.mountain(x,y),im=getImg(tile.path);
  return im?{im,w:groundWorld(wmap),id:tile.id}:null;
 }
 function grassImg(x,y,dc){
@@ -779,7 +780,11 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
-  wmap={ter,owner,cols,names,dec,wh,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  const volcano=new Uint8Array(W*H);
+  for(const [x,y,id] of j.volcano||[]){
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='rock'&&MSLTileHD.volcano(id))volcano[y*W+x]=id;
+  }
+  wmap={ter,owner,cols,names,dec,wh,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
  const q=o.peer,z=zoom,px=o.px,py=o.py+TH/2*z,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;

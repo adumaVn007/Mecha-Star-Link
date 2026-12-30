@@ -35,6 +35,7 @@
 
   World.prototype._loadMap = function (m) {
     this.w = m.w; this.h = m.h;
+    this.volcano = m.volcano && m.volcano.length === m.tiles.length ? m.volcano : new Uint8Array(m.tiles.length);
     this.tiles = m.tiles; this.owner = m.owner; this.wallH = m.wallH && m.wallH.length === m.tiles.length ? m.wallH : new Uint8Array(m.tiles.length);   /* độ cao tường theo ô: 0 = mặc định, n = ×n/10 */
     this.places = m.places || []; this.decos = m.decos || [];
     this.spawn = m.spawn || { x: m.w >> 1, y: m.h >> 1 };
@@ -109,9 +110,16 @@
 
   /* ---------- Mutators (đều ghi vào transaction) ---------- */
   World.prototype.setTile = function (x, y, code) { return this.setTileI(y * this.w + x, code); };
-  World.prototype.setTileI = function (i, code) {
-    var old = this.tiles[i]; if (old === code) return false;
-    var a = this._auto(); var o = this._arrOp('tiles'); o.idx.push(i); o.old.push(old); o.neu.push(code); this._tx.cost += 12;
+  World.prototype.setTileI = function (i, code, variant) {
+    var old = this.tiles[i], id = code === g.WM.tIndex.rock ? variant || 0 : 0;
+    if(old===code && this.volcano[i]===id) return false;
+    var a=this._auto();
+    if(this.volcano[i]!==id){
+      var op=this._arrOp('volcano');
+      op.idx.push(i); op.old.push(this.volcano[i]); op.neu.push(id); this._tx.cost+=12;
+      this.volcano[i]=id;
+    }
+    var o = this._arrOp('tiles'); o.idx.push(i); o.old.push(old); o.neu.push(code); this._tx.cost += 12;
     if (old === g.WM.tIndex.water || code === g.WM.tIndex.water) this.waterRev++;
     this.tiles[i] = code; this._mark(i % this.w, (i / this.w) | 0);
     if (a) this.commit(); return true;
@@ -172,16 +180,16 @@
 
   /* thay toàn bộ (random / nhập file / lấy từ GitHub) — 1 bước Undo duy nhất */
   World.prototype.snapshotState = function () {
-    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), wallH: this.wallH.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed };
+    return { w: this.w, h: this.h, tiles: this.tiles.slice(), owner: this.owner.slice(), volcano: this.volcano.slice(), wallH: this.wallH.slice(), places: this.places.map(clonePlace), decos: cloneDecos(this.decos), spawn: { x: this.spawn.x, y: this.spawn.y }, countries: JSON.parse(JSON.stringify(this.countries)), seed: this.seed };
   };
   World.prototype._loadState = function (S) {
-    this.w = S.w; this.h = S.h; this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.wallH = S.wallH ? S.wallH.slice() : new Uint8Array(S.tiles.length); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos);
+    this.w = S.w; this.h = S.h; this.volcano = S.volcano ? S.volcano.slice() : new Uint8Array(S.tiles.length); this.tiles = S.tiles.slice(); this.owner = S.owner.slice(); this.wallH = S.wallH ? S.wallH.slice() : new Uint8Array(S.tiles.length); this.places = S.places.map(clonePlace); this.decos = cloneDecos(S.decos);
     this.spawn = { x: S.spawn.x, y: S.spawn.y }; this.countries = JSON.parse(JSON.stringify(S.countries)); this.seed = S.seed || 0;
     this.reindex(); this.markAll(); this.emit('reset');
   };
   World.prototype.replaceAll = function (m, name) {
     var a = this._auto(), before = this.snapshotState();
-    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, wallH: m.wallH, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, legacyZone: this.legacyZone });
+    this._loadMap({ w: m.w, h: m.h, tiles: m.tiles, owner: m.owner, volcano: m.volcano, wallH: m.wallH, places: m.places, decos: m.decos, spawn: m.spawn, countries: m.countries || this.countries, seed: m.seed, legacyZone: this.legacyZone });
     var after = this.snapshotState();
     this._rec({ k: 'snap', a: before, b: after }, this.w * this.h * 4 + 4000); this._tx.name = name || this._tx.name; this.emit('reset'); this.emit('change', 'reset'); if (a) this.commit();
   };
@@ -191,6 +199,7 @@
     var o1 = this._arrOp('tiles'), o2, i, n = this.w * this.h;
     for (i = 0; i < n; i++) if (this.tiles[i] !== tiles[i]) { o1.idx.push(i); o1.old.push(this.tiles[i]); o1.neu.push(tiles[i]); this.tiles[i] = tiles[i]; }
     if (owner) { this._tx.ops.push(o2 = { k: 'owner', idx: [], old: [], neu: [] }); for (i = 0; i < n; i++) if (this.owner[i] !== owner[i]) { o2.idx.push(i); o2.old.push(this.owner[i]); o2.neu.push(owner[i]); this.owner[i] = owner[i]; } }
+    for (i=0;i<n;i++) if(this.volcano[i] && tiles[i]!==g.WM.tIndex.rock) this.setTileI(i,tiles[i]);
     if(o1.idx.length)this.waterRev++;
     this._tx.cost += (o1.idx.length + (o2 ? o2.idx.length : 0)) * 12; this.markAll(); this.emit('change', 'tiles'); this.commit();
   };
@@ -201,6 +210,7 @@
     switch (o.k) {
       case 'tiles': this.waterRev++; for (i = 0; i < o.idx.length; i++) { this.tiles[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = 0; i < o.idx.length; i++) { this.owner[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'volcano': for (i = 0; i < o.idx.length; i++) { this.volcano[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'wh': for (i = 0; i < o.idx.length; i++) { this.wallH[o.idx[i]] = o.neu[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': this.decos.push(o.d); this._dIdx(o.d); break;
       case 'ddel': i = this.decos.indexOf(o.d); if (i >= 0) this.decos.splice(i, 1); this._dUn(o.d); break;
@@ -217,6 +227,7 @@
     switch (o.k) {
       case 'tiles': this.waterRev++; for (i = o.idx.length - 1; i >= 0; i--) { this.tiles[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'owner': for (i = o.idx.length - 1; i >= 0; i--) { this.owner[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
+      case 'volcano': for (i = o.idx.length - 1; i >= 0; i--) { this.volcano[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'wh': for (i = o.idx.length - 1; i >= 0; i--) { this.wallH[o.idx[i]] = o.old[i]; this._mark(o.idx[i] % W, (o.idx[i] / W) | 0); } break;
       case 'dadd': i = this.decos.indexOf(o.d); if (i >= 0) this.decos.splice(i, 1); this._dUn(o.d); break;
       case 'ddel': this.decos.push(o.d); this._dIdx(o.d); break;
