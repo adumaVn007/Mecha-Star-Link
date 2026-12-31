@@ -154,6 +154,19 @@
       "rarity": 5
     },
     {
+      "id": "paimon",
+      "name": "Paimon",
+      "code": "PAIMON",
+      "type": "sprite",
+      "type_vi": "Cơ giáp 2D",
+      "design": "V11.3 · 4K · Nền trong suốt",
+      "slots": [],
+      "files": {
+        "concept": "assets/prime/roster/02-paimon-4k.webp"
+      },
+      "prime_no": 2
+    },
+    {
       "id": "valac",
       "name": "Valac",
       "code": "VALAC",
