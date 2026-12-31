@@ -23,6 +23,20 @@
     return a;
   }
   WMT.lineCells = lineCells;
+  // Roads meet across edges, never just corners. Share the path with the line preview.
+  function paintCells(ctx, a, b) {
+    var pts = lineCells(a.x, a.y, b.x, b.y), o = ctx.opt;
+    if (o.layer !== 'terrain' || o.terrain !== 'road' || o.size !== 1) return pts;
+    var path = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i];
+      if (p[0] !== q[0] && p[1] !== q[1]) {
+        path.push(p[0] < q[0] ? [q[0], p[1]] : [p[0], q[1]]);
+      }
+      path.push(q);
+    }
+    return path;
+  }
   function locked(ctx, layer) { if (ctx.layers && ctx.layers[layer] && ctx.layers[layer].locked) { ctx.toast('Layer đang khoá 🔒'); return true; } return false; }
   /* Tự động theo địa hình: ưu tiên deco có ảnh asset (núi lớn trong assets/worldmap/kit), icon code chỉ là phần đệm.
      Lặp lại một mục = tăng xác suất. SMALL = deco nhỏ thay thế khi chỗ đó không đủ khoảng cách cho núi lớn. */
@@ -168,7 +182,7 @@
     };
   }
   TOOLS.brush = strokeTool('Cọ', 'B', '🖌', 'Kéo để vẽ lớp đang chọn · [ ] đổi cỡ · Alt = hút mẫu', function (ctx, a, b) {
-    var n = 0, pts = lineCells(a.x, a.y, b.x, b.y), w = ctx.world;
+    var n = 0, pts = paintCells(ctx, a, b), w = ctx.world;
     for (var i = 0; i < pts.length; i++) n += applyIdx(ctx, brushIdx(w, pts[i][0], pts[i][1], ctx.opt.size, ctx.opt.shape)); return n;
   }, function (ctx) { return 'Vẽ ' + layerName(ctx); });
 
@@ -193,10 +207,10 @@
     name: 'Đường thẳng', key: 'L', icon: '╱', hint: 'Kéo từ điểm đầu tới điểm cuối rồi thả · dùng đúng cỡ cọ',
     down: function (ctx, c) { if (!cellOK(ctx.world, c) || locked(ctx, layerKey(ctx))) { this.st = null; return; } this.st = { a: c, b: c }; },
     move: function (ctx, c) { if (this.st && cellOK(ctx.world, c)) this.st.b = c; },
-    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Đường ' + layerName(ctx)); var pts = lineCells(st.a.x, st.a.y, st.b.x, st.b.y); pts.forEach(function (p) { applyIdx(ctx, brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape)); });
+    up: function (ctx) { var st = this.st; this.st = null; if (!st) return; var w = ctx.world; w.begin('Đường ' + layerName(ctx)); var pts = paintCells(ctx, st.a, st.b); pts.forEach(function (p) { applyIdx(ctx, brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape)); });
       if (ctx.opt.layer !== 'owner' && ctx.opt.terrain === 'wall' && ctx.opt.wallRamp) rampWall(ctx, pts); w.commit(); },
     cancel: function () { this.st = null; },
-    preview: function (ctx, c) { var w = ctx.world, st = this.st; if (!st) return cellOK(w, c) ? { cells: brushIdx(w, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null; var m = {}, out = []; lineCells(st.a.x, st.a.y, st.b.x, st.b.y).forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (!m[i]) { m[i] = 1; out.push(i); } }); }); return { cells: out }; }
+    preview: function (ctx, c) { var w = ctx.world, st = this.st; if (!st) return cellOK(w, c) ? { cells: brushIdx(w, c.x, c.y, ctx.opt.size, ctx.opt.shape) } : null; var m = {}, out = []; paintCells(ctx, st.a, st.b).forEach(function (p) { brushIdx(w, p[0], p[1], ctx.opt.size, ctx.opt.shape).forEach(function (i) { if (!m[i]) { m[i] = 1; out.push(i); } }); }); return { cells: out }; }
   };
 
   /* ----- Độ cao tường theo ô: Dốc (cao dần dọc đường) + công cụ Độ cao tường (H) ----- */

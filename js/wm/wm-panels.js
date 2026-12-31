@@ -5,7 +5,7 @@
   var hms = function (t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); };
   var KGLYPH = {}; WM.KINDS.forEach(function (k) { KGLYPH[k.k] = k.glyph; });
   var thumbCache = {};
-  function terrainHDPath(k){var H=g.MSLTileHD;return !H?null:k==='ruin'?H.ruin(1).path:k==='snow'?H.snowPath(7):k==='rock'?H.mountainPath(1):k==='forest'?H.forestPath(1):k==='grass'?H.grassPath(1):k==='swamp'?H.swampPath(1):k==='water'?H.waterPath(2):k==='sand'?g.MSLDesertHD.file(1):null;}
+  function terrainHDPath(k){var H=g.MSLTileHD;return !H?null:k==='road'?g.MSLRoadHD.tiles[0]?.path:k==='ruin'?H.ruin(1).path:k==='snow'?H.snowPath(7):k==='rock'?H.mountainPath(1):k==='forest'?H.forestPath(1):k==='grass'?H.grassPath(1):k==='swamp'?H.swampPath(1):k==='water'?H.waterPath(2):k==='sand'?g.MSLDesertHD.file(1):null;}
   function thumbImage(path){return '<img src="'+esc(g.MSLTileHD?g.MSLTileHD.spriteURL(path):path)+'" alt="" loading="lazy" style="display:block;width:64px;height:48px;object-fit:contain;margin:auto">';}
   function herbGallery(o) {
     var H=g.MSLTileHD;
@@ -40,6 +40,15 @@
           '<img src="'+H.volcano(id).path+'" alt="" style="display:block;width:64px;height:66px;object-fit:cover;object-position:bottom;margin:auto"><span>'+label+'</span></button>';
       }).join('')+'</div></details>';
   }
+  function roadGallery(){
+    var tiles=g.MSLRoadHD.tiles;
+    if(!tiles.length)return '<div class="hint">Chưa tải được danh mục Road-HD V4.</div>';
+    return '<details open><summary>Road-HD V4 · '+tiles.length+' mẫu tự động</summary>'+
+      '<div class="hint">Cọ 1 ô · Tự ghép đường thẳng, góc cua và ngã ba. Không nối hai quốc gia. Đầu đường và ngã tư giữ nền cũ.</div>'+
+      '<div class="grid">'+tiles.map(function(t){
+        return '<div class="card" title="'+esc(t.connections.join(' · '))+'"><img src="'+esc(t.path)+'" alt="" style="display:block;width:64px;height:52px;object-fit:cover;object-position:bottom;margin:auto"><span>'+esc(t.id)+'</span></div>';
+      }).join('')+'</div></details>';
+  }
   function hdGallery(k){if(k==='sand'&&g.MSLDesertHD){var D=g.MSLDesertHD;return '<details open><summary>41 mẫu Desert-HD V7.4 — danh mục</summary><div class="grid">'+D.ids.map(function(id){var path=D.file(id);return '<div class="card" title="'+esc(path.split('/').pop())+'">'+thumbImage(path)+'<span>'+String(id).padStart(2,'0')+'</span></div>';}).join('')+'</div><div class="hint">Cọ sa mạc tự chọn mẫu đất, bờ biển và công trình theo tọa độ / ô kề. ID 39–40 là mẫu sông giữ lại trong danh mục.</div></details>';}var H=g.MSLTileHD,n=k==='snow'||k==='rock'?30:k==='grass'?32:k==='swamp'?50:k==='water'?54:0;if(!H||!n)return '';var f=k==='snow'?H.snowPath:k==='rock'?H.mountainPath:k==='grass'?H.grassPath:k==='water'?H.waterPath:H.swampPath;return '<details><summary>'+ (k==='snow'?'30 mẫu Snow-HD V2':k==='rock'?'30 mẫu Mountain-HD':k==='grass'?'32 mẫu Grass-HD':k==='water'?'54 mẫu Water-HD':'50 mẫu Swamp-HD') +' — danh mục</summary><div class="grid">'+Array.from({length:n},function(_,i){var path=f(i+1);return '<div class="card" title="'+esc(path.split('/').pop())+'">'+thumbImage(path)+'<span>'+String(i+1).padStart(2,'0')+'</span></div>';}).join('')+'</div><div class="hint">Danh mục xem mẫu. Cọ địa hình tự chọn mẫu theo tọa độ / ô kề, không đổi dữ liệu địa hình.</div></details>';}
 
   /* ---------- thumbnail ---------- */
@@ -68,8 +77,9 @@
     h += '<div class="seg">' + seg.map(function (s) { return '<button data-seg="' + s[0] + '" class="' + (L === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
     if (L === 'terrain') {
       h += '<div class="grid">' + WM.TERRAIN.map(function (t, i) { return '<div class="card' + (!o.ruin && !o.herb && !o.volcano && o.terrain === t.k ? ' on' : '') + '" data-terr="' + t.k + '" title="' + esc(t.name + (t.block ? ' — chặn đường' : '') + ' · phím ' + ((i + 1) % 10)) + '">' + (terrainHDPath(t.k)?thumbImage(terrainHDPath(t.k)):'<canvas width="64" height="44" data-tk="' + t.k + '"></canvas>') + '<span>' + esc(t.name) + (t.block ? ' ⛔' : '') + '</span></div>'; }).join('') + '</div>';
+      if (o.terrain==='road') h += roadGallery();
       h += ruinGallery(o) + herbGallery(o) + volcanoGallery(o);
-      if (!o.ruin && !o.herb && !o.volcano) h += '<div class="hint">⛔ = ô chặn đường (nước/núi/tường). Phím <kbd>1</kbd>–<kbd>0</kbd> chọn nhanh · Alt+bấm để hút mẫu. Đồng cỏ HD 32, rừng HD 12, đầm lầy HD 50, sa mạc HD 41, núi HD 30, tuyết HD 30 và nước HD 54: tự chọn mẫu theo tọa độ và ô kề, giống game.</div>'+hdGallery(o.terrain);
+      if (o.terrain!=='road' && !o.ruin && !o.herb && !o.volcano) h += '<div class="hint">⛔ = ô chặn đường (nước/núi/tường). Phím <kbd>1</kbd>–<kbd>0</kbd> chọn nhanh · Alt+bấm để hút mẫu. Đồng cỏ HD 32, rừng HD 12, đầm lầy HD 50, sa mạc HD 41, núi HD 30, tuyết HD 30 và nước HD 54: tự chọn mẫu theo tọa độ và ô kề, giống game.</div>'+hdGallery(o.terrain);
     } else if (L === 'owner') {
       h += '<div class="chips">' + w.countries.map(function (c) { return '<div class="chip' + (o.country === c.id ? ' on' : '') + '" data-own="' + c.id + '"><i class="sw" style="background:' + c.color + '"></i>' + esc(c.name) + '</div>'; }).join('') + '<div class="chip' + (o.country === 0 ? ' on' : '') + '" data-own="0"><i class="sw" style="background:#555"></i>Vô chủ (xoá)</div></div>';
       h += '<label class="f"><input type="checkbox" id="oLand"' + (o.landOnly ? ' checked' : '') + '> Chỉ tô đất liền (bỏ qua nước)</label><div class="hint">Viền quốc gia tự vẽ theo màu. Bật “Phủ màu quốc gia” ở menu Hiển thị nếu muốn tô nền.</div>';
@@ -104,7 +114,7 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest('#pPalette'); if (!el) return; var o = st.opt, t = e.target, q;
     if ((q = t.closest('[data-seg]'))) { S.setLayer(q.dataset.seg); return; }
-    if ((q = t.closest('[data-terr]'))) { if(q.dataset.ruin && !o.ruin) o.size=1; o.ruin=Number(q.dataset.ruin)||0; if(q.dataset.herb && !o.herb) o.size=1; o.herb=Number(q.dataset.herb)||0; if(q.dataset.volcano && !o.volcano) o.size=1; o.volcano = Number(q.dataset.volcano)||0; o.terrain = q.dataset.terr; o.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
+    if ((q = t.closest('[data-terr]'))) { if(q.dataset.ruin && !o.ruin) o.size=1; o.ruin=Number(q.dataset.ruin)||0; if(q.dataset.herb && !o.herb) o.size=1; o.herb=Number(q.dataset.herb)||0; if(q.dataset.volcano && !o.volcano) o.size=1; o.volcano = Number(q.dataset.volcano)||0; if(q.dataset.terr==='road') o.size=1; o.terrain = q.dataset.terr; o.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
     if ((q = t.closest('[data-own]'))) { o.country = +q.dataset.own; o.layer = 'owner'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); P.palette(); return; }
     if ((q = t.closest('[data-deco]'))) { o.deco = q.dataset.deco; if(g.MSLHome16&&g.MSLHome16.byDeco(o.deco)){o.size=1;o.density=1;o.spacing=1;o.decoAuto=false;} S.setTool('deco'); P.palette(); return; }
     if ((q = t.closest('[data-kind]'))) { var n = $('#pName', el); if (n) o.placeName = n.value; o.kind = q.dataset.kind; S.setTool('place'); P.palette(); return; }

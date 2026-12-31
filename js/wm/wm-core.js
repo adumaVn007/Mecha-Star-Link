@@ -86,6 +86,9 @@
   World.prototype.commit = function () {
     if (this._depth === 0) return;
     if (--this._depth > 0) return;
+    if (g.MSLRoadHD && g.MSLRoadHD.conflicts(this, this._tx.ops)) {
+      this.cancel(); this.emit('roadConflict'); return;
+    }
     var tx = this._tx; this._tx = null;
     if (!tx.ops.length) return;
     if (this.hcur < this.hist.length) { if (this.savedPos > this.hcur) this.savedPos = -1; for (var i = this.hcur; i < this.hist.length; i++) this.histCost -= this.hist[i].cost; this.hist.length = this.hcur; }

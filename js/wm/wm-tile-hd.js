@@ -130,6 +130,27 @@ function waterImage(t,getImg){
  return c;
 }
 
+// Ruin V3 has translucent gaps along the base. Extend only the ground
+// underneath the artwork, within the 2:1 footprint, once per source image.
+const ruinCache=new WeakMap();
+function ruinImage(im){
+ if(!im)return null;
+ if(ruinCache.has(im))return ruinCache.get(im);
+ const canvas=document.createElement('canvas');
+ canvas.width=256;canvas.height=384;
+ const c=canvas.getContext('2d');
+ if(!c)return im;
+ c.drawImage(im,0,0);
+ c.globalCompositeOperation='destination-over';
+ c.beginPath();
+ c.moveTo(128,256);c.lineTo(256,320);c.lineTo(128,384);c.lineTo(0,320);c.closePath();
+ c.clip();
+ c.drawImage(im,16,264,224,112,0,256,256,128);
+ c.fillStyle='#525d2a';
+ c.fillRect(0,256,256,128);
+ ruinCache.set(im,canvas);
+ return canvas;
+}
 const ruinIds=Array.from({length:24},(_,i)=>i+1);
  function ruin(id,x,y,seed){
   if(!ruinIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
@@ -146,6 +167,11 @@ function volcano(id){
 }
 const mountainPath=id=>'assets/worldmap/mountain-hd/'+String(id).padStart(2,'0')+'.png';
 const mountainDeco=t=>['peak','boulder','mount','mount_snow','mount_fire','mount_warm'].includes(t);
+// Temporary display switch. Keep old decorations and farm interactions in map data.
+const hideLegacyIcons=true;
+function hiddenDeco(t){
+ return hideLegacyIcons && !!t && (t==='spring'||mountainDeco(t));
+}
 function mountain(x,y){
  const id=1+fHash(x,y)%30;
  return {kind:'mountain',id,path:mountainPath(id)};
@@ -157,6 +183,7 @@ function snow(x,y){
 }
 function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
+ if(t===T.road&&g.MSLRoadHD)return g.MSLRoadHD.choose(w,x,y);
  if(t===T.ruin)return ruin(w.ruin && w.ruin[y*w.w+x],x,y,seed);
   if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed);
  if(t===T.snow)return snow(x,y);
@@ -171,7 +198,7 @@ function choose(w,x,y){
 }
 function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
- c.drawImage(im,px-32*z,py-64*z,64*z,96*z);return true;
+ c.drawImage(t.kind==='ruin'?ruinImage(im):im,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);

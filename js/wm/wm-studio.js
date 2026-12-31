@@ -91,6 +91,8 @@
       if(o.hd){var qp=g2s(o.x,o.y);HD.draw(c,o.im,o.hd,qp[0],qp[1],z);
         if(st.flags.borders && o.hd.kind!=='forest'){var own=w.owner[o.y*w.w+o.x],co=w.countries.find(function(a){return a.id===own});g.MSLDesert27.borders(c,w,o.x,o.y,qp[0],qp[1],z,co&&co.color,WM.tIndex);}return;}
       if (o.wl) { var q = g2s(o.x, o.y); wallBlock(c, q[0], q[1], z, o.x, o.y); return; }
+      if (st.mode===0 && HD && HD.hideLegacyIcons &&
+          ((o.d && HD.hiddenDeco(o.d.t)) || (o.p && o.p.kind==='farm'))) return;
       if (o.d) { var d = o.d, q2 = g2s(d.x + .5, d.y + .5), bg = WMR.isBigDeco(d.t) || (H16&&H16.isBuilding(d.t)), px2 = bg ? 130 * z : 0, pb = bg ? 260 * z : 0; if (q2[0] < -60 - px2 || q2[0] > v.cw + 60 + px2 || q2[1] < -40 || q2[1] > v.ch + 90 + pb) return; var home=H16&&H16.byDeco(d.t);if(home){if(w.terrainAt(d.x,d.y)===WM.tIndex.grass&&!w.placeAt(d.x,d.y)){var hi=S.getImg(home.path);if(hi)H16.draw(c,hi,q2[0],q2[1],z,home);}return;}
         if(hdReady.has(d.y*w.w+d.x)&&w.terrainAt(d.x,d.y)===WM.tIndex.herb&&d.t==='spring')return;
         if(hdReady.has(d.y*w.w+d.x)&&w.terrainAt(d.x,d.y)===WM.tIndex.ruin&&d.t==='ruinpil')return;
@@ -262,7 +264,7 @@
   reg('tools.spawnhere', 'Đặt điểm xuất phát tại ô đang chọn', null, function () { var t = st.sel.tile || (st.sel.items[0] && st.sel.items[0].o); if (!t) { S.toast('Chọn 1 ô trước'); return; } S.setSpawn(t.x, t.y); }, { cat: 'Công cụ' });
   reg('help.keys', 'Phím tắt', 'F1', keysModal, { cat: 'Trợ giúp' }); reg('cmd.palette', 'Tìm lệnh', ['Ctrl+K'], openCmdk, { cat: 'Trợ giúp' });
   for (var bi = 1; bi <= 5; bi++) (function (n) { reg('bm.go' + n, 'Tới bookmark camera ' + n, 'Alt+' + n, function () { var b = st.bookmarks[n]; if (!b) { S.toast('Chưa có bookmark ' + n + ' (Ctrl+Alt+' + n + ' để lưu)'); return; } v.camx = b.x; v.camy = b.y; v.zoom = b.z; S.redraw(); }, { hide: 1 }); reg('bm.set' + n, 'Lưu bookmark camera ' + n, 'Ctrl+Alt+' + n, function () { st.bookmarks[n] = { x: v.camx, y: v.camy, z: v.zoom }; S.toast('Đã lưu bookmark ' + n); }, { hide: 1 }); })(bi);
-  for (var ti = 0; ti < 10; ti++) (function (n) { reg('terr.' + n, '', String((n + 1) % 10), function () { var T = WM.TERRAIN[n]; if (!T) return; st.opt.ruin = st.opt.herb = st.opt.volcano = 0; st.opt.terrain = T.k; st.opt.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); S.toast('Địa hình: ' + T.name); S.refresh(['palette']); }, { hide: 1 }); })(ti);
+  for (var ti = 0; ti < 10; ti++) (function (n) { reg('terr.' + n, '', String((n + 1) % 10), function () { var T = WM.TERRAIN[n]; if (!T) return; st.opt.ruin = st.opt.herb = st.opt.volcano = 0; if (T.k === 'road') st.opt.size = 1; st.opt.terrain = T.k; st.opt.layer = 'terrain'; if (['brush', 'line', 'rect', 'fill', 'smooth'].indexOf(st.tool) < 0) S.setTool('brush'); S.toast('Địa hình: ' + T.name); S.refresh(['palette']); }, { hide: 1 }); })(ti);
   reg('brush.up', 'Tăng cỡ cọ', ']', function () { stepBrush(1); }, { cat: 'Công cụ' }); reg('brush.dn', 'Giảm cỡ cọ', '[', function () { stepBrush(-1); }, { cat: 'Công cụ' });
   function stepBrush(d) { var L = [1, 3, 5, 9, 15, 25], i = Math.max(0, L.indexOf(st.opt.size)); i = Math.max(0, Math.min(L.length - 1, i + d)); st.opt.size = L[i]; S.toast('Cỡ cọ ' + L[i] + '×' + L[i]); S.refresh(['palette']); S.redraw(); }
   S.setSpawn = function (x, y) { var w = st.world; if (WM.isBlocked(w.tiles[y * w.w + x])) { S.toast('Ô ' + WM.TERRAIN[w.tiles[y * w.w + x]].name + ' không đặt được điểm xuất phát'); return; } w.transact('Đặt điểm xuất phát', function () { w.setSpawn(x, y); }); S.toast('Đã đặt điểm xuất phát (' + x + ', ' + y + ')'); S.refresh(['details']); S.redraw(); };
@@ -464,6 +466,8 @@
   function exportFile() { var b = new Blob([JSON.stringify(st.world.toJSON())], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'worldmap.json'; a.click(); S.log('Xuất worldmap.json'); }
   function saveAll() {
     var w = st.world; if (!VG.getToken || !VG.getToken()) { scheduleDraft(); S.toast('Đã lưu nháp trong trình duyệt. Muốn lên GitHub: nhập token ở Tệp → Dữ liệu / GitHub'); dataModal(); return; }
+    // An imported map can predate the road checks applied to editing tools.
+    if (g.MSLRoadHD.conflicts(w)) { S.toast('Không thể lưu đường nối hai quốc gia. Hãy ngắt đường tại biên giới.'); return; }
     var chk = WMK.run(w, st.assets); if (chk.errors) { S.confirm('Map Check còn <b>' + chk.errors + ' lỗi nặng</b> (địa điểm kẹt trong nước/núi…). Vẫn lưu lên GitHub?', doSave, 'Vẫn lưu'); S.runCheck(true); return; } doSave();
     function doSave() { S.toast('Đang lưu lên GitHub…'); uploadPending().then(function (n) { return VG.save(PATHS.map, w.toJSON(), 'Cập nhật bản đồ thế giới (Worldmap Studio)').then(function () { var A = assetsForSave(); var sty = (st.style.wallH !== 1 || st.style.wallRough) ? { wallH: st.style.wallH, wallRough: st.style.wallRough } : null; return (Object.keys(A).length || st.assetsDirty || sty) ? VG.save(PATHS.assets, sty ? { v: 1, assets: A, style: sty } : { v: 1, assets: A }, 'Cập nhật đồ họa bản đồ') : null; }); }).then(function () { w.markSaved(); st.assetsDirty = false; try { localStorage.removeItem(DRAFT); } catch (e) { } S.toast('✔ Đã lưu lên GitHub'); S.log('Lưu GitHub OK: ' + PATHS.map); }).catch(function (e) { S.notice(false, 'Lưu thất bại', esc(e.message)); S.log('Lưu thất bại: ' + e.message, 'e'); }); }
   }
@@ -478,6 +482,7 @@
     var old = st.world; if (old) { old._h = {}; }
     st.world = w; st.sel.items = []; st.sel.tile = null; st.sel.region = null; ctx.marquee = null;
     w.on('change', function (k) { S.redraw(); clearTimeout(S._rt); S._rt = setTimeout(function () { S.refresh(['details', 'outliner', 'history']); }, 90); scheduleDraft(); });
+    w.on('roadConflict', function () { S.toast('Đã huỷ nét vẽ vì đường nối hai quốc gia.'); });
     w.on('history', function () { S.refresh(['history']); S.redraw(); });
     w.on('reset', function () { st.sel.items = []; st.sel.tile = null; S.refresh(['details', 'outliner']); });
     if (!st.ground) { st.ground = new WMR.Ground(glc, { world: w, assets: st.assets, force2d: /[?&]gl=0/.test(location.search) }); st.ground.onRedraw(S.redraw); } else st.ground.setWorld(w);
@@ -513,6 +518,9 @@
 
   /* ---------------- Boot ---------------- */
   S.boot = function () {
+    g.MSLRoadHD.ready.then(function () {
+      if (st.world) { S.redraw(); S.refresh(['palette', 'details']); }
+    });
     cv = $('#map'); g2 = cv.getContext('2d'); glc = $('#gl'); mm = $('#mm'); mg = mm.getContext('2d');
     loadLayout(); buildToolbar(); buildMenus(); bindInput(); bindVpBar(); bindCmdk(); buildKeys();
     bindSplit('#splitL', '--lw', 'x', 160, 460, false); bindSplit('#splitR', '--rw', 'x', 220, 560, true); bindSplit('#splitB', '--bh', 'y', 90, 600, true);
