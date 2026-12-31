@@ -97,7 +97,7 @@
     h += '<section class="f-mid">';
     if (sel) {
       var need = F.needs(st, sel.blueprint), okN = need.filter(function (x) { return x.ok; }).length, n = need.length;
-      h += '<div class="f-altar"><div class="f-ring f-r1"></div><div class="f-ticks"></div><div class="f-ring f-r2"></div><div class="f-ring f-r3"></div><div class="f-core" id="vgsf-core">' + SK.iconHtml(sel) + '<small>' + esc(F.gname(1)).toUpperCase() + '</small></div>';
+      h += '<div class="f-altar"><div class="f-ring f-r1"></div><div class="f-ticks"></div><div class="f-ring f-r2"></div><div class="f-ring f-r3"></div><div class="f-core" id="vgsf-core">' + SK.iconHtml(sel, 1) + '<small>' + esc(F.gname(1)).toUpperCase() + '</small></div>';
       need.forEach(function (x, i) {
         var ang = (-90 + (360 / n) * i + (n === 4 ? 45 : 0)) * Math.PI / 180, cx = 50 + 41 * Math.cos(ang), cy = 50 + 41 * Math.sin(ang);
         h += '<div class="f-mat" style="left:' + cx.toFixed(1) + '%;top:' + cy.toFixed(1) + '%" title="' + esc(x.name) + '"><div class="f-m" style="border-color:' + F.color(x.r) + '">' + F.icon(x.id) + '<i class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</i></div><b>' + esc(x.name) + '</b><span class="' + (x.ok ? 'ok' : 'no') + '">' + F.fmt(x.have) + ' / ' + F.fmt(x.need) + '</span></div>';

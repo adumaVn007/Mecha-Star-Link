@@ -13,6 +13,12 @@
 #player-panel { left: 6px; top: 26px; } #enemy-panel { top: 26px; }
 #player-panel .st-row:empty, #enemy-panel .st-row:empty { display: none; }
 .pnl-name { height: 12px; }
+/* Ô cấp bậc · số AP trước đây hay bị cắt vì tên quái dài. Giờ ô đó luôn hiện đủ; tên quái bỏ đuôi "· Huyền Giai" (trùng với ô cấp bậc)
+   và nhỏ lại một chút cho vừa hàng. */
+#epName, #ppName { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 12px; }   /* cao bằng cả hàng, thấp hơn là mất dấu của ầ, ể */
+#epTag, #ppTag { flex: none; }
+#epName { font-size: 7.5px; }
+#epTag { font-size: 6px; line-height: 8px; }
 
 /* ---------- Nút trên cùng + chip hiệp: plaque 3-slice ngang ---------- */
 .pxbtn, .chipbar {
@@ -78,6 +84,12 @@
 .sk.locked::after { top: 28px; }
 #skill-tip { bottom: 90px; }
 .sk-name.long { font-size: 4.7px; letter-spacing: -.15px; }
+/* Tên trên 16 chữ (209/266 skill chủ động): lót thêm miếng giấy cùng màu dải băng cho đủ 2 dòng, không tràn ra hai bên thẻ.
+   line-height để số nguyên: chữ nhỏ thế này mà để số lẻ thì trình duyệt làm tròn, chữ bị lệch. */
+.sk-name.long2 {
+  left: 5px; right: 5px; top: 45.5px; height: 11px; padding-top: 1px; box-sizing: border-box; font-size: 4.4px; line-height: 5px; letter-spacing: -.08px;
+  white-space: normal; text-wrap: balance; background: linear-gradient(#c9b48d, #b09a73); border-radius: 1px; box-shadow: 0 0 0 .5px #6b5638, 0 1px 1px rgba(0, 0, 0, .45);
+}
 
 /* ---------- Hành Trang (vật phẩm tiêu hao): cửa sổ khung + lưới ô + cột chi tiết, giống túi Trang bị ---------- */
 #modal .box.bagbox {
