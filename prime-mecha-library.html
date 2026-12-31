@@ -71,7 +71,7 @@ footer{max-width:1600px;margin:auto;padding:4px 16px 24px;color:var(--mut);font-
     (CAT.slots||[]).forEach(function(s){names[s.id]=s.name});
     var first=VIEWS.filter(function(v){return f[v[0]]})[0];
     return '<article class="card" data-id="'+esc(m.id)+'">'+
-      '<h2><small>'+esc(m.code||'')+'</small>'+esc(m.name)+'</h2>'+
+      '<h2><small>'+esc(m.prime_no?'Prime No.'+String(m.prime_no).padStart(2,'0'):m.code||'')+'</small>'+esc(m.name)+'</h2>'+
       '<div class="role">'+esc(m.type_vi||'')+(m.role?' · '+esc(m.role):'')+'</div>'+
       '<div class="tabs">'+VIEWS.filter(function(v){return f[v[0]]}).map(function(v){return '<button data-v="'+v[0]+'"'+(first&&v[0]===first[0]?' class="on"':'')+'>'+v[1]+'</button>'}).join('')+'</div>'+
       '<div class="view">'+(first?'<img src="'+esc(f[first[0]])+'" alt="'+esc(m.name)+'" loading="lazy">':'')+'</div>'+
