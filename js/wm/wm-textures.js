@@ -60,11 +60,24 @@
     wall: function (u, v, s) { var row = Math.floor(v * 8), off = (row % 2) * .5, uu = (u * 5 + off) % 1, vv = (v * 8) % 1, ed = Math.min(uu, 1 - uu, vv, 1 - vv), mor = sm(.0, .07, ed), id = h2(Math.floor(u * 5 + off) % 5, row, s); return [(.35 + id * .4 + fbm(u, v, 8, 2, s + 1) * .15) * mor + .04, sm(.9, .98, id) * .5]; }
   };
 
+  /* Họa tiết luôn ra y hệt nhau, mà mỗi lần về bản đồ phải tính lại 13 tấm (máy yếu khựng gần 1 giây) → nhớ trong phiên chơi (sessionStorage, ~1,4 MB).
+     Khóa nhớ gồm mã của hàm vẽ + bảng màu: sửa công thức hay màu là tự tính lại. Bộ nhớ đầy hoặc bị chặn → tính như cũ. */
+  var TK = 'vg_tex:';
+  function codeOf(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = (Math.imul(h, 33) ^ str.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function recall(k, d) {
+    try { var s = g.sessionStorage.getItem(k); if (!s || s.length !== d.length / 4 * 3) return false; for (var i = 0, j = 0; i < d.length; i += 4) { d[i] = s.charCodeAt(j++); d[i + 1] = s.charCodeAt(j++); d[i + 2] = s.charCodeAt(j++); d[i + 3] = 255; } return true; } catch (e) { return false; }
+  }
+  function remember(k, d) {
+    try { var a = [], b = new Uint8Array(3072), n = 0; for (var i = 0; i < d.length; i += 4) { b[n++] = d[i]; b[n++] = d[i + 1]; b[n++] = d[i + 2]; if (n === 3072) { a.push(String.fromCharCode.apply(null, b)); n = 0; } } if (n) a.push(String.fromCharCode.apply(null, b.subarray(0, n))); g.sessionStorage.setItem(k, a.join('')); } catch (e) {}
+  }
+
   /* sinh canvas size×size tileable từ bảng màu; key kiểu 'grass' hoặc 'grass@1' */
   WMR.procTexture = function (key, size) {
     size = size || 256;
     var base = key.split('@')[0], spec = SPEC[base] || SPEC.grass, pal = (WMR.PALETTE[key] || WMR.PALETTE[base]).map(hex), seed = 1000 + (Object.keys(SPEC).indexOf(base) + 1) * 131;
     var cv = document.createElement('canvas'); cv.width = cv.height = size; var cx = cv.getContext('2d'), im = cx.createImageData(size, size), d = im.data, x, y, i = 0;
+    var mk = TK + key + ':' + size + ':' + codeOf([spec, fbm, pnoise, worley, h2, sm, mix, WMR.procTexture, pal, seed].join('|'));
+    if (recall(mk, d)) { cx.putImageData(im, 0, 0); return cv; }
     for (y = 0; y < size; y++) for (x = 0; x < size; x++, i += 4) {
       var u = x / size, v = y / size, r = spec(u, v, seed), t = Math.max(0, Math.min(1, r[0]));
       /* tô theo 3 tông có hơi "bệt" như gouache: nội suy mềm giữa bóng-nền-sáng, rồi ép nhẹ về bậc */
@@ -74,6 +87,7 @@
       for (var c = 0; c < 3; c++) { var col = mix(a[c], b[c], k); col = mix(col, pal[3][c], ac); d[i + c] = Math.max(0, Math.min(255, col + gr)); }
       d[i + 3] = 255;
     }
+    remember(mk, d);
     cx.putImageData(im, 0, 0); return cv;
   };
   WMR.hasProc = function (base) { return !!SPEC[base]; };

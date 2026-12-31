@@ -25,6 +25,7 @@ Khi nhờ AI vẽ: dán đúng dòng ID + tên + mô tả + mã màu, dặn **kh
 1. Bỏ file `<ID>.webp` vào thư mục này (đúng ID, viết hoa).
 2. Thêm ID vào `ids` trong `manifest.json`, đổi `v` để máy người chơi tải ảnh mới.
 3. Đánh dấu x ở cột *Đã có ảnh* trong `danh-sach-icon.csv`.
+4. Chạy `python3 tools/make_skill_thumbs.py` để tạo bản nhỏ 128×128 trong `s/` (danh sách, túi đồ dùng bản này cho nhẹ). Quên cũng không sao: thiếu bản nhỏ thì game tự dùng ảnh gốc.
 
 Skill chưa có trong `manifest.json`, hoặc ảnh lỗi → game hiện emoji như cũ.
-Muốn tắt khung: thêm `"frame": false` vào `manifest.json`.
+Muốn tắt khung: thêm `"frame": false` vào `manifest.json`. Muốn bỏ bản nhỏ, luôn dùng ảnh gốc: đổi `"thumb"` thành `false`.
