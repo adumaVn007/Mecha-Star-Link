@@ -23,7 +23,7 @@ Dán câu này vào cuối mỗi lần vẽ để 15 tranh cùng một kiểu:
 
 > Style: detailed pixel art / hand-painted fantasy background, xianxia world mixed with ancient mecha, cinematic light, same look as a side-view RPG battle background. 16:9, 1280x720. Main subject in the LEFT HALF. Keep the RIGHT 40% calm and darker (buttons go there) and the bottom 15% simple ground. No text, no letters, no UI, no frame, no watermark.
 
-## 15 tranh cần vẽ
+## 15 tranh (đã có đủ, giữ mô tả để vẽ lại khi cần)
 
 ### ev_k_s1 · Xác Vân Giáp bỏ hoang
 
