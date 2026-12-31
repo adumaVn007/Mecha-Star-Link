@@ -233,6 +233,19 @@
       },
       "rarity": 3,
       "prime_no": 9
+    },
+    {
+      "id": "nereus",
+      "name": "Nereus",
+      "code": "NEREUS",
+      "type": "sprite",
+      "type_vi": "Cơ giáp 2D",
+      "design": "V2.2 · 4K · Nền trong suốt · Giáp đen/vàng, khớp trắng, trường thương",
+      "slots": [],
+      "files": {
+        "concept": "assets/prime/roster/10-nereus-4k.webp"
+      },
+      "prime_no": 10
     }
   ]
 }
