@@ -1,0 +1,126 @@
+[data-art="peaks"] { --folio-art:url("../assets/ui/folio/peaks.webp") }
+[data-art="study"] { --folio-art:url("../assets/ui/folio/study.webp") }
+[data-art="elixir"] { --folio-art:url("../assets/ui/folio/elixir.webp") }
+#vgb,[data-art="sky"] { --folio-art:url("../assets/ui/folio/sky.webp") }
+
+/* Keep the full illustrated border visible at every aspect ratio. */
+#ov#ov:is([data-art="peaks"],[data-art="study"],[data-art="elixir"],[data-art="sky"],[data-art="signal"],[data-art="trade"],[data-art="atlas"],[data-art="realm"],[data-art="encounter"]) .box,
+#vgb#vgb#vgb .bx,
+#pmk#pmk#pmk .cu-box,
+#vgnBox#vgnBox .bx,
+.cu-ov[data-art]:not([data-art=""])>.cu-box {
+ background:linear-gradient(#fff8e94d,#fff8e94d),var(--folio-art) center / 100% 100% no-repeat,#f2eddf;
+}
+.cu-ov[data-art]:not([data-art=""])>.cu-box {
+ width:100%; height:100%; max-height:none; border:0; border-radius:0;
+ padding:calc(10px + env(safe-area-inset-top)) calc(3vw + env(safe-area-inset-right))
+         calc(12px + env(safe-area-inset-bottom)) calc(3vw + env(safe-area-inset-left));
+ color:#202f2e;
+}
+.cu-ov[data-art]:not([data-art=""]) :is(.cu-bd,.cu-hd,.cu-wal) {
+ background:#fffaf0d9; padding:5px 10px; min-width:0; overflow-wrap:anywhere;
+}
+.cu-ov[data-art]:not([data-art=""]) .cu-hd h2 {color:#165f57}
+.cu-ov[data-art]:not([data-art=""]) .cu-bd {min-height:0}
+.cu-ov[data-art]:not([data-art=""]) .cu-r {flex-wrap:wrap}
+.cu-ov[data-art]:not([data-art=""]) .cu-r span {white-space:normal}
+.cu-ov[data-art]:not([data-art=""]) .ok {color:#196041}
+.cu-ov[data-art]:not([data-art=""]) .no {color:#953c25}
+
+#pmk,[data-art="trade"] { --folio-art:url("../assets/ui/folio/trade.webp") }
+#vgmg,[data-art="games"] { --folio-art:url("../assets/ui/folio/games.webp") }
+#vgnBox,[data-art="atlas"] { --folio-art:url("../assets/ui/folio/atlas.webp") }
+[data-art="signal"] { --folio-art:url("../assets/ui/folio/signal.webp") }
+
+#vgnBox#vgnBox {padding:0}
+#vgnBox#vgnBox .bx {
+ max-width:none;height:100%;border-radius:0;
+ padding:calc(12px + var(--sat)) calc(3vw + var(--sar)) calc(12px + var(--sab)) calc(3vw + var(--sal));
+}
+#vgnBox#vgnBox h2 {color:#164c44;background:#fffaf0e6;padding:5px 12px}
+#vgnBox#vgnBox .bd {width:min(100%,960px);align-self:center}
+#vgnBox#vgnBox article {background:#173632ed}
+/* Keep the light game controls readable on the darker play surface. */
+#vgmg#vgmg .bx {
+ max-width:none;
+ background:linear-gradient(#112c36b8,#101f29c9),var(--folio-art) center/100% 100% no-repeat;
+}
+.cu-ov[data-art="trade"]>.cu-box.cu-market .cu-bd {background:transparent;padding:0}
+.cu-ov[data-art="trade"]>.cu-box.cu-market .mk-root {background:#162c32dc}
+.cu-ov:is([data-art="trade"],[data-art="games"]) .cu-b small {color:#415851}
+#pmk#pmk .cu-box {max-height:none}
+
+/* Short encounters and quest dialogue stay on top of the world. */
+#ov:not(.folio):not([data-music="cultivation"]) .box,
+#vgg#vgg .gc,#vlvl#vlvl,.vlup.vlup,#vgmgh#vgmgh .c {
+ background:linear-gradient(#112834dc,#0d212de8),var(--scene-paper,url("../assets/ui/folio/peaks.webp")) center/cover;
+}
+#vgg .gc {--scene-paper:url("../assets/ui/folio/study.webp")}
+#vlvl#vlvl {
+ background:radial-gradient(60% 70% at 32% 60%,color-mix(in srgb,var(--c,#638989) 18%,#0b141ba8),#0a1118bb 82%),
+            url("../assets/ui/folio/tribulation.webp") center/100% 100% no-repeat;
+}
+#vgmgh#vgmgh {z-index:10051;padding:0}
+#vgmgh#vgmgh .c {
+ --scene-paper:url("../assets/ui/folio/games.webp");
+ max-width:none;width:100%;height:100%;border-radius:0;
+ padding:calc(12px + var(--sat)) max(4vw,calc(50vw - 420px),var(--sar))
+         calc(12px + var(--sab)) max(4vw,calc(50vw - 420px),var(--sal));
+}
+#vgmgh#vgmgh .s {flex:1}
+#vg-player-trade {
+ position:fixed;z-index:70;overflow:auto;color:#f3e7c9;font:14px system-ui;
+ border:1px solid #e4c27b;
+
+ inset:0;width:100%;height:100%;
+ max-height:none;border-radius:0;
+ padding:calc(16px + var(--sat)) max(4vw,calc(50vw - 380px),var(--sar))
+         calc(16px + var(--sab)) max(4vw,calc(50vw - 380px),var(--sal));
+ background:linear-gradient(#112834cc,#0d212dea),url("../assets/ui/folio/trade.webp") center/100% 100% no-repeat;
+}
+
+[data-art="realm"] { --folio-art:url("../assets/ui/folio/realm.webp") }
+[data-art="village"] { --folio-art:url("../assets/ui/folio/village.webp") }
+[data-art="encounter"] { --folio-art:url("../assets/ui/folio/encounter.webp") }
+
+/* Local contrast behind type, with the outer artwork left visible. */
+#ov.folio[data-art] .box>header,#ov[data-music="cultivation"] .ch-head {
+ background:linear-gradient(90deg,#fff9e9ed,#fff9e9c9 55%,#fff9e98c)!important;
+}
+#ov.folio[data-art] #oB {
+ background:linear-gradient(#fff9ec99,#fff9ec99) center top/min(100%,1110px) 100% no-repeat;
+}
+#ov.folio[data-art] #oB :is(.row,.btn:not(.pri,.on),.jb,.jr,.note,.cr) {
+ background-color:#fffcf2df!important;
+}
+#ov.folio[data-art] #oB .jb .ji {flex:0 0 1.4em}
+#ov .ch-page :is(.ch-base,.ch-matrix) {
+ background:#fff9eae0;border-radius:5px;color:#172f2a;
+ padding:clamp(3px,.55vw,9px);min-height:0;
+}
+@media (orientation:landscape) {
+ #ov .ch-page .ch-base {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #ov .ch-page .ch-base>* {flex-shrink:0}
+}
+@media (orientation:landscape) and (max-height:500px) {
+ #ov .ch-page .ch-base {flex-basis:23%;gap:3px}
+ #ov .ch-page .ch-matrix {gap:.65vw;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.13fr)}
+ #ov .ch-page .ch-matrix .row {overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-width:720px) {
+ #ov .ch-page .ch-base {flex-basis:26%}
+}
+.cu-ov:is([data-art="village"],[data-art="trade"])>.cu-box:not(.cu-market) .cu-bd {background:transparent}
+.cu-ov:is([data-art="village"],[data-art="trade"])>.cu-box:not(.cu-market) .cu-b:not(.gold) {background:#fff9eae6;color:#203832}
+#vgmg#vgmg .bx {background-image:linear-gradient(#112c3655,#101f2966),var(--folio-art)}
+#vgmg#vgmg :is(.hd,.wl) {background:#0c242ddd}
+#vgmg#vgmg .bd {text-shadow:0 1px 3px #081517}
+#vlvl .vl-bg {display:none}
+#vlvl#vlvl {background-image:linear-gradient(#11283440,#11283450),url("../assets/ui/folio/tribulation.webp")}
+#vlvl .vl-in {background:#102633ed;border-radius:12px}
+#vlvl .vl-in .bad {color:#ffab98}
+#ov[data-music="cultivation"] .box>header {z-index:2}
+#ov .ch-page .ch-reset:disabled {opacity:.75}
+#vgmg#vgmg .lead {background:#102932db;color:#fffaf0;padding:5px;border-radius:4px}
+#vlvl .vl-c .no {color:#ffbcae}
+#vlvl .vl-road li:not(.done,.on) {color:#bbc9c9}

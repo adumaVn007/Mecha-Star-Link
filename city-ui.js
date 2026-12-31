@@ -311,8 +311,8 @@ const fullMsg = what => 'Túi đã đầy (0 ô trống), không thể ' + what 
 const FEAT = {
   su_vu:['📋','Sự vụ','Nhận nhiệm vụ của ' , () => go({title:'Sự vụ', html:questHtml})],
   phuong_thi:['🏮','Marketplace · Phường thị','Mua bán vật phẩm, Chợ Skill · hàng có hạn, làm mới mỗi 3 giờ', () => go({title:'Phường thị · '+cfg.name, market:true, html:marketHtml})],
-  dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
-  van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
+  dau_gia:['🔨','Đại hội đấu giá','10 vật phẩm mỗi phiên, tranh giá cùng tu sĩ khác', () => { auSession(); go({art:'trade',title:'Đấu giá lâu', sub:cfg.name, parch:1, html:() => AU.consigning ? consignHtml() : auHtml()}); }],
+  van_bao:['🏛️','Phân hội Vạn Bảo','Vật phẩm cao cấp · Lò luyện đan · Thư viện', () => go({art:'trade',title:'Phân hội Vạn Bảo', html:() => '<button class="cu-b" data-a="go" data-v="vb">Vật phẩm trung → cao cấp</button><button class="cu-b" data-a="go" data-v="alch">Lò luyện đan</button><button class="cu-b" data-a="go" data-v="lib">Thư viện</button>'})],
   lo_dan:['⚗️','Lò luyện đan','Chế 130 loại đan dược từ bản vẽ · cấp Luyện đan càng cao càng dễ thành · thất bại vẫn nhận EXP nghề', () => { PF.g = PF.g || ''; go({title:'Lò luyện đan · '+cfg.name, html:pillHtml}); }],
   song_bac:['🎲','Sòng bạc','Đánh bạc bằng linh thạch', () => go({title:'Sòng bạc', html:casinoHtml})],
   thu_vien:['📚','Thư viện','Tra cứu Đan dược, Linh thảo, Vật phẩm...', () => go({title:'Thư viện', html:libHtml})]
@@ -338,19 +338,44 @@ function pillRows(d) {
 /* Wallpaper thumbnails on the city menu; preserve existing action IDs. */
 const facilityCard = (art, action, label, detail, key='', disabled=false) =>
   '<button class="cu-b cu-facility" data-art="'+art+'"'+(action?' data-a="'+action+'"':'')+(key?' data-v="'+key+'"':'')+(disabled?' disabled aria-disabled="true"':'')+' aria-label="'+esc(label+(disabled?' — '+detail:''))+'" title="'+esc(label+' — '+detail)+'"><span class="cu-facility-art"><img src="assets/city/facilities/'+art+'.webp" srcset="assets/city/facilities/'+art+'-icon.webp 768w, assets/city/facilities/'+art+'.webp 4096w" sizes="(orientation:portrait) 39vw, 24vw" alt="" decoding="async"></span></button>';
+/* Convert only existing city shortcuts to their reviewed artwork.
+ * The service modules still decide availability and supply the original action/value. */
+const serviceArt = {
+  'feat:dau_gia':['auction','Đại hội đấu giá'],
+  'feat:van_bao':['treasure','Phân hội Vạn Bảo'],
+  'feat:lo_dan':['alchemy','Lò luyện đan'],
+  'feat:song_bac':['casino','Sòng bạc'],
+  'feat:thu_vien':['library','Thư viện'],
+  'tpx:gate':['teleport','Truyền tống trận'],
+  'tpx:ship':['airship','Bến phi thuyền'],
+  'stlx:':['stall','Gian hàng cho thuê'],
+  'minix:':['minigame','Du Hí Quán']
+};
+function cityServiceCards(html) {
+  const t=document.createElement('template'); t.innerHTML=html;
+  let art='',other='';
+  for(const el of t.content.children){
+    const m=el.matches('button[data-a]')&&serviceArt[el.dataset.a+':'+(el.dataset.v||'')];
+    if(m) art+=facilityCard(m[0],el.dataset.a,m[1],el.querySelector('small')?.textContent||'',el.dataset.v||'',el.disabled);
+    else other+=el.outerHTML;
+  }
+  return {art,other};
+}
 function menuHtml() {
   const f = cfg.features || (cfg.type === 'village' ? ['su_vu','phuong_thi'] : Object.keys(FEAT));
   const rest = '<button class="cu-b gold" data-a="rest"><b>🏯 Nghỉ ngơi trong thành</b><small>Hồi đầy HP, linh lực, hồn lực. Qua một ngày. Miễn phí.</small></button>';
   const regular = k => '<button class="cu-b" data-a="feat" data-v="' + k + '"><b>' + FEAT[k][0] + ' ' + FEAT[k][1] + '</b><small>' + FEAT[k][2] + (k === 'su_vu' ? esc(cfg.name) : '') + '</small></button>';
-  let h;
+  const external=((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + ((A.miniEntry && A.miniEntry(cfg)) || '');
+  const leave='<button class="cu-b" data-a="close">Rời thành</button>';
   if(cfg.type==='city'){
-    h='<div class="cu-city-services" role="group" aria-label="Tác vụ trong thành"><div class="cu-facility-grid">'+facilityCard('tavern','rest','Tửu lâu','Nghỉ miễn phí · hồi phục · qua ngày');
+    let h='<div class="cu-city-services" role="group" aria-label="Tác vụ trong thành"><div class="cu-facility-grid">'+facilityCard('tavern','rest','Tửu lâu','Nghỉ miễn phí · hồi phục · qua ngày');
     if(f.includes('su_vu'))h+=facilityCard('governor','feat','Thành chủ phủ','Sự vụ · nhiệm vụ','su_vu');
     if(f.includes('phuong_thi'))h+=facilityCard('merchant','feat','Thương hội','Phường thị · Chợ Skill','phuong_thi');
-    h+=facilityCard('arena','','Lôi đài Mecha','Chưa mở','',true)+'</div><div class="cu-service-grid">';
-    h+=f.filter(k=>FEAT[k]&&k!=='su_vu'&&k!=='phuong_thi').map(regular).join('');
-  }else h=rest+f.filter(k=>FEAT[k]).map(regular).join('');
-  return h+((A.transportEntry && A.transportEntry(cfg)) || '') + ((A.stallEntry && A.stallEntry(cfg)) || '') + ((A.miniEntry && A.miniEntry(cfg)) || '') + '<button class="cu-b" data-a="close">Rời thành</button>'+(cfg.type==='city'?'</div></div>':'');
+    h+=facilityCard('arena','','Lôi đài Mecha','Chưa mở','',true);
+    const cards=cityServiceCards(f.filter(k=>FEAT[k]&&k!=='su_vu'&&k!=='phuong_thi').map(regular).join('')+external);
+    return h+cards.art+'</div><div class="cu-service-grid">'+cards.other+leave+'</div></div>';
+  }
+  return rest+f.filter(k=>FEAT[k]).map(regular).join('')+external+leave;
 }
 function css() { if (document.getElementById('cu-css')) return; const s = document.createElement('style'); s.id = 'cu-css'; s.textContent = `
 .cu-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-family:"VGVi",Georgia,'Times New Roman',serif}
@@ -398,7 +423,7 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
 .cu-city-services{display:flex;flex-direction:column;gap:7px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b89153 #142b32;box-sizing:border-box;height:100%;padding:7px;background:linear-gradient(110deg,rgba(9,25,31,.48),rgba(9,25,31,.88));border:1px solid #b8995d80;border-radius:9px;box-shadow:0 5px 20px #0004}
 .cu-facility-grid,.cu-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
 .cu-facility-grid{flex:none;grid-auto-rows:clamp(108px,24vh,240px)}
-.cu-service-grid{flex:1 1 0;min-height:0;grid-auto-rows:minmax(46px,1fr)}
+.cu-service-grid{flex:0 0 auto;min-height:0;grid-auto-rows:minmax(46px,auto)}
 .cu-city-services .cu-b{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;width:100%;min-height:0;box-sizing:border-box;margin:0;padding:6px 9px;border-radius:5px;border:1px solid #b8995d99;background:linear-gradient(165deg,#213b3eea,#10262cf2);color:#ffe6b0;font-size:clamp(13px,1.2vw,17px);line-height:1.22;text-align:left;overflow:hidden}
 .cu-city-services .cu-b b{display:block;max-width:100%;overflow-wrap:anywhere}
 .cu-city-services .cu-b small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;color:#e6d2a8;font-size:11px;line-height:1.2;opacity:.85}
@@ -419,7 +444,7 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
  .cu-facility-grid,.cu-service-grid{gap:5px}
  .cu-facility-grid{grid-auto-rows:auto}
  .cu-facility-grid .cu-facility{aspect-ratio:16/9}
- .cu-service-grid{grid-auto-rows:minmax(44px,1fr)}
+ .cu-service-grid{grid-auto-rows:minmax(44px,auto)}
  .cu-city-services .cu-b{font-size:13px;padding:6px}
  .cu-city-services .cu-b small{display:none}
  .cu-city-services .cu-facility{padding:0}
@@ -435,7 +460,7 @@ function css() { if (document.getElementById('cu-css')) return; const s = docume
  .cu-city-services{gap:4px;padding:4px;border-radius:6px}
  .cu-facility-grid,.cu-service-grid{gap:4px}
  .cu-facility-grid{grid-auto-rows:clamp(70px,24vh,125px)}
- .cu-service-grid{grid-auto-rows:minmax(26px,1fr)}
+ .cu-service-grid{grid-auto-rows:minmax(26px,auto)}
  .cu-city-services .cu-b{font-size:12px;padding:4px 5px;line-height:1.15}
  .cu-city-services .cu-b small{display:none}
  .cu-city-services .cu-facility{padding:0}
@@ -471,6 +496,11 @@ function render(keep) {
   root.classList.toggle('cu-home',cfg.type==='city'&&stack.length===1);
   const s = stack[stack.length - 1], bd = root.querySelector('.cu-bd'), top = keep ? bd.scrollTop : 0;
   unmountMarket();
+  root.dataset.art = s.html === pillHtml || s.html === alchHtml ? 'elixir'
+    : s.html === libHtml || s.html === questHtml ? 'study'
+    : s.html === casinoHtml ? 'games'
+     : s.market || s.html === vbHtml ? 'trade'
+    : s.html === menuHtml && cfg.type === 'village' ? 'village' : s.art || '';
   root.dataset.music = (s.html === pillHtml || s.html === alchHtml) ? 'alchemy' : 'city';
   root.querySelector('.cu-box').classList.toggle('parch', !!s.parch);
   root.querySelector('.cu-box').classList.toggle('cu-market', !!s.market);
