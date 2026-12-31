@@ -782,6 +782,180 @@
    ]
   },
   {
+   "id": "ev_k_m4",
+   "name": "Tiếng chuông cổ miếu",
+   "tier": "medium",
+   "type": "choice",
+   "icon": "🔔",
+   "desc": "Mưa núi vừa tạnh, một tiếng chuông vọng ra từ ngôi miếu bỏ hoang. Trong miếu tối om, nhưng bậc đá trước cửa lại khô ráo.",
+   "weight": 0.35,
+   "cooldown": 5,
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Bước vào miếu",
+     "ok": {
+      "text": "Cánh cửa gỗ tự khép lại sau lưng bạn.",
+      "next": "ev_k_m4b"
+     }
+    },
+    {
+     "text": "Quan sát từ xa trước",
+     "check": {
+      "stat": "int",
+      "diff": "easy"
+     },
+     "ok": {
+      "text": "Trên bậc đá có dấu chân trẻ con. Chỉ có lối vào, không có lối ra.",
+      "xp": 20,
+      "next": "ev_k_m4b"
+     },
+     "fail": {
+      "text": "Sương xuống quá dày, bạn đành phải bước lại gần.",
+      "next": "ev_k_m4b"
+     }
+    },
+    {
+     "text": "Đi tiếp, coi như không nghe thấy",
+     "ok": {
+      "text": "Bạn rảo bước. Tiếng chuông vẫn đều đều sau lưng.",
+      "keep": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_m4b",
+   "name": "Đứa trẻ dưới chuông",
+   "tier": "medium",
+   "type": "choice",
+   "hidden": true,
+   "icon": "🕯",
+   "desc": "Dưới quả chuông đồng, một đứa trẻ ôm con rối Vân Giáp bằng gỗ đã gãy tay. Nó không ngẩng lên: “Cha bảo em đợi ở đây. Cha đi lâu lắm rồi.”",
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Ngồi xuống sửa con rối",
+     "check": {
+      "stat": "int",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Con rối cử động trở lại. Đứa trẻ cười, thân hình nhạt dần như khói. Dưới chuông chỉ còn một chiếc hộp gỗ.",
+      "xp": 40,
+      "next": "ev_k_m4c"
+     },
+     "fail": {
+      "text": "Con rối gãy thêm một khớp. Đứa trẻ òa khóc, quả chuông rung lên dữ dội.",
+      "en": -20,
+      "fight": true
+     }
+    },
+    {
+     "text": "Đánh một hồi chuông",
+     "check": {
+      "stat": "str",
+      "diff": "medium"
+     },
+     "ok": {
+      "text": "Tiếng chuông xua tan âm khí. Ngôi miếu trống không, chỉ còn chiếc hộp gỗ dưới chân chuông.",
+      "xp": 20,
+      "next": "ev_k_m4c"
+     },
+     "fail": {
+      "text": "Dây chuông đứt, quả chuông rơi sầm xuống. Thứ ẩn trong bóng tối lao ra!",
+      "fight": true
+     }
+    },
+    {
+     "text": "Lặng lẽ lùi ra",
+     "ok": {
+      "text": "Bạn lùi khỏi miếu. Sau lưng, tiếng chuông lại vang lên một lần nữa."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_k_m4c",
+   "name": "Chiếc hộp gỗ",
+   "tier": "medium",
+   "type": "choice",
+   "hidden": true,
+   "icon": "📦",
+   "desc": "Trong hộp có ít linh thạch và một bức thư đã ố vàng: “Nếu cha không về, mong con gặp được người tử tế.”",
+   "monsters": [
+    "mon_xich_lang",
+    "mon_thiet_quy",
+    "mon_hu_anh_ho"
+   ],
+   "lvDelta": 0,
+   "hpMul": 1,
+   "atkMul": 1,
+   "xp": 65,
+   "stone": {
+    "thuong": [
+     25,
+     65
+    ]
+   },
+   "choices": [
+    {
+     "text": "Lập mộ cho hai cha con",
+     "ok": {
+      "text": "Bạn đắp hai nấm mộ cạnh nhau. Gió núi bỗng ấm hơn.",
+      "xp": 30,
+      "stone": {
+       "thuong": [
+        25,
+        45
+       ]
+      },
+      "en": 30
+     }
+    },
+    {
+     "text": "Lấy linh thạch rồi rời đi",
+     "ok": {
+      "text": "Túi bạn nặng hơn một chút. Tiếng chuông không vang lên nữa.",
+      "stone": {
+       "thuong": [
+        45,
+        80
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "ev_k_l1",
    "name": "Phế tích xưởng Vân Giáp",
    "tier": "large",
