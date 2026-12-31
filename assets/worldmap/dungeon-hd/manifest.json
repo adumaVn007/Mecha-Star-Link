@@ -1,0 +1,294 @@
+{
+  "collection": "Dungeon-HD V1",
+  "masterCanvas": [
+    256,
+    384
+  ],
+  "logicalCanvas": [
+    64,
+    96
+  ],
+  "groundFootprint": [
+    64,
+    32
+  ],
+  "isometricRatio": "2:1",
+  "terrainGroundCenterMaster": [
+    128,
+    320
+  ],
+  "terrainBottomAnchorMaster": [
+    128,
+    384
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "name": "Cổ Lâm Bí Cảnh",
+      "file": "01.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          353,
+          282
+        ],
+        "normalization_scale": 0.725212,
+        "offset_y": 190
+      }
+    },
+    {
+      "id": 2,
+      "name": "Thất Lạc Cổ Tự",
+      "file": "02.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          354,
+          284
+        ],
+        "normalization_scale": 0.723164,
+        "offset_y": 190
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vạn Sơn Động",
+      "file": "03.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          352,
+          281
+        ],
+        "normalization_scale": 0.727273,
+        "offset_y": 191
+      }
+    },
+    {
+      "id": 4,
+      "name": "Hoàng Sa Cổ Mộ",
+      "file": "04.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          352,
+          277
+        ],
+        "normalization_scale": 0.727273,
+        "offset_y": 193
+      }
+    },
+    {
+      "id": 5,
+      "name": "U Minh Đầm",
+      "file": "05.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          354,
+          277
+        ],
+        "normalization_scale": 0.723164,
+        "offset_y": 195
+      }
+    },
+    {
+      "id": 6,
+      "name": "Hàn Băng Động",
+      "file": "06.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          353,
+          282
+        ],
+        "normalization_scale": 0.725212,
+        "offset_y": 190
+      }
+    },
+    {
+      "id": 7,
+      "name": "Xích Viêm Bí Cảnh",
+      "file": "07.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          353,
+          282
+        ],
+        "normalization_scale": 0.725212,
+        "offset_y": 190
+      }
+    },
+    {
+      "id": 8,
+      "name": "Cơ Giáp Di Tích",
+      "file": "08.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          352,
+          267
+        ],
+        "normalization_scale": 0.727273,
+        "offset_y": 201
+      }
+    },
+    {
+      "id": 9,
+      "name": "Thủy Nguyệt Long Cung",
+      "file": "09.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          356,
+          279
+        ],
+        "normalization_scale": 0.719101,
+        "offset_y": 194
+      }
+    },
+    {
+      "id": 10,
+      "name": "Linh Thạch Động",
+      "file": "10.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          353,
+          280
+        ],
+        "normalization_scale": 0.725212,
+        "offset_y": 192
+      }
+    },
+    {
+      "id": 11,
+      "name": "Thượng Cổ Trận Pháp",
+      "file": "11.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          354,
+          280
+        ],
+        "normalization_scale": 0.723164,
+        "offset_y": 193
+      }
+    },
+    {
+      "id": 12,
+      "name": "Hư Không Di Tích",
+      "file": "12.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Dungeon-HD concept #01–12",
+      "processing": {
+        "crop_size": [
+          354,
+          278
+        ],
+        "normalization_scale": 0.723164,
+        "offset_y": 194
+      }
+    },
+    {
+      "id": 13,
+      "name": "Tinh Không Chi Môn",
+      "file": "13.png",
+      "kind": "terrain",
+      "footprint": [
+        1,
+        1
+      ],
+      "source": "Twin cosmic dungeon portals — left #13",
+      "processing": {
+        "crop_size": [
+          763,
+          609
+        ],
+        "normalization_scale": 0.335518,
+        "offset_y": 193
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "id": 14,
+      "name": "Hư Không Liệt Phùng",
+      "file": "portal-purple.png",
+      "kind": "overlay",
+      "version": 2,
+      "footprint": null,
+      "anchorMaster": [
+        128,
+        320
+      ],
+      "anchorLogical": [
+        32,
+        80
+      ],
+      "visibleHeightLogical": 35,
+      "source": "Floating Purple Space-Rift Portal — isolated V2"
+    }
+  ],
+  "notes": "Approved asset-only release; no game data or editor integration. 13 terrain tiles and one independently positioned portal overlay. Uniform downsampling and alpha/ground-edge cleaning; no redraw or AI upscale."
+}

@@ -1,0 +1,103 @@
+{
+  "version": "20261229cityfacility13",
+  "width": 4096,
+  "height": 2298,
+  "format": "WebP lossless",
+  "icons": {
+    "width": 768,
+    "height": 431
+  },
+  "facilities": [
+    {
+      "id": "tavern",
+      "action": "rest"
+    },
+    {
+      "id": "governor",
+      "action": "su_vu"
+    },
+    {
+      "id": "merchant",
+      "action": "phuong_thi"
+    },
+    {
+      "id": "arena",
+      "action": null
+    },
+    {
+      "id": "auction",
+      "action": "dau_gia",
+      "width": 4096,
+      "height": 2311,
+      "icon_width": 768,
+      "icon_height": 433
+    },
+    {
+      "id": "treasure",
+      "action": "van_bao",
+      "width": 4096,
+      "height": 2307,
+      "icon_width": 768,
+      "icon_height": 433
+    },
+    {
+      "id": "alchemy",
+      "action": "lo_dan",
+      "width": 4096,
+      "height": 2311,
+      "icon_width": 768,
+      "icon_height": 433
+    },
+    {
+      "id": "casino",
+      "action": "song_bac",
+      "width": 4096,
+      "height": 2274,
+      "icon_width": 768,
+      "icon_height": 426
+    },
+    {
+      "id": "library",
+      "action": "thu_vien",
+      "width": 4096,
+      "height": 2270,
+      "icon_width": 768,
+      "icon_height": 426
+    },
+    {
+      "id": "teleport",
+      "action": "tpx",
+      "width": 4096,
+      "height": 2274,
+      "icon_width": 768,
+      "icon_height": 426,
+      "value": "gate"
+    },
+    {
+      "id": "airship",
+      "action": "tpx",
+      "width": 4096,
+      "height": 2304,
+      "icon_width": 768,
+      "icon_height": 432,
+      "value": "ship"
+    },
+    {
+      "id": "stall",
+      "action": "stlx",
+      "width": 4096,
+      "height": 2299,
+      "icon_width": 768,
+      "icon_height": 431
+    },
+    {
+      "id": "minigame",
+      "action": "minix",
+      "width": 4096,
+      "height": 2304,
+      "icon_width": 768,
+      "icon_height": 432
+    }
+  ],
+  "dimension_note": "Global dimensions describe original four images; new entries preserve their original crop aspect ratio and report exact sizes."
+}

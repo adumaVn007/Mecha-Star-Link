@@ -118,7 +118,7 @@
   }
 
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (game.inert || game.getAttribute('aria-busy') === 'true' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     if ($('#vgg') || shown($('#vgnBox'))) return;                      // đang mở hướng dẫn / thông báo
     const d = DIR[e.code], ok = OK[e.code];

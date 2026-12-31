@@ -74,8 +74,16 @@
     var P = L.CFG.prime, S = VG.solomon; if (!S || !S.equipId || !PCAT || !(PCAT.models || []).length) return null;
     var k = boss ? Math.max(1, num(P.bossMul)) : 1, r = Math.random() * 100, kind = r < P.itemChance * k ? 'item' : r < (P.itemChance + P.bpChance) * k ? 'bp' : '';
     if (!kind) return null;
-    var md = PCAT.models[Math.floor(Math.random() * PCAT.models.length)], sl = SLOTS[Math.floor(Math.random() * SLOTS.length)];
-    var id = S.equipId(md.id, sl, L.primeTier(mon && mon.rank));
+    var sl, id, tier = L.primeTier(mon && mon.rank), models = PCAT.models.slice();
+    // Fenrir uses native Mecha Studio IDs; include only when this tier is loaded.
+    // Same overall Prime drop chances and slot weights; no new independent roll.
+    if (VG.bag && VG.bag.findItem && SLOTS.every(function (slot) {
+      var eid = 'fenrir_' + slot + '_t' + tier;
+      return VG.bag.findItem(eid) && VG.bag.findItem('bp_' + eid);
+    })) models.push({ id: 'fenrir' });
+    var md = models[Math.floor(Math.random() * models.length)];
+    sl = SLOTS[Math.floor(Math.random() * SLOTS.length)];
+    id = md.id === 'fenrir' ? 'fenrir_' + sl + '_t' + tier : S.equipId(md.id, sl, tier);
     return { id: kind === 'bp' ? 'bp_' + id : id, q: 1, src: kind === 'bp' ? 'primebp' : 'prime' };
   };
   /* o = { ev: định nghĩa sự kiện, mon: định nghĩa quái, boss: true/false } -> [{id,q,src}] */

@@ -27,7 +27,7 @@
     hideBasic: true,                                   // bài quạt CHỈ hiện skill, bỏ đánh thường
     isBasic: s => !!(s.basic || s.cat === 'basic' || !s.r),
     fan: { flat: true, cx: 350, bottom: 353, radius: 420, spacing: 54, maxSpread: 300, w: 50, h: 80 },   // hàng bài thẳng, giữa đáy, giữ trong x≈176..524 (chừa bảng trái + nút phải); nhiều lá thì xếp chồng; flat:false = quạt cong
-    scaleMode: Q.get('scale') === 'fit' ? 'fit' : 'int',   // int: từ ×2 trở lên chỉ phóng số nguyên; fit: luôn co dãn vừa màn
+    scaleMode: ['fit', 'int'].includes(Q.get('scale')) ? Q.get('scale') : 'full', // full mặc định; fit/int chỉ dành cho link test cũ
     speeds: [1, 2, 3, 5],
     bgFormats: ['webp', 'png'],                        // thứ tự thử đuôi ảnh nền (tầng 2 của fallback)
     /* Mỗi trận bốc NGẪU NHIÊN 1 ảnh nền assets/combat-bg/battle_01.png … battle_05.png (không lặp lại ảnh của trận trước).
@@ -59,7 +59,7 @@
   const typeOf = eff => eff === 'dmg' ? ['ATTACK', 't-attack'] : eff === 'buff' ? ['BUFF', 't-buff'] : ['SUPPORT', 't-support'];
 
   const UI = {
-    cfg: CFG, elements: ELEMENTS, scale: 1, units: new Map(), targetId: null, activeId: null,
+    cfg: CFG, elements: ELEMENTS, scale: 1, layout: { width: W, height: H, x: 0, y: 0 }, units: new Map(), targetId: null, activeId: null,
     hand: { skills: [], nl: 0, hl: 0, canAct: false }, handlers: {}, auto: false, speed: 1
   };
   global.BattleUI = UI;
@@ -68,16 +68,38 @@
   UI.on = (e, fn) => { (UI.handlers[e] = UI.handlers[e] || []).push(fn); return UI; };
   const emit = (e, ...a) => (UI.handlers[e] || []).forEach(fn => fn(...a));
 
-  /* ============ scale số nguyên cho khung 640x360 ============ */
+  /* ============ viewport thật + toạ độ logic ổn định ============ */
   function fit() {
-    const g = $('#game'), vw = innerWidth, vh = innerHeight;
+    const g = $('#game'), vw = Math.max(1, innerWidth), vh = Math.max(1, innerHeight);
     let s = Math.min(vw / W, vh / H);
     const forced = parseFloat(Q.get('scale'));
+    const full = !(forced > 0) && CFG.scaleMode === 'full';
     if (forced > 0) s = forced;
-    else if (CFG.scaleMode === 'int' && s >= 2) s = Math.floor(s);   // ≥×2: số nguyên (pixel sắc nét); <×2: co vừa màn
-    const t = 'translate(' + Math.round((vw - W * s) / 2) + 'px,' + Math.round((vh - H * s) / 2) + 'px) scale(' + s + ')';
-    g.style.transform = t; g.style.setProperty('--gt', t);
+    else if (CFG.scaleMode === 'int' && s >= 2) s = Math.floor(s);
+    const width = full ? Math.ceil(vw / s * 64) / 64 : W;
+    const height = full ? Math.ceil(vh / s * 64) / 64 : H;
+    const x = (width - W) / 2, y = height - H;
     UI.scale = s;
+    UI.layout = { width, height, x, y };
+    document.body.classList.toggle('battle-full', full);
+    g.style.width = width + 'px'; g.style.height = height + 'px';
+    g.style.setProperty('--arena-x', x + 'px');
+    g.style.setProperty('--arena-y', y + 'px');
+    g.style.setProperty('--extra-h', y + 'px');
+    const left = full ? 0 : (vw - W * s) / 2, top = full ? 0 : (vh - H * s) / 2;
+    // CSS zoom dựng chữ/ảnh ở độ phân giải hiển thị thay vì scale một layer logic 640×360.
+    // Trình duyệt cũ vẫn dùng transform và cùng công thức toạ độ.
+    if (global.CSS && CSS.supports('zoom', '1.25')) {
+      g.style.zoom = String(s); g.style.left = left / s + 'px'; g.style.top = top / s + 'px';
+      g.style.transform = 'translate(0px,0px)';
+    } else {
+      g.style.left = '0px'; g.style.top = '0px';
+      g.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + s + ')';
+    }
+    g.style.setProperty('--gt', g.style.transform);
+    layoutHand();
+    railUpdate();
+    hideStatusPop();
   }
 
   /* ============ nền: ngẫu nhiên battle_NN → custom → assets/combat-bg/<địa hình> → SVG cũ ============ */
@@ -102,17 +124,32 @@
     const bg = $('#bg'), fb = $('#bg-fallback');
     const rnd = randomBgList();
     const list = rnd.concat([customUrl].concat(CFG.bgFormats.map(f => 'assets/combat-bg/' + key + '.' + f)).filter(Boolean).map(u => ({ url: u })));
-    (function next(i) {
-      if (i >= list.length) { bg.style.display = 'none'; fb.style.display = ''; emit('bgfallback', key); return; }
-      const im = new Image();
-      im.onload = () => {
-        bg.src = list[i].url; bg.style.display = ''; fb.style.display = 'none'; $('#letterbox').style.backgroundImage = 'url(' + list[i].url + ')';
-        UI.bgUrl = list[i].url;
-        if (list[i].i) { try { localStorage.setItem('msl_last_bg', list[i].i); } catch (e) {} }
+    return new Promise(resolve => {
+      let done = false;
+      const finish = candidate => {
+        if (done) return;
+        done = true; clearTimeout(deadline);
+        if (!candidate) {
+          bg.style.display = 'none'; fb.style.display = ''; emit('bgfallback', key);
+        } else {
+          bg.src = candidate.url; bg.style.display = ''; fb.style.display = 'none';
+          $('#letterbox').style.backgroundImage = 'url(' + candidate.url + ')';
+          UI.bgUrl = candidate.url;
+          if (candidate.i) { try { localStorage.setItem('msl_last_bg', candidate.i); } catch (e) {} }
+        }
+        resolve(candidate ? candidate.url : null);
       };
-      im.onerror = () => next(i + 1);
-      im.src = list[i].url;
-    })(0);
+      const deadline = setTimeout(() => finish(null), 7000);
+      function next(i) {
+        if (done) return;
+        if (i >= list.length) return finish(null);
+        const im = new Image();
+        im.onload = () => finish(list[i]);
+        im.onerror = () => next(i + 1);
+        im.src = list[i].url;
+      }
+      next(0);
+    });
   };
   UI.setRound = n => { $('#roundNo').textContent = n; };
 
@@ -220,9 +257,9 @@
   }
   function placeStatusPop(tile) {
     const p = $('#status-pop'), g = $('#game').getBoundingClientRect(), r = tile.getBoundingClientRect(), s = UI.scale || 1;
-    const x = clamp(Math.round((r.left - g.left) / s) - 4, 4, W - p.offsetWidth - 4);
+    const x = clamp(Math.round((r.left - g.left) / s) - 4, 4, UI.layout.width - p.offsetWidth - 4);
     const below = Math.round((r.bottom - g.top) / s) + 3, above = Math.round((r.top - g.top) / s) - p.offsetHeight - 3;
-    p.style.left = x + 'px'; p.style.top = (below + p.offsetHeight > H - 4 ? above : below) + 'px';
+    p.style.left = x + 'px'; p.style.top = (below + p.offsetHeight > UI.layout.height - 4 ? above : below) + 'px';
   }
   function toggleStatusPop(tile, b, ownerId) {
     const same = UI.statusSel && UI.statusSel.owner === ownerId && UI.statusSel.id === b.id;
@@ -313,7 +350,7 @@
   /* ---------- thứ tự lượt: chân dung chạy dọc theo ATB, trên cùng = sắp ra đòn ----------
      Thanh nằm bên PHẢI (#turn-rail). Mecha có ô to hơn (.mecha); Drone là huy hiệu trên ô Mecha; Pet có ô + ATB riêng. */
   function railUpdate() {
-    const RAIL_H = 236, TOP = 12, GAP = 7;
+    const RAIL_H = ($('#turn-rail').clientHeight || 244) - 8, TOP = 12, GAP = 7;
     const list = [...UI.units.values()].filter(u => u.rail && !u.dead);
     list.sort((a, b) => (b.d.id === UI.activeId) - (a.d.id === UI.activeId) || b.d.atb - a.d.atb);
     let prev = -99;
@@ -335,19 +372,11 @@
     const box = $('#skills'); box.innerHTML = ''; hideTip();
     const list = UI.hand.skills.filter(s => !(CFG.hideBasic && CFG.isBasic(s)));
     UI.hand.shown = list;
-    if (!list.length) { box.appendChild(mk('div', 'empty', 'Chưa có kỹ năng')); return; }
-    const f = CFG.fan, n = list.length;
-    const sp = Math.min(f.spacing, f.maxSpread / Math.max(1, n - 1));
+    if (!list.length) { box.appendChild(mk('div', 'empty', 'Chưa có kỹ năng')); layoutHand(); return; }
     list.forEach((s, i) => {
-      const th = f.flat ? 0 : (i - (n - 1) / 2) * sp / f.radius;          // rad
-      const bx = f.flat ? f.cx + (i - (n - 1) / 2) * sp : f.cx + f.radius * Math.sin(th);
-      const by = f.flat ? f.bottom : f.bottom + f.radius - f.radius * Math.cos(th);   // đáy-giữa của lá bài
       const [label, tcls] = typeOf(s.eff);
       const b = mk('button', 'sk ' + tcls + (s.locked ? ' locked' : ''));
       b.type = 'button';
-      b.style.setProperty('--x', Math.round(bx - f.w / 2) + 'px');
-      b.style.setProperty('--y', Math.round(by - f.h) + 'px');
-      b.style.setProperty('--r', (th * 180 / Math.PI).toFixed(1) + 'deg');
       b.style.setProperty('--z', i + 1);
       b.style.setProperty('--rc', RC[clamp(s.r || 1, 1, 6)]);
       b.innerHTML = '<span class="sk-face"></span>' +
@@ -367,8 +396,24 @@
       });
       box.appendChild(b);
     });
-    handState();
+    layoutHand(); handState();
   };
+  function layoutHand() {
+    const box = $('#skills'), f = CFG.fan, { width, height, x, y } = UI.layout;
+    const cards = [...box.querySelectorAll('.sk')], n = cards.length;
+    const sp = Math.min(f.spacing, (f.maxSpread + (width - W)) / Math.max(1, n - 1));
+    cards.forEach((b, i) => {
+      const th = f.flat ? 0 : (i - (n - 1) / 2) * sp / f.radius;
+      const bx = x + (f.flat ? f.cx + (i - (n - 1) / 2) * sp : f.cx + f.radius * Math.sin(th));
+      const by = y + (f.flat ? f.bottom : f.bottom + f.radius - f.radius * Math.cos(th));
+      b.style.setProperty('--x', Math.round(bx - f.w / 2) + 'px');
+      b.style.setProperty('--y', Math.round(by - f.h) + 'px');
+      b.style.setProperty('--r', (th * 180 / Math.PI).toFixed(1) + 'deg');
+    });
+    const empty = box.querySelector('.empty');
+    if (empty) { empty.style.left = (270 + x) + 'px'; empty.style.top = (height - 30) + 'px'; }
+    hideTip();
+  }
   function handState() { $('#skills').querySelectorAll('.sk').forEach(b => b.classList.toggle('off', !can(b._s))); }
   UI.setResources = (nl, hl) => { UI.hand.nl = nl; UI.hand.hl = hl; handState(); };
   UI.setCanAct = on => { UI.hand.canAct = !!on; handState(); const e = $('#bEnd'); e.disabled = !on; e.classList.toggle('ready', !!on); };
@@ -381,7 +426,7 @@
     tip.classList.remove('hidden');
     const cx = parseFloat(b.style.getPropertyValue('--x')) + CFG.fan.w / 2;       // căn giữa theo lá bài, giữ trong vùng 330..590
     const tw = tip.offsetWidth || 214;                                          // theo bề rộng thật (CSS có thể đổi 214 → 230)
-    tip.style.left = clamp(Math.round(cx - tw / 2), 84, 574 - tw) + 'px';
+    tip.style.left = clamp(Math.round(cx - tw / 2), 84, UI.layout.width - 66 - tw) + 'px';
   }
   function hideTip() { $('#skill-tip').classList.add('hidden'); }
 
@@ -407,7 +452,7 @@
       const u = UI.units.get(id), w = $('#world'); if (!u) return;
       const p = center(u);
       w.style.transitionDuration = ((ms || 220) / 1000) + 's';
-      w.style.transformOrigin = p.x + 'px ' + p.y + 'px';
+      w.style.transformOrigin = (p.x + UI.layout.x) + 'px ' + (p.y + UI.layout.y) + 'px';
       w.style.transform = 'scale(' + (zoom || 1.06) + ')';
     },
     cameraReset(ms) { const w = $('#world'); w.style.transitionDuration = ((ms || 300) / 1000) + 's'; w.style.transform = 'scale(1)'; },
@@ -433,7 +478,7 @@
     if (Q.get('debug')) $('#game').classList.add('debug');
     fit(); addEventListener('resize', fit);
     buildPanels();
-    UI.setScene(o.scene || 'forest', o.sceneName, o.customBg);
+    UI.sceneReady = UI.setScene(o.scene || 'forest', o.sceneName, o.customBg);
     UI.setRound(o.round || 1);
 
     $('#bLog').onclick = () => $('#log').classList.toggle('open');
@@ -455,6 +500,7 @@
       };
     }
     addEventListener('orientationchange', () => setTimeout(fit, 120));
+    document.addEventListener('fullscreenchange', fit);
     $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') UI.modal.close(); });
     document.addEventListener('click', e => { if (!e.target.closest('#status-pop')) hideStatusPop(); });
     $('#pasv').addEventListener('click', () => $('#pasv').classList.add('hidden'));

@@ -1,0 +1,256 @@
+{
+  "anchor": [
+    128,
+    384
+  ],
+  "display": [
+    64,
+    96
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "tiles": {
+    "10": {
+      "file": "10.png",
+      "type": "volcano"
+    },
+    "11": {
+      "file": "11.png",
+      "type": "volcano"
+    },
+    "12": {
+      "file": "12.png",
+      "type": "volcano"
+    },
+    "13": {
+      "file": "13.png",
+      "type": "volcano"
+    },
+    "14": {
+      "file": "14.png",
+      "type": "volcano"
+    },
+    "15": {
+      "file": "15.png",
+      "type": "volcano"
+    },
+    "16": {
+      "file": "16.png",
+      "type": "volcano"
+    },
+    "17": {
+      "file": "17.png",
+      "type": "volcano"
+    },
+    "18": {
+      "file": "18.png",
+      "type": "volcano"
+    },
+    "20": {
+      "file": "20.png",
+      "type": "volcano"
+    },
+    "21": {
+      "file": "21.png",
+      "lakeSide": [
+        "SE"
+      ]
+    },
+    "22": {
+      "file": "22.png",
+      "lakeSide": [
+        "SW"
+      ]
+    },
+    "23": {
+      "file": "23.png",
+      "lakeSide": [
+        "NW"
+      ]
+    },
+    "24": {
+      "file": "24.png",
+      "lakeSide": [
+        "NE"
+      ]
+    },
+    "25": {
+      "file": "25.png",
+      "type": "basalt"
+    },
+    "26": {
+      "file": "26.png",
+      "type": "basalt"
+    },
+    "27": {
+      "file": "27.png",
+      "type": "basalt"
+    },
+    "28": {
+      "file": "28.png",
+      "type": "lava-tip",
+      "direction": "top"
+    },
+    "29": {
+      "file": "29.png",
+      "type": "lava-tip",
+      "direction": "right"
+    },
+    "30": {
+      "file": "30.png",
+      "type": "lava-tip",
+      "direction": "bottom"
+    },
+    "31": {
+      "file": "31.png",
+      "type": "lava-tip",
+      "direction": "left"
+    },
+    "32": {
+      "file": "32.png",
+      "type": "inner-rock",
+      "direction": "top"
+    },
+    "33": {
+      "file": "33.png",
+      "type": "inner-rock",
+      "direction": "right"
+    },
+    "34": {
+      "file": "34.png",
+      "type": "inner-rock",
+      "direction": "bottom"
+    },
+    "35": {
+      "file": "35.png",
+      "type": "inner-rock",
+      "direction": "left"
+    },
+    "36": {
+      "file": "36.png",
+      "type": "lava"
+    },
+    "02": {
+      "file": "02.png",
+      "ports": []
+    },
+    "03": {
+      "file": "03.png",
+      "ports": []
+    },
+    "04": {
+      "file": "04.png",
+      "ports": []
+    },
+    "05": {
+      "file": "05.png",
+      "ports": []
+    },
+    "06": {
+      "file": "06.png",
+      "type": "volcano"
+    },
+    "07": {
+      "file": "07.png",
+      "type": "volcano"
+    },
+    "08": {
+      "file": "08.png",
+      "type": "volcano"
+    },
+    "09": {
+      "file": "09.png",
+      "type": "volcano"
+    }
+  },
+  "map": [
+    [
+      6,
+      11,
+      25,
+      30,
+      22,
+      22,
+      31,
+      26
+    ],
+    [
+      12,
+      3,
+      27,
+      21,
+      34,
+      35,
+      23,
+      5
+    ],
+    [
+      25,
+      4,
+      26,
+      21,
+      33,
+      32,
+      23,
+      27
+    ],
+    [
+      9,
+      2,
+      25,
+      29,
+      24,
+      24,
+      28,
+      3
+    ],
+    [
+      5,
+      26,
+      20,
+      27,
+      3,
+      25,
+      4,
+      26
+    ]
+  ],
+  "order": [
+    2,
+    3,
+    4,
+    5,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    36,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20
+  ]
+}
