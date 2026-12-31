@@ -1,0 +1,1735 @@
+{
+  "schema": "msl.terrain-hd.desert.v7.4",
+  "status": "active_v7.4",
+  "master": [
+    256,
+    384
+  ],
+  "runtime": [
+    64,
+    96
+  ],
+  "footprint": [
+    64,
+    32
+  ],
+  "anchor": [
+    128,
+    384
+  ],
+  "logic_anchor": [
+    32,
+    96
+  ],
+  "ground_vertices_master": {
+    "top": [
+      128,
+      256
+    ],
+    "right": [
+      256,
+      320
+    ],
+    "bottom": [
+      128,
+      384
+    ],
+    "left": [
+      0,
+      320
+    ]
+  },
+  "uv_ports": {
+    "N": [
+      0.5,
+      0
+    ],
+    "E": [
+      1,
+      0.5
+    ],
+    "S": [
+      0.5,
+      1
+    ],
+    "W": [
+      0,
+      0.5
+    ]
+  },
+  "bitmask": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "art_workflow": "ImageGen edited exact settlement reference with mandatory MSL forest reference; MSL Asset Studio split and established ground registration. No AI upscale.",
+  "source_sha256": {
+    "desert-settlements-v7.3.png": "90e134c3a25e76cb534a4ce0d99efc7a2438159ebe18acc3b3997af856d464b7",
+    "desert-coastal-dry-art-v7.3.png": "f16ca339a5de1a1396707b277082efc38bb97c7298364e63d342ea89f2e6f4a5",
+    "desert-house-tent-v7.4.png": "439f22ae6fa090710fc7fbbe02d9989201703de23b2492f8c8126a15a931ece1",
+    "desert-tent-v7.4.1.png": "b95c2722b1afc8d22cb3871eb2b97bd39d4350b1dd33f2cf5931fa5629c8591d"
+  },
+  "reference": {
+    "file": "MSL-Approved-12-Forest-Tiles.webp",
+    "sha256": "0fefbfabd162643e0697d9f1c30ea51a9e088f1d3e8371c64eab5bf6e588c6b7"
+  },
+  "tiles": [
+    {
+      "id": 1,
+      "terrain_id": "desert_hd_01",
+      "file": "01_sand_plain.png",
+      "category": "desert",
+      "label_vi": "Cát bằng",
+      "legacy_id": 1,
+      "legacy_file": "01_sand_plain.png",
+      "source_cell": 1,
+      "registration": {
+        "source_bbox": [
+          13,
+          123,
+          408,
+          349
+        ],
+        "front_slope": [
+          0.565,
+          0.588
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 175
+      },
+      "sha256": "3d3dd1ab82ec7427edd0a456f5cd7463fc9b6dbc0ca4d0199fd86060f7426263",
+      "atlas_cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "terrain_id": "desert_hd_02",
+      "file": "02_sand_ripples.png",
+      "category": "desert",
+      "label_vi": "Cát gợn sóng",
+      "legacy_id": 2,
+      "legacy_file": "02_sand_ripples.png",
+      "source_cell": 2,
+      "registration": {
+        "source_bbox": [
+          11,
+          122,
+          407,
+          350
+        ],
+        "front_slope": [
+          0.575,
+          0.579
+        ],
+        "source_footprint_width": 396,
+        "pixels_completed": 127
+      },
+      "sha256": "796aa67afdc8c5055634d35927eda21b7ebdc0ab2be4429ad915177e257522eb",
+      "atlas_cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "terrain_id": "desert_hd_03",
+      "file": "03_small_dunes.png",
+      "category": "desert",
+      "label_vi": "Đụn cát nhỏ",
+      "legacy_id": 3,
+      "legacy_file": "03_small_dunes.png",
+      "source_cell": 3,
+      "registration": {
+        "source_bbox": [
+          11,
+          122,
+          406,
+          349
+        ],
+        "front_slope": [
+          0.579,
+          0.578
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 129
+      },
+      "sha256": "999373bfb8b39a7fd7455384358b51165dbce369957321f3e3e215f858ad99a1",
+      "atlas_cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "terrain_id": "desert_hd_04",
+      "file": "04_large_dunes.png",
+      "category": "desert",
+      "label_vi": "Đụn cát lớn",
+      "legacy_id": 4,
+      "legacy_file": "04_large_dunes.png",
+      "source_cell": 4,
+      "registration": {
+        "source_bbox": [
+          13,
+          118,
+          408,
+          349
+        ],
+        "front_slope": [
+          0.579,
+          0.583
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 121
+      },
+      "sha256": "75c54a4d609c9fc7ac78e73572d10e4277901a49b67c6fafc26d9f92bb3bcdc6",
+      "atlas_cell": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "terrain_id": "desert_hd_05",
+      "file": "05_sand_sea.png",
+      "category": "desert",
+      "label_vi": "Biển cát",
+      "legacy_id": 5,
+      "legacy_file": "05_sand_sea.png",
+      "source_cell": 5,
+      "registration": {
+        "source_bbox": [
+          11,
+          121,
+          407,
+          349
+        ],
+        "front_slope": [
+          0.57,
+          0.587
+        ],
+        "source_footprint_width": 396,
+        "pixels_completed": 136
+      },
+      "sha256": "80b3c0416d8932ed322f6e41d7bfcf0c94e2e02aba72940648fed9b8fea5b9b9",
+      "atlas_cell": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "terrain_id": "desert_hd_06",
+      "file": "06_cracked_ground.png",
+      "category": "desert",
+      "label_vi": "Đất nứt",
+      "legacy_id": 6,
+      "legacy_file": "06_cracked_ground.png",
+      "source_cell": 6,
+      "registration": {
+        "source_bbox": [
+          11,
+          121,
+          406,
+          349
+        ],
+        "front_slope": [
+          0.578,
+          0.579
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 124
+      },
+      "sha256": "0b4ae5200d92de2277695edf877490853a38bc93898b45f353553431b68e6b17",
+      "atlas_cell": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "terrain_id": "desert_hd_07",
+      "file": "07_rocky_desert.png",
+      "category": "desert",
+      "label_vi": "Sa mạc đá",
+      "legacy_id": 7,
+      "legacy_file": "07_rocky_desert.png",
+      "source_cell": 7,
+      "registration": {
+        "source_bbox": [
+          13,
+          121,
+          408,
+          349
+        ],
+        "front_slope": [
+          0.564,
+          0.573
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 135
+      },
+      "sha256": "80a14456f1369cc177583c60155427bfc8ecd14c097196fd3776848a674477b5",
+      "atlas_cell": [
+        6,
+        0
+      ]
+    },
+    {
+      "id": 8,
+      "terrain_id": "desert_hd_08",
+      "file": "08_sandstone_stacks.png",
+      "category": "desert",
+      "label_vi": "Trụ đá sa thạch",
+      "legacy_id": 8,
+      "legacy_file": "08_sandstone_stacks.png",
+      "source_cell": 8,
+      "registration": {
+        "source_bbox": [
+          12,
+          98,
+          407,
+          349
+        ],
+        "front_slope": [
+          0.566,
+          0.572
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 132
+      },
+      "sha256": "c7177a7625d5b6fcfbf2d87e1eca5c2c562360b26b8efce51fed6648d0b61e1a",
+      "atlas_cell": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "terrain_id": "desert_hd_09",
+      "file": "09_cactus.png",
+      "category": "desert",
+      "label_vi": "Trụ đá thon (thay xương rồng)",
+      "legacy_id": 9,
+      "legacy_file": "09_cactus.png",
+      "source_cell": 9,
+      "registration": {
+        "source_bbox": [
+          11,
+          104,
+          406,
+          349
+        ],
+        "front_slope": [
+          0.565,
+          0.571
+        ],
+        "source_footprint_width": 395,
+        "pixels_completed": 135
+      },
+      "sha256": "a146aa0776bd1a397ef4dd0de2a18485d2c72144b13ec5e6b488bed3cb64e838",
+      "atlas_cell": [
+        8,
+        0
+      ]
+    },
+    {
+      "id": 10,
+      "terrain_id": "desert_hd_10",
+      "file": "10_dead_trees_fossils.png",
+      "category": "desert",
+      "label_vi": "Cây khô và hóa thạch",
+      "legacy_id": 10,
+      "legacy_file": "10_dead_trees_fossils.png",
+      "source_cell": 10,
+      "registration": {
+        "source_bbox": [
+          12,
+          79,
+          406,
+          356
+        ],
+        "front_slope": [
+          0.588,
+          0.588
+        ],
+        "source_footprint_width": 394,
+        "pixels_completed": 456
+      },
+      "sha256": "45241cd0afeda98ddb93c12634538b131963820b19860fc6343b4b6aa711ad86",
+      "atlas_cell": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "terrain_id": "desert_hd_11",
+      "file": "11_oasis.png",
+      "category": "desert",
+      "label_vi": "Suối ốc đảo trơ đá",
+      "legacy_id": 11,
+      "legacy_file": "11_oasis.png",
+      "source_cell": 11,
+      "registration": {
+        "source_bbox": [
+          12,
+          139,
+          405,
+          356
+        ],
+        "front_slope": [
+          0.586,
+          0.589
+        ],
+        "source_footprint_width": 393,
+        "pixels_completed": 706
+      },
+      "sha256": "8c6589661ecc01d959c8c807600242e056ae353bf8bfdb7d8f4a28f645abbe4f",
+      "atlas_cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "terrain_id": "desert_hd_12",
+      "file": "12_ancient_ruins.png",
+      "category": "desert",
+      "label_vi": "Tàn tích",
+      "legacy_id": 12,
+      "legacy_file": "12_ancient_ruins.png",
+      "source_cell": 12,
+      "registration": {
+        "source_bbox": [
+          13,
+          70,
+          406,
+          356
+        ],
+        "front_slope": [
+          0.588,
+          0.588
+        ],
+        "source_footprint_width": 393,
+        "pixels_completed": 129
+      },
+      "sha256": "c413fbd514c1ffe1a810cbeab9a4612a1f64e5832a1b632bf1f502e5f99d15a2",
+      "atlas_cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "terrain_id": "desert_hd_13",
+      "file": "13_desert_forest.png",
+      "category": "desert",
+      "label_vi": "Rìa rừng khô – phía cát",
+      "legacy_id": 13,
+      "legacy_file": "13_desert_forest.png",
+      "source_cell": 13,
+      "registration": {
+        "source_bbox": [
+          13,
+          95,
+          406,
+          330
+        ],
+        "front_slope": [
+          0.585,
+          0.589
+        ],
+        "source_footprint_width": 393,
+        "pixels_completed": 585
+      },
+      "sha256": "b98f25e42cba2016142d928d322452653e2d18f52f992bca319113eab5fc2c0b",
+      "atlas_cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": 14,
+      "terrain_id": "desert_hd_14",
+      "file": "14_desert_mountain.png",
+      "category": "desert",
+      "label_vi": "Sa mạc giáp núi trơ đá",
+      "legacy_id": 14,
+      "legacy_file": "14_desert_mountain.png",
+      "source_cell": 14,
+      "registration": {
+        "source_bbox": [
+          13,
+          75,
+          406,
+          330
+        ],
+        "front_slope": [
+          0.589,
+          0.59
+        ],
+        "source_footprint_width": 393,
+        "pixels_completed": 139
+      },
+      "sha256": "7daecc7ea3587d84d5fcb8570cd7671ca098deeb231f92ec4e3f3784705d22ca",
+      "atlas_cell": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "terrain_id": "desert_hd_15",
+      "file": "15_desert_coast.png",
+      "category": "coast_decor_edge",
+      "label_vi": "Bờ cát phẳng N",
+      "legacy_id": 15,
+      "legacy_file": "15_desert_coast.png",
+      "source_cell": 1,
+      "sha256": "a1c1ae33355c8642d1a436c2fab4f83218d5661618ecb7c2879f4e77f391ce48",
+      "water_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "S": [],
+        "W": [
+          [
+            0.0,
+            0.32
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "N",
+      "source_art": "desert-coastal-dry-art-v7.3.png",
+      "atlas_cell": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": 16,
+      "terrain_id": "desert_hd_16",
+      "file": "16_coast_rock.png",
+      "category": "coast_decor_edge",
+      "label_vi": "Bờ biển đá E",
+      "legacy_id": 16,
+      "legacy_file": "16_coast_rock.png",
+      "source_cell": 2,
+      "sha256": "b00b9fef9f31ed9e357a733d87f896feb048bf59f5895c0d84aba03b6c99bb8e",
+      "water_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "edge_profiles": {
+        "N": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "W": []
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "E",
+      "source_art": "desert-coastal-dry-art-v7.3.png",
+      "atlas_cell": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": 17,
+      "terrain_id": "desert_hd_17",
+      "file": "17_coast_palm.png",
+      "category": "coast_decor_edge",
+      "label_vi": "Bờ biển gỗ trôi S",
+      "legacy_id": 17,
+      "legacy_file": "17_coast_palm.png",
+      "source_cell": 3,
+      "sha256": "3d82e07ca78a5ba4dd9c71f3ee19b41874e6c3922eda7a163252a56b59afad05",
+      "water_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "edge_profiles": {
+        "N": [],
+        "E": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "W": [
+          [
+            0.68,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "S",
+      "source_art": "desert-coastal-dry-art-v7.3.png",
+      "atlas_cell": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": 18,
+      "terrain_id": "desert_hd_18",
+      "file": "18_coast_rocky_bay.png",
+      "category": "coast_decor_edge",
+      "label_vi": "Bờ biển đá W",
+      "legacy_id": 18,
+      "legacy_file": "18_coast_rocky_bay.png",
+      "source_cell": 4,
+      "sha256": "a4be78f4c764e60d0fc77f2a068d4638d98abe0d09fc86c998445b464167d742",
+      "water_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "E": [],
+        "S": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "W": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "W",
+      "source_art": "desert-coastal-dry-art-v7.3.png",
+      "atlas_cell": [
+        8,
+        1
+      ]
+    },
+    {
+      "id": 19,
+      "terrain_id": "desert_hd_19",
+      "file": "19_coast_arch.png",
+      "category": "coast_decor_inner",
+      "label_vi": "Vòm đá ven góc biển ES",
+      "legacy_id": 19,
+      "legacy_file": "19_coast_arch.png",
+      "source_cell": 5,
+      "sha256": "956a5e7cd329a2688c881c325a2852373c4ca328583c3955909dd02bff8a5a70",
+      "water_edges": [],
+      "corner_edges": [
+        "E",
+        "S"
+      ],
+      "water_band_uv": 0.32,
+      "edge_profiles": {
+        "N": [],
+        "E": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "W": []
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "inner",
+      "coast_directions": "ES",
+      "source_art": "desert-coastal-dry-art-v7.3.png",
+      "atlas_cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 20,
+      "terrain_id": "desert_hd_20",
+      "file": "20_forest_edge_flowers.png",
+      "category": "forest_transition",
+      "label_vi": "Rìa rừng đá đỏ – phía cát",
+      "legacy_id": 20,
+      "legacy_file": "20_forest_edge_flowers.png",
+      "source_cell": 20,
+      "registration": {
+        "source_bbox": [
+          15,
+          201,
+          887,
+          686
+        ],
+        "front_slope": [
+          0.558,
+          0.553
+        ],
+        "source_footprint_width": 872,
+        "pixels_completed": 82
+      },
+      "sha256": "cde6fd839296ab22a028977f385aee0a70c1ae5d382e45132c6dfdff0e793b4f",
+      "atlas_cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 21,
+      "terrain_id": "desert_hd_21",
+      "file": "21_forest_edge_yellow.png",
+      "category": "forest_transition",
+      "label_vi": "Rìa rừng đá vàng – phía cát",
+      "legacy_id": 21,
+      "legacy_file": "21_forest_edge_yellow.png",
+      "source_cell": 21,
+      "registration": {
+        "source_bbox": [
+          12,
+          198,
+          887,
+          686
+        ],
+        "front_slope": [
+          0.556,
+          0.555
+        ],
+        "source_footprint_width": 875,
+        "pixels_completed": 51
+      },
+      "sha256": "3a9c0338d2bf0077622c9a373cf996c1c9a5beeddd8c09ee1c653caa7a1f808f",
+      "atlas_cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": 22,
+      "terrain_id": "desert_hd_22",
+      "file": "22_forest_edge_bamboo.png",
+      "category": "forest_transition",
+      "label_vi": "Rìa rừng trụ đá – phía cát",
+      "legacy_id": 22,
+      "legacy_file": "22_forest_edge_bamboo.png",
+      "source_cell": 22,
+      "registration": {
+        "source_bbox": [
+          7,
+          97,
+          411,
+          333
+        ],
+        "front_slope": [
+          0.533,
+          0.537
+        ],
+        "source_footprint_width": 404,
+        "pixels_completed": 130
+      },
+      "sha256": "19ef5db809a4cc0c8d115da011f7b2598cf0a026dbc55e0a10b96bd9f638b8f5",
+      "atlas_cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": 23,
+      "terrain_id": "desert_hd_23",
+      "file": "23_forest_edge_autumn.png",
+      "category": "forest_transition",
+      "label_vi": "Rìa rừng đất đỏ – phía cát",
+      "legacy_id": 23,
+      "legacy_file": "23_forest_edge_autumn.png",
+      "source_cell": 23,
+      "registration": {
+        "source_bbox": [
+          7,
+          115,
+          411,
+          334
+        ],
+        "front_slope": [
+          0.532,
+          0.537
+        ],
+        "source_footprint_width": 404,
+        "pixels_completed": 109
+      },
+      "sha256": "a93a11b66424e24dffebbedfb4d04b0a7f7b416d78db3e245aa3d2ad705877c5",
+      "atlas_cell": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": 39,
+      "terrain_id": "desert_hd_39",
+      "file": "39_river_01_N.png",
+      "category": "river_network",
+      "label_vi": "Sông sa mạc N",
+      "mask": 1,
+      "ports": [
+        "N"
+      ],
+      "port_width_uv": 0.29,
+      "sha256": "50727a5b0b74c03f7c3796c8d8da980a5e7a63e0b054075a1c1ca3dc0c5e9d24",
+      "edge_profiles": {
+        "N": [
+          [
+            0.355,
+            0.645
+          ]
+        ],
+        "E": [],
+        "S": [],
+        "W": []
+      },
+      "port_uv": {
+        "N": [
+          0.5,
+          0
+        ]
+      },
+      "atlas_cell": [
+        5,
+        2
+      ]
+    },
+    {
+      "id": 40,
+      "terrain_id": "desert_hd_40",
+      "file": "40_river_02_E.png",
+      "category": "river_network",
+      "label_vi": "Sông sa mạc E",
+      "mask": 2,
+      "ports": [
+        "E"
+      ],
+      "port_width_uv": 0.29,
+      "sha256": "7599f48c8d1fc8454ab6f8a72535427cb3da0ce2f19998e5015dac62cca2a849",
+      "edge_profiles": {
+        "N": [],
+        "E": [
+          [
+            0.355,
+            0.645
+          ]
+        ],
+        "S": [],
+        "W": []
+      },
+      "port_uv": {
+        "E": [
+          1,
+          0.5
+        ]
+      },
+      "atlas_cell": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": 54,
+      "terrain_id": "desert_hd_54",
+      "file": "54_coast_edge_N.png",
+      "category": "coast_edge",
+      "label_vi": "Bờ biển thẳng N",
+      "water_edges": [
+        "N"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "220ae6a0fb86f434f88fefbf9dabf18e0e52fe244cd6b5afaf491d581cb194e9",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "S": [],
+        "W": [
+          [
+            0.0,
+            0.32
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "N",
+      "atlas_cell": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": 55,
+      "terrain_id": "desert_hd_55",
+      "file": "55_coast_edge_E.png",
+      "category": "coast_edge",
+      "label_vi": "Bờ biển thẳng E",
+      "water_edges": [
+        "E"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "b93f448e87b72c23ff84aad90a47f3426b86d0b858f6cda9cab6a4b133820468",
+      "edge_profiles": {
+        "N": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "W": []
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "E",
+      "atlas_cell": [
+        8,
+        2
+      ]
+    },
+    {
+      "id": 56,
+      "terrain_id": "desert_hd_56",
+      "file": "56_coast_edge_S.png",
+      "category": "coast_edge",
+      "label_vi": "Bờ biển thẳng S",
+      "water_edges": [
+        "S"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "09f3b3ab817898a9ac8535acf71d292b29c1ed2f43443f174d85ed7f77e52090",
+      "edge_profiles": {
+        "N": [],
+        "E": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "W": [
+          [
+            0.68,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "S",
+      "atlas_cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 57,
+      "terrain_id": "desert_hd_57",
+      "file": "57_coast_edge_W.png",
+      "category": "coast_edge",
+      "label_vi": "Bờ biển thẳng W",
+      "water_edges": [
+        "W"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "552369aa0daa93f4cf344580b172ca91eef09c3f6dbc65cdae125dd4d81f8384",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "E": [],
+        "S": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "W": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "straight_uv_aligned",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "edge",
+      "coast_directions": "W",
+      "atlas_cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 58,
+      "terrain_id": "desert_hd_58",
+      "file": "58_coast_outer_NE.png",
+      "category": "coast_outer",
+      "label_vi": "Góc ngoài có biển NE",
+      "water_edges": [
+        "N",
+        "E"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "c5b2a286d5066c5218845df3fa7028c32f5a412df617d9f13a93c31a7a2aa935",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "W": [
+          [
+            0.0,
+            0.32
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "outer",
+      "coast_directions": "NE",
+      "atlas_cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 59,
+      "terrain_id": "desert_hd_59",
+      "file": "59_coast_outer_ES.png",
+      "category": "coast_outer",
+      "label_vi": "Góc ngoài có biển ES",
+      "water_edges": [
+        "E",
+        "S"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "7afa55cba8728ed9b6f78d91f14a6f8515c97f0cf9725336f6616a70ddfd0bae",
+      "edge_profiles": {
+        "N": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "W": [
+          [
+            0.68,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "outer",
+      "coast_directions": "ES",
+      "atlas_cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": 60,
+      "terrain_id": "desert_hd_60",
+      "file": "60_coast_outer_SW.png",
+      "category": "coast_outer",
+      "label_vi": "Góc ngoài có biển SW",
+      "water_edges": [
+        "S",
+        "W"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "9807495386a0530849df103b0093d5fa64502f3f6b380696d125561af7bf2bd8",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "E": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "W": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "outer",
+      "coast_directions": "SW",
+      "atlas_cell": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": 61,
+      "terrain_id": "desert_hd_61",
+      "file": "61_coast_outer_NW.png",
+      "category": "coast_outer",
+      "label_vi": "Góc ngoài có biển NW",
+      "water_edges": [
+        "N",
+        "W"
+      ],
+      "corner_edges": [],
+      "water_band_uv": 0.32,
+      "sha256": "0940e798495592df65c3813423d8cc27f39c519fd8d71c7fe34ef07d9b07f743",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "S": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "W": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "outer",
+      "coast_directions": "NW",
+      "atlas_cell": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": 62,
+      "terrain_id": "desert_hd_62",
+      "file": "62_coast_inner_NE.png",
+      "category": "coast_inner",
+      "label_vi": "Góc trong có biển NE",
+      "water_edges": [],
+      "corner_edges": [
+        "N",
+        "E"
+      ],
+      "water_band_uv": 0.32,
+      "sha256": "c339073aca785555723c9f63d6bbd893b8606975a50361e60d3b82d103957909",
+      "edge_profiles": {
+        "N": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "E": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "S": [],
+        "W": []
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "inner",
+      "coast_directions": "NE",
+      "atlas_cell": [
+        6,
+        3
+      ]
+    },
+    {
+      "id": 63,
+      "terrain_id": "desert_hd_63",
+      "file": "63_coast_inner_ES.png",
+      "category": "coast_inner",
+      "label_vi": "Góc trong có biển ES",
+      "water_edges": [],
+      "corner_edges": [
+        "E",
+        "S"
+      ],
+      "water_band_uv": 0.32,
+      "sha256": "16f9aa91b9163f6cbc6b46351f2517b111a156e67d4a3eff316a72adf6a71105",
+      "edge_profiles": {
+        "N": [],
+        "E": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "S": [
+          [
+            0.68,
+            1.0
+          ]
+        ],
+        "W": []
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "inner",
+      "coast_directions": "ES",
+      "atlas_cell": [
+        7,
+        3
+      ]
+    },
+    {
+      "id": 64,
+      "terrain_id": "desert_hd_64",
+      "file": "64_coast_inner_SW.png",
+      "category": "coast_inner",
+      "label_vi": "Góc trong có biển SW",
+      "water_edges": [],
+      "corner_edges": [
+        "S",
+        "W"
+      ],
+      "water_band_uv": 0.32,
+      "sha256": "ffd509e9c3136f01b8e55fe15c48eff9d2d27b9fb3d6d4a23660d2f64734f866",
+      "edge_profiles": {
+        "N": [],
+        "E": [],
+        "S": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "W": [
+          [
+            0.68,
+            1.0
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "inner",
+      "coast_directions": "SW",
+      "atlas_cell": [
+        8,
+        3
+      ]
+    },
+    {
+      "id": 65,
+      "terrain_id": "desert_hd_65",
+      "file": "65_coast_inner_NW.png",
+      "category": "coast_inner",
+      "label_vi": "Góc trong có biển NW",
+      "water_edges": [],
+      "corner_edges": [
+        "N",
+        "W"
+      ],
+      "water_band_uv": 0.32,
+      "sha256": "150f9f199702e5b00f53ce0ab3034d348e28611cdab13834fa935323e59b9084",
+      "edge_profiles": {
+        "N": [
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "E": [],
+        "S": [],
+        "W": [
+          [
+            0.0,
+            0.32
+          ]
+        ]
+      },
+      "shore_geometry": "two_perpendicular_grid_aligned_segments",
+      "sea_texture_file": "water-hd/02_sea_open.png",
+      "sea_texture_sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+      "coast_kind": "inner",
+      "coast_directions": "NW",
+      "atlas_cell": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": 66,
+      "terrain_id": "desert_hd_66",
+      "file": "66_desert_house.png",
+      "category": "desert_settlement",
+      "name": "desert_house",
+      "label_vi": "Nhà sa mạc",
+      "source_art": "desert-house-tent-v7.4.png",
+      "source_cell": 1,
+      "road_connections": [],
+      "registration": {
+        "source_bbox": [
+          22,
+          220,
+          872,
+          665
+        ],
+        "front_slope": [
+          0.527,
+          0.527
+        ],
+        "source_footprint_width": 850,
+        "pixels_completed": 131
+      },
+      "sha256": "fc8577e73d44a5b4672622120739811be2aee9a3e732f9180fd48aaf72677d6b",
+      "atlas_cell": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 67,
+      "terrain_id": "desert_hd_67",
+      "file": "67_desert_village.png",
+      "category": "desert_settlement",
+      "name": "desert_village",
+      "label_vi": "Làng sa mạc",
+      "source_art": "desert-settlements-v7.3.png",
+      "source_cell": 2,
+      "road_connections": [],
+      "registration": {
+        "source_bbox": [
+          74,
+          54,
+          812,
+          421
+        ],
+        "front_slope": [
+          0.493,
+          0.494
+        ],
+        "source_footprint_width": 738,
+        "pixels_completed": 72
+      },
+      "sha256": "c9eca3b8ede3bc6f81e45696e06f861f92c278db2bc77a19f27fbefa31ac4097",
+      "atlas_cell": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": 68,
+      "terrain_id": "desert_hd_68",
+      "file": "68_desert_tent.png",
+      "category": "desert_settlement",
+      "name": "desert_tent",
+      "label_vi": "Túp lều sa mạc",
+      "source_art": "desert-tent-v7.4.1.png",
+      "source_cell": 2,
+      "road_connections": [],
+      "registration": {
+        "source_bbox": [
+          22,
+          221,
+          861,
+          664
+        ],
+        "front_slope": [
+          0.528,
+          0.53
+        ],
+        "source_footprint_width": 839,
+        "pixels_completed": 81
+      },
+      "sha256": "e304fc7add1ba22513273cf25e178e0b44fbfe8d8c19f9e5020bba95c13486f6",
+      "atlas_cell": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 69,
+      "terrain_id": "desert_hd_69",
+      "file": "69_desert_town.png",
+      "category": "desert_settlement",
+      "name": "desert_town",
+      "label_vi": "Thị trấn sa mạc",
+      "source_art": "desert-settlements-v7.3.png",
+      "source_cell": 4,
+      "road_connections": [],
+      "registration": {
+        "source_bbox": [
+          74,
+          54,
+          812,
+          421
+        ],
+        "front_slope": [
+          0.494,
+          0.497
+        ],
+        "source_footprint_width": 738,
+        "pixels_completed": 66
+      },
+      "sha256": "031f9293d38dd57969d121684721a5d89d1247a23d66f7ff0e0c2bb0d37239e6",
+      "atlas_cell": [
+        4,
+        4
+      ]
+    }
+  ],
+  "qa": {
+    "total": 41,
+    "roads_active": 0,
+    "roads_reserved": 15,
+    "river_active_ids": [
+      39,
+      40
+    ],
+    "removed_rivers": 13,
+    "coast_directions": 12,
+    "coastal_decor": 5,
+    "settlements": 4,
+    "masters": 41,
+    "runtime": 41,
+    "unchanged_active_art_byte_identical": 40,
+    "ground_coverage": "PASS",
+    "alpha": "PASS"
+  },
+  "active_tile_count": 41,
+  "reserved_disabled_roads": [
+    {
+      "id": 24,
+      "file": "24_road_straight_a.png",
+      "previous_sha256": "12914db63da7694543f23587188765b3965496c6e5eebef46a46299aec6e4ee2",
+      "status": "temporarily_disabled",
+      "previous_mask": 10
+    },
+    {
+      "id": 25,
+      "file": "25_road_straight_b.png",
+      "previous_sha256": "8ff3b26a86a549b429b68ee0c6beaabe8aca068434fd94b089f288a1560532ac",
+      "status": "temporarily_disabled",
+      "previous_mask": 5
+    },
+    {
+      "id": 26,
+      "file": "26_road_crossing.png",
+      "previous_sha256": "03d46b7ad4435d52ba76739a7f0a267b64d56d13eb24eebde4a6c3211f22317f",
+      "status": "temporarily_disabled",
+      "previous_mask": 15
+    },
+    {
+      "id": 27,
+      "file": "27_road_t_junction.png",
+      "previous_sha256": "9e9effc187951d004e480d0b740f14bb596a5598a6ab261c3a8bcf3f300c8865",
+      "status": "temporarily_disabled",
+      "previous_mask": 7
+    },
+    {
+      "id": 28,
+      "file": "28_road_01_N.png",
+      "previous_sha256": "a06f79fd360512c25076fe39a9fec3e99f3603debb867e8fc7344b55e219db8a",
+      "status": "temporarily_disabled",
+      "previous_mask": 1
+    },
+    {
+      "id": 29,
+      "file": "29_road_02_E.png",
+      "previous_sha256": "75ac19a80ad7ec0b5afbaf1455369d5ec2c11c260a55062b04f5369af6714f2a",
+      "status": "temporarily_disabled",
+      "previous_mask": 2
+    },
+    {
+      "id": 30,
+      "file": "30_road_03_NE.png",
+      "previous_sha256": "851c797cfc60eb48ea9365aaa9549d64b57a647f0f14b97fc29372e95acacb57",
+      "status": "temporarily_disabled",
+      "previous_mask": 3
+    },
+    {
+      "id": 31,
+      "file": "31_road_04_S.png",
+      "previous_sha256": "ac315b4c0b4ee36ab73d3483eaf8cf7c9a6d17541c758ea0551172d3e73d3396",
+      "status": "temporarily_disabled",
+      "previous_mask": 4
+    },
+    {
+      "id": 32,
+      "file": "32_road_06_ES.png",
+      "previous_sha256": "437ff7c1342d29b66eae8650eb5916d4cfba39dec9f5fa354e1b63e9132fbb46",
+      "status": "temporarily_disabled",
+      "previous_mask": 6
+    },
+    {
+      "id": 33,
+      "file": "33_road_08_W.png",
+      "previous_sha256": "cb4f47aaa37628219103ab7a3235290bf17f0fbf0e27cd938003d9eaaf5e1abd",
+      "status": "temporarily_disabled",
+      "previous_mask": 8
+    },
+    {
+      "id": 34,
+      "file": "34_road_09_NW.png",
+      "previous_sha256": "d8d8aab1463c2cb5b1f4cf085a2350b69bc00b37973b384344b3da09cc37de3b",
+      "status": "temporarily_disabled",
+      "previous_mask": 9
+    },
+    {
+      "id": 35,
+      "file": "35_road_11_NEW.png",
+      "previous_sha256": "c2f6cd9cfea347c39e571966db773b3d0c3c1437a9a8014b234cb429795aeae6",
+      "status": "temporarily_disabled",
+      "previous_mask": 11
+    },
+    {
+      "id": 36,
+      "file": "36_road_12_SW.png",
+      "previous_sha256": "dd6eac949609e38f5385211d019c24cd422245a88c5f66c35ee46e1d0173f296",
+      "status": "temporarily_disabled",
+      "previous_mask": 12
+    },
+    {
+      "id": 37,
+      "file": "37_road_13_NSW.png",
+      "previous_sha256": "50cc6780b7b4bb3591e35cf19920bca6a9029c9ec7dce73f8dc9cd97d2cf04a0",
+      "status": "temporarily_disabled",
+      "previous_mask": 13
+    },
+    {
+      "id": 38,
+      "file": "38_road_14_ESW.png",
+      "previous_sha256": "65d12e16d7dacee0e36b5b34d78ba05811e49d93ac202ea47c5484ca542be96b",
+      "status": "temporarily_disabled",
+      "previous_mask": 14
+    }
+  ],
+  "previous_pack": "MSL-Desert-HD-V7.3-54-Review.zip",
+  "unchanged_active_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    39,
+    40,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    69
+  ],
+  "reference_sea": {
+    "file": "assets/worldmap/water-hd/02_sea_open.png",
+    "sha256": "bafee95161fed84496ca6ecd25e8460c4ffd6a7a00d18e72f09bfcecd2bacfbf",
+    "method": "exact RGB copy inside water core, narrow straight foam/AA boundary"
+  },
+  "removed_river_ids": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "revision": "v7.4.1",
+  "change_note": "Tile 68: main tent enlarged to approximately the size of tile 66 house; small side tents, crates, barrels and fence retained. No other active art changed."
+}

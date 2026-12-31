@@ -24,7 +24,7 @@ const forestPath=id=>'assets/worldmap/forest-hd/'+String(id).padStart(2,'0')+'.p
 const forestLegacy=id=>'assets/worldmap/forest/'+String(id).padStart(2,'0')+'.png';
 const forestId=(x,y)=>fHash(x,y)%12+1;
 const grassId=(x,y,seed)=>fHash(x^(seed|0),y)%32+1;
-const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png':null;
+const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png?v=grass32v8':null;
 const grassAllowed=deco=>!(g.MSLHome16&&g.MSLHome16.byDeco(typeof deco==='string'?deco:deco&&deco.t));
 // V7 replaces existing swamp files in place; use a versioned fetch URL without changing canonical paths.
 const spriteURL=path=>path&&path.indexOf('assets/worldmap/swamp-hd/')===0?path+'?v=20261228v7':path;
@@ -59,13 +59,24 @@ function waterSelection(w,x,y,T){
  if(w.tiles[y*w.w+x]!==T.water)return null;
  const at=(a,b)=>a<0||b<0||a>=w.w||b>=w.h?-1:w.tiles[b*w.w+a];
  const sea=!!oceanMask(w,T)[y*w.w+x],h=fHash(x^(w.seed|0),y);
- const materials=[[0,-1],[1,0],[0,1],[-1,0]].map(([a,b])=>waterMaterial(at(x+a,y+b),T));
- const diagonal=[[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b])=>waterMaterial(at(x+a,y+b),T));
+ const seaMask=sea?oceanMask(w,T):null;
+ let desertShore=false;
+ function material(a,b,i,tip){
+  const t=at(x+a,y+b),m=waterMaterial(t,T);
+  if(sea&&m==='sand'&&g.MSLDesertHD){
+   const d=g.MSLDesertHD.shore(w,x+a,y+b,T,seaMask);
+   const opp=(i+2)%4,bit=1<<opp,cornerSides=bit|(1<<((opp+1)%4));
+   if(d&&(tip?((d.corner&bit)||(d.mask&cornerSides)):(d.mask&bit))){desertShore=true;return ''}
+  }
+  return m;
+ }
+ const materials=[[0,-1],[1,0],[0,1],[-1,0]].map(([a,b],i)=>material(a,b,i,false));
+ const diagonal=[[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b],i)=>material(a,b,i,true));
  const edges=materials.map((m,i)=>m?waterEdgeBase(sea,m)+i:0);
  const tips=diagonal.map((m,i)=>m&&!edges[i]&&!edges[(i+1)%4]?(sea&&m==='sand'?15:51)+i:0);
  const edgeCount=edges.filter(Boolean).length,tipCount=tips.filter(Boolean).length;
  const exact=id=>({kind:'water',id,path:waterPath(id),sea});
- if(!edgeCount&&!tipCount)return exact(sea?[2,2,2,1,3][h%5]:[4,4,4,4,5,6][h%6]);
+ if(!edgeCount&&!tipCount)return exact(sea?(desertShore?2:[2,2,2,1,3][h%5]):[4,4,4,4,5,6][h%6]);
  if(edgeCount===1&&!tipCount)return exact(edges.find(Boolean));
  if(!edgeCount&&tipCount===1)return exact(tips.find(Boolean));
  if(edgeCount===2&&!tipCount)for(let i=0;i<4;i++){
@@ -119,19 +130,42 @@ function waterImage(t,getImg){
  return c;
 }
 
+const herbIds=Array.from({length:24},(_,i)=>i+1);
+function herb(id,x,y,seed){
+ if(!herbIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
+ return {kind:'herb',id,path:'assets/worldmap/herb-hd/'+String(id).padStart(2,'0')+'.png?v=0fbbe70'};
+}
+const volcanoIds=Array.from({length:35},(_,i)=>i+2).filter(id=>id!==19);
+function volcano(id){
+ return volcanoIds.includes(id)?{kind:'volcano',id,path:'assets/worldmap/volcano-hd/'+String(id).padStart(2,'0')+'.png'}:null;
+}
+const mountainPath=id=>'assets/worldmap/mountain-hd/'+String(id).padStart(2,'0')+'.png';
+const mountainDeco=t=>['peak','boulder','mount','mount_snow','mount_fire','mount_warm'].includes(t);
+function mountain(x,y){
+ const id=1+fHash(x,y)%30;
+ return {kind:'mountain',id,path:mountainPath(id)};
+}
+const snowPath=id=>'assets/worldmap/snow-hd/Snow-'+String(id).padStart(2,'0')+'.png';
+function snow(x,y){
+ const id=1+fHash(x,y)%30;
+ return {kind:'snow',id,path:snowPath(id)};
+}
 function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
+ if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed);
+ if(t===T.snow)return snow(x,y);
+ if(t===T.rock)return volcano(w.volcano && w.volcano[y*w.w+x]) || mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
  if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;const id=grassId(x,y,seed);return {kind:'grass',id,path:grassPath(id)}}
  if(t===T.forest){const id=forestId(x,y);return {kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)}}
- const d=g.MSLDesert27.choose(w,x,y,seed,T,true);
- if(d)return {kind:'desert',id:d.id,path:g.MSLDesert27.file(d.id),selection:d};
+ const d=g.MSLDesertHD.choose(w,x,y,seed,T,t===T.sand?oceanMask(w,T):null);
+ if(d)return {kind:'desert',id:d.id,path:g.MSLDesertHD.file(d.id),selection:d};
  const id=swampTileId(w,x,y,seed,T);
  return id?{kind:'swamp',id,path:swampPath(id)}:null;
 }
 function draw(c,im,t,px,py,z){
- if(t.kind==='desert')return g.MSLDesert27.draw(c,im,t.selection,px,py,z);
+ if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
  c.drawImage(im,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,choose,draw};
+g.MSLTileHD={herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);

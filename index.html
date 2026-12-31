@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="css/vn-font.css?v=2">
 <link rel="stylesheet" href="css/marketplace.css?v=202612063">
 <link rel="stylesheet" href="css/marketplace-skin.css?v=11">
+<link rel="stylesheet" href="css/folio-art.css?v=5">
+<link rel="stylesheet" href="css/toolbar-v1.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
 :root{--bg:#0a1117;--p1:#263e47;--p2:#14242d;--gold:#e4c27b;--bronze:#98794b;--txt:#f3e7c9;--mut:#aab8b7;--jade:#77c5a6;
@@ -328,25 +330,26 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-skill.js?v=20261205a"></script>
 <script src="vg-char-presets.js?v=202611301"></script>
 <script src="vg-char.js?v=20261206"></script>
-<script src="vg-skillitem.js?v=20261224"></script>
+<script src="vg-skillitem.js?v=20261231opt"></script>
 <script src="vg-skillmarket.js?v=20261215"></script>
 <script src="vg-wallet.js?v=20261213"></script>
 <script src="vg-transport.js?v=20261213"></script>
-<script src="vg-bag.js?v=20261229"></script>
+<script src="vg-bag.js?v=20261231opt"></script>
 <script src="vg-pill.js?v=20261216"></script>
-<script src="worldmap-gen.js?v=202612021"></script>
-<script src="vg-mapart.js?v=20261224"></script>
+<script src="worldmap-gen.js?v=20261231opt"></script>
+<script src="vg-mapart.js?v=20261231opt"></script>
 <script src="vg-realms.js?v=202612161"></script>
 <script src="js/wm/wm-textures.js?v=20261224"></script>
 <script src="js/wm/wm-ground.js?v=20261224"></script>
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
-<script src="js/wm/wm-home16.js?v=20261228map"></script>
-<script src="js/wm/wm-tile-hd.js?v=20261228water54"></script>
+<script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
+<script src="js/wm/wm-home16.js?v=building14v3"></script>
+<script src="js/wm/wm-tile-hd.js?v=herb-0fbbe70"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
-<script src="vg-quest.js?v=20261214b"></script>
+<script src="vg-quest.js?v=20261230-toolbar-v1"></script>
 <script src="vg-market.js?v=20261216"></script>
-<script src="vg-trade.js?v=1"></script>
+<script src="vg-trade.js?v=2"></script>
 <script src="vg-pmarket.js?v=20261213pm"></script>
 <script src="vg-market-ui.js?v=20261208"></script>
 <script src="vg-farm.js?v=202612011"></script>
@@ -355,7 +358,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-minigame2.js?v=20261221mg2"></script>
 <script src="vg-minigame3.js?v=20261222b"></script>
 <script src="vg-minigame-help.js?v=20261222"></script>
-<script src="city-ui.js?v=20261229citypanelv2"></script>
+<script src="city-ui.js?v=20261231folio4"></script>
 <script src="vg-notice.js?v=20261224"></script>
 <script src="vg-net.js?v=trade1"></script>
 <script src="vg-account.js?v=20261215"></script>
@@ -579,7 +582,7 @@ function groundWorld(wm){
  for(let i=0;i<tiles.length;i++){const k=T[wm.ter[i]];tiles[i]=k===undefined?0:k}
  const wallH=new Uint8Array(W*H);if(wm.wh)for(const k in wm.wh){const x=Math.floor(k/1000),y=k%1000;if(x<W&&y<H)wallH[y*W+x]=wm.wh[k]}
  const countries=[];for(let id=1;id<wm.cols.length;id++)if(wm.cols[id])countries.push({id,name:wm.names[id]||'',color:wm.cols[id]});
- return wm._gw={w:W,h:H,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
+ return wm._gw={w:W,h:H,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,places:wm.zone&&wm.zone.places||[],decoAt(x,y){return wm.dec&&wm.dec[x*1000+y]},dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
 function applyGround(){
  const gl=$('#gl');
  if(!wmap||wmap.theme||!window.WMR||!WMR.Ground){gl.style.display='none';return}
@@ -613,23 +616,22 @@ function drawForest(o,now){
  g.globalAlpha=1;g.imageSmoothingEnabled=sm;
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle='#ffe08b';g.stroke()}}}
-/* Sa mạc 27 mẫu – chỉ thay hình ảnh trên World Map chính, không thay địa hình hay đường.
-   Cùng anchor 64×32 với rừng; mọi ảnh master được đăng ký mặt phẳng một lần rồi cache. */
+/* Desert-HD V7.4 — 41 mẫu, cùng selector và anchor với Worldmap Studio. */
 function desertImg(x,y){
- const D=window.MSLDesert27,T=window.WM&&window.WM.tIndex;
+ const D=window.MSLDesertHD,T=window.WM&&window.WM.tIndex;
  if(!D||!T||!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap')return null;
  const w=groundWorld(wmap),i=y*w.w+x;
  if(!wmap._desertSelect)wmap._desertSelect=new Array(w.w*w.h);
- let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,true);wmap._desertSelect[i]=sel}
+ let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,window.MSLTileHD.oceanMask(w,T));wmap._desertSelect[i]=sel}
  if(!sel)return null;
  const im=getImg(D.file(sel.id));return im?{im,sel,w}:null;
 }
 function drawDesert(o){
- const D=window.MSLDesert27,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;
+ const D=window.MSLDesertHD,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;
  g.imageSmoothingEnabled=CFG.crisp===0;
  D.draw(g,di.im,di.sel,o.px,o.py,z);
  g.imageSmoothingEnabled=sm;
- const own=di.w.owner[o.y*di.w.w+o.x];D.borders(g,di.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
+ const own=di.w.owner[o.y*di.w.w+o.x];window.MSLDesert27.borders(g,di.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
  if(sl||o.rt){dia(o.px,o.py,0);if(o.rt){g.fillStyle='#ffe08b44';g.fill()}if(sl){g.lineWidth=3;g.strokeStyle=blocked(o.t)?'#ff7d70':'#ffe08b';g.stroke()}}
 }
@@ -644,6 +646,11 @@ function swampImg(x,y){
  if(!id)return null;const im=getImg(MSLTileHD.spriteURL(MSLTileHD.swampPath(id)));return im?{im,w,id}:null;
 }
 /* Grass V7: visual-only on main world; same ID and anchor as Studio. */
+function reliefImg(x,y,t){
+ const id=wmap.volcano?.[y*wmap.zone.w+x];
+ const tile=t==='snow'?MSLTileHD.snow(x,y):(id&&MSLTileHD.volcano(id))||MSLTileHD.mountain(x,y),im=getImg(tile.path);
+ return im?{im,w:groundWorld(wmap),id:tile.id}:null;
+}
 function grassImg(x,y,dc){
  if(!wmap||wmap.theme||!wmap.zone||wmap.zone.id!=='the_gioi_van_giap'||!MSLTileHD.grassAllowed(dc))return null;
  const id=MSLTileHD.grassId(x,y,wmap.seed>>>0),im=getImg(MSLTileHD.grassPath(id));return im?{im,w:groundWorld(wmap),id}:null;
@@ -669,9 +676,9 @@ function drawGroundHD(o,si){
 function homeTile(pl){const H=window.MSLHome16;return H&&wmap&&!wmap.theme&&wmap.zone&&wmap.zone.id==='the_gioi_van_giap'?H.select(pl,wmap.assets):null}
 function drawHome(pl,cx,cy,z){
  const tile=homeTile(pl);if(!tile)return false;const im=getImg(tile.path);if(!im)return false;
- const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z);g.imageSmoothingEnabled=sm;return ok;
+ const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=CFG.crisp===0;const ok=window.MSLHome16.draw(g,im,cx,cy,z,tile);g.imageSmoothingEnabled=sm;return ok;
 }
-function placeImg(pl){return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
+function placeImg(pl){if(/^assets\/worldmap\/home-hd\/1[1-6]_/.test(pl.img))return null;return window.MSLHome16&&window.MSLHome16.byPath(pl.img)?null:pl.img}
 function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
@@ -687,7 +694,7 @@ function draw(now){
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
   const px=toSX(wx(x,y)),py=toSY(wy(x,y));
   if(px<-mx-130*z||px>cw+mx+130*z||py<-my||py>ch+TH*z+10+360*z)continue;   /* ngoài màn hình hẳn (đã tính cả vật to nhất) → khỏi tra bảng trang trí */
-  const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&!!window.WMR&&WMR.isBigDeco(dc0),padX=big?130*z:0,padB=big?260*z:(tiles[x][y]==='wall'?360*z:0);
+  const dc0=WM?wmap.dec[x*1000+y]:null,big=!!dc0&&((window.WMR&&WMR.isBigDeco(dc0))||window.MSLHome16?.isBuilding(dc0)),padX=big?130*z:0,padB=big?260*z:(tiles[x][y]==='wall'?360*z:0);
   if(px<-mx-padX||px>cw+mx+padX||py<-my||py>ch+TH*z+10+padB)continue;
   const t=tiles[x][y];
   let tex=useGR;
@@ -704,8 +711,11 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2&&r2.has(x*1000+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
-  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
-  if(wi||gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,fi,di,si,gi,wi,rt:!!r2&&r2.has(x*1000+y)})}
+  const herbTile=WM&&!wmap.theme&&t==='herb'?MSLTileHD.herb(wmap.herb?.[y*wmap.zone.w+x],x,y,wmap.seed):null;
+  const herbImage=herbTile&&getImg(herbTile.path);
+  const mi=WM&&!wmap.theme&&(t==='rock'||t==='snow')?reliefImg(x,y,t):null;
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=herbImage?{im:herbImage,w:groundWorld(wmap),id:herbTile.id}:WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
+  if(mi||wi||gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,mi,fi,di,si,gi,wi,rt:!!r2&&r2.has(x*1000+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
  if(!useGR)for(const id in seg){const col=wmap.cols[id],lw=Math.max(z,.6);g.beginPath();seg[id].forEach(s=>{g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])});g.strokeStyle=col+'55';g.lineWidth=7*lw;g.stroke();g.strokeStyle=col;g.lineWidth=2.6*lw;g.stroke()}
@@ -713,20 +723,20 @@ function draw(now){
 for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x,o.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:o.x+o.y+o.x*.001+.0003,npc:o.n,px,py})}
  if(VG.net)for(const q of VG.net.list()){const px=toSX(wx(q.rx,q.ry)),py=toSY(wy(q.rx,q.ry));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:q.rx+q.ry+.49,peer:q,px,py})}
  for(const m of VG.clan.spots()){const px=toSX(wx(m.x,m.y)),py=toSY(wy(m.x,m.y));if(px<-mx||px>cw+mx||py<-my||py>ch+TH*z+10)continue;objs.push({k:m.x+m.y+.2,mine:m,px,py})}
- objs.push({k:pv.x+pv.y+.5,me:true});
  objs.sort((a,b)=>a.k-b.k);
  if(window.WMR&&WMR.FX){WMR.FX.on=CFG.gfx!=='low';WMR.FX.birdLevel=CFG.birds==null?1:CFG.birds;WMR.FX.begin()}
  for(const o of objs){
   if(o.mine){const cx=o.px,cy=o.py+TH/2*z,zz=Math.max(z,.4),A2=VG.art;A2.DRAW.boulder(g,cx-8*zz,cy,zz);A2.DRAW.crystal(g,cx+3*zz,cy,zz*1.2);A2.banner(g,cx,cy-30*zz,'⛏ '+o.mine.name,'#e4c27b',.8,false);continue}
-  if(o.me){drawMe(now);continue}
   if(o.peer){drawPeer(o,now);continue}
   if(o.npc){drawNpc(o,now);continue}
   const{px,py,t,ev}=o,cx=px,cy=py+TH/2*z;
   if(o.di)drawDesert(o);
-  if(o.wi||o.si||o.gi)drawGroundHD(o,o.wi||o.si||o.gi);
+  if(o.mi||o.wi||o.si||o.gi)drawGroundHD(o,o.mi||o.wi||o.si||o.gi);
   if(o.fi)drawForest(o,now);
   const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
-  if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z)}
+  if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z,homeDeco)}
+  else if(o.gi&&t==='herb'&&(!o.dc||o.dc==='spring')){}
+  else if(o.mi&&(t==='snow'?o.dc==='pine':MSLTileHD.mountainDeco(o.dc))){}
   else if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
   else if(WM&&o.dc&&!homeDeco&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A)A.stamp(o.dc,g,cx,cy)}
   else if(t==='forest'&&!WM){g.fillStyle='#21483d';g.beginPath();g.arc(cx,cy-9*z,10*z,0,7);g.fill();g.fillStyle='#2d6150';g.beginPath();g.arc(cx-2*z,cy-12*z,5*z,0,7);g.fill();g.fillStyle='#4a3a28';g.fillRect(cx-1.5*z,cy-3*z,3*z,6*z)}
@@ -762,7 +772,10 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   for(const l of L){if(z<minZ[l.p.kind])continue;g.font='bold '+(12*s)+'px Georgia';const tw=g.measureText(l.p.name).width+14*s,r=[l.px-tw/2,l.py-22*s,tw,22*s];
    if(taken.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]))continue;taken.push(r);A.banner(g,l.px,l.py,l.p.name,l.col,s,false)}}
  else if(z>=.75){g.font='bold '+(11*z)+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
-  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}}
+  for(const p of zone.places){const px=toSX(wx(p.x,p.y)),py=toSY(wy(p.x,p.y))+TH*z+12*z;if(px<-80||px>cw+80||py<0||py>ch+30)continue;g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(p.name,px,py);g.fillStyle='#e4c27b';g.fillText(p.name,px,py)}}
+ // Keep the local player visible over terrain, buildings and labels during movement.
+ drawMe(now);
+}
 /* ===== Nạp bản đồ thế giới (database/worldmap.json). Không có file -> dùng khu 22×22 cũ trong world-events.json ===== */
 const TCODE={'.':'grass',f:'forest',w:'water',r:'rock',s:'sand',n:'snow',m:'swamp',d:'road',u:'ruin',h:'herb',x:'wall'};
 function loadMap(){
@@ -776,7 +789,17 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
-  wmap={ter,owner,cols,names,dec,wh,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  const herb=new Uint8Array(W*H);
+  for(const e of Array.isArray(j.herb)?j.herb:[]){
+    if(!Array.isArray(e))continue;
+    const [x,y,id]=e;
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='herb'&&MSLTileHD.herbIds.includes(id))herb[y*W+x]=id;
+  }
+  const volcano=new Uint8Array(W*H);
+  for(const [x,y,id] of j.volcano||[]){
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='rock'&&MSLTileHD.volcano(id))volcano[y*W+x]=id;
+  }
+  wmap={ter,owner,cols,names,dec,wh,herb,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
  const q=o.peer,z=zoom,px=o.px,py=o.py+TH/2*z,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;
@@ -950,7 +973,7 @@ function openEvent(ev){
  openModal('Sự kiện '+T.name,`<p><span class="tag" style="background:${T.color}">${T.icon} ${T.name}</span><b style="color:var(--gold)">${esc(d.name)}</b></p><p>${esc(d.desc||'')}</p>
  <div class="row"><span>Dị thú</span><span>${esc(m?m.name:'?')}</span></div><div class="row"><span>Cảnh giới địch</span><span>${esc(GM.rankName(lv))}</span></div>
  <div class="row"><span>Thưởng kinh nghiệm</span><span>+${d.xp||0}</span></div>
- <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`)}
+ <button class="btn pri" data-a="fight">⚔ Giao chiến</button><button class="btn" data-a="close">Rời đi (sự kiện vẫn còn trên bản đồ)</button>`,'',true,'encounter')}
 function fight(){
  const ev=evAt(ST.pos.x,ST.pos.y);if(!ev)return closeModal();
  ST.pending={uid:ev.uid,id:ev.id,mon:ev.mon,x:ev.x,y:ev.y,from:ST.prev||{x:ev.x,y:ev.y},ter:sceneKey(ST.pos.x,ST.pos.y)};ST.result=null;
@@ -1119,15 +1142,20 @@ function realmLose(){
 function realmLabel(){if(ST&&ST.realm&&ST.realm.explore)return '🌀 '+ST.realm.name+' · Khám phá';return ST&&ST.realm?'🌀 '+ST.realm.name+' · '+realmName(ST.realm.danger)+' · còn '+ST.events.length+'/'+(ST.realm.total||'?'):null}
 function openRealm(pl){
   if(pl.theme){const t=pl.theme,r=(a,b)=>`<div class="row"><span>${a}</span><span style="text-align:right">${esc(b)}</span></div>`;
-   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
+   return openModal(pl.name,`${r('Đóng lúc',rtTime(pl.until))}${r('Mở lại sau mỗi',t.cycleHours+' giờ')}${r('Thuộc tính',t.attr)}${r('Cấp bậc đề xuất',t.rank)}${r('Diện tích',t.size+'×'+t.size+' ô')}<p style="margin-top:8px">${esc(t.desc)}</p><p>${esc(t.mechanic)}</p><div class="note">Chế độ khám phá: chưa có dị thú, không có phần thưởng. Rời lúc nào cũng được.</div><button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'realm')}
  if(pl.kind==='realm'){const d=realmDanger(pl),W=realmSize(d);
   return openModal(pl.name,`<p>${esc(pl.desc||'')}</p>${pl.rt?rtRows(pl):''}<div class="row"><span>Mức nguy hiểm</span><span>${d}/5 · ${realmName(d)}</span></div><div class="row"><span>Diện tích</span><span>${W}×${W} ô</span></div><div class="row"><span>Dị thú</span><span>~${realmCount(d)}</span></div><div class="row"><span>Địa hình</span><span>${BIOMEN[realmBiome(d,pl)]}</span></div><div class="row"><span>Thưởng khi thắng</span><span>${esc(realmRewardTxt(d,pl.rewards))}</span></div>
   <div class="note">Vào bí cảnh sẽ chuyển sang bản đồ riêng. Chỉ được truyền tống ra khi <b>hạ hết dị thú</b>. Bị hạ gục sẽ hồi sinh tại điểm vào; chạy trốn khỏi trận không rời bí cảnh. Hoàn thành hoặc bỏ cuộc đều đưa bạn về đúng ô cổng bí cảnh trên worldmap ban đầu.</div>
-  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`)}
+  <button class="btn pri" data-a="realm:${esc(pl.id)}">🌀 Vào bí cảnh</button><button class="btn" data-a="close">Quay lại</button>`,'',true,'realm')}
  modalWithMusic(pl.kind)(pl.name,`<p>${esc(pl.desc||'')}</p><div class="note">Nơi này chưa mở: chưa có dữ liệu nội dung (tông môn / hang động) trong database.</div><button class="btn" data-a="close">Quay lại</button>`)}
 
 const modalWithMusic=scene=>(t,h)=>openModal(t,h,scene);
-function openModal(t,h,scene=''){modal=true;$('#ov').dataset.music=scene;$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0;if(scene==='cultivation'&&$('.ch-page'))refreshChar()}
+const folioArt={tinhchu:'sky',market:'trade',map:'atlas',cultivation:'peaks',quest:'peaks',qs:'peaks',sect:'peaks',ach:'study',farm:'elixir',craft:'elixir'};
+function openModal(t,h,scene='',folio=false,art=folioArt[scene]){
+ modal=true;
+ $('#ov').dataset.art=art||'';
+ folio=folio||scene==='farm'||scene==='market';
+ $('#ov').dataset.music=scene;$('#ov').classList.toggle('folio',folio||['quest','qs','ach','map','sect','craft','tinhchu'].includes(scene));$('#oT').textContent=t;$('#oB').innerHTML=h;$('#ov').classList.add('show');$('#oB').scrollTop=0;if(scene==='cultivation'&&$('.ch-page'))refreshChar()}
 function closeModal(){if(ambushing&&!window.__vgGoed){ambushing=false;if(ST){ST.pending=null;ST.aggroCd=Date.now()+15000;persist()}}modal=false;$('#ov').classList.remove('show');renderHUD();if(ST&&ST.realm&&ST.realm.paid&&!ST.events.length)setTimeout(realmClear,0)}
 const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
 const soon=d=>`<p>${d}</p><div class="note">⚠ Chưa kết nối hệ thống thật: mục này chưa có dữ liệu trong database nên chưa hoạt động. Không dùng số liệu giả.</div>`;
@@ -1459,7 +1487,7 @@ function openCfg(tab){cfgTab=tab||cfgTab;const keep=$('#oB').scrollTop;
   <a href="https://peritune.com/blog/2017/06/22/chinatown/" target="_blank" rel="noopener" style="color:var(--gold)">Chinatown (Healing)</a> ·
   <a href="https://peritune.com/blog/2021/05/22/wuxia3/" target="_blank" rel="noopener" style="color:var(--gold)">Wuxia 3 (Healing)</a><br>
   Kevin MacLeod (incompetech.com) · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100691" target="_blank" rel="noopener" style="color:var(--gold)">Ripples</a></div>`}
- openModal('⚙ Cấu hình',h);$('#oB').scrollTop=keep}
+ openModal('⚙ Cấu hình',h,'',true,'signal');$('#oB').scrollTop=keep}
 let ac=null;
 function beep(){try{const v=CFG.vol.master*CFG.vol.sfx/10000;if(v<=0)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=660;gn.gain.value=.25*v;o.connect(gn);gn.connect(ac.destination);o.start();gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.stop(ac.currentTime+.2)}catch(e){}}
 function cfgAct(a){const p=a.split(':'),k=p[1],v=p[2];
@@ -1477,8 +1505,8 @@ function cfgAct(a){const p=a.split(':'),k=p[1],v=p[2];
   if(!confirm('Quay về bản lưu lúc '+ago(ms.t)+'? Tiến trình hiện tại sẽ bị thay thế (có bản dự phòng tự động).'))return;
   GM.setSave(ms.st);location.reload();return}
  if(k==='refresh'){persist();location.reload();return}
- if(k==='howto')return openModal('Cách chơi',`<div class="row"><span>Di chuyển</span><span>Chạm một ô trên bản đồ</span></div><div class="row"><span>Xem bản đồ</span><span>Kéo để di chuyển camera</span></div><div class="row"><span>Phóng to / thu nhỏ</span><span>Chụm hai ngón hoặc nút + −</span></div><div class="row"><span>Về nhân vật</span><span>Nút ◎</span></div><div class="row"><span>Gặp sự kiện / dị thú</span><span>Đi vào ô có biểu tượng</span></div><div class="row"><span>Thanh chức năng</span><span>Bấm tiêu đề để thu gọn</span></div><div class="row"><span>Khung nhân vật</span><span>Chạm avatar để thu gọn</span></div><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`);
- if(k==='log')return openModal('Nhật ký hành trình',(ST.log.slice(0,30).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`);
+ if(k==='howto')return openModal('Cách chơi',`<div class="row"><span>Di chuyển</span><span>Chạm một ô trên bản đồ</span></div><div class="row"><span>Xem bản đồ</span><span>Kéo để di chuyển camera</span></div><div class="row"><span>Phóng to / thu nhỏ</span><span>Chụm hai ngón hoặc nút + −</span></div><div class="row"><span>Về nhân vật</span><span>Nút ◎</span></div><div class="row"><span>Gặp sự kiện / dị thú</span><span>Đi vào ô có biểu tượng</span></div><div class="row"><span>Thanh chức năng</span><span>Bấm tiêu đề để thu gọn</span></div><div class="row"><span>Khung nhân vật</span><span>Chạm avatar để thu gọn</span></div><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'study');
+ if(k==='log')return openModal('Nhật ký hành trình',(ST.log.slice(0,30).map(l=>`<div class="row"><span style="color:var(--txt)">${esc(l)}</span></div>`).join('')||'<p>Chưa có.</p>')+`<button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'atlas');
  if(k==='feedback'){window.open('https://github.com/adumaVn007/Mecha-Star-Link/issues','_blank','noopener');return}}
 $('#ov').addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol;CFG.vol[k]=+r.value;if(k!=='sfx')syncBgm();const l=$('#vv_'+k);if(l)l.textContent=r.value;saveCfg()});
 $('#ov').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-vol="sfx"]'))beep()});
@@ -1668,10 +1696,10 @@ function boot(){
 buildTaskbar();resize();
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal,closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
+VG.quest.init({nearPlace:(x,y)=>{let b='',d=1e9;if(zone)for(const p of zone.places){if(p.kind==='realm')continue;const k=Math.abs(p.x-x)+Math.abs(p.y-y);if(k<d){d=k;b=p.id}}return b},ensureLib:()=>ensureLib(),ST:()=>ST,GM,IT,monName:id=>{const m=world&&world.monsters.find(v=>v.id===id);return m?m.name:''},placeName:id=>{const p=zone&&zone.places.find(v=>v.id===id);return p?p.name:''},placeHere:()=>{const p=ST&&zone?placeAt(ST.pos.x,ST.pos.y):null;return p?p.id:''},openModal:(t,h,scene,full)=>openModal(t,h,scene,full,full?(t==='Thành tựu'?'study':'peaks'):''),closeModal,toast,say,persist,renderHUD,rest,jobName:id=>{const b=JOBS&&JOBS.jobs&&JOBS.jobs.find(j=>j.id===id);return b?b.name:''}});
 /* ===== Thế giới chung (vg-net.js?v=trade1 + Cloudflare Worker) ===== */
 const netLog=()=>{const L=VG.net.chat.slice(-30);return L.length?L.map(e=>`<div class="row" style="display:block"><b style="color:${(wmap&&wmap.cols[e.c])||'var(--gold)'}">${esc(e.name)}</b>: <span style="color:var(--txt)">${esc(e.text)}</span></div>`).join(''):'<p>Chưa có tin nhắn.</p>'};
-function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?(N.tries()>1?'Chưa kết nối được máy chủ (đã thử '+N.tries()+' lần). Kiểm tra Worker đã deploy và binding WORLD; game vẫn chơi bình thường.':'Đang kết nối máy chủ…'):'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`);const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
+function openNetChat(){const N=VG.net;openModal('💬 Chat thế giới',`<p>${N.state==='on'?'Đang trực tuyến: '+N.count()+'/'+N.max+' người':N.on?(N.tries()>1?'Chưa kết nối được máy chủ (đã thử '+N.tries()+' lần). Kiểm tra Worker đã deploy và binding WORLD; game vẫn chơi bình thường.':'Đang kết nối máy chủ…'):'Thế giới chung đang tắt (Cấu hình → Thế giới chung).'}</p><div id="netLog" style="max-height:38vh;overflow:auto;margin-bottom:8px">${netLog()}</div><div style="display:flex;gap:6px"><input id="netIn" type="text" maxlength="120" autocomplete="off" placeholder="Nhập tin nhắn…" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text"><button class="btn pri" style="width:auto;margin:0;padding:0 16px" data-a="net:send">Gửi</button></div>`,'',true,'signal');const l=$('#netLog');if(l)l.scrollTop=l.scrollHeight}
 function netSend(){const i=$('#netIn');if(!i)return;const t=i.value.trim();if(!t)return;if(VG.net.say(t))i.value='';else toast('Chưa kết nối thế giới chung.')}
 function netAct(a){if(a==='net:chat')openNetChat();else if(a==='net:send')netSend()}
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='netIn'){e.preventDefault();netSend()}});
@@ -1679,8 +1707,8 @@ const netOkEv=e=>world.events.some(v=>v.id===e.id)&&world.monsters.some(m=>m.id=
 /* ===== Tài khoản + lưu lên máy chủ (vg-account.js) ===== */
 const INP='min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8d754b;background:#14242d;color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text;width:100%;margin-bottom:8px';
 const when=t=>t?new Date(t).toLocaleString('vi-VN'):'—';
-function acctForm(mode,msg){const reg=mode==='reg';openModal(reg?'📝 Đăng ký':'🔑 Đăng nhập',`${msg?'<div class="note" style="margin:0 0 8px;color:var(--gold)">'+esc(msg)+'</div>':''}<input id="acU" type="text" maxlength="20" autocomplete="username" placeholder="Tên đăng nhập (3–20 ký tự: chữ, số, _ . -)" style="${INP}"><input id="acP" type="password" maxlength="100" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mật khẩu (từ 8 ký tự)" style="${INP}">${reg?`<input id="acP2" type="password" maxlength="100" autocomplete="new-password" placeholder="Nhập lại mật khẩu" style="${INP}"><div class="note">Chưa có khôi phục mật khẩu qua email: quên mật khẩu sẽ mất bản lưu trên máy chủ (bản trên máy bạn vẫn còn).</div>`:''}<button class="btn pri" data-a="acct:go:${mode}">${reg?'Tạo tài khoản':'Đăng nhập'}</button><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`)}
-function acctChoose(m,why){const l=ST.p.lv;openModal('☁ Chọn bản tiến trình',`${why?'<p>'+esc(why)+'</p>':''}<div class="row"><span>Trên máy chủ (v${m.ver})</span><span>${esc(m.name||'?')} · ${esc(GM.rankName(m.lv|0))}</span></div><div class="row"><span>Cập nhật</span><span>${esc(when(m.updated))}</span></div><div class="row"><span>Trên máy này</span><span>${esc((ST.char&&ST.char.name)||'?')} · ${esc(GM.rankName(l))}</span></div><button class="btn pri" data-a="acct:usecloud">Dùng bản máy chủ<small>Thay bản trên máy này (bản hiện tại được sao lưu tự động)</small></button><button class="btn" data-a="acct:uselocal">Giữ bản trên máy này<small>Ghi đè bản trên máy chủ</small></button><button class="btn" data-a="cfg:tab:gen">Để sau</button>`)}
+function acctForm(mode,msg){const reg=mode==='reg';openModal(reg?'📝 Đăng ký':'🔑 Đăng nhập',`${msg?'<div class="note" style="margin:0 0 8px;color:var(--gold)">'+esc(msg)+'</div>':''}<input id="acU" type="text" maxlength="20" autocomplete="username" placeholder="Tên đăng nhập (3–20 ký tự: chữ, số, _ . -)" style="${INP}"><input id="acP" type="password" maxlength="100" autocomplete="${reg?'new-password':'current-password'}" placeholder="Mật khẩu (từ 8 ký tự)" style="${INP}">${reg?`<input id="acP2" type="password" maxlength="100" autocomplete="new-password" placeholder="Nhập lại mật khẩu" style="${INP}"><div class="note">Chưa có khôi phục mật khẩu qua email: quên mật khẩu sẽ mất bản lưu trên máy chủ (bản trên máy bạn vẫn còn).</div>`:''}<button class="btn pri" data-a="acct:go:${mode}">${reg?'Tạo tài khoản':'Đăng nhập'}</button><button class="btn" data-a="cfg:tab:gen">← Quay lại Cấu hình</button>`,'',true,'signal')}
+function acctChoose(m,why){const l=ST.p.lv;openModal('☁ Chọn bản tiến trình',`${why?'<p>'+esc(why)+'</p>':''}<div class="row"><span>Trên máy chủ (v${m.ver})</span><span>${esc(m.name||'?')} · ${esc(GM.rankName(m.lv|0))}</span></div><div class="row"><span>Cập nhật</span><span>${esc(when(m.updated))}</span></div><div class="row"><span>Trên máy này</span><span>${esc((ST.char&&ST.char.name)||'?')} · ${esc(GM.rankName(l))}</span></div><button class="btn pri" data-a="acct:usecloud">Dùng bản máy chủ<small>Thay bản trên máy này (bản hiện tại được sao lưu tự động)</small></button><button class="btn" data-a="acct:uselocal">Giữ bản trên máy này<small>Ghi đè bản trên máy chủ</small></button><button class="btn" data-a="cfg:tab:gen">Để sau</button>`,'',true,'signal')}
 function afterLogin(){VG.net.reconnect();VG.acct.me().then(m=>{if(!m||!m.ok){toast((m&&m.err)||'Không lấy được thông tin tài khoản.');return openCfg('gen')}
  if(m.ver>0)return acctChoose(m,'Tài khoản này đã có tiến trình trên máy chủ. Chọn bản muốn dùng:');
  VG.acct.upload(true).then(j=>{toast(j.ok?'Đã lưu tiến trình lên máy chủ.':(j.err||'Lưu thất bại.'));openCfg('gen')})})}
@@ -1699,7 +1727,7 @@ VG.acct.init({ST:()=>ST,persist,onExpire:()=>{toast('Phiên đăng nhập đã h
 VG.acct.autoStart();
 /* Tiền quốc gia + thể lực + phi thuyền / truyền tống */
 VG.wallet.bind({ST:()=>ST,persist,renderHUD,toast});
-VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal,closeModal,
+VG.transport.bind({ST:()=>ST,places:()=>zone?zone.places:[],countryName:id=>(wmap&&wmap.names[id])||'',persist,renderHUD,toast,say,openModal:(t,h)=>openModal(t,h,'',true,'sky'),closeModal,
  relocate:pl=>{route=[];mv=null;ST.prev=null;ST.pos={x:pl.x,y:pl.y};pv={x:pl.x,y:pl.y};follow=true;focusPlayer();select({x:pl.x,y:pl.y});persist();VG.quest.move();VG.quest.reach(pl.id)},
  enter:()=>{closeModal();arrive()}});VG.transport.load();
 CityUI.configure({transportEntry:cfg=>VG.transport.entry(cfg),openTransport:(cfg,mode)=>{CityUI.close();VG.transport.open(cfg,mode)}});
@@ -1715,7 +1743,7 @@ VG.wallet.load().then(()=>{if(ST){VG.wallet.init(ST);VG.wallet.hud(ST)}});setInt
 VG.login.init({ST:()=>ST,toast,rank:i=>GM.rankName(i),net:()=>VG.net.reconnect(),onClose:()=>{if(ST)renderHUD()}});
 VG.trade.init({ST:()=>ST,toast});
 VG.pmarket.init({ST:()=>ST,persist,toast,renderHUD,ensureLib,closeModal,loadItems:loadCityItems,lock:v=>{modal=v;if(!v)renderHUD()}});
-VG.social.init({openModal,toast});
+VG.social.init({openModal:(t,h)=>openModal(t,h,'',true,'signal'),toast});
 VG.clan.init({openModal:modalWithMusic('sect'),toast,ST:()=>ST,goTo:(x,y,name)=>{closeModal();dest={x,y,name};resumeDest()}});
 /* báo nguồn gốc phần thưởng nhiệm vụ / thành tựu cho máy chủ (chỉ khi đã đăng nhập) */
 {const Q=VG.quest,c0=Q.claim,a0=Q.achClaim;
@@ -1732,7 +1760,7 @@ VG.net.init({ST:()=>ST,inRealm:()=>!!(ST&&ST.realm),toast,token:()=>VG.acct.toke
  onChat:e=>{const l=$('#netLog');if(l){l.innerHTML=netLog();l.scrollTop=l.scrollHeight}else if(!e.me)toast('💬 '+e.name+': '+e.text)}});
 $('#pNet').onclick=()=>{if(!modal)openNetChat()};
 $('#rQuit').onclick=()=>{if(!modal)quitRealmUI()};
-$('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1])};
+$('#qtrack').onclick=()=>{if(modal||!ST||!ST.q||!ST.q.pin)return;const d=VG.quest.detail(ST.q.pin);openModal(d[0],d[1],'',true,'peaks')};
 VG.farm.init({ST:()=>ST,openModal:modalWithMusic('farm'),say,persist,renderHUD,toast});VG.farm.load().catch(()=>0);
 loadJobs();loadBps();VG.skillitem&&VG.skillitem.load();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.realms.load()).then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);

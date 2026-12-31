@@ -486,7 +486,7 @@
      mechanical slot contains its canonical Utopia equipment. Pet/drone are
      independent companions; partial or mixed sets retain the modular view. */
   var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/idle-4k.webp';
-  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 9169030];
+  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 2382298];
   var utopiaIdlePromise = null;
   /* Assemble the unchanged animated WebP from upload-safe binary
      chunks. One shared object URL per page; never redownload on rerender. */
@@ -495,7 +495,7 @@
     utopiaIdlePromise = (async function () {
       var parts = [];
       for (var i = 0; i < UTOPIA_PARTS.length; i++) {
-        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-split1';
+        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-alpha2';
         var response = await g.fetch(path);
         if (!response.ok) throw new Error('Utopia part ' + (i + 1) + ': HTTP ' + response.status);
         var part = await response.blob();
@@ -503,7 +503,7 @@
         parts.push(part);
       }
       var sprite = new g.Blob(parts, {type: 'image/webp'});
-      if (sprite.size !== 103540870) throw new Error('Utopia: invalid total size');
+      if (sprite.size !== 117725658) throw new Error('Utopia: invalid total size');
       return g.URL.createObjectURL(sprite);
     })().catch(function (err) {
       utopiaIdlePromise = null;
@@ -511,13 +511,23 @@
     });
     return utopiaIdlePromise;
   }
+  var FENRIR_IDLE = 'assets/mecha-sprites/fenrir/combat.webp';
+  var FENRIR_EYES = 'assets/mecha-sprites/fenrir/eyes.webp';
   BG.fullSetIdle = function (ST, lib) {
     if (lib && lib !== LIB) BG.setLib(lib);
     var eq = (ST && ST.eq) || {};
-    return ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'].every(function (slot) {
+    var mechanical = ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'];
+    if (mechanical.every(function (slot) {
       var id = eq[slot], it = id && BG.findItem(id);
       return id === 'utopia_' + slot && it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Utopia';
-    }) ? UTOPIA_IDLE : '';
+    })) return UTOPIA_IDLE;
+    if (mechanical.every(function (slot) {
+      var id = eq[slot], it = id && BG.findItem(id);
+      return it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Fenrir' &&
+        Number.isInteger(+it.d.tier) && +it.d.tier >= 1 && +it.d.tier <= 6 &&
+        id === 'fenrir_' + slot + '_t' + it.d.tier;
+    })) return FENRIR_IDLE;
+    return '';
   };
 
   function renderModularMecha(container, ST, lib, options) {
@@ -577,7 +587,8 @@
     if (idle) {
       var wrap = container.querySelector('.mm-wrap'), image = document.createElement('img');
       image.className = 'mm-full-set-idle';
-      image.alt = 'Utopia';
+      var fenrir = idle === FENRIR_IDLE;
+      image.alt = fenrir ? 'Fenrir' : 'Utopia';
       image.draggable = false;
       image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;opacity:0';
       if (options.holo) image.style.objectPosition = 'center center'; /* keep feet on the equipment hologram */
@@ -589,14 +600,30 @@
           layer.style.visibility = 'hidden';
         });
         image.style.opacity = '1';
-        wrap.dataset.fullSet = 'Utopia';
+        wrap.dataset.fullSet = fenrir ? 'Fenrir' : 'Utopia';
         /* Combat's configured offset compensates for the old SVG's empty
            bottom margin; the full-body artwork reaches its canvas edge. */
         if (options.fullSetOffsetY) image.style.transform = 'translateY(' + (-num(options.fullSetOffsetY)) + 'px)';
+        if (fenrir) {
+          // Eye layer shares the exact same canvas and anchor as the base sprite.
+          // No animation of body, head, held weapon, tail or core.
+          if (!document.getElementById('fenrir-eye-style')) {
+            var style = document.createElement('style'); style.id = 'fenrir-eye-style';
+            style.textContent = '@keyframes fenrir-eye{0%,38%,47%,76%,100%{opacity:0;filter:brightness(1)}40%{opacity:1;filter:brightness(.2)}42%{opacity:1;filter:brightness(.2)}45%{opacity:.5;filter:brightness(.65)}78%{opacity:1;filter:brightness(1.28)}82%{opacity:0;filter:brightness(1)}} .mm-fenrir-eye{animation:fenrir-eye 5s linear infinite}@media(prefers-reduced-motion:reduce){.mm-fenrir-eye{animation:none!important;opacity:0!important}}';
+            document.head.appendChild(style);
+          }
+          var eye = document.createElement('img'); eye.alt = ''; eye.draggable = false;
+          eye.className = 'mm-fenrir-eye'; eye.setAttribute('aria-hidden', 'true');
+          eye.style.cssText = image.style.cssText;
+          eye.style.zIndex = '10'; eye.style.opacity = '0';
+          eye.onerror = function () { eye.remove(); };
+          wrap.appendChild(eye); eye.src = FENRIR_EYES;
+        }
       };
       image.onerror = function () { image.remove(); };
       wrap.appendChild(image);
-      loadUtopiaIdle().then(function (url) {
+      if (fenrir) image.src = FENRIR_IDLE;
+      else loadUtopiaIdle().then(function (url) {
         if (image.parentNode === wrap && wrap.isConnected) image.src = url;
       }).catch(function () {
         image.remove(); /* preserve original modular view if a part is missing */
@@ -1507,7 +1534,7 @@
     var petUsed = cnt(ST.petBag), petMode = S.sub === 'pet';
 
     var h = '<div class="bx">' +
-      '<header class="hd"><div class="hd-t"><b>TRANG BỊ &amp; TÚI ĐỒ</b><small>MECHA MODULAR BUILDER</small></div></header>';
+      '<header class="hd"><div class="hd-t"><b>TRANG BỊ &amp; TÚI ĐỒ</b><small>MECHA MODULAR BUILDER</small></div><button type="button" class="x" data-b="close" aria-label="Đóng">✕</button></header>';
 
     h += '<div class="main">';
     /* Left Column: Equipment + Modular Mecha Stage */
@@ -1554,7 +1581,6 @@
         return '<button type="button" data-b="btab" data-v="' + t[0] + '" class="' + (!petMode && S.bagTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') +
       '<button type="button" data-b="petbag" class="pet-sw' + (petMode ? ' on' : '') + '">🐾 Túi Pet ' + petUsed + '/' + BG.PETCAP + '</button>' +
-      '<button type="button" class="x" data-b="close" aria-label="Đóng">✕</button>' +
       '</div>';
 
     h += '<div class="flt">' +

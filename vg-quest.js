@@ -511,14 +511,14 @@
   Q.act = function (a) {
     var C = Q.C, p = a.split(':'), S = ST(), r, n;
     if (p[0] === 'q') {
-      if (p[1] === 'tab') { var x = Q.panel(p[2]); C.openModal(x[0], x[1]); }
-      else if (p[1] === 'fg') { Q.fg = +p[3] || 0; var xf = Q.panel(p[2]); C.openModal(xf[0], xf[1]); }
-      else if (p[1] === 'd') { var d = Q.detail(p[2]); C.openModal(d[0], d[1]); }
-      else if (p[1] === 'acc') { var qd = Q.def(p[2]); if (qd && qd.giver && Q.npc(qd.giver)) C.toast('Nhận nhiệm vụ này tại NPC.'); else if (qd && qd.giveAt && !near(qd.giveAt)) C.toast('Chưa đến đúng vị trí nhận nhiệm vụ.'); else { r = Q.accept(p[2]); C.toast(r.msg); } var d2 = Q.detail(p[2]); C.openModal(d2[0], d2[1]); }
-      else if (p[1] === 'claim') { var qc = Q.def(p[2]); if (qc && (qc.turnIn || qc.giver) && Q.npc(qc.turnIn || qc.giver)) C.toast('Trả nhiệm vụ này tại NPC.'); else if (qc && qc.turnAt && !near(qc.turnAt)) C.toast('Chưa đến đúng vị trí trả nhiệm vụ.'); else { r = Q.claim(p[2], +p[3] || 0); C.toast(r.msg); } var d3 = Q.detail(p[2]); C.openModal(d3[0], d3[1]); }
-      else if (p[1] === 'pin') { Q.ensure(S).pin = p[2]; C.persist(); Q.refresh(); var d4 = Q.detail(p[2]); C.openModal(d4[0], d4[1]); }
-      else if (p[1] === 'ach') { var ap = Q.achPanel(p[2]); C.openModal(ap[0], ap[1]); }
-      else if (p[1] === 'achc') { r = Q.achClaim(p[2]); C.toast(r.msg); var ap2 = Q.achPanel(p[3]); C.openModal(ap2[0], ap2[1]); }
+      if (p[1] === 'tab') { var x = Q.panel(p[2]); C.openModal(x[0], x[1], '', true); }
+      else if (p[1] === 'fg') { Q.fg = +p[3] || 0; var xf = Q.panel(p[2]); C.openModal(xf[0], xf[1], '', true); }
+      else if (p[1] === 'd') { var d = Q.detail(p[2]); C.openModal(d[0], d[1], '', true); }
+      else if (p[1] === 'acc') { var qd = Q.def(p[2]); if (qd && qd.giver && Q.npc(qd.giver)) C.toast('Nhận nhiệm vụ này tại NPC.'); else if (qd && qd.giveAt && !near(qd.giveAt)) C.toast('Chưa đến đúng vị trí nhận nhiệm vụ.'); else { r = Q.accept(p[2]); C.toast(r.msg); } var d2 = Q.detail(p[2]); C.openModal(d2[0], d2[1], '', true); }
+      else if (p[1] === 'claim') { var qc = Q.def(p[2]); if (qc && (qc.turnIn || qc.giver) && Q.npc(qc.turnIn || qc.giver)) C.toast('Trả nhiệm vụ này tại NPC.'); else if (qc && qc.turnAt && !near(qc.turnAt)) C.toast('Chưa đến đúng vị trí trả nhiệm vụ.'); else { r = Q.claim(p[2], +p[3] || 0); C.toast(r.msg); } var d3 = Q.detail(p[2]); C.openModal(d3[0], d3[1], '', true); }
+      else if (p[1] === 'pin') { Q.ensure(S).pin = p[2]; C.persist(); Q.refresh(); var d4 = Q.detail(p[2]); C.openModal(d4[0], d4[1], '', true); }
+      else if (p[1] === 'ach') { var ap = Q.achPanel(p[2]); C.openModal(ap[0], ap[1], '', true); }
+      else if (p[1] === 'achc') { r = Q.achClaim(p[2]); C.toast(r.msg); var ap2 = Q.achPanel(p[3]); C.openModal(ap2[0], ap2[1], '', true); }
       return true;
     }
     if (p[0] !== 'n') return false;
