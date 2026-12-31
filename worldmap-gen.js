@@ -259,6 +259,10 @@
     /* độ cao tường theo ô (chỉ lưu ô là tường có độ cao riêng): [[x,y,hệ số]] — 1 = cao mặc định */
     if (m.wallH) for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var q = m.wallH[y * W + x]; if (q && WM.TERRAIN[m.tiles[y * W + x]] && WM.TERRAIN[m.tiles[y * W + x]].k === 'wall') wh.push([x, y, q / 10]); }
     // Keep rock collision and old map readers compatible. Store explicit art only.
+    var ruin = [];
+    if(m.ruin) for(var r=0;r<W*H;r++){
+      if(m.ruin[r] && m.tiles[r]===WM.tIndex.ruin) ruin.push([r%W,Math.floor(r/W),m.ruin[r]]);
+    }
     var herb = [];
     if(m.herb) for(var h=0;h<W*H;h++){
       if(m.herb[h] && m.tiles[h]===WM.tIndex.herb) herb.push([h%W,Math.floor(h/W),m.herb[h]]);
@@ -267,7 +271,7 @@
     if (m.volcano) for (var i=0;i<W*H;i++) {
       if (m.volcano[i] && m.tiles[i]===WM.tIndex.rock) volcano.push([i%W,Math.floor(i/W),m.volcano[i]]);
     }
-    return { herb: herb.length ? herb : undefined, volcano: volcano.length ? volcano : undefined, v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
+    return { ruin: ruin.length ? ruin : undefined, herb: herb.length ? herb : undefined, volcano: volcano.length ? volcano : undefined, v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
       w: W, h: H, seed: m.seed || 0, spawn: m.spawn,
       terrainLegend: WM.TERRAIN.reduce(function (o, t) { o[t.c] = t.k; return o; }, {}),
       countries: m.countries, kinds: WM.KINDS.map(function (k) { return k.k; }),
@@ -280,6 +284,12 @@
     WM.TERRAIN.forEach(function (t, i) { code[t.c] = i; });
     m.w = W; m.h = H; m.tiles = new Uint8Array(W * H); m.owner = new Uint8Array(W * H);
     for (y = 0; y < H; y++) { var a = j.tiles[y] || '', b = (j.owner && j.owner[y]) || ''; for (x = 0; x < W; x++) { m.tiles[y * W + x] = code[a[x]] || 0; m.owner[y * W + x] = +b[x] || 0; } }
+    m.ruin = new Uint8Array(W*H);
+    if(Array.isArray(j.ruin)) j.ruin.forEach(function(e){
+      if(!Array.isArray(e)) return;
+      var x=e[0],y=e[1],id=e[2];
+      if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&Number.isInteger(id)&&id>=1&&id<=24&&m.tiles[y*W+x]===WM.tIndex.ruin) m.ruin[y*W+x]=id;
+    });
     m.herb = new Uint8Array(W*H);
     if(Array.isArray(j.herb)) j.herb.forEach(function(e){
       if(!Array.isArray(e)) return;

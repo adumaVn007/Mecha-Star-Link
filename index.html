@@ -335,7 +335,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-transport.js?v=20261213"></script>
 <script src="vg-bag.js?v=20261230-toolbar-v1"></script>
 <script src="vg-pill.js?v=20261216"></script>
-<script src="worldmap-gen.js?v=herb24v4"></script>
+<script src="worldmap-gen.js?v=ruin24v3"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-realms.js?v=202612161"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
@@ -343,7 +343,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
 <script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
 <script src="js/wm/wm-home16.js?v=building14v3"></script>
-<script src="js/wm/wm-tile-hd.js?v=herb-0fbbe70"></script>
+<script src="js/wm/wm-tile-hd.js?v=ruin24v3"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script><script src="vg-encounter.js?v=20261226"></script><!-- sự kiện có hình: các chỗ ghi VG.enc -->
@@ -707,8 +707,10 @@ function draw(now){
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=WM?wmap.dec[x*1000+y]:null;
   const herbTile=WM&&!wmap.theme&&t==='herb'?MSLTileHD.herb(wmap.herb?.[y*wmap.zone.w+x],x,y,wmap.seed):null;
   const herbImage=herbTile&&getImg(herbTile.path);
+  const ruinTile=WM&&!wmap.theme&&t==='ruin'?MSLTileHD.ruin(wmap.ruin?.[y*wmap.zone.w+x],x,y,wmap.seed):null;
+  const ruinImage=ruinTile&&getImg(ruinTile.path);
   const mi=WM&&!wmap.theme&&(t==='rock'||t==='snow')?reliefImg(x,y,t):null;
-  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=herbImage?{im:herbImage,w:groundWorld(wmap),id:herbTile.id}:WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
+  const fi=WM&&!wmap.theme&&t==='forest'?forestImg(x,y):null,di=WM&&(t==='sand'||t==='road')?desertImg(x,y):null,si=WM&&!di&&(t==='swamp'||t==='road')?swampImg(x,y):null,gi=ruinImage?{im:ruinImage,w:groundWorld(wmap),id:ruinTile.id}:herbImage?{im:herbImage,w:groundWorld(wmap),id:herbTile.id}:WM&&!wmap.theme&&t==='grass'?grassImg(x,y,dc):null,wi=WM&&t==='water'?waterImg(x,y):null;
   if(mi||wi||gi||si||di||fi||(WM?((t==='rock'&&wmap.theme)||t==='city'||t==='portal'||t==='ruin'||t==='herb'||t==='wall'||ev||dc):(t!=='grass'||ev)))objs.push({k:x+y+x*.001,px,py,t,ev,x,y,dc,mi,fi,di,si,gi,wi,rt:r2.has(x+','+y)})}
  /* viền 3 màu phạm vi quốc gia */
  g.lineCap='round';g.lineJoin='round';
@@ -730,6 +732,7 @@ for(const o of VG.quest.visibleNpcs()){const px=toSX(wx(o.x,o.y)),py=toSY(wy(o.x
   const homeDeco=WM&&!wmap.theme&&window.MSLHome16&&MSLHome16.byDeco(o.dc);
   if(homeDeco&&t==='grass'&&!placeAt(o.x,o.y)){const im=getImg(homeDeco.path);if(im)MSLHome16.draw(g,im,cx,cy,z,homeDeco)}
   else if(o.gi&&t==='herb'&&(!o.dc||o.dc==='spring')){}
+  else if(o.gi&&t==='ruin'&&(!o.dc||o.dc==='ruinpil')){}
   else if(o.mi&&(t==='snow'?o.dc==='pine':MSLTileHD.mountainDeco(o.dc))){}
   else if(o.fi&&(o.dc==='tree'||o.dc==='pine')){}
   else if(WM&&o.dc&&!homeDeco&&!((t==='city'||t==='portal')&&homeTile(placeAt(o.x,o.y)))){if(!drawAsset('d_'+o.dc,cx,cy,z,null,o.x,o.y)&&A&&A.DRAW[o.dc])A.DRAW[o.dc](g,cx,cy,z)}
@@ -784,6 +787,12 @@ function loadMap(){
   const dec={};(j.decos||[]).forEach(d=>{if(Array.isArray(d)&&d[1]>=0&&d[1]<W&&d[2]>=0&&d[2]<H)dec[d[1]*1000+d[2]]=d[0]});
   const places=(j.places||[]).filter(p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H);
   VG.quest.legacy=j.legacyZone||null;
+  const ruin=new Uint8Array(W*H);
+  for(const e of Array.isArray(j.ruin)?j.ruin:[]){
+    if(!Array.isArray(e))continue;
+    const [x,y,id]=e;
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='ruin'&&MSLTileHD.ruinIds.includes(id))ruin[y*W+x]=id;
+  }
   const herb=new Uint8Array(W*H);
   for(const e of Array.isArray(j.herb)?j.herb:[]){
     if(!Array.isArray(e))continue;
@@ -794,7 +803,7 @@ function loadMap(){
   for(const [x,y,id] of j.volcano||[]){
     if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='rock'&&MSLTileHD.volcano(id))volcano[y*W+x]=id;
   }
-  wmap={ter,owner,cols,names,dec,wh,herb,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  wmap={ter,owner,cols,names,dec,wh,herb,ruin,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
  const q=o.peer,z=zoom,px=o.px,py=o.py+TH/2*z,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;
