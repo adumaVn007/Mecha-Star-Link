@@ -154,6 +154,45 @@
       "rarity": 5
     },
     {
+      "id": "valac",
+      "name": "Valac",
+      "code": "VALAC",
+      "type": "sprite",
+      "type_vi": "Cơ giáp 2D",
+      "design": "V2 · 4K",
+      "slots": [],
+      "files": {
+        "concept": "assets/prime/roster/06-valac-4k.webp"
+      },
+      "prime_no": 6
+    },
+    {
+      "id": "boneshakers",
+      "name": "Boneshakers",
+      "code": "BONESHAKERS",
+      "type": "sprite",
+      "type_vi": "Cơ giáp 2D",
+      "design": "V3.3 · 4K",
+      "slots": [],
+      "files": {
+        "concept": "assets/prime/roster/07-boneshakers-4k.webp"
+      },
+      "prime_no": 7
+    },
+    {
+      "id": "utopia",
+      "name": "Utopia",
+      "code": "UTOPIA",
+      "type": "sprite",
+      "type_vi": "Cơ giáp 2D",
+      "design": "4K · Ảnh tĩnh từ hoạt ảnh chờ",
+      "slots": [],
+      "files": {
+        "concept": "assets/prime/roster/08-utopia-4k.webp"
+      },
+      "prime_no": 8
+    },
+    {
       "id": "fenrir",
       "code": "FENRIR",
       "name": "Fenrir",
@@ -176,10 +215,11 @@
         "pet"
       ],
       "files": {
-        "concept": "assets/mecha-sprites/fenrir/fenrir-4k.webp",
+        "concept": "assets/prime/roster/09-fenrir-4k.webp",
         "preview_3quarter": "assets/mecha-sprites/fenrir/combat.webp"
       },
-      "rarity": 3
+      "rarity": 3,
+      "prime_no": 9
     }
   ]
 }
