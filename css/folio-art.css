@@ -82,3 +82,45 @@
 [data-art="realm"] { --folio-art:url("../assets/ui/folio/realm.webp") }
 [data-art="village"] { --folio-art:url("../assets/ui/folio/village.webp") }
 [data-art="encounter"] { --folio-art:url("../assets/ui/folio/encounter.webp") }
+
+/* Local contrast behind type, with the outer artwork left visible. */
+#ov.folio[data-art] .box>header,#ov[data-music="cultivation"] .ch-head {
+ background:linear-gradient(90deg,#fff9e9ed,#fff9e9c9 55%,#fff9e98c)!important;
+}
+#ov.folio[data-art] #oB {
+ background:linear-gradient(#fff9ec99,#fff9ec99) center top/min(100%,1110px) 100% no-repeat;
+}
+#ov.folio[data-art] #oB :is(.row,.btn:not(.pri,.on),.jb,.jr,.note,.cr) {
+ background-color:#fffcf2df!important;
+}
+#ov.folio[data-art] #oB .jb .ji {flex:0 0 1.4em}
+#ov .ch-page :is(.ch-base,.ch-matrix) {
+ background:#fff9eae0;border-radius:5px;color:#172f2a;
+ padding:clamp(3px,.55vw,9px);min-height:0;
+}
+@media (orientation:landscape) {
+ #ov .ch-page .ch-base {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #ov .ch-page .ch-base>* {flex-shrink:0}
+}
+@media (orientation:landscape) and (max-height:500px) {
+ #ov .ch-page .ch-base {flex-basis:23%;gap:3px}
+ #ov .ch-page .ch-matrix {gap:.65vw;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.13fr)}
+ #ov .ch-page .ch-matrix .row {overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-width:720px) {
+ #ov .ch-page .ch-base {flex-basis:26%}
+}
+.cu-ov:is([data-art="village"],[data-art="trade"])>.cu-box:not(.cu-market) .cu-bd {background:transparent}
+.cu-ov:is([data-art="village"],[data-art="trade"])>.cu-box:not(.cu-market) .cu-b:not(.gold) {background:#fff9eae6;color:#203832}
+#vgmg#vgmg .bx {background-image:linear-gradient(#112c3655,#101f2966),var(--folio-art)}
+#vgmg#vgmg :is(.hd,.wl) {background:#0c242ddd}
+#vgmg#vgmg .bd {text-shadow:0 1px 3px #081517}
+#vlvl .vl-bg {display:none}
+#vlvl#vlvl {background-image:linear-gradient(#11283440,#11283450),url("../assets/ui/folio/tribulation.webp")}
+#vlvl .vl-in {background:#102633ed;border-radius:12px}
+#vlvl .vl-in .bad {color:#ffab98}
+#ov[data-music="cultivation"] .box>header {z-index:2}
+#ov .ch-page .ch-reset:disabled {opacity:.75}
+#vgmg#vgmg .lead {background:#102932db;color:#fffaf0;padding:5px;border-radius:4px}
+#vlvl .vl-c .no {color:#ffbcae}
+#vlvl .vl-road li:not(.done,.on) {color:#bbc9c9}
