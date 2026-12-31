@@ -130,7 +130,12 @@ function waterImage(t,getImg){
  return c;
 }
 
-const herbIds=Array.from({length:24},(_,i)=>i+1);
+const ruinIds=Array.from({length:24},(_,i)=>i+1);
+ function ruin(id,x,y,seed){
+  if(!ruinIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
+  return {kind:'ruin',id,path:'assets/worldmap/ruin-hd/'+String(id).padStart(2,'0')+'.png'};
+ }
+ const herbIds=Array.from({length:24},(_,i)=>i+1);
 function herb(id,x,y,seed){
  if(!herbIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
  return {kind:'herb',id,path:'assets/worldmap/herb-hd/'+String(id).padStart(2,'0')+'.png?v=0fbbe70'};
@@ -152,7 +157,8 @@ function snow(x,y){
 }
 function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
- if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed);
+ if(t===T.ruin)return ruin(w.ruin && w.ruin[y*w.w+x],x,y,seed);
+  if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed);
  if(t===T.snow)return snow(x,y);
  if(t===T.rock)return volcano(w.volcano && w.volcano[y*w.w+x]) || mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
@@ -167,5 +173,5 @@ function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
  c.drawImage(im,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);
