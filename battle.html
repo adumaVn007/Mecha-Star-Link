@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/battle.css?v=20261227-full">
 <link rel="stylesheet" href="css/battle-msl.css?v=20261129e">
 <link rel="stylesheet" href="css/battle-skin.css?v=20261227-full">
+<link rel="stylesheet" href="css/battle-layout.css?v=20270101e">
 <style>/* ATB chỉ ẩn khỏi giao diện; logic lượt (G.atb, tick) vẫn chạy bình thường */.row.atb{display:none!important}.apPips{display:inline-flex;gap:3px;align-items:center;height:8px}.apPips i{width:7px;height:7px;border-radius:50%;border:1px solid #ffd15c;background:#ffd15c;box-shadow:0 0 3px #ffd15c}.apPips i.off{background:transparent;box-shadow:none;opacity:.45}</style>
 </head>
 <body>
@@ -119,7 +120,7 @@
 <script src="vg-ap.js?v=20261208cd"></script>
 <script src="vg-skillitem.js?v=20270101-fast-battle"></script>
 <script src="vg-pixel50.js?v=20261227-hd"></script>
-<script src="vg-skillrun.js?v=20261210pas"></script>
+<script src="vg-skillrun.js?v=20270101b"></script>
 <script src="vg-passive.js?v=20261210"></script>
 <script src="vg-bag.js?v=20270101-fast-battle"></script>
 <script src="vg-loot.js?v=20270101-fast-battle"></script>
@@ -128,7 +129,7 @@
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
 <script src="js/battle-ui.js?v=20261227-full"></script>
-<script src="js/battle-keys.js?v=20261227-full"></script>
+<script src="js/battle-keys.js?v=20270101"></script>
 <script>
 const GM=VG.game;let SV,EV,PRACTICE=false,LOOT=null;
 const $=s=>document.querySelector(s);
@@ -495,7 +496,7 @@ function handSkills(){
     nếu chưa có thì vẫn hiện để còn đường đánh (đổi cờ này ở HIDE_BASIC_ALWAYS). */
  const HIDE_BASIC_ALWAYS=false,hideB=HIDE_BASIC_ALWAYS||SK.some(s=>s.r>0&&s.eff==="dmg");
  const SKI=VG.skillitem,skImg=s=>s.item&&SKI&&SKI.imgSrc?SKI.imgSrc(s.def||SKI.def(s.sid)):'';
- return SK.map((s,i)=>({n:s.name,ic:s.ic,img:skImg(s),eff:s.eff,r:s.r,nl:mpc(s),hl:heatc(s),i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
+ return SK.map((s,i)=>({sid:s.item?s.sid:null,ilv:s.ilv,n:s.name,ic:s.ic,img:skImg(s),eff:s.eff,r:s.r,nl:mpc(s),hl:heatc(s),i,lv:s.lv||0,basic:hideB&&!s.r,locked:G.lv<(s.lv||0),
   d:(G.lv<(s.lv||0)?"Mở khóa ở "+rankName(s.lv)+". ":"")+s.d+" · 1 AP"+(!s.item&&s.cd>0?" · Hồi chiêu "+s.cd+" lượt":"")+(!s.item&&VG.ap.cdLeft(G,s)>0?" (còn "+VG.ap.cdLeft(G,s)+")":"")+(s.item&&G.sk&&G.sk.cd[s.iid]>0?" · Hồi chiêu còn "+G.sk.cd[s.iid]+" lượt":"")})).map(s=>(s._i=s.i,s));
 }
 function deadOnce(id){const u=UI.units.get(id);if(u&&!u.dead)UI.markDead(id)}
@@ -591,5 +592,6 @@ Promise.all([worldReady,libReady,sceneReady,skillReady,lootReady]).then(async ([
 </script>
 <script src="vg-guide.js?v=20261212"></script>
 <script src="vg-notice.js?v=20261224"></script>
+<script src="js/battle-layout.js?v=20270101e"></script>
 </body>
 </html>

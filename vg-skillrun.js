@@ -29,7 +29,7 @@
     var act = [], pas = [];
     SKI().collectActive(SV).forEach(function (x) {
       var sd = SKI().scaled(x.def, x.lv), pa = !!sd.passive;
-      var o = { id: x.iid, iid: x.iid, sid: x.sid, item: true, name: sd.name, ic: sd.ic, type: sd.vgType, lv: 0, en: pa ? 0 : sd.cost.en, so: pa ? 0 : sd.cost.so,
+      var o = { id: x.iid, iid: x.iid, sid: x.sid, ilv: x.lv, item: true, name: sd.name, ic: sd.ic, type: sd.vgType, lv: 0, en: pa ? 0 : sd.cost.en, so: pa ? 0 : sd.cost.so,
         mul: sd.dmg ? sd.dmg.mul : 1, hits: sd.dmg ? sd.dmg.hits : 1, eff: effOf(sd), r: Math.max(1, SKI().rarity(sd)), slot: x.slot, eqid: x.eqid, def: sd, lvl: x.lv, passive: pa, needDrone: needDrone(sd),
         d: strip((sd.dmg ? 'Sát thương ×' + sd.dmg.mul + (sd.dmg.hits > 1 ? ' × ' + sd.dmg.hits + ' đòn' : '') + '. ' : '') + SKI().opTexts(sd).join('. ')) + (sd.cd ? ' (Hồi chiêu ' + sd.cd + ' lượt)' : '') };
       (pa ? pas : act).push(o);
