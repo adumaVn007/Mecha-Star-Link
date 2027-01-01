@@ -76,7 +76,7 @@
     if(V2 && st.mode===0 && st.layers.terrain.visible && st.layers.terrainv2.visible) {
       V2.entries(w).forEach(function(t) { var q=g2s(t.x,t.y);
         if(q[0]+128*z<0||q[0]-128*z>v.cw||q[1]+128*z<0||q[1]-256*z>v.ch)return;
-        var im=S.getImg(t.path); if(im){v2Ready.add(V2.key(t.x,t.y));objs.push({k:t.x+t.y+6+t.x*.001,v2:t,im:im});}
+        var im=V2.imageFor(t,z,v.dpr,S.getImg); if(im){v2Ready.add(V2.key(t.x,t.y));objs.push({k:t.x+t.y+6+t.x*.001,v2:t,im:im});}
       });
     }
     function covered(x,y){return V2&&v2Ready.has(V2.key(x,y));}
@@ -201,7 +201,7 @@
     groups.forEach(function (gp, i) { if (i) h += '<hr>'; gp.forEach(function (id) { h += '<button data-t="' + id + '" title="' + esc(T[id].name + ' (' + T[id].key + ')\n' + T[id].hint) + '"><em>' + T[id].icon + '</em><small>' + T[id].key + '</small></button>'; }); });
     h += '<hr><button data-a="undo" title="Hoàn tác (Ctrl+Z)"><em>↩</em><small>Undo</small></button><button data-a="redo" title="Làm lại (Ctrl+Y)"><em>↪</em><small>Redo</small></button>';
     $('#toolbar').innerHTML = h;
-    $$('#toolbar button').forEach(function (b) { b.onclick = function () { if (b.dataset.t) S.setTool(b.dataset.t); else runCmd(b.dataset.a); }; });
+    $$('#toolbar button').forEach(function (b) { b.onclick = function () { if (b.dataset.t) { S.setTool(b.dataset.t); if(b.dataset.t==='terrainv2' && matchMedia('(max-width:899px)').matches){ $('#left').classList.add('open'); $('#right').classList.remove('open'); $('#bottom').classList.remove('open'); } } else runCmd(b.dataset.a); }; });
   }
 
   /* ---------------- Lệnh (command registry) ---------------- */
@@ -388,6 +388,7 @@
     $('#bFlags').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(), K = [['grid', 'Lưới ô'], ['chunks', 'Đường chunk'], ['tint', 'Phủ màu quốc gia'], ['borders', 'Viền quốc gia'], ['cliffs', 'Vách đá rìa map'], ['objects', 'Công trình & icon'], ['labels', 'Nhãn tên'], ['anim', 'Nước chuyển động'], ['fx', 'Mây & chim'], ['issues', 'Marker lỗi'], ['minimap', 'Minimap'], ['stats', 'Thống kê']]; showPop(r.left, r.bottom + 2, K.map(function (k) { return { t: k[1], check: function () { return st.flags[k[0]]; }, f: function () { toggleFlag(k[0]); setTimeout(function () { $('#bFlags').click(); }, 0); } }; })); };
     $('#bLayers').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(), items = []; Object.keys(st.layers).forEach(function (k) { var L = st.layers[k]; items.push({ t: (L.visible ? '👁 ' : '🚫 ') + L.name, f: function () { L.visible = !L.visible; S.redraw(); S.refresh(['palette']); setTimeout(function () { $('#bLayers').click(); }, 0); } }, { t: '     ' + (L.locked ? '🔒 Khoá' : '🔓 Mở') + ' — ' + L.name, f: function () { L.locked = !L.locked; S.refresh(['palette']); setTimeout(function () { $('#bLayers').click(); }, 0); } }); }); showPop(r.left, r.bottom + 2, items); };
     $('#bGoto').onclick = gotoModal; $('#bCmd').onclick = openCmdk; $('#bSave').onclick = function () { saveAll(); };
+    $('#bV2').onclick = function () { S.setTool('terrainv2'); $('#left').classList.add('open'); $('#right').classList.remove('open'); $('#bottom').classList.remove('open'); };
     $('#bPanels').onclick = function (e) { var r = e.currentTarget.getBoundingClientRect(); showPop(r.left - 100, r.bottom + 2, [{ t: 'Palette', f: function () { $('#left').classList.toggle('open'); $('#right').classList.remove('open'); $('#bottom').classList.remove('open'); } }, { t: 'Outliner / Details', f: function () { $('#right').classList.toggle('open'); $('#left').classList.remove('open'); $('#bottom').classList.remove('open'); } }, { t: 'Content / History / Check', f: function () { $('#bottom').classList.toggle('open'); $('#left').classList.remove('open'); $('#right').classList.remove('open'); S.panels.renderTabs && S.panels.renderTabs(); } }]); };
   }
   function gotoModal() { var b = S.modal('Tới toạ độ', '<div class="row2"><div><label class="f">X (0–' + (st.world.w - 1) + ')</label><input type="number" id="gx" value="' + (st.hover ? st.hover.x : st.world.spawn.x) + '"></div><div><label class="f">Y (0–' + (st.world.h - 1) + ')</label><input type="number" id="gy" value="' + (st.hover ? st.hover.y : st.world.spawn.y) + '"></div></div>', [{ t: 'Hủy' }, { t: 'Tới', c: 'pri', f: function () { S.focus(+$('#gx').value || 0, +$('#gy').value || 0, Math.max(v.zoom, .8)); } }]); setTimeout(function () { var e = $('#gx'); if (e) { e.focus(); e.select(); } }, 30); b.onkeydown = function (e) { if (e.key === 'Enter') { S.closeModal(); S.focus(+$('#gx').value || 0, +$('#gy').value || 0, Math.max(v.zoom, .8)); } }; }

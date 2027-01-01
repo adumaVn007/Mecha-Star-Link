@@ -4,7 +4,7 @@
   'use strict';
   var SIZE = 4, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
   var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ'];
-  var tiles = names.map(function (name, i) { var id = String(i + 1).padStart(2, '0'); return { id: id, name: name, path: DIR + id + '.png' }; });
+  var tiles = names.map(function (name, i) { var id = String(i + 1).padStart(2, '0'); return { id: id, name: name, path: DIR + id + '.png', hdPath: DIR + 'hd/' + id + '.webp' }; });
   var byId = Object.create(null); tiles.forEach(function (t) { byId[t.id] = t; });
   function state(w) { if (!states.has(w)) states.set(w, { stamps: new Map() }); return states.get(w); }
   function key(x, y) { return Math.floor(x / SIZE) * SIZE + ',' + Math.floor(y / SIZE) * SIZE; }
@@ -37,11 +37,21 @@
     best.forEach(function (p, i) { set(w, p, ['01','02','03','08'][i]); });
     return { x:best[0].x+4, y:best[0].y+4 };
   }
+  // HD source is lazy-loaded only when the physical pixel footprint exceeds the base sprite.
+  function imageFor(t, z, dpr, load) {
+    var hd = byId[t.id] && byId[t.id].hdPath;
+    if (hd && z * dpr > 1.05) { var sharp = load(hd); if (sharp) return sharp; }
+    return load(t.path);
+  }
   function draw(c, im, px, py, z) {
     if (!im) return false;
-    c.drawImage(im, px - 128*z, py - 256*z, 256*z, 384*z); return true;
+    var smoothing = c.imageSmoothingEnabled, quality = c.imageSmoothingQuality;
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    try { c.drawImage(im, px - 128*z, py - 256*z, 256*z, 384*z); }
+    finally { c.imageSmoothingEnabled = smoothing; c.imageSmoothingQuality = quality; }
+    return true;
   }
-  var V = g.MSLTerrainV2 = { SIZE: SIZE, tiles: tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, draw: draw };
+  var V = g.MSLTerrainV2 = { SIZE: SIZE, tiles: tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, imageFor: imageFor, draw: draw };
   if (g.WMT) g.WMT.TOOLS.terrainv2 = {
     name: 'Terrain V2', key: 'T', icon: '◆', hint: 'Đặt ô 4×4 · Shift+kéo để xoá · chỉ xem thử, không lưu vào game',
     down: function (ctx, c, ev) {

@@ -86,3 +86,15 @@ kbd{background:#0b1015;border:1px solid var(--ln);border-bottom-width:2px;border
  #bottom{position:fixed;left:0;right:0;bottom:calc(70px + var(--sab));height:46vh;z-index:29;display:none!important;box-shadow:0 0 30px #000c}#bottom.open{display:flex!important}
  #vp canvas#mm{width:72px;height:144px;top:44px}#status span.opt{display:none}
 }
+/* Mobile: reserve room for V2 and save; other menus stay horizontally scrollable. */
+@media (max-width:899px){
+ #menubar{gap:3px;padding-left:4px;padding-right:4px;min-width:0}
+ #menus{min-width:0;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+ #menus button{flex:none}
+ #menubar>.grow{display:none}
+ #menubar>button{flex:none;padding:4px 6px}
+ #dirtyTag{display:none}
+ #toolbar button{flex:none}
+ #toolbar hr{flex:none;width:1px;height:24px;margin:5px 2px;border:0;background:var(--ln)}
+ #pPalette [data-v2-action="close"]{min-height:32px}
+}
