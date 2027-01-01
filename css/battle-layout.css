@@ -1,0 +1,64 @@
+/* battle-layout.css — bố cục combat đợt 1 (đi cùng js/battle-layout.js) */
+#roundChip, #top-hud, #res-panel { display: none !important; }
+#player-panel { top: 4px; } #enemy-panel { top: 4px; }
+#ppTag, #epTag { display: none; }
+#player-panel .row.res { margin-top: 2px; }
+#cmd { width: 108px; height: auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 26px); gap: 3px; padding: 0;
+  background: none; border: 7px solid transparent; border-image: url(../assets/ui/battle/panel.webp) 62 fill / 7px stretch; }
+#cmd .cmd-btn { height: auto; justify-content: center; padding: 0 2px; font-size: 8px; background: rgba(10, 20, 28, .6); }
+#cmd #bEnd { margin: 0; background: linear-gradient(#b8323acc, #6e1a20cc); }
+/* Chưa đến lượt: làm mờ nút hành động, Log và Cài đặt vẫn rõ */
+#cmd:has(#bEnd:disabled) :is(#bBag, #bSum, #bRun, #bEnd) { opacity: .4; }
+#gear { position: absolute; right: 6px; bottom: 104px; width: 122px; z-index: 55; display: flex; flex-direction: column; gap: 3px; padding: 0 2px;
+  border: 8px solid transparent; border-image: url(../assets/ui/battle/panel.webp) 62 fill / 8px stretch; }
+#gear.hidden { display: none; }
+#gear .pxbtn { width: 100%; min-height: 22px; display: flex; justify-content: space-between; align-items: center; }
+kbd { font: 700 6px system-ui; opacity: .6; margin-left: 4px; }
+@media (pointer: coarse) { kbd { display: none; } }
+#log { left: auto; right: 6px; top: auto; bottom: 106px; width: 190px; height: 160px; transform: none; visibility: hidden; }
+#log.open { visibility: visible; }
+#log::before { content: "Battle Log"; display: block; font-weight: 800; color: var(--gold); margin-bottom: 3px; }
+#cmd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#cmd .cmd-btn { min-width: 0; font-size: 7px; gap: 1px; padding: 0; }
+#cmd kbd { font-size: 5px; margin-left: 2px; }
+
+/* đợt 2 */
+html #vggf, html #vggt { display: none !important; }
+#cmd { width: 114px; right: 4px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, 19px); gap: 2px; border-width: 5px; border-image-width: 5px; }
+#cmd .cmd-btn { font-size: 6.5px; }
+#gear, #log { bottom: 60px; }
+.sk { width: 50px; height: 54px; }
+.sk-face { background: #14222a !important; border: 1.5px solid #8d754b; border-radius: 4px; filter: none; }
+.sk.t-attack .sk-face { border-color: #c0483c; } .sk.t-buff .sk-face { border-color: #d9a21b; } .sk.t-support .sk-face { border-color: #3fa58f; }
+.sk-cb, .sk-stars, .sk-type { display: none; }
+.sk-ic { left: 8px; top: 2px; width: 34px; height: 34px; } .sk-ic img { width: 32px; height: 32px; }
+.sk-name, .sk-name.long { left: 2px; right: 2px; top: 37px; height: 15px; white-space: normal; overflow: hidden; color: #f3e7c9; text-shadow: none; font: 700 5.8px/7px var(--font); text-align: center; letter-spacing: 0; }
+.sk.locked::after { top: 10px; }
+#skill-tip { display: none !important; }
+#skx { position: fixed; z-index: 60; width: min(340px, 92vw); max-height: 62vh; overflow-y: auto; color: #f3e7c9; font: 13px/1.45 system-ui, sans-serif; }
+#skx > .plain, #skx .sktip { width: auto; max-width: none; margin: 0; }
+#skx > .plain { background: #14222af5; border: 1px solid #e4c27b; border-radius: 10px; padding: 10px 12px; }
+#skx button { width: 100%; min-height: 40px; margin-top: 4px; border: 1px solid #e4c27b; border-radius: 8px; background: #75542c; color: #fff; font: 700 14px system-ui; cursor: pointer; }
+#skx button:disabled { opacity: .45; cursor: default; }
+
+/* đợt 3: bỏ thanh lượt (ATB vẫn chạy), báo My Turn / Enemy Turn */
+#turn-rail { display: none !important; }
+#enemy-panel { right: 4px; }
+#turn-tag { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 20; min-width: 96px; padding: 3px 12px; border: 1px solid #4fd8ff; border-radius: 10px;
+  background: #0b171ee6; color: #7fe6ff; font: 800 11px/14px system-ui, sans-serif; text-align: center; white-space: nowrap; pointer-events: none; }
+#turn-tag.foe { border-color: #ff6b5e; color: #ff9a90; }
+#turn-tag[hidden] { display: none; }
+
+/* điện thoại (cảm ứng, màn thấp): nút to hơn, chữ rõ hơn, bảng skill không bị cắt */
+@media (pointer: coarse) and (max-height: 500px) {
+  #cmd { width: 146px; grid-template-rows: repeat(2, 36px); right: 2px; bottom: 4px; }
+  #cmd .cmd-btn { font-size: 8.5px; }
+  #player-panel { transform: scale(1.18); transform-origin: 0 0; }
+  #enemy-panel { transform: scale(1.18); transform-origin: 100% 0; }
+  #gear, #log { bottom: 92px; }
+  #gear .pxbtn { min-height: 29px; }
+  .sk-name, .sk-name.long { font-size: 6.5px; }
+  #skx { top: 6px; bottom: auto !important; max-height: calc(100dvh - 12px) !important; width: min(320px, 60vw); font-size: 12px; overscroll-behavior: contain; }
+  #skx .sktip { zoom: .82; }
+  #skx button { position: sticky; bottom: 0; }
+}
