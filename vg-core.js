@@ -127,7 +127,7 @@
   /* Dữ liệu: ưu tiên cùng thư mục (Cloudflare/GitHub Pages), sau đó raw GitHub. */
   function getJSON(path) {
     if (g.__VG_DATA && g.__VG_DATA[path]) return Promise.resolve(g.__VG_DATA[path]);
-    return fetch(path + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    return fetch(path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { return VG.fetchJSON ? VG.fetchJSON(path) : null; });
   }
   GM.loadWorld = function () {
@@ -215,3 +215,4 @@
   };
   GM.nav = function (page) { if (g.__VG_EMBED) g.parent.postMessage({ vggo: page }, '*'); else g.location.href = page; };
 })(typeof window != 'undefined' ? window : globalThis);
+

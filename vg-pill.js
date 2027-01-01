@@ -15,7 +15,7 @@
     P.items.forEach(function (x) { P.by[x.id] = x; });
   };
   P.load = function () {
-    var get = function (p) { return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return VG.fetchJSON ? VG.fetchJSON(p).catch(function () { return null; }) : null; }); };
+    var get = function (p) { return fetch(p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return VG.fetchJSON ? VG.fetchJSON(p).catch(function () { return null; }) : null; }); };
     return get('database/pills.json').then(function (j) { P.set(j); return P.DB; });
   };
   P.cfg = function () { var d = P.DB || {}; return { craft: Object.assign({}, DEF.craft, d.craft || {}), combat: Object.assign({}, DEF.combat, d.combat || {}) }; };

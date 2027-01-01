@@ -113,17 +113,17 @@
 
 <script src="vg-grade.js?v=20261207"></script><script src="vg-github.js?v=202611254"></script>
 <script src="vg-stats.js?v=20261207"></script>
-<script src="vg-core.js?v=20261214"></script>
-<script src="vg-solomon.js?v=202611291"></script>
+<script src="vg-core.js?v=20270101-fast-battle"></script>
+<script src="vg-solomon.js?v=20270101-fast-battle"></script>
 <script src="vg-skill.js?v=20261207ap"></script>
 <script src="vg-ap.js?v=20261208cd"></script>
-<script src="vg-skillitem.js?v=20261229-fenrir-review1"></script>
+<script src="vg-skillitem.js?v=20270101-fast-battle"></script>
 <script src="vg-pixel50.js?v=20261227-hd"></script>
 <script src="vg-skillrun.js?v=20261210pas"></script>
 <script src="vg-passive.js?v=20261210"></script>
-<script src="vg-bag.js?v=20261229-fenrir-review1"></script>
-<script src="vg-loot.js?v=20261229-fenrir-review1"></script>
-<script src="vg-pill.js?v=20261216"></script>
+<script src="vg-bag.js?v=20270101-fast-battle"></script>
+<script src="vg-loot.js?v=20270101-fast-battle"></script>
+<script src="vg-pill.js?v=20270101-fast-battle"></script>
 <script src="vg-levelup.js?v=20261227"></script>
 <script src="vg-combat-scene.js?v=202611271"></script>
 <script src="js/battle-bars.js?v=20261128"></script>
@@ -148,7 +148,12 @@ function applyScene(){
  if(fb)fb.innerHTML='<svg class="bg-svg" viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">'+VG.combatScene.svg(Object.assign({},c,{img:""}),"bt")+'</svg>';
  return isValidImg(c.img)?c.img:null;
 }
-function loadScenes(){SC=VG.combatScene.merge(null);return fetch("database/combat-ui.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON("database/combat-ui.json"):null).then(j=>{if(j)SC=VG.combatScene.merge(j)}).catch(()=>{})}
+function loadScenes(){
+ SC=VG.combatScene.merge(null);
+ return fetch("database/combat-ui.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+  .catch(()=>VG.fetchJSON?VG.fetchJSON("database/combat-ui.json",1000):null)
+  .then(j=>{if(j)SC=VG.combatScene.merge(j)}).catch(()=>{});
+}
 /* Cảnh giới chính thức: G.lv là số thứ tự cảnh giới 0–48 (bậc cũ N = cảnh giới số N, không đổi công thức chiến đấu). */
 const GR=["Hoàng Giai","Huyền Giai","Địa Giai","Thiên Giai"],PH=["Sơ kỳ","Trung kỳ","Hậu kỳ"],RK=[],RS=[],MAXR=48;
 (()=>{GR.forEach(g=>PH.forEach(p=>{RK.push(g+" "+p);RS.push(g.split(" ")[0]+" "+p.split(" ")[0])}));for(let t=1;t<=12;t++)PH.forEach(p=>{RK.push("Thánh Giai Tầng "+t+" "+p);RS.push("Thánh T"+t+" "+p.split(" ")[0])});RK.push("Thần Giai");RS.push("Thần Giai")})();
@@ -212,9 +217,10 @@ function cState(c){return{name:cName(c),icon:cIc(c),hp:Math.max(0,c.hp),hpMax:c.
 
 let lastDroneKey="",lastPetKey="";
 function renderStageActors(){
+ let playerReady=Promise.resolve(true);
  UI.addUnit(Object.assign({id:"pm",domId:"pm",team:"ally",icon:"🤖",slot:"ally0",sprite:SPR.pm,hudW:60,
   railClass:"mecha",noHud:true,
-  mount:el=>{if(VG.bag){VG.bag.setLib(LIB);VG.bag.renderModularMecha(el,SV,LIB,{hideCompanions:true,fullSetOffsetY:SPR.pm.dy})}}},pState()));
+  mount:el=>{if(VG.bag){VG.bag.setLib(LIB);playerReady=VG.bag.renderModularMecha(el,SV,LIB,{hideCompanions:true,fullSetOffsetY:SPR.pm.dy,battle:true})}}},pState()));
  if(pName()!=="Vân Giáp"){const sr=document.createElement("span");sr.className="sr";sr.textContent=" Vân Giáp";$("#pp").appendChild(sr)}
  const m=EV.mon,sh=G.e.shape;
  UI.addUnit(Object.assign({id:"em",domId:"em",team:"enemy",icon:"👾",slot:"enemy0",sprite:SPR.em,hudW:60,noHud:true,railClass:"foe",
@@ -229,6 +235,7 @@ function renderStageActors(){
   }},eState()));
  UI.setTarget("em");
  lastDroneKey="";lastPetKey="";syncCompActors();
+ return playerReady;
 }
 function compUnit(id,type,c){
  const u=UI.units.get(id);
@@ -438,11 +445,10 @@ function closeM(){G.modal=false;$("#modal").innerHTML="";renderAll();if(G.turn&&
 const IT_IC={cell:'<img class="px" alt="" src="assets/items/cell.png">',tonic:'<img class="px" alt="" src="assets/items/tonic.png">',nano:'<img class="px" alt="" src="assets/items/nano.png">',shcell:'<img class="px" alt="" src="assets/items/shcell.png">'};
 /* Vật phẩm tiêu hao lấy từ túi (ST.inv / ST.petBag): thuốc mua ở Phường thị, vật phẩm type cell|tonic|nano trong lib. */
 const CONS={},CT_ORD={cell:0,tonic:1,nano:2};
-function consDefs(l){
+function consDefs(l,city,pills){
  const add=e=>{if(e&&e.id&&CT_ORD[e.type]!==undefined&&!IT[e.id]&&!CONS[e.id])CONS[e.id]={name:e.name||e.id,type:e.type,val:+e.val||0,desc:e.desc||"",r:+(e.rarity||e.tier)||1}};
  ((l&&l.items)||[]).forEach(add);
- const city=fetch("database/city-items.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON("database/city-items.json"):null);
- return city.then(j=>{((j&&j.items)||[]).forEach(add)}).catch(()=>{}).then(()=>VG.pill.load()).then(()=>VG.pill.items.forEach(add)).catch(()=>{})}
+ return city.then(j=>{((j&&j.items)||[]).forEach(add)}).catch(()=>{}).then(()=>pills).then(()=>VG.pill.items.forEach(add)).catch(()=>{})}
 function consOwned(){
  const o={};[SV.inv,SV.petBag].forEach(m=>Object.keys(m||{}).forEach(k=>{if(CONS[k]&&(m[k]|0)>0)o[k]=(o[k]||0)+(m[k]|0)}));return o}
 function commitCons(){
@@ -529,21 +535,21 @@ function showPass(){
  UI.showPassives(it.length?it:[{n:"Chưa có",d:"Chưa có nội tại / bị động nào từ trang bị đang mặc."}]);
 }
 
-// Chờ nền chiến đấu và các ảnh đã gắn vào sân. SVG dự phòng luôn sẵn sàng;
- // không giữ người chơi mãi nếu một asset bị lỗi hoặc mạng chậm.
-async function revealBattle(){
- await UI.sceneReady;
- const imgs=Array.from($("#game").querySelectorAll("img")).filter(im=>im.getAttribute("src"));
+// Mecha thật là điều kiện mở sân; ảnh nền, icon và hiệu ứng phụ không chặn vào trận.
+async function revealBattle(playerReady){
  let timer;
- await Promise.race([Promise.all(imgs.map(im=>typeof im.decode==="function"?im.decode().catch(()=>{}):Promise.resolve())),new Promise(resolve=>{timer=setTimeout(resolve,2500)})]);
+ const ready=await Promise.race([playerReady,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),12000)})]);
  clearTimeout(timer);
+ if(!ready)throw new Error("Không tải được ảnh cơ giáp đang lái. Vui lòng thử lại.");
+ // Nền đã tải thì hiện ngay; nếu mạng chậm, SVG nền sẵn có và art sẽ tự thay khi tải xong.
+ await Promise.race([UI.sceneReady,new Promise(resolve=>setTimeout(resolve,300))]);
  $("#game").inert=false;$("#game").setAttribute("aria-busy","false");
  $("#battle-loading").classList.add("hidden");
 }
 function battleLoadError(e){
  console.error("MSL battle load",e);
  $("#battle-loading").classList.add("failed");
- $("#battle-loading-text").textContent="Không tải được dữ liệu chiến đấu. Vui lòng thử lại.";
+ $("#battle-loading-text").textContent=e&&e.message==="Không tải được ảnh cơ giáp đang lái. Vui lòng thử lại."?e.message:"Không tải được dữ liệu chiến đấu. Vui lòng thử lại.";
  $("#battle-loading-back").classList.remove("hidden");
 }
 function bootUI(){
@@ -557,14 +563,31 @@ function bootUI(){
  document.addEventListener("click",e=>{const t=e.target;if(!t.closest("#log")&&!t.closest("#bLog"))$("#log").classList.remove("open")});
 }
 
-GM.loadWorld().then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>{const z=w.zones[0];SV=GM.load(z);const pd=SV.pending;let def,mon;
+// Fetch independent data and the selected lightweight mecha concurrently.
+if(VG.bag&&VG.bag.preloadBattleMecha)VG.bag.preloadBattleMecha(GM.load());
+const worldReady=GM.loadWorld().then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w));
+const libReady=GM.loadLib().catch(()=>null);
+const sceneReady=Promise.race([loadScenes(),new Promise(resolve=>setTimeout(resolve,1000))]);
+const skillReady=VG.skillitem?VG.skillitem.load().catch(()=>0):Promise.resolve(0);
+const lootReady=VG.loot?VG.loot.load():Promise.resolve(0);
+const cityReady=fetch("database/city-items.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(()=>VG.fetchJSON?VG.fetchJSON("database/city-items.json"):null).catch(()=>null);
+const pillReady=VG.pill.load().catch(()=>null);
+Promise.all([worldReady,libReady,sceneReady,skillReady,lootReady]).then(async ([w,l])=>{
+ const z=w.zones[0];SV=GM.load(z);const pd=SV.pending;let def,mon;
  if(pd){def=w.events.find(v=>v.id===pd.id);mon=w.monsters.find(m=>m.id===pd.mon)}
  if(!def||!mon){PRACTICE=true;def=GM.rnd(w.events);mon=w.monsters.find(m=>m.id===GM.rnd(def.monsters))||w.monsters[0]}
  EV={def,mon,tier:w.tiers[def.tier]||{name:"?"},uid:pd&&pd.uid,from:pd&&pd.from,spawn:z.spawn};
  SCENE=new URLSearchParams(location.search).get("scene")||(pd&&pd.ter)||"grass";
- return Promise.all([GM.loadLib().catch(()=>null),loadScenes(),VG.skillitem?VG.skillitem.load().catch(()=>0):0,VG.loot?VG.loot.load():0]).then(([l])=>consDefs(l).then(()=>l)).then(l=>{LIB=l;if(VG.skillitem){const eqs={};((l&&l.equips)||[]).forEach(e=>{if(e&&e.id)eqs[e.id]=e});VG.skillitem.setEquipLookup(id=>eqs[id]||null)}if(!SC[SCENE])SCENE="grass";newGame();buildSkills();bootUI();renderStageActors();renderAll();return revealBattle().then(()=>{
+ await consDefs(l,cityReady,pillReady);
+ if(!l)throw new Error("Không tải được thư viện trang bị.");
+ LIB=l;
+ if(VG.skillitem){const eqs={};((l&&l.equips)||[]).forEach(e=>{if(e&&e.id)eqs[e.id]=e});VG.skillitem.setEquipLookup(id=>eqs[id]||null)}
+ if(!SC[SCENE])SCENE="grass";
+ newGame();buildSkills();bootUI();const playerReady=renderStageActors();renderAll();
+ await revealBattle(playerReady);
  (G.sk?.pas||[]).filter(s=>window.Pixel50?.key(s.sid)>=0).forEach((s,i)=>setTimeout(()=>{if(!G.over)window.Pixel50?.play(s.sid,UI,G)},i*480));
- setInterval(tick,100)})})}).catch(battleLoadError);
+ setInterval(tick,100);
+}).catch(battleLoadError);
 </script>
 <script src="vg-guide.js?v=20261212"></script>
 <script src="vg-notice.js?v=20261224"></script>

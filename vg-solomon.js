@@ -16,7 +16,7 @@
   S.SLOTS = ['head', 'torso', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'backpack', 'wing', 'weapon', 'drone', 'pet'];
   var P = null;
   function get(p) {
-    return fetch(p + '?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return fetch(p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function valid(j) { return j && Array.isArray(j.models) && j.models.length ? j : null; }
   S.load = function () {

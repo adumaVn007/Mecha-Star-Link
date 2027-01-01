@@ -485,43 +485,33 @@
   /* Utopia: render the approved full-body idle only when every visible
      mechanical slot contains its canonical Utopia equipment. Pet/drone are
      independent companions; partial or mixed sets retain the modular view. */
-  var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/idle-4k.webp';
-  var UTOPIA_PARTS = [10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 10485760, 2382298];
-  var utopiaIdlePromise = null;
-  /* Assemble the unchanged animated WebP from upload-safe binary
-     chunks. One shared object URL per page; never redownload on rerender. */
-  function loadUtopiaIdle() {
-    if (utopiaIdlePromise) return utopiaIdlePromise;
-    utopiaIdlePromise = (async function () {
-      var parts = [];
-      for (var i = 0; i < UTOPIA_PARTS.length; i++) {
-        var path = UTOPIA_IDLE.replace('.webp', '.part' + String(i + 1).padStart(2, '0') + '.bin') + '?v=utopia4k-alpha2';
-        var response = await g.fetch(path);
-        if (!response.ok) throw new Error('Utopia part ' + (i + 1) + ': HTTP ' + response.status);
-        var part = await response.blob();
-        if (part.size !== UTOPIA_PARTS[i]) throw new Error('Utopia part ' + (i + 1) + ': invalid size');
-        parts.push(part);
-      }
-      var sprite = new g.Blob(parts, {type: 'image/webp'});
-      if (sprite.size !== 117725658) throw new Error('Utopia: invalid total size');
-      return g.URL.createObjectURL(sprite);
-    })().catch(function (err) {
-      utopiaIdlePromise = null;
-      throw err;
-    });
-    return utopiaIdlePromise;
-  }
-  var FENRIR_IDLE = 'assets/mecha-sprites/fenrir/combat.webp';
-  var FENRIR_EYES = 'assets/mecha-sprites/fenrir/eyes.webp';
+  // 4K source chunks remain archived; the battle/hangar renderer uses game-size assets.
+  var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/combat.webp';
+  var UTOPIA_ANIM = 'assets/mecha-sprites/utopia/combat-idle.webp';
+  var FENRIR_IDLE = 'assets/mecha-sprites/fenrir/combat-768.webp';
+  var FENRIR_EYES = 'assets/mecha-sprites/fenrir/eyes-768.webp';
+  var MECHANICAL = ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'];
+  // Hint only: actual render still validates the equipped items against the loaded library.
+  BG.preloadBattleMecha = function (ST) {
+    var eq = (ST && ST.eq) || {}, src = '';
+    if (MECHANICAL.every(function (slot) { return eq[slot] === 'utopia_' + slot; })) src = UTOPIA_IDLE;
+    else if (MECHANICAL.every(function (slot) {
+      return new RegExp('^fenrir_' + slot + '_t[1-6]$').test(eq[slot] || '');
+    })) src = FENRIR_IDLE;
+    if (src) {
+      var image = new Image();
+      image.fetchPriority = 'high'; image.src = src;
+    }
+    return src;
+  };
   BG.fullSetIdle = function (ST, lib) {
     if (lib && lib !== LIB) BG.setLib(lib);
     var eq = (ST && ST.eq) || {};
-    var mechanical = ['head', 'body', 'shoulder', 'arm', 'glove', 'leg', 'boot', 'weapon', 'backpack', 'wing'];
-    if (mechanical.every(function (slot) {
+    if (MECHANICAL.every(function (slot) {
       var id = eq[slot], it = id && BG.findItem(id);
       return id === 'utopia_' + slot && it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Utopia';
     })) return UTOPIA_IDLE;
-    if (mechanical.every(function (slot) {
+    if (MECHANICAL.every(function (slot) {
       var id = eq[slot], it = id && BG.findItem(id);
       return it && it.k === 'e' && it.d.slot === slot && it.d.set === 'Fenrir' &&
         Number.isInteger(+it.d.tier) && +it.d.tier >= 1 && +it.d.tier <= 6 &&
@@ -538,18 +528,20 @@
     var findFn = BG.findItem;
     var flashSlot = options.flashSlot || '';
     var hideCompanions = !!options.hideCompanions;
+    var idle = BG.fullSetIdle(ST, lib), ready = Promise.resolve(true);
+    var fullBattle = !!(options.battle && idle && hideCompanions);
     var slots = ['wing', 'backpack', 'body', 'leg', 'boot', 'shoulder', 'arm', 'glove', 'head', 'weapon'];
     if (!hideCompanions) slots.push('pet', 'drone');
 
     var spriteSlots = {};
-    slots.forEach(function (slot) {
+    if (!fullBattle) slots.forEach(function (slot) {
       var id = eq[slot];
       if (!id || (NEEDBP[slot] && !eq.backpack)) return;
       var u = spriteUrl(slot, findFn(id));
       if (u) spriteSlots[slot] = u;
     });
 
-    var layersHtml = slots.map(function (slot) {
+    var layersHtml = fullBattle ? '' : slots.map(function (slot) {
       var id = eq[slot];
       if (!id) return '';
       if (NEEDBP[slot] && !eq.backpack) return '';
@@ -580,22 +572,24 @@
 
     container.innerHTML = '<div class="mm-wrap">' +
       '<div class="mm-halo" aria-hidden="true"></div>' +
-      baseMechaSvg(eq, findFn, flashSlot, spriteSlots, options.holo) +
+      (fullBattle ? '' : baseMechaSvg(eq, findFn, flashSlot, spriteSlots, options.holo)) +
       layersHtml +
       '</div>';
-    var idle = BG.fullSetIdle(ST, lib);
     if (idle) {
       var wrap = container.querySelector('.mm-wrap'), image = document.createElement('img');
       image.className = 'mm-full-set-idle';
       var fenrir = idle === FENRIR_IDLE;
       image.alt = fenrir ? 'Fenrir' : 'Utopia';
       image.draggable = false;
-      image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;opacity:0';
+      if (options.battle) image.fetchPriority = 'high';
+      image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;image-rendering:auto;opacity:0';
       if (options.holo) image.style.objectPosition = 'center center'; /* keep feet on the equipment hologram */
-      /* Keep the existing modular render as the loading/error fallback.
-         Hide only mechanical layers after the full sprite has decoded. */
+      // The battle waits for this actual equipped sprite, not for unrelated icons.
+      // The hangar may keep its existing modular fallback while loading.
+      var settle;
+      ready = new Promise(function (resolve) { settle = resolve; });
       image.onload = function () {
-        if (image.parentNode !== wrap || !wrap.isConnected) return;
+        if (image.parentNode !== wrap || !wrap.isConnected) { settle(false); return; }
         wrap.querySelectorAll('.mm-svg [data-layer], .mm-layer:not(.mm-slot-pet):not(.mm-slot-drone)').forEach(function (layer) {
           layer.style.visibility = 'hidden';
         });
@@ -619,15 +613,29 @@
           eye.onerror = function () { eye.remove(); };
           wrap.appendChild(eye); eye.src = FENRIR_EYES;
         }
+        settle(true);
+        // Upgrade the poster to a compact idle after it is visible. A failed
+        // animation never replaces or hides the correct static mecha.
+        if (!fenrir && !(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          setTimeout(function () {
+            if (!wrap.isConnected || image.parentNode !== wrap) return;
+            var anim = document.createElement('img');
+            anim.className = image.className; anim.alt = image.alt;
+            anim.draggable = false; anim.fetchPriority = 'low';
+            anim.style.cssText = image.style.cssText;
+            anim.style.opacity = '0';
+            anim.onload = function () {
+              if (!wrap.isConnected || image.parentNode !== wrap) { anim.remove(); return; }
+              anim.style.opacity = '1'; image.remove();
+            };
+            anim.onerror = function () { anim.remove(); };
+            wrap.appendChild(anim); anim.src = UTOPIA_ANIM;
+          }, 100);
+        }
       };
-      image.onerror = function () { image.remove(); };
+      image.onerror = function () { image.remove(); settle(false); };
       wrap.appendChild(image);
-      if (fenrir) image.src = FENRIR_IDLE;
-      else loadUtopiaIdle().then(function (url) {
-        if (image.parentNode === wrap && wrap.isConnected) image.src = url;
-      }).catch(function () {
-        image.remove(); /* preserve original modular view if a part is missing */
-      });
+      image.src = idle;
     }
     var grid = container.closest ? container.closest('.stage-grid') : null;
     fitLines(grid);
@@ -635,6 +643,7 @@
       container._ro = new g.ResizeObserver(function () { fitLines(grid); });
       container._ro.observe(container);
     }
+    return ready;
   }
   /* Đường nối ô slot -> điểm neo trên khung xương: tính theo kích thước thật của khung, nên luôn trúng điểm dù màn hình đổi cỡ */
   function fitLines(grid) {
