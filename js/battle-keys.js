@@ -21,10 +21,10 @@
 
   const shown = e => e && e.getClientRects().length > 0;
   const ZONES = {
-    top: () => ['#bLog', '#bPas', '#bSpd', '#bAuto', '#bFs', '#bSet'].map($).filter(shown),
+    top: () => [].map($).filter(shown),
     foe: () => [...UI.units.values()].filter(u => u.team === 'enemy' && !u.dead).map(u => u.el),
     hand: () => $$('#skills .sk'),
-    cmd: () => ['#bBag', '#bSum', '#bRun', '#bEnd'].map($).filter(shown)
+    cmd: () => ['#bBag', '#bSum', '#bRun', '#bLog', '#bGear', '#bSpd', '#bAuto', '#bFs', '#bSet', '#bPas', '#bEnd'].map($).filter(shown)
   };
   const modalBtns = () => $$('#modal button').filter(b => !b.disabled && shown(b));
   const inModal = () => shown($('#modal')) && modalBtns().length > 0;
