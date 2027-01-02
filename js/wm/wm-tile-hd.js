@@ -55,10 +55,28 @@ function waterMaterial(t,T){
  return '';
 }
 const waterEdgeBase=(sea,m)=>sea?(m==='sand'?7:m==='rock'?23:19):({grass:27,forest:31,swamp:35,sand:39,rock:43}[m]);
+const coastIds=Array.from({length:13},(_,i)=>i+1);
+const coastNames=['','Mũi làng','Nông trại','Vịnh cá','Bãi cát','Hải đăng','Đảo dừa','Vách đá','San hô','Biển khơi','Bến cảng','Chợ cá','Thành trì','Bến phi chu'];
+function coast(id){
+ if(!coastIds.includes(id))return null;
+ const base='assets/worldmap/coast-v2/',n=String(id).padStart(2,'0');
+ return {kind:'coast',sea:true,id,name:coastNames[id],path:base+n+'.png',hdPath:base+'hd/'+n+'.webp'};
+}
 function waterSelection(w,x,y,T){
  if(w.tiles[y*w.w+x]!==T.water)return null;
  const at=(a,b)=>a<0||b<0||a>=w.w||b>=w.h?-1:w.tiles[b*w.w+a];
  const sea=!!oceanMask(w,T)[y*w.w+x],h=fHash(x^(w.seed|0),y);
+ const manual=coast(w.coast && w.coast[y*w.w+x]);
+ if(manual)return manual;
+ if(sea){
+  const land=(a,b)=>{const t=at(a,b);return t>=0&&t!==T.water};
+  // Match the land-facing edge. Keep landmarks and ports opt-in.
+  if(land(x-1,y))return coast([2,3,7][h%3]);
+  if(land(x,y-1))return coast(1);
+  if(land(x,y+1))return coast(4);
+  if(land(x+1,y))return {...coast(4),mirror:true};
+  return coast(h%17===0?6:h%5===0?8:9);
+ }
  const seaMask=sea?oceanMask(w,T):null;
  let desertShore=false;
  function material(a,b,i,tip){
@@ -193,7 +211,7 @@ function mountain(x,y){const t=v2Tile('mountain',x,y),id=1+fHash(x,y)%30;return 
 function forest(x,y){const t=v2Tile('forest',x,y),id=forestId(x,y);return t||{kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)};}
 function image(t,load,z,dpr){
  if(!t)return null;
- if(t.kind==='herb'&&z*(dpr||1)>4.2)return load(t.hdPath)||load(t.path);
+ if((t.kind==='coast'||t.kind==='herb')&&z*(dpr||1)>4.2)return load(t.hdPath)||load(t.path);
  if(t.v2)return g.MSLTerrainV2.imageFor(t,z,dpr,load);
  if(t.kind==='desert')return g.MSLDesertHD.image(t.id,z,dpr,load);
  if(t.kind==='water')return waterImage(t,load);
@@ -220,8 +238,9 @@ function choose(w,x,y){
  return id?{kind:'swamp',id,path:swampPath(id)}:null;
 }
 function draw(c,im,t,px,py,z){
+ if(t.mirror){c.save();try{c.translate(2*px,0);c.scale(-1,1);return draw(c,im,{...t,mirror:false},px,py,z)}finally{c.restore()}}
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
  const src=t.kind==='ruin'?ruinImage(im):im;if(g.MSLTerrainV2)return g.MSLTerrainV2.draw(c,src,px,py,z);c.drawImage(src,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,herbVariant,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,forest,image,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={coast,coastIds,hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,herbVariant,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,forest,image,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);

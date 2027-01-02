@@ -335,7 +335,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="vg-transport.js?v=20261213"></script>
 <script src="vg-bag.js?v=20270101-fast-battle"></script>
 <script src="vg-pill.js?v=20270101-fast-battle"></script>
-<script src="worldmap-gen.js?v=ruin24v3"></script>
+<script src="worldmap-gen.js?v=coast13v2"></script>
 <script src="vg-mapart.js?v=202611254"></script>
 <script src="vg-realms.js?v=202612161"></script>
 <script src="js/wm/wm-textures.js?v=20261204"></script>
@@ -345,7 +345,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-home16.js?v=plain30a"></script>
 <script src="js/wm/wm-road-hd.js?v=edab798"></script>
 <script src="js/wm/wm-terrain-v2.js?v=plain30a"></script>
-<script src="js/wm/wm-tile-hd.js?v=herb8v2"></script>
+<script src="js/wm/wm-tile-hd.js?v=coast13v2"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script>
@@ -588,7 +588,7 @@ function groundWorld(wm){
  for(let i=0;i<tiles.length;i++){const k=T[wm.ter[i]];tiles[i]=k===undefined?0:k}
  const wallH=new Uint8Array(W*H);if(wm.wh)for(const k in wm.wh){const x=Math.floor(k/1000),y=k%1000;if(x<W&&y<H)wallH[y*W+x]=wm.wh[k]}
  const countries=[];for(let id=1;id<wm.cols.length;id++)if(wm.cols[id])countries.push({id,name:wm.names[id]||'',color:wm.cols[id]});
- return wm._gw={w:W,h:H,rev:0,seed:wm.seed,tiles,wallH,owner:wm.owner,countries,places:wm.zone&&wm.zone.places||[],decoAt(x,y){return wm.dec&&wm.dec[x*1000+y]},dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
+ return wm._gw={w:W,h:H,rev:0,seed:wm.seed,coast:wm.coast,tiles,wallH,owner:wm.owner,countries,places:wm.zone&&wm.zone.places||[],decoAt(x,y){return wm.dec&&wm.dec[x*1000+y]},dirty:null,consumeDirty(){const d=this.dirty;this.dirty=null;return d}}}
 function applyGround(){
  const gl=$('#gl');
  if(!wmap||wmap.theme||!window.WMR||!WMR.Ground){gl.style.display='none';return}
@@ -657,11 +657,11 @@ function waterImg(x,y){
  const w=groundWorld(wmap),i=y*w.w+x;
  if(!wmap._waterSelect)wmap._waterSelect=new Array(w.w*w.h);
  const t=wmap._waterSelect[i]||(wmap._waterSelect[i]=HD.waterSelection(w,x,y,T));
- if(!t)return null;const im=HD.waterImage(t,getImg);return im?{im,w,id:t.id}:null;
+ if(!t)return null;const im=HD.image(t,getImg,zoom,dpr);return im?{im,w,id:t.id,mirror:t.mirror}:null;
 }
 function drawGroundHD(o,si){
  const z=zoom,sm=g.imageSmoothingEnabled;
- MSLTerrainV2.draw(g,si.im,o.px,o.py,z);g.imageSmoothingEnabled=sm;
+ if(si.mirror)MSLTileHD.draw(g,si.im,si,o.px,o.py,z);else MSLTerrainV2.draw(g,si.im,o.px,o.py,z);g.imageSmoothingEnabled=sm;
  const own=si.w.owner[o.y*si.w.w+o.x],D=window.MSLDesert27;
  if(D)D.borders(g,si.w,o.x,o.y,o.px,o.py,z,wmap.cols[own],window.WM.tIndex);
  const sl=sel&&sel.x===o.x&&sel.y===o.y;
@@ -807,11 +807,17 @@ function loadMap(){
     const [x,y,id]=e;
     if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='herb'&&MSLTileHD.herbVariant(id))herb[y*W+x]=id;
   }
+  const coast=new Uint8Array(W*H);
+  for(const e of Array.isArray(j.coast)?j.coast:[]){
+    if(!Array.isArray(e))continue;
+    const [x,y,id]=e;
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='water'&&MSLTileHD.coastIds.includes(id))coast[y*W+x]=id;
+  }
   const volcano=new Uint8Array(W*H);
   for(const [x,y,id] of j.volcano||[]){
     if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='rock'&&MSLTileHD.volcano(id))volcano[y*W+x]=id;
   }
-  wmap={ter,owner,cols,names,dec,wh,herb,ruin,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
+  wmap={ter,owner,cols,names,dec,wh,coast,herb,ruin,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
  const q=o.peer,z=entityZoom(),px=o.px,py=o.py+TH/2*zoom,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;

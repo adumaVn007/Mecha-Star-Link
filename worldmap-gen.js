@@ -267,11 +267,15 @@
     if(m.herb) for(var h=0;h<W*H;h++){
       if(m.herb[h] && m.tiles[h]===WM.tIndex.herb) herb.push([h%W,Math.floor(h/W),m.herb[h]]);
     }
+    var coast = [];
+    if(m.coast) for(var h=0;h<W*H;h++){
+      if(m.coast[h] && m.tiles[h]===WM.tIndex.water) coast.push([h%W,Math.floor(h/W),m.coast[h]]);
+    }
     var volcano = [];
     if (m.volcano) for (var i=0;i<W*H;i++) {
       if (m.volcano[i] && m.tiles[i]===WM.tIndex.rock) volcano.push([i%W,Math.floor(i/W),m.volcano[i]]);
     }
-    return { ruin: ruin.length ? ruin : undefined, herb: herb.length ? herb : undefined, volcano: volcano.length ? volcano : undefined, v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
+    return { coast: coast.length ? coast : undefined, ruin: ruin.length ? ruin : undefined, herb: herb.length ? herb : undefined, volcano: volcano.length ? volcano : undefined, v: 1, note: 'Bản đồ thế giới 300×600 ô. Tạo/sửa bằng worldmap-editor.html. tiles[y] là hàng y (x chạy 0..299); ký tự địa hình xem terrainLegend; owner[y] là mã quốc gia (0 = vô chủ).',
       w: W, h: H, seed: m.seed || 0, spawn: m.spawn,
       terrainLegend: WM.TERRAIN.reduce(function (o, t) { o[t.c] = t.k; return o; }, {}),
       countries: m.countries, kinds: WM.KINDS.map(function (k) { return k.k; }),
@@ -295,6 +299,12 @@
       if(!Array.isArray(e)) return;
       var x=e[0],y=e[1],id=e[2];
       if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&Number.isInteger(id)&&id>=1&&id<=24&&m.tiles[y*W+x]===WM.tIndex.herb) m.herb[y*W+x]=id;
+    });
+    m.coast = new Uint8Array(W*H);
+    if(Array.isArray(j.coast)) j.coast.forEach(function(e){
+      if(!Array.isArray(e)) return;
+      var x=e[0],y=e[1],id=e[2];
+      if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&Number.isInteger(id)&&id>=1&&id<=13&&m.tiles[y*W+x]===WM.tIndex.water) m.coast[y*W+x]=id;
     });
     m.volcano = new Uint8Array(W*H);
     (j.volcano || []).forEach(function(e){
