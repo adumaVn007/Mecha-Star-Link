@@ -288,7 +288,7 @@
     var d = w.decoAt(c.x, c.y);
     if ((ev && ev.ctrlKey) || (d && o.layer === 'deco')) { if (d) { o.deco = d.t; ctx.toast('Hút icon: ' + d.t); ctx.paletteChanged(); } return; }
     if (o.layer === 'owner') { o.country = w.owner[c.y * w.w + c.x]; ctx.toast('Hút quốc gia: ' + (o.country ? WM.COUNTRIES[o.country - 1].name : 'Vô chủ')); }
-    else { o.ruin = w.ruin[c.y*w.w+c.x]; o.herb = w.herb[c.y*w.w+c.x]; o.volcano = w.volcano[c.y*w.w+c.x]; o.terrain = WM.TERRAIN[w.tiles[c.y * w.w + c.x]].k; ctx.toast('Hút địa hình: ' + WM.TERRAIN[w.tiles[c.y * w.w + c.x]].name); }
+    else { o.ruin = w.ruin[c.y*w.w+c.x]; o.herb = g.MSLTileHD.herbVariant(w.herb[c.y*w.w+c.x]); o.volcano = w.volcano[c.y*w.w+c.x]; o.terrain = WM.TERRAIN[w.tiles[c.y * w.w + c.x]].k; ctx.toast('Hút địa hình: ' + WM.TERRAIN[w.tiles[c.y * w.w + c.x]].name); }
     ctx.paletteChanged();
   };
   TOOLS.picker = { name: 'Hút mẫu', key: 'I', icon: '💧', hint: 'Bấm để lấy loại đất/quốc gia tại ô (Ctrl = lấy icon) · Alt+bấm hoạt động ở mọi tool', down: function (ctx, c, ev) { WMT.pick(ctx, c, ev); }, move: function () { }, up: function () { }, cancel: function () { }, preview: function (ctx, c) { return cellOK(ctx.world, c) ? { cells: [c.y * ctx.world.w + c.x] } : null; } };

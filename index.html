@@ -345,7 +345,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-home16.js?v=plain30a"></script>
 <script src="js/wm/wm-road-hd.js?v=edab798"></script>
 <script src="js/wm/wm-terrain-v2.js?v=plain30a"></script>
-<script src="js/wm/wm-tile-hd.js?v=plain30a"></script>
+<script src="js/wm/wm-tile-hd.js?v=herb8v2"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script>
@@ -710,8 +710,8 @@ function draw(now){
   if(!useGR){dia(px,py,0);g.strokeStyle=WM?'#d6c18a22':'#d6c18a55';g.lineWidth=1;g.stroke()}
   if(r2.has(x+','+y)){dia(px,py,0);g.fillStyle='#ffe08b44';g.fill()}
   const ev0=evAt(x,y),ev=ev0&&ev0.x===x&&ev0.y===y?ev0:null,dc=mainMap&&MSLTileHD.hiddenDeco(dc0)?null:dc0;
-  const herbTile=WM&&!wmap.theme&&t==='herb'?MSLTileHD.herb(wmap.herb?.[y*wmap.zone.w+x],x,y,wmap.seed):null;
-  const herbImage=herbTile&&getImg(herbTile.path);
+  const herbTile=WM&&!wmap.theme&&t==='herb'?MSLTileHD.herb(wmap.herb?.[y*wmap.zone.w+x],x,y,wmap.seed,groundWorld(wmap)):null;
+  const herbImage=herbTile&&MSLTileHD.image(herbTile,getImg,zoom,dpr);
   const ruinTile=WM&&!wmap.theme&&t==='ruin'?MSLTileHD.ruin(wmap.ruin?.[y*wmap.zone.w+x],x,y,wmap.seed):null;
   const ruinImage=ruinTile&&MSLTileHD.ruinImage(getImg(ruinTile.path));
   const mi=WM&&!wmap.theme&&(t==='rock'||t==='snow')?reliefImg(x,y,t):null;
@@ -805,7 +805,7 @@ function loadMap(){
   for(const e of Array.isArray(j.herb)?j.herb:[]){
     if(!Array.isArray(e))continue;
     const [x,y,id]=e;
-    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='herb'&&MSLTileHD.herbIds.includes(id))herb[y*W+x]=id;
+    if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<W&&y>=0&&y<H&&ter[y*W+x]==='herb'&&MSLTileHD.herbVariant(id))herb[y*W+x]=id;
   }
   const volcano=new Uint8Array(W*H);
   for(const [x,y,id] of j.volcano||[]){

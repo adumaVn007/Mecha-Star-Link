@@ -156,10 +156,23 @@ const ruinIds=Array.from({length:24},(_,i)=>i+1);
   if(!ruinIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
   return {kind:'ruin',id,path:'assets/worldmap/ruin-hd/'+String(id).padStart(2,'0')+'.png'};
  }
- const herbIds=Array.from({length:24},(_,i)=>i+1);
-function herb(id,x,y,seed){
- if(!herbIds.includes(id)) id=1+fHash(x^(seed|0),y)%24;
- return {kind:'herb',id,path:'assets/worldmap/herb-hd/'+String(id).padStart(2,'0')+'.png?v=0fbbe70'};
+const herbIds=Array.from({length:8},(_,i)=>i+1);
+// Saved maps can still contain the 24 legacy variants.
+function herbVariant(id){return Number.isInteger(id)&&id>=1&&id<=24?(id-1)%8+1:0}
+function herb(id,x,y,seed,w){
+ id=herbVariant(id);
+ if(!id){
+  const T=g.WM&&g.WM.tIndex, h=fHash(x^(seed|0),y);
+  const near=[];
+  if(w&&T)for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+   if(a>=0&&b>=0&&a<w.w&&b<w.h)near.push(w.tiles[b*w.w+a]);
+  }
+  const variants=T?[[T.snow,8],[T.sand,5],[T.swamp,7],[T.rock,2],[T.forest,6],[T.water,7]]:[];
+  const match=variants.find(([t])=>near.includes(t));
+  id=match?match[1]:[1,3,4][h%3];
+ }
+ const base='assets/worldmap/herb-v2/',n=String(id).padStart(2,'0');
+ return {kind:'herb',id,path:base+n+'.png',hdPath:base+'hd/'+n+'.webp'};
 }
 const volcanoIds=Array.from({length:35},(_,i)=>i+2).filter(id=>id!==19);
 function volcano(id){
@@ -180,6 +193,7 @@ function mountain(x,y){const t=v2Tile('mountain',x,y),id=1+fHash(x,y)%30;return 
 function forest(x,y){const t=v2Tile('forest',x,y),id=forestId(x,y);return t||{kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)};}
 function image(t,load,z,dpr){
  if(!t)return null;
+ if(t.kind==='herb'&&z*(dpr||1)>4.2)return load(t.hdPath)||load(t.path);
  if(t.v2)return g.MSLTerrainV2.imageFor(t,z,dpr,load);
  if(t.kind==='desert')return g.MSLDesertHD.image(t.id,z,dpr,load);
  if(t.kind==='water')return waterImage(t,load);
@@ -194,7 +208,7 @@ function choose(w,x,y){
  const T=g.WM.tIndex,t=w.tiles[y*w.w+x],seed=w.seed>>>0;
  if(t===T.road&&g.MSLRoadHD)return g.MSLRoadHD.choose(w,x,y);
  if(t===T.ruin)return ruin(w.ruin && w.ruin[y*w.w+x],x,y,seed);
-  if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed);
+  if(t===T.herb)return herb(w.herb && w.herb[y*w.w+x],x,y,seed,w);
  if(t===T.snow)return snow(x,y);
  if(t===T.rock)return volcano(w.volcano && w.volcano[y*w.w+x]) || mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
@@ -209,5 +223,5 @@ function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
  const src=t.kind==='ruin'?ruinImage(im):im;if(g.MSLTerrainV2)return g.MSLTerrainV2.draw(c,src,px,py,z);c.drawImage(src,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,forest,image,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,herbVariant,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,forest,image,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);

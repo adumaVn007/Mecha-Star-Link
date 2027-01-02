@@ -10,11 +10,11 @@
   function herbGallery(o) {
     var H=g.MSLTileHD;
     if(!H || !H.herbIds) return '';
-    return '<details '+(o.herb?'open':'')+'><summary>Herb-HD · Linh dược (24)</summary>'+
+    return '<details '+(o.herb?'open':'')+'><summary>Linh điền V2 (8)</summary>'+
       '<div class="hint">Chọn mẫu để vẽ. Giữ chức năng linh điền.</div><div class="grid">'+
       H.herbIds.map(function(id){
         var label=String(id).padStart(2,'0');
-        return '<button type="button" data-terr="herb" data-herb="'+id+'" class="card'+(o.herb===id?' on':'')+'" title="Herb-HD '+label+'">'+
+        return '<button type="button" data-terr="herb" data-herb="'+id+'" class="card'+(o.herb===id?' on':'')+'" title="Linh điền V2 '+label+'">'+
           '<img src="'+H.herb(id).path+'" alt="" style="display:block;width:64px;height:52px;object-fit:cover;object-position:bottom;margin:auto"><span>'+label+'</span></button>';
       }).join('')+'</div></details>';
   }
