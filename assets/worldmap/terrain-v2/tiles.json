@@ -1,5 +1,5 @@
 {
-  "version": "terrain-v2-locked-20",
+  "version": "worldmap-v2-24-gemini",
   "footprint": [
     256,
     128
@@ -9,8 +9,8 @@
     384
   ],
   "legacyCells": [
-    4,
-    4
+    1,
+    1
   ],
   "anchor": [
     128,
@@ -34,7 +34,7 @@
       320
     ]
   },
-  "reviewOnly": true,
+  "reviewOnly": false,
   "tiles": [
     {
       "id": "01",
@@ -162,5 +162,30 @@
     1536
   ],
   "hdEncoding": "lossless WebP",
-  "hdThresholdPhysicalZoom": 1.05
+  "hdThresholdPhysicalZoom": 1.05,
+  "legacyCameraScale": 4,
+  "reviewOverlayOnly": true,
+  "cities": [
+    {
+      "id": "C01",
+      "file": "city/01.png",
+      "hdFile": "../building-hd/MSL-City-HD-V2-01.png"
+    },
+    {
+      "id": "C02",
+      "file": "city/02.png",
+      "hdFile": "../building-hd/MSL-City-HD-V2-02.png"
+    },
+    {
+      "id": "C03",
+      "file": "city/03.png",
+      "hdFile": "../building-hd/MSL-City-HD-V2-03.png"
+    },
+    {
+      "id": "C04",
+      "file": "city/04.png",
+      "hdFile": "../building-hd/MSL-City-HD-V2-04.png"
+    }
+  ],
+  "source": "Mountain 11–20: user-approved Gemini originals; edge/alpha/footprint normalization only; no recolor."
 }

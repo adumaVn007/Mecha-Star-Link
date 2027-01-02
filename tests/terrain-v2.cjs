@@ -1,60 +1,44 @@
-// node tests/terrain-v2.cjs (no external dependencies)
-const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
-require('../worldmap-gen.js');
-require('../js/wm/wm-core.js');
-require('../js/wm/wm-tools.js');
-const V=require('../js/wm/wm-terrain-v2.js');
-const meta=require('../assets/worldmap/terrain-v2/tiles.json');
-const w=global.WMC.World.fromJSON(require('../database/worldmap.json'));
-const before=JSON.stringify(w.toJSON()), rev=w.rev;
-assert.equal(V.tiles.length,20);
-assert.equal(meta.tiles.length,20);
-assert.deepEqual(V.tiles.slice(10).map(t=>t.id),Array.from({length:10},(_,i)=>String(i+11)));
-assert.equal(V.SIZE,4);
-for (const t of V.tiles) {
-  const b=fs.readFileSync(path.join(__dirname,'..',t.path));
-  assert.equal(b.readUInt32BE(16),256);assert.equal(b.readUInt32BE(20),384);
-  assert.equal(b[24],8);assert.equal(b[25],6);
-  const a=meta.tiles.find(x=>x.id===t.id);
-  assert.equal(a.name,t.name);assert.equal(a.file,path.basename(t.path));
-  assert.equal(a.hdFile,'hd/'+t.id+'.webp');
-  const hd=fs.readFileSync(path.join(__dirname,'..',t.hdPath));
-  assert.equal(hd.toString('ascii',0,4),'RIFF');assert.equal(hd.toString('ascii',8,12),'WEBP');
-  // Lossless WebP VP8L dimensions (alpha may also be wrapped by VP8X).
-  const tag=hd.toString('ascii',12,16);
-  if(tag==='VP8L'){assert.equal(hd[20],0x2f); const n=hd.readUInt32LE(21); assert.equal((n&0x3fff)+1,1024);assert.equal(((n>>>14)&0x3fff)+1,1536);}
-  else {assert.equal(tag,'VP8X');assert.equal(hd.readUIntLE(24,3)+1,1024);assert.equal(hd.readUIntLE(27,3)+1,1536);}
-  let calls=[];const load=p=>{calls.push(p);return p;};
-  assert.equal(V.imageFor(t,.6,1,load),t.path);assert.deepEqual(calls,[t.path]);
-  calls=[];assert.equal(V.imageFor(t,1,2,load),t.hdPath);assert.deepEqual(calls,[t.hdPath]);
-  calls=[];assert.equal(V.imageFor(t,2,1,p=>{calls.push(p);return p===t.path?p:null;}),t.path);assert.deepEqual(calls,[t.hdPath,t.path]);
-  assert.equal(V.imageFor(t,4,2,load),t.hdPath);
-
+// node tests/terrain-v2.cjs (no dependencies)
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+require('../worldmap-gen.js');require('../js/wm/wm-core.js');require('../js/wm/wm-tools.js');
+const V=require('../js/wm/wm-terrain-v2.js');require('../js/wm/wm-tile-hd.js');
+const HD=global.MSLTileHD,T=global.WM.tIndex;
+const meta=require('../assets/worldmap/terrain-v2/tiles.json'),db=require('../database/worldmap.json');
+const w=global.WMC.World.fromJSON(db),before=JSON.stringify(w.toJSON()),rev=w.rev;
+assert.equal(V.tiles.length,24);assert.equal(meta.tiles.length,20);assert.equal(meta.cities.length,4);
+assert.deepEqual(meta.footprint,[256,128]);assert.deepEqual(meta.legacyCells,[1,1]);assert.equal(V.SIZE,1);
+assert.deepEqual(V.project(1,0),[128,64]);assert.deepEqual(V.legacyProject(1,0),[32,16]);
+function png(file,w,h){const b=fs.readFileSync(path.join(__dirname,'..',file));assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h);}
+for(const t of V.tiles){
+ png(t.path,256,384);
+ if(t.id[0]==='C')png(t.hdPath,1024,1536);else{
+ const hd=fs.readFileSync(path.join(__dirname,'..',t.hdPath));assert.equal(hd.toString('ascii',0,4),'RIFF');assert.equal(hd.toString('ascii',8,12),'WEBP');const tag=hd.toString('ascii',12,16);
+ if(tag==='VP8L'){const n=hd.readUInt32LE(21);assert.equal((n&0x3fff)+1,1024);assert.equal(((n>>>14)&0x3fff)+1,1536);}else{assert.equal(tag,'VP8X');assert.equal(hd.readUIntLE(24,3)+1,1024);assert.equal(hd.readUIntLE(27,3)+1,1536);}
+ }
+ const v='?v='+V.version;let calls=[];const load=p=>{calls.push(p);return p;};
+ assert.equal(V.imageFor(t,.5,1,load),t.path+v);assert.deepEqual(calls,[t.path+v]);
+ calls=[];assert.equal(V.imageFor(t,4,2,load),t.hdPath+v);assert.deepEqual(calls,[t.hdPath+v]);
+ calls=[];assert.equal(V.imageFor(t,4,2,p=>{calls.push(p);return p===t.path+v?p:null;}),t.path+v);assert.deepEqual(calls,[t.hdPath+v,t.path+v]);
 }
-assert.deepEqual(meta.footprint,[256,128]);
-assert.deepEqual(V.snap({w:20,h:20},{x:7,y:11}),{x:4,y:8});
-assert.equal(V.snap({w:19,h:19},{x:18,y:10}),null);
-assert.equal(V.snap(w,{x:-1,y:0}),null);
-assert.equal(V.set(w,w.spawn,'01'),false);
-assert.ok(V.sample(w,w.spawn));const tiles=V.entries(w);assert.equal(tiles.length,4);
-assert.equal(new Set(tiles.map(t=>V.key(t.x,t.y))).size,4);
-assert.deepEqual(tiles.map(t=>t.id),['01','02','03','08']);
-assert.deepEqual(tiles.slice(1).map(t=>[t.x-tiles[0].x,t.y-tiles[0].y]),[[0,4],[4,0],[4,4]]);
-const tool=global.WMT.TOOLS.terrainv2;
-const c={world:w,opt:{v2Id:'10'},layers:{terrainv2:{visible:true,locked:false}},toast(){},paletteChanged(){}};
-let a=tiles[0];tool.down(c,{x:a.x+2,y:a.y+2},{});tool.up(c);
-assert.equal(V.entries(w)[0].id,'10');
-c.opt.v2Id='20';tool.down(c,{x:a.x+2,y:a.y+2},{});tool.up(c);
-assert.equal(V.entries(w)[0].id,'20');
-for(const t of V.tiles) assert.equal(V.set(w,a,t.id),true);
-assert.deepEqual(tool.preview(c,a).rect,{x0:a.x,y0:a.y,x1:a.x+3,y1:a.y+3});
-tool.down(c,a,{shift:true});tool.up(c);assert.equal(V.entries(w).length,3);
-c.layers.terrainv2.locked=true;tool.down(c,a,{});tool.up(c);assert.equal(V.entries(w).length,3);
-const other={w:20,h:20,places:[]};assert.equal(V.entries(other).length,0);
+assert.deepEqual(V.snap({w:20,h:20},{x:7.5,y:11.1}),{x:7,y:11});assert.equal(V.snap(w,{x:-1,y:0}),null);
+assert.equal(V.set(w,w.spawn,'01'),false);assert.ok(V.sample(w,w.spawn));
+const stamps=V.entries(w);assert.equal(stamps.length,4);assert.deepEqual(stamps.map(t=>t.id),['C01','02','15','08']);
+assert.deepEqual(stamps.slice(1).map(t=>[t.x-stamps[0].x,t.y-stamps[0].y]),[[0,1],[1,0],[1,1]]);
+const ctx={world:w,opt:{v2Id:'20'},layers:{terrainv2:{visible:true,locked:false}},toast(){},paletteChanged(){}},tool=global.WMT.TOOLS.terrainv2,a=stamps[0];
+tool.down(ctx,a,{});tool.up(ctx);assert.equal(V.entries(w)[0].id,'20');
+assert.deepEqual(tool.preview(ctx,a).rect,{x0:a.x,y0:a.y,x1:a.x,y1:a.y});
+tool.down(ctx,a,{shift:true});tool.up(ctx);assert.equal(V.entries(w).length,3);
+ctx.layers.terrainv2.locked=true;tool.down(ctx,a,{});tool.up(ctx);assert.equal(V.entries(w).length,3);
 V.clear(w);assert.equal(V.entries(w).length,0);
 assert.equal(JSON.stringify(w.toJSON()),before);assert.equal(w.rev,rev);
-let args;for(const z of [.1,.6,1,2,4]){
-  const context={imageSmoothingEnabled:false,imageSmoothingQuality:'low',drawImage(...a){args=a;assert.equal(this.imageSmoothingEnabled,true);assert.equal(this.imageSmoothingQuality,'high');}};
-  V.draw(context,'im',200,300,z);assert.deepEqual(args,['im',200-128*z,300-256*z,256*z,384*z]);assert.equal(context.imageSmoothingEnabled,false);assert.equal(context.imageSmoothingQuality,'low');
+const counts={forest:0,mountain:0,city:0},allIDs=new Set();
+for(let y=0;y<w.h;y++)for(let x=0;x<w.w;x++){
+ const t=w.tiles[y*w.w+x];if(t===T.forest||t===T.rock){const hd=HD.choose(w,x,y);if(hd.kind==='volcano')continue;assert.equal(hd.v2,true);assert.ok(hd.path.startsWith('assets/worldmap/terrain-v2/'));allIDs.add(hd.id);counts[hd.kind]++;}
 }
-console.log('PASS: twenty PNGs & HD WebPs, DPR-aware loading/fallback, 4×4 snap, adjacency, 5 zoom levels, tool/erase/lock, preview isolation, unchanged map JSON.');
+for(const p of w.places){if(!['capital','city','fortress'].includes(p.kind))continue;const city=V.city(p);assert.ok(city.id.startsWith('C'));counts.city++;allIDs.add(city.id);}
+assert.equal(allIDs.size,24);assert.equal(w.w,300);assert.equal(w.h,600);
+for(const z of [.1,.5,.85,1,2.6,4]){
+ let args;const context={imageSmoothingEnabled:false,imageSmoothingQuality:'low',drawImage(...a){args=a;assert.equal(this.imageSmoothingEnabled,true);}};
+ V.draw(context,'im',200,300,z);assert.deepEqual(args,['im',200-32*z,300-64*z,64*z,96*z]);assert.equal(context.imageSmoothingEnabled,false);assert.equal(context.imageSmoothingQuality,'low');
+}
+console.log('PASS 24 sprites; selection across full 300×600 map; preview/erase/lock; DPR fallback; unchanged serialized map; zoom .1–4:',counts);

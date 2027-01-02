@@ -172,9 +172,17 @@ const hideLegacyIcons=true;
 function hiddenDeco(t){
  return hideLegacyIcons && !!t && (t==='spring'||mountainDeco(t));
 }
-function mountain(x,y){
- const id=1+fHash(x,y)%30;
- return {kind:'mountain',id,path:mountainPath(id)};
+function v2Tile(kind,x,y){
+ const v=g.MSLTerrainV2&&g.MSLTerrainV2.terrain(kind,x,y);
+ return v?{...v,kind,v2:true}:null;
+}
+function mountain(x,y){const t=v2Tile('mountain',x,y),id=1+fHash(x,y)%30;return t||{kind:'mountain',id,path:mountainPath(id)};}
+function forest(x,y){const t=v2Tile('forest',x,y),id=forestId(x,y);return t||{kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)};}
+function image(t,load,z,dpr){
+ if(!t)return null;
+ if(t.v2)return g.MSLTerrainV2.imageFor(t,z,dpr,load);
+ if(t.kind==='water')return waterImage(t,load);
+ const url=spriteURL(t.path);return load(url);
 }
 const snowPath=id=>'assets/worldmap/snow-hd/Snow-'+String(id).padStart(2,'0')+'.png';
 function snow(x,y){
@@ -190,7 +198,7 @@ function choose(w,x,y){
  if(t===T.rock)return volcano(w.volcano && w.volcano[y*w.w+x]) || mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
  if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;const id=grassId(x,y,seed);return {kind:'grass',id,path:grassPath(id)}}
- if(t===T.forest){const id=forestId(x,y);return {kind:'forest',id,path:forestPath(id),legacy:forestLegacy(id)}}
+ if(t===T.forest)return forest(x,y);
  const d=g.MSLDesertHD.choose(w,x,y,seed,T,t===T.sand?oceanMask(w,T):null);
  if(d)return {kind:'desert',id:d.id,path:g.MSLDesertHD.file(d.id),selection:d};
  const id=swampTileId(w,x,y,seed,T);
@@ -198,7 +206,7 @@ function choose(w,x,y){
 }
 function draw(c,im,t,px,py,z){
  if(t.kind==='desert')return g.MSLDesertHD.draw(c,im,t.selection,px,py,z);
- c.drawImage(t.kind==='ruin'?ruinImage(im):im,px-32*z,py-64*z,64*z,96*z);return true;
+ const src=t.kind==='ruin'?ruinImage(im):im;if(g.MSLTerrainV2)return g.MSLTerrainV2.draw(c,src,px,py,z);c.drawImage(src,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
+g.MSLTileHD={hideLegacyIcons,hiddenDeco,ruinImage,ruin,ruinIds,herb,herbIds,volcano,volcanoIds,snow,snowPath,mountain,mountainPath,mountainDeco,forest,image,hash:fHash,forestId,forestPath,forestLegacy,grassId,grassPath,grassAllowed,spriteURL,swampTileId,swampPath,waterPath,waterSelection,waterImage,oceanMask,choose,draw};
 })(typeof window!=='undefined'?window:globalThis);

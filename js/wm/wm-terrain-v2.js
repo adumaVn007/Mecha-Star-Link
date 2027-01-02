@@ -1,11 +1,26 @@
-/* Terrain V2 review: 4×4 legacy cells, 256×128 footprint, 256×384 RGBA.
-   Isolated editor overlay. Never mutates or serializes the game world. */
+/* World Map V2: 1 existing gameplay cell = 256×128 logical ground, 256×384 sprite.
+   Legacy camera uses 64×32 units. Convert only at rendering, preserving coordinates, movement and saved data. */
 (function (g) {
   'use strict';
-  var SIZE = 4, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
+  var SIZE = 1, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
   var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ', 'Núi đá xám có sương', 'Núi hai đỉnh', 'Núi đèo quanh co', 'Núi hang động', 'Núi thác nhiều tầng', 'Núi ruộng bậc thang', 'Núi linh thạch xanh', 'Núi linh thạch đỏ', 'Núi chùa cổ', 'Núi thung lũng chữ U'];
   var tiles = names.map(function (name, i) { var id = String(i + 1).padStart(2, '0'); return { id: id, name: name, path: DIR + id + '.png', hdPath: DIR + 'hd/' + id + '.webp' }; });
-  var byId = Object.create(null); tiles.forEach(function (t) { byId[t.id] = t; });
+  var FOOTPRINT = Object.freeze([256,128]), CANVAS = Object.freeze([256,384]), FACTOR = 4;
+  var VERSION = 'worldmap-v2-gemini-24';
+  var cities = ['Thành hào tròn','Thành núi thác','Thành hào vuông','Thành ruộng bậc thang'].map(function(name,i){
+    var n=String(i+1).padStart(2,'0');return {id:'C'+n,name:name,label:name,path:DIR+'city/'+n+'.png',hdPath:'assets/worldmap/building-hd/MSL-City-HD-V2-'+n+'.png'};
+  });
+  var all = tiles.concat(cities), byId = Object.create(null); all.forEach(function(t){byId[t.id]=t;});
+  function scale(z){return z/FACTOR;}
+  function project(x,y){return [(x-y)*FOOTPRINT[0]/2,(x+y)*FOOTPRINT[1]/2];}
+  function legacyProject(x,y){return project(x,y).map(function(n){return n/FACTOR;});}
+  function hash(x,y){var h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0;}
+  function terrain(kind,x,y){var i=(kind==='forest'?0:kind==='mountain'?10:-10);return i<0?null:tiles[i+hash(x,y)%10];}
+  function cityByPath(path){return cities.find(function(t){return t.path===path||t.hdPath===path;})||null;}
+  function city(p){if(!p||!['capital','city','fortress'].includes(p.kind))return null;
+    return cityByPath(p.img)||cities[hash(p.x,p.y)%cities.length];
+  }
+  function url(path){return path+'?v='+VERSION;}
   function state(w) { if (!states.has(w)) states.set(w, { stamps: new Map() }); return states.get(w); }
   function key(x, y) { return Math.floor(x / SIZE) * SIZE + ',' + Math.floor(y / SIZE) * SIZE; }
   function snap(w, c) {
@@ -25,35 +40,35 @@
   function clear(w) { if(w) state(w).stamps.clear(); }
   function entries(w) { return w ? Array.from(state(w).stamps.values()) : []; }
   function sample(w, c) {
-    if (!w || w.w < 8 || w.h < 8) return null;
+    if (!w || w.w < 2 || w.h < 2) return null;
     var cx = c && Number.isFinite(c.x) ? c.x : w.w / 2, cy = c && Number.isFinite(c.y) ? c.y : w.h / 2;
     var best = null, dist = Infinity;
-    for (var y = 0; y + 8 <= w.h; y += SIZE) for (var x = 0; x + 8 <= w.w; x += SIZE) {
-      var d = Math.pow(x + 4 - cx, 2) + Math.pow(y + 4 - cy, 2); if (d >= dist) continue;
-      var ps = [{x:x,y:y},{x:x,y:y+4},{x:x+4,y:y},{x:x+4,y:y+4}];
+    for (var y = 0; y + 2 <= w.h; y += SIZE) for (var x = 0; x + 2 <= w.w; x += SIZE) {
+      var d = Math.pow(x + 1 - cx, 2) + Math.pow(y + 1 - cy, 2); if (d >= dist) continue;
+      var ps = [{x:x,y:y},{x:x,y:y+1},{x:x+1,y:y},{x:x+1,y:y+1}];
       if (ps.every(function (p) { return safe(w, p); })) { best = ps; dist = d; }
     }
     if (!best) return null;
-    best.forEach(function (p, i) { set(w, p, ['01','02','03','08'][i]); });
-    return { x:best[0].x+4, y:best[0].y+4 };
+    best.forEach(function (p, i) { set(w, p, ['C01','02','15','08'][i]); });
+    return { x:best[0].x+1, y:best[0].y+1 };
   }
   // HD source is lazy-loaded only when the physical pixel footprint exceeds the base sprite.
   function imageFor(t, z, dpr, load) {
     var hd = byId[t.id] && byId[t.id].hdPath;
-    if (hd && z * dpr > 1.05) { var sharp = load(hd); if (sharp) return sharp; }
-    return load(t.path);
+    if (hd && scale(z) * dpr > 1.05) { var sharp = load(url(hd)); if (sharp) return sharp; }
+    return load(url(t.path));
   }
   function draw(c, im, px, py, z) {
     if (!im) return false;
     var smoothing = c.imageSmoothingEnabled, quality = c.imageSmoothingQuality;
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    try { c.drawImage(im, px - 128*z, py - 256*z, 256*z, 384*z); }
+    try { var s=scale(z); c.drawImage(im, px - FOOTPRINT[0]/2*s, py - (CANVAS[1]-FOOTPRINT[1])*s, CANVAS[0]*s, CANVAS[1]*s); }
     finally { c.imageSmoothingEnabled = smoothing; c.imageSmoothingQuality = quality; }
     return true;
   }
-  var V = g.MSLTerrainV2 = { SIZE: SIZE, tiles: tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, imageFor: imageFor, draw: draw };
+  var V = g.MSLTerrainV2 = { SIZE: SIZE, FOOTPRINT:FOOTPRINT, CANVAS:CANVAS, FACTOR:FACTOR, version:VERSION, scale:scale, project:project, legacyProject:legacyProject, terrain:terrain, city:city, cityByPath:cityByPath, cities:cities, tiles: all, terrainTiles:tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, imageFor: imageFor, draw: draw };
   if (g.WMT) g.WMT.TOOLS.terrainv2 = {
-    name: 'Terrain V2', key: 'T', icon: '◆', hint: 'Đặt ô 4×4 · Shift+kéo để xoá · chỉ xem thử, không lưu vào game',
+    name: 'Terrain V2', key: 'T', icon: '◆', hint: 'Đặt 1 ô V2 · Shift+kéo để xoá · chỉ xem thử, không lưu vào game',
     down: function (ctx, c, ev) {
       this.drag = { erase: !!(ctx.opt.v2Erase || ev && (ev.shift || ev.shiftKey)), last: null }; this.move(ctx, c);
     },
@@ -62,11 +77,11 @@
       var p = snap(ctx.world,c); if(!p) return;
       var k = key(p.x,p.y); if (k === this.drag.last) return; this.drag.last = k;
       if (this.drag.erase) erase(ctx.world,p);
-      else if (!set(ctx.world,p,ctx.opt.v2Id || '01')) ctx.toast('Vùng 4×4 có địa điểm/điểm xuất phát; chọn vùng khác.');
+      else if (!set(ctx.world,p,ctx.opt.v2Id || '01')) ctx.toast('Ô có địa điểm/điểm xuất phát; chọn ô khác.');
     },
     up: function (ctx) { this.drag = null; ctx.paletteChanged(); },
     cancel: function () { this.drag = null; },
-    preview: function (ctx,c) { var p = snap(ctx.world,c); return p ? {rect:{x0:p.x,y0:p.y,x1:p.x+3,y1:p.y+3},count:16} : null; }
+    preview: function (ctx,c) { var p = snap(ctx.world,c); return p ? {rect:{x0:p.x,y0:p.y,x1:p.x,y1:p.y},count:1} : null; }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = V;
 })(typeof window !== 'undefined' ? window : globalThis);
