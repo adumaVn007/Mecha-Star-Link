@@ -344,7 +344,7 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
 <script src="js/wm/wm-home16.js?v=building14v3"></script>
 <script src="js/wm/wm-road-hd.js?v=edab798"></script>
-<script src="js/wm/wm-terrain-v2.js?v=worldmapv224"></script>
+<script src="js/wm/wm-terrain-v2.js?v=worldmapv225-scale"></script>
 <script src="js/wm/wm-tile-hd.js?v=worldmapv224"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
@@ -408,6 +408,7 @@ const syncBgm=VG.startBgm?VG.startBgm(CFG.vol,()=>!ST||!ST.char?'':ST.realm?'rea
 function saveCfg(){try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
 function applyCfg(){const r=document.documentElement.style;r.setProperty('--fs',CFG.fs);r.setProperty('--ic',CFG.ic)}
 applyCfg();
+// zoom is the internal 64×32 projection multiplier, not the nominal V2 zoom.
 let cw=0,ch=0,dpr=1,zoom=1,cam={x:0,y:0},follow=true;
 let sel=null,route=[],mv=null,pv={x:0,y:0},modal=false,creatingCharacter=false,lastT=0,lastDraw=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -551,6 +552,9 @@ function ambush(e,m){
   <button class="btn pri" onclick="window.__vgGo()">⚔ Vào chiến đấu</button>`);
  window.__vgGo=()=>{if(window.__vgGoed)return;window.__vgGoed=1;GM.nav('battle.html')}}
 
+function mainWorldV2(){return !!wmap&&!wmap.theme&&wmap.zone?.id==='the_gioi_van_giap'}
+function entityZoom(){return MSLTerrainV2.actorZoom(zoom,mainWorldV2())}
+function resetMapZoom(){zoom=MSLTerrainV2.defaultZoom(cw,ch,mainWorldV2())}
 const wx=(x,y)=>(x-y)*MSLTerrainV2.FOOTPRINT[0]/(2*MSLTerrainV2.FACTOR),wy=(x,y)=>(x+y)*MSLTerrainV2.FOOTPRINT[1]/(2*MSLTerrainV2.FACTOR);
 const toSX=v=>cw/2+(v-cam.x)*zoom,toSY=v=>ch/2+(v-cam.y)*zoom;
 function hit(px,py){
@@ -559,7 +563,7 @@ function hit(px,py){
  return(x<0||y<0||x>=zone.w||y>=zone.h)?null:{x,y}}
 function zoomAt(px,py,f){
  const ax=(px-cw/2)/zoom+cam.x,ay=(py-ch/2)/zoom+cam.y;
- zoom=Math.max(.5,Math.min(MSLTerrainV2.FACTOR,zoom*f));cam.x=ax-(px-cw/2)/zoom;cam.y=ay-(py-ch/2)/zoom;follow=false}
+ zoom=Math.max(.5,Math.min(mainWorldV2()?MSLTerrainV2.projectionZoom(2.6):MSLTerrainV2.FACTOR,zoom*f));cam.x=ax-(px-cw/2)/zoom;cam.y=ay-(py-ch/2)/zoom;follow=false}
 function focusPlayer(){cam.x=wx(pv.x,pv.y);cam.y=wy(pv.x,pv.y)+TH/2}
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,gfx().cap);cw=cv.clientWidth;ch=cv.clientHeight;
@@ -676,7 +680,7 @@ function draw(now){
  g.clearRect(0,0,cw,ch);if(!zone||!ST)return;
  const mx=TW*zoom,my=90*zoom,objs=[],pulse=(Math.sin(now/260)+1)/2,z=zoom,WM=!!wmap,A=VG.art;
  const r2=new Set(route.map(t=>t.x+','+t.y));
- const mainMap=WM&&!wmap.theme&&wmap.zone?.id==='the_gioi_van_giap';
+ const mainMap=mainWorldV2();
  const hideIcons=mainMap&&MSLTileHD.hideLegacyIcons;
  const useGR=WM&&!!GR&&!wmap.theme;
  if(useGR){GR.set({quality:GQ[CFG.gfx]==null?2:GQ[CFG.gfx],crisp:CFG.crisp!==0});GR.render({cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000});GR.drawCliffs(g,{cw,ch,dpr,zoom:z,camx:cam.x,camy:cam.y,time:now/1000})}
@@ -810,14 +814,14 @@ function loadMap(){
   wmap={ter,owner,cols,names,dec,wh,herb,ruin,volcano,seed:j.seed>>>0,assets:(a&&a.assets)||{},style:(a&&a.style)||{},zone:{id:'the_gioi_van_giap',name:'Thế giới Vân Giáp',w:W,h:H,spawn:j.spawn||{x:W>>1,y:H>>1},places,eventCount:160}};applyGround()})}
 const NPC_ICON={nhiem_vu:'📜',thuong:'🏪',dan:'🙂',dan_su:'📖',tho_ren:'⚒',thu_ve:'🛡',tong_mon:'🏯',khac:'🧑'};
 function drawPeer(o,now){
- const q=o.peer,z=zoom,px=o.px,py=o.py+TH/2*z,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;
+ const q=o.peer,z=entityZoom(),px=o.px,py=o.py+TH/2*zoom,col=(wmap&&wmap.cols[q.c])||'#9fd0ee',b=Math.abs(q.x-q.rx)+Math.abs(q.y-q.ry)>.05?Math.abs(Math.sin(now/90))*2*z:0;
  g.fillStyle='#0006';g.beginPath();g.ellipse(px,py,10*z,4.5*z,0,0,7);g.fill();
  g.fillStyle='#20313a';g.fillRect(px-5*z,py-12*z-b,10*z,13*z);
  g.fillStyle=col;g.fillRect(px-5*z,py-12*z-b,10*z,2.5*z);
  g.fillStyle='#f2d28b';g.beginPath();g.arc(px,py-17*z-b,6.5*z,0,7);g.fill();
  if(z>=.5){const fs=Math.max(10,11*Math.min(z,1.2));g.font='bold '+fs+'px Georgia';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#0a1117';g.strokeText(q.name,px,py-27*z-b);g.fillStyle=col;g.fillText(q.name,px,py-27*z-b)}}
 function drawNpc(o,now){
- const n=o.npc,z=zoom,cx=o.px,cy=o.py+TH/2*z,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
+ const n=o.npc,z=entityZoom(),cx=o.px,cy=o.py+TH/2*zoom,r=8.5*z,by=cy-(r+4*z),mk=VG.quest.mark(n.id),pulse=(Math.sin(now/260)+1)/2;
  g.fillStyle='#e4c27b33';g.beginPath();g.ellipse(cx,cy,12*z,5*z,0,0,7);g.fill();
  g.fillStyle='#2f7d6f';g.beginPath();g.arc(cx,by,r,0,7);g.fill();g.lineWidth=2*z;g.strokeStyle='#e4c27b';g.stroke();
  const im=n.img&&/^(data:image\/|assets\/npc\/[\w-]+\.(webp|png|jpe?g)$)/.test(n.img)?getImg(n.img):null;
@@ -860,7 +864,7 @@ const meFx={form:0,tilt:0,face:-1,dir:'sw',trail:[],lastPush:0,lastNow:0,wasMv:f
 /* độ nâng khi đứng/đi qua ô tường (giữ từ bản main) */
 function wallLift(now,z){const wl=(x,y)=>{const c=tiles[Math.round(x)];return c&&c[Math.round(y)]==='wall'?10:0};return(mv?wl(mv.fx,mv.fy)+(wl(mv.tx,mv.ty)-wl(mv.fx,mv.fy))*Math.min(1,(now-mv.t0)/150):wl(pv.x,pv.y))*z}
 function drawMeFallback(now){
- const z=zoom,px=toSX(wx(pv.x,pv.y)),py=toSY(wy(pv.x,pv.y))+TH/2*z-wallLift(now,z),b=mv?Math.abs(Math.sin(now/90))*2*z:0;
+ const z=entityZoom(),px=toSX(wx(pv.x,pv.y)),py=toSY(wy(pv.x,pv.y))+TH/2*zoom-wallLift(now,zoom),b=mv?Math.abs(Math.sin(now/90))*2*z:0;
  g.fillStyle='#0006';g.beginPath();g.ellipse(px,py,10*z,4.5*z,0,0,7);g.fill();
  g.fillStyle='#20313a';g.fillRect(px-5*z,py-12*z-b,10*z,13*z);
  g.fillStyle='#e4c27b';g.fillRect(px-5*z,py-12*z-b,10*z,2.5*z);
@@ -869,7 +873,7 @@ function drawMeFallback(now){
 function drawMe(now){
  const SP=meSprite();
  if(!SP){drawMeFallback(now);return}
- const z=zoom,F=meFx,dt=Math.min(.1,(now-(F.lastNow||now))/1000);F.lastNow=now;
+ const z=entityZoom(),F=meFx,dt=Math.min(.1,(now-(F.lastNow||now))/1000);F.lastNow=now;
  const moving=!!(mv||route.length);
  if(F.wasMv&&!moving)F.arriveT=now;F.wasMv=moving;
  /* mức lướt: 0 = đứng, 1 = đang đi (chỉ đổi hiệu ứng, không đổi dáng) */
@@ -884,7 +888,7 @@ function drawMe(now){
  /* vệt bóng mờ khi lướt */
  if(moving&&now-F.lastPush>45){F.trail.push({x:wxp,y:wyp,t:now});F.lastPush=now}
  F.trail=F.trail.filter(t=>now-t.t<200);
- const px=toSX(wxp),py=toSY(wyp)+TH/2*z;
+ const px=toSX(wxp),py=toSY(wyp)+TH/2*zoom;
  const hover=(5+4*F.form)*z,bob=Math.sin(now/(moving?140:420))*(moving?1.2:2)*z;
  const land=Math.max(0,1-(now-F.arriveT)/260),dip=Math.sin(land*Math.PI)*3*z;
  const lift=hover+bob-dip,back=F.dir==='ne'||F.dir==='nw',imI=back?SP.back:SP.front;
@@ -899,10 +903,10 @@ function drawMe(now){
  let gr=g.createRadialGradient(px,fy,0,px,fy,12*z*fl+2*z);gr.addColorStop(0,'rgba(170,250,255,.85)');gr.addColorStop(.4,'rgba(60,200,255,.45)');gr.addColorStop(1,'rgba(30,120,255,0)');
  g.fillStyle=gr;g.beginPath();g.ellipse(px,fy+3*z,12*z*fl+2*z,(6+8*F.form)*z*fl,0,0,7);g.fill();g.restore();
  const prevSm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
- const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const w=im.width*SP.k*z,h=im.height*SP.k*z;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
+ const blit=(im,x,y,a,rot)=>{if(!im||a<=.01)return;g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(rot);const k=MSLTerrainV2.actorScale(im.width,im.height,SP.k,zoom,mainWorldV2(),ME_PX),w=im.width*k,h=im.height*k;g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()};
  /* afterimage: tông lam, cộng sáng */
  if(F.trail.length>1){g.save();g.globalCompositeOperation='lighter';
-  F.trail.forEach(t=>{const a=(1-(now-t.t)/200)*.16*F.form;blit(imI,toSX(t.x),toSY(t.y)+TH/2*z-lift,a,F.tilt)});g.restore()}
+  F.trail.forEach(t=>{const a=(1-(now-t.t)/200)*.16*F.form;blit(imI,toSX(t.x),toSY(t.y)+TH/2*zoom-lift,a,F.tilt)});g.restore()}
  /* thân chính */
  const x=px,y=py-lift;
  blit(imI,x,y,1,F.tilt);
@@ -1080,7 +1084,7 @@ function rlmRng(s){let a=s>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(
 let MAINCTX=null,realmNote='';
 const realmOK=R=>R&&R.w>=10&&R.w===R.h&&R.seed!=null&&R.stash;
 function useRealm(R){
- if(!MAINCTX)MAINCTX={zone,wmap,tiles,pmap,res:VG.quest.res};
+ if(!MAINCTX)MAINCTX={zone,wmap,tiles,pmap,res:VG.quest.res,zoom:ST&&ST.realm?MSLTerrainV2.defaultZoom(cw,ch,mainWorldV2()):zoom};
  const W=R.w,H=R.h;let ter,dec;
  const th=R.theme&&VG.realms.get(R.theme);
  if(th){const T=VG.realms.terrain(th.id,R.seed);ter=T.ter;dec=T.dec}else if(window.WM&&WM.realmTerrain){const T=WM.realmTerrain(W,H,R.seed,R.biome);ter=T.ter;dec=T.dec}else{const rnd=rlmRng(R.seed),k=5,N=Math.ceil(W/k)+2,mk=()=>{const G=[];for(let i=0;i<N*N;i++)G.push(rnd());return(x,y)=>{const fx=x/k,fy=y/k,i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j,a=G[j*N+i],b=G[j*N+i+1],c=G[(j+1)*N+i],d=G[(j+1)*N+i+1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}},n1=mk(),n2=mk();
@@ -1095,10 +1099,10 @@ function useRealm(R){
  wmap={ter,owner:new Uint8Array(W*H),cols:['#000'],names:['Bí cảnh'],dec,assets:(MAINCTX.wmap&&MAINCTX.wmap.assets)||{},zone:null};
  if(th){wmap.theme=th;wmap.assets={}}VG.realms.fx(th);
   zone={id:MAINCTX.zone.id+'#realm',name:R.name,w:W,h:H,spawn:{x:W>>1,y:H>>1},places:[],eventCount:0};
- pmap={};VG.quest.res={};VG.quest.off=true;
+ pmap={};VG.quest.res={};VG.quest.off=true;resetMapZoom();
  tiles=[];for(let x=0;x<W;x++){tiles[x]=[];for(let y=0;y<H;y++)tiles[x][y]=typ(x,y)}
  applyGround()}
-function leaveRealmCtx(){if(!MAINCTX)return;zone=MAINCTX.zone;wmap=MAINCTX.wmap;tiles=MAINCTX.tiles;pmap=MAINCTX.pmap;VG.quest.res=MAINCTX.res;VG.quest.off=false;MAINCTX=null;VG.realms.fx(null);applyGround()}
+function leaveRealmCtx(){if(!MAINCTX)return;zone=MAINCTX.zone;wmap=MAINCTX.wmap;tiles=MAINCTX.tiles;pmap=MAINCTX.pmap;VG.quest.res=MAINCTX.res;VG.quest.off=false;zoom=MAINCTX.zoom;MAINCTX=null;VG.realms.fx(null);applyGround()}
 function farFromMons(x,y,gap){for(const e of ST.events){const m=monOf(e);if(Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=(m?GM.monRange(m)+GM.monFoot(m):1)+gap)return false}return true}
 function genRealmEvents(R){
  const out=[],want=realmCount(R.danger),tp=realmTiers(R.danger).filter(t=>world.events.some(e=>e.tier===t));
@@ -1691,7 +1695,7 @@ function boot(){
  if(blocked(tiles[ST.pos.x]&&tiles[ST.pos.x][ST.pos.y]))ST.pos={x:zone.spawn.x,y:zone.spawn.y};
  if(!ST.realm)ensureBosses();rebuildEv();spawnEvents();persist();
  if(ST.realm&&!ST.realm.explore){const rr=r&&r.type;if(!ST.events.length||ST.realm.paid)realmNote='clear';else if(rr==='lose'){const R=ST.realm,s0=R.start&&tiles[R.start.x]&&!blocked(tiles[R.start.x][R.start.y])?R.start:(randSpot(0,3000)||{x:zone.w>>1,y:zone.h>>1});ST.pos={x:s0.x,y:s0.y};ST.prev=null;persist();realmNote='lose'}}
- pv={x:ST.pos.x,y:ST.pos.y};zoom=Math.min(cw,ch)<520?.85:1;focusPlayer();select({x:ST.pos.x,y:ST.pos.y});
+ pv={x:ST.pos.x,y:ST.pos.y};resetMapZoom();focusPlayer();select({x:ST.pos.x,y:ST.pos.y});
  $('#pZone').textContent=zone.name;renderHUD();VG.net.start();VG.quest.refresh();VG.farm.load().catch(()=>0).then(()=>VG.farm.watch());VG.quest.achCheck();
  if(realmNote){const k=realmNote;realmNote='';if(k==='clear')realmClear();else realmLose()}
  !ST.char&&GM.loadLib().then(l=>{const h=l&&l.humans&&l.humans[0];if(h&&typeof h.img==='string'&&h.img.indexOf('data:image')===0){const i=new Image();i.src=h.img;$('#av').textContent='';$('#av').appendChild(i)}}).catch(()=>{})}
@@ -1767,7 +1771,7 @@ VG.farm.init({ST:()=>ST,openModal:modalWithMusic('farm'),say,persist,renderHUD,t
 loadJobs();loadBps();VG.skillitem&&VG.skillitem.load();GM.restore().catch(()=>0).then(()=>GM.loadWorld()).then(w=>(typeof GM.loadMonsters==='function'?Promise.resolve().then(()=>GM.loadMonsters(w)):Promise.resolve(w)).catch(()=>w).then(()=>w)).then(w=>loadMap().then(()=>VG.realms.load()).then(()=>VG.quest.load().catch(()=>0)).then(()=>loadRealmCfg()).then(()=>rtLoad()).then(()=>VG.stats.loadTable()).then(()=>init(w))).catch(e=>fail(e.message||String(e)));
 requestAnimationFrame(loop);
 const areaName=()=>{if(!ST||!zone)return'';const pl=placeAt(ST.pos.x,ST.pos.y);if(pl&&isTown(pl))return pl.name;const o=wmap?wmap.owner[ST.pos.y*zone.w+ST.pos.x]:0;return o?wmap.names[o]:'Vân Giáp'};
-window.__vg={zoneAt,area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return zoom},get modal(){return modal}};
+window.__vg={zoneAt,area:areaName,get ST(){return ST},get zone(){return zone},hit,onTap,get mv(){return mv},get route(){return route},wx,wy,toSX,toSY,get zoom(){return mainWorldV2()?MSLTerrainV2.logicalZoom(zoom):zoom},get projectionZoom(){return zoom},get footprint(){return [TW*zoom,TH*zoom]},get modal(){return modal}};
 })();
 </script>
 <script src="js/hud.js?v=5"></script>

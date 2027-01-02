@@ -1,5 +1,6 @@
 /* World Map V2: 1 existing gameplay cell = 256×128 logical ground, 256×384 sprite.
-   Legacy camera uses 64×32 units. Convert only at rendering, preserving coordinates, movement and saved data. */
+   Legacy camera uses 64×32 units: nominal V2 zoom 100% = projection zoom 4.
+   Keep coordinates, movement and saved data; terrain and actor scales are independent. */
 (function (g) {
   'use strict';
   var SIZE = 1, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
@@ -12,6 +13,12 @@
   });
   var all = tiles.concat(cities), byId = Object.create(null); all.forEach(function(t){byId[t.id]=t;});
   function scale(z){return z/FACTOR;}
+  function projectionZoom(z){return z*FACTOR;}
+  function logicalZoom(z){return scale(z);}
+  function defaultZoom(width,height,v2){var z=Math.min(width,height)<520?.85:1;return v2?projectionZoom(z):z;}
+  function actorZoom(z,v2){return v2?logicalZoom(z):z;}
+  // A main-map Mecha is at most 64px on its longest side at nominal 100%.
+  function actorScale(w,h,k,z,v2,max){return (v2?Math.min(k,max/Math.max(w,h)):k)*actorZoom(z,v2);}
   function project(x,y){return [(x-y)*FOOTPRINT[0]/2,(x+y)*FOOTPRINT[1]/2];}
   function legacyProject(x,y){return project(x,y).map(function(n){return n/FACTOR;});}
   function hash(x,y){var h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0;}
@@ -66,7 +73,7 @@
     finally { c.imageSmoothingEnabled = smoothing; c.imageSmoothingQuality = quality; }
     return true;
   }
-  var V = g.MSLTerrainV2 = { SIZE: SIZE, FOOTPRINT:FOOTPRINT, CANVAS:CANVAS, FACTOR:FACTOR, version:VERSION, scale:scale, project:project, legacyProject:legacyProject, terrain:terrain, city:city, cityByPath:cityByPath, cities:cities, tiles: all, terrainTiles:tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, imageFor: imageFor, draw: draw };
+  var V = g.MSLTerrainV2 = { SIZE: SIZE, FOOTPRINT:FOOTPRINT, CANVAS:CANVAS, FACTOR:FACTOR, version:VERSION, scale:scale, projectionZoom:projectionZoom, logicalZoom:logicalZoom, defaultZoom:defaultZoom, actorZoom:actorZoom, actorScale:actorScale, project:project, legacyProject:legacyProject, terrain:terrain, city:city, cityByPath:cityByPath, cities:cities, tiles: all, terrainTiles:tiles, key: key, snap: snap, set: set, erase: erase, clear: clear, entries: entries, sample: sample, imageFor: imageFor, draw: draw };
   if (g.WMT) g.WMT.TOOLS.terrainv2 = {
     name: 'Terrain V2', key: 'T', icon: '◆', hint: 'Đặt 1 ô V2 · Shift+kéo để xoá · chỉ xem thử, không lưu vào game',
     down: function (ctx, c, ev) {
