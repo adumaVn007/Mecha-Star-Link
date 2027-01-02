@@ -4,7 +4,7 @@
 (function (g) {
   'use strict';
   var SIZE = 1, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
-  var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ', 'Núi đá xám có sương', 'Núi hai đỉnh', 'Núi đèo quanh co', 'Núi hang động', 'Núi thác nhiều tầng', 'Núi ruộng bậc thang', 'Núi linh thạch xanh', 'Núi linh thạch đỏ', 'Núi chùa cổ', 'Núi thung lũng chữ U'];
+  var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ', 'Núi đá xám có sương', 'Núi hai đỉnh', 'Núi đèo quanh co', 'Núi hang động', 'Núi thác nhiều tầng', 'Núi ruộng bậc thang', 'Núi linh thạch xanh', 'Núi linh thạch đỏ', 'Núi chùa cổ', 'Núi thung lũng chữ U','Đồng bằng · Làng ven hồ','Đồng bằng · Đường hoa','Đồng bằng · Vườn quả','Đồng bằng · Ruộng nước','Đồng bằng · Song điện','Đồng bằng · Đồi sương','Đồng bằng · Thành đồi','Đồng bằng · Cối nước','Đồng bằng · Ven sông','Đồng bằng · Xưởng Mecha'];
   var tiles = names.map(function (name, i) { var id = String(i + 1).padStart(2, '0'); return { id: id, name: name, path: DIR + id + '.png', hdPath: DIR + 'hd/' + id + '.webp' }; });
   var FOOTPRINT = Object.freeze([256,128]), CANVAS = Object.freeze([256,384]), FACTOR = 4;
   var VERSION = 'worldmap-v2-gemini-24';
@@ -22,7 +22,7 @@
   function project(x,y){return [(x-y)*FOOTPRINT[0]/2,(x+y)*FOOTPRINT[1]/2];}
   function legacyProject(x,y){return project(x,y).map(function(n){return n/FACTOR;});}
   function hash(x,y){var h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0;}
-  function terrain(kind,x,y){var i=(kind==='forest'?0:kind==='mountain'?10:-10);return i<0?null:tiles[i+hash(x,y)%10];}
+  function terrain(kind,x,y){var i=(kind==='forest'?0:kind==='mountain'?10:kind==='grass'?20:-10);return i<0?null:tiles[i+hash(x,y)%10];}
   function cityByPath(path){return cities.find(function(t){return t.path===path||t.hdPath===path;})||null;}
   function city(p){if(!p||!['capital','city','fortress'].includes(p.kind))return null;
     return cityByPath(p.img)||cities[hash(p.x,p.y)%cities.length];

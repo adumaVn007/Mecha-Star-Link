@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
   const dir='assets/worldmap/home-hd/';
-  const tiles=[
+  const legacy=[
     ['01_village_farming.png','01 · Làng nông nghiệp'],
     ['02_village_red_roofs.png','02 · Làng mái đỏ'],
     ['03_village_bamboo.png','03 · Làng tre'],
@@ -15,7 +15,9 @@
     ['09_town_walled.png','09 · Thành có tường'],
     ['10_town_main_hall.png','10 · Thị trấn đại sảnh'],
   ].map((x,i)=>Object.freeze({id:i+1,path:dir+x[0],label:x[1]}));
+  const tiles=legacy.map((t,i)=>i<5?Object.freeze({...t,path:'assets/worldmap/terrain-v2/'+[23,21,26,25,24][i]+'.png',label:['Vườn quả','Làng ven hồ','Đồi sương','Song điện','Ruộng nước'][i]}):t);
   const byPath=new Map(tiles.map(t=>[t.path,t]));
+  legacy.forEach((t,i)=>byPath.set(t.path,tiles[i]));
   const byDeco=new Map(tiles.map(t=>['home_hd_'+String(t.id).padStart(2,'0'),t]));
   if(g.WM)for(const [k,t] of byDeco)g.WM.DECOS.push({k,name:'Home HD · '+t.label});
   // A building is stored once at its southernmost cell (x,y).

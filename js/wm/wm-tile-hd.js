@@ -23,8 +23,8 @@ function swampTileId(w,x,y,seed,T){
 const forestPath=id=>'assets/worldmap/forest-hd/'+String(id).padStart(2,'0')+'.png';
 const forestLegacy=id=>'assets/worldmap/forest/'+String(id).padStart(2,'0')+'.png';
 const forestId=(x,y)=>fHash(x,y)%12+1;
-const grassId=(x,y,seed)=>fHash(x^(seed|0),y)%32+1;
-const grassPath=id=>Number.isInteger(id)&&id>=1&&id<=32?'assets/worldmap/grass-hd/'+String(id).padStart(2,'0')+'.png?v=grass32v8':null;
+const grassId=(x,y)=>Number(g.MSLTerrainV2.terrain('grass',x,y).id);
+const grassPath=id=>id>=21&&id<=30?g.MSLTerrainV2.terrainTiles[id-1].path:null;
 const grassAllowed=deco=>!(g.MSLHome16&&g.MSLHome16.byDeco(typeof deco==='string'?deco:deco&&deco.t));
 // V7 replaces existing swamp files in place; use a versioned fetch URL without changing canonical paths.
 const spriteURL=path=>path&&path.indexOf('assets/worldmap/swamp-hd/')===0?path+'?v=20261228v7':path;
@@ -198,7 +198,7 @@ function choose(w,x,y){
  if(t===T.snow)return snow(x,y);
  if(t===T.rock)return volcano(w.volcano && w.volcano[y*w.w+x]) || mountain(x,y);
  if(t===T.water)return waterSelection(w,x,y,T);
- if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;const id=grassId(x,y,seed);return {kind:'grass',id,path:grassPath(id)}}
+ if(t===T.grass){if(!grassAllowed(w.decoAt?w.decoAt(x,y):null))return null;return v2Tile('grass',x,y)}
  if(t===T.forest)return forest(x,y);
  const d=g.MSLDesertHD.choose(w,x,y,seed,T,t===T.sand?oceanMask(w,T):null);
  if(d)return {kind:'desert',id:d.id,path:g.MSLDesertHD.file(d.id),selection:d};
