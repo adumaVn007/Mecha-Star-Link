@@ -341,11 +341,11 @@ body:has(#ov.show[data-music="cultivation"]) #toast{z-index:71;bottom:calc(12px 
 <script src="js/wm/wm-textures.js?v=20261204"></script>
 <script src="js/wm/wm-ground.js?v=20261204"></script>
 <script src="js/wm/wm-desert27.js?v=20261228water54"></script>
-<script src="js/wm/wm-desert-hd.js?v=20261229v74"></script>
+<script src="js/wm/wm-desert-hd.js?v=desertV2a"></script>
 <script src="js/wm/wm-home16.js?v=building14v3"></script>
 <script src="js/wm/wm-road-hd.js?v=edab798"></script>
 <script src="js/wm/wm-terrain-v2.js?v=worldmapv225-scale"></script>
-<script src="js/wm/wm-tile-hd.js?v=worldmapv224"></script>
+<script src="js/wm/wm-tile-hd.js?v=desertV2a"></script>
 <script src="assets/worldmap/fx/atlas.js?v=20261204"></script>
 <script src="js/wm/wm-fx.js?v=20261204"></script>
 <script src="vg-quest.js?v=20261230-toolbar-v1"></script>
@@ -613,7 +613,7 @@ function desertImg(x,y){
  if(!wmap._desertSelect)wmap._desertSelect=new Array(w.w*w.h);
  let sel=wmap._desertSelect[i];if(sel===undefined){sel=D.choose(w,x,y,wmap.seed>>>0,T,window.MSLTileHD.oceanMask(w,T));wmap._desertSelect[i]=sel}
  if(!sel)return null;
- const im=getImg(D.file(sel.id));return im?{im,sel,w}:null;
+ const im=D.image(sel.id,zoom,dpr,getImg);return im?{im,sel,w}:null;
 }
 function drawDesert(o){
  const D=window.MSLDesertHD,z=zoom,di=o.di,sm=g.imageSmoothingEnabled;

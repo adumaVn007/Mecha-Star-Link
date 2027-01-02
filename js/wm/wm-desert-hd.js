@@ -4,7 +4,19 @@
 const PATH='assets/worldmap/desert-hd/';
 const FILES=Object.freeze({"1":"01_sand_plain.png","2":"02_sand_ripples.png","3":"03_small_dunes.png","4":"04_large_dunes.png","5":"05_sand_sea.png","6":"06_cracked_ground.png","7":"07_rocky_desert.png","8":"08_sandstone_stacks.png","9":"09_cactus.png","10":"10_dead_trees_fossils.png","11":"11_oasis.png","12":"12_ancient_ruins.png","13":"13_desert_forest.png","14":"14_desert_mountain.png","15":"15_desert_coast.png","16":"16_coast_rock.png","17":"17_coast_palm.png","18":"18_coast_rocky_bay.png","19":"19_coast_arch.png","20":"20_forest_edge_flowers.png","21":"21_forest_edge_yellow.png","22":"22_forest_edge_bamboo.png","23":"23_forest_edge_autumn.png","39":"39_river_01_N.png","40":"40_river_02_E.png","54":"54_coast_edge_N.png","55":"55_coast_edge_E.png","56":"56_coast_edge_S.png","57":"57_coast_edge_W.png","58":"58_coast_outer_NE.png","59":"59_coast_outer_ES.png","60":"60_coast_outer_SW.png","61":"61_coast_outer_NW.png","62":"62_coast_inner_NE.png","63":"63_coast_inner_ES.png","64":"64_coast_inner_SW.png","65":"65_coast_inner_NW.png","66":"66_desert_house.png","67":"67_desert_village.png","68":"68_desert_tent.png","69":"69_desert_town.png"});
 const ids=Object.freeze(Object.keys(FILES).map(Number));
-const file=id=>FILES[id]?PATH+FILES[id]:null;
+// Keep existing selection IDs and shoreline direction masks.
+const variants={1:2,2:4,3:7,4:3,5:8,6:2,7:7,8:3,9:4,10:7,11:8,12:1,13:4,14:3,20:2,21:7,22:6,23:3,66:5,67:9,68:5,69:10};
+function file(id,hd=false){
+ const n=variants[id];
+ if(!n)return FILES[id]?PATH+FILES[id]:null;
+ return 'assets/worldmap/desert-v2/'+(hd?'hd/':'')+String(n).padStart(2,'0')+(hd?'.webp':'.png');
+}
+function image(id,z,dpr,load){
+ if(variants[id]&&z*(dpr||1)>4.2){
+  const sharp=load(file(id,true));if(sharp)return sharp;
+ }
+ return load(file(id));
+}
 const hash=(x,y,seed)=>g.MSLDesert27.hash(x,y,seed);
 const at=(w,x,y)=>g.MSLDesert27.at(w,x,y);
 const edges=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -52,7 +64,8 @@ function choose(w,x,y,seed,T,sea){
 }
 function draw(ctx,img,sel,px,py,z){
  if(!img||!img.complete||!img.naturalWidth)return false;
+ if(variants[sel.id]&&g.MSLTerrainV2)return g.MSLTerrainV2.draw(ctx,img,px,py,z);
  ctx.drawImage(img,px-32*z,py-64*z,64*z,96*z);return true;
 }
-g.MSLDesertHD={ids,file,choose,shore,draw};
+g.MSLDesertHD={ids,file,image,choose,shore,draw};
 })(typeof window!=='undefined'?window:globalThis);

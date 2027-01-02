@@ -181,6 +181,7 @@ function forest(x,y){const t=v2Tile('forest',x,y),id=forestId(x,y);return t||{ki
 function image(t,load,z,dpr){
  if(!t)return null;
  if(t.v2)return g.MSLTerrainV2.imageFor(t,z,dpr,load);
+ if(t.kind==='desert')return g.MSLDesertHD.image(t.id,z,dpr,load);
  if(t.kind==='water')return waterImage(t,load);
  const url=spriteURL(t.path);return load(url);
 }
