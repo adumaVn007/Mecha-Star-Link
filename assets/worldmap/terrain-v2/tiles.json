@@ -1,5 +1,5 @@
 {
-  "version": "terrain-v2-locked-10",
+  "version": "terrain-v2-locked-20",
   "footprint": [
     256,
     128
@@ -95,6 +95,66 @@
       "name": "Đồi đá & thác nhỏ",
       "file": "10.png",
       "hdFile": "hd/10.webp"
+    },
+    {
+      "id": "11",
+      "name": "Núi đá xám có sương",
+      "file": "11.png",
+      "hdFile": "hd/11.webp"
+    },
+    {
+      "id": "12",
+      "name": "Núi hai đỉnh",
+      "file": "12.png",
+      "hdFile": "hd/12.webp"
+    },
+    {
+      "id": "13",
+      "name": "Núi đèo quanh co",
+      "file": "13.png",
+      "hdFile": "hd/13.webp"
+    },
+    {
+      "id": "14",
+      "name": "Núi hang động",
+      "file": "14.png",
+      "hdFile": "hd/14.webp"
+    },
+    {
+      "id": "15",
+      "name": "Núi thác nhiều tầng",
+      "file": "15.png",
+      "hdFile": "hd/15.webp"
+    },
+    {
+      "id": "16",
+      "name": "Núi ruộng bậc thang",
+      "file": "16.png",
+      "hdFile": "hd/16.webp"
+    },
+    {
+      "id": "17",
+      "name": "Núi linh thạch xanh",
+      "file": "17.png",
+      "hdFile": "hd/17.webp"
+    },
+    {
+      "id": "18",
+      "name": "Núi linh thạch đỏ",
+      "file": "18.png",
+      "hdFile": "hd/18.webp"
+    },
+    {
+      "id": "19",
+      "name": "Núi chùa cổ",
+      "file": "19.png",
+      "hdFile": "hd/19.webp"
+    },
+    {
+      "id": "20",
+      "name": "Núi thung lũng chữ U",
+      "file": "20.png",
+      "hdFile": "hd/20.webp"
     }
   ],
   "hdCanvas": [

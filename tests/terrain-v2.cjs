@@ -7,7 +7,9 @@ const V=require('../js/wm/wm-terrain-v2.js');
 const meta=require('../assets/worldmap/terrain-v2/tiles.json');
 const w=global.WMC.World.fromJSON(require('../database/worldmap.json'));
 const before=JSON.stringify(w.toJSON()), rev=w.rev;
-assert.equal(V.tiles.length,10);
+assert.equal(V.tiles.length,20);
+assert.equal(meta.tiles.length,20);
+assert.deepEqual(V.tiles.slice(10).map(t=>t.id),Array.from({length:10},(_,i)=>String(i+11)));
 assert.equal(V.SIZE,4);
 for (const t of V.tiles) {
   const b=fs.readFileSync(path.join(__dirname,'..',t.path));
@@ -42,6 +44,8 @@ const tool=global.WMT.TOOLS.terrainv2;
 const c={world:w,opt:{v2Id:'10'},layers:{terrainv2:{visible:true,locked:false}},toast(){},paletteChanged(){}};
 let a=tiles[0];tool.down(c,{x:a.x+2,y:a.y+2},{});tool.up(c);
 assert.equal(V.entries(w)[0].id,'10');
+c.opt.v2Id='20';tool.down(c,{x:a.x+2,y:a.y+2},{});tool.up(c);
+assert.equal(V.entries(w)[0].id,'20');
 for(const t of V.tiles) assert.equal(V.set(w,a,t.id),true);
 assert.deepEqual(tool.preview(c,a).rect,{x0:a.x,y0:a.y,x1:a.x+3,y1:a.y+3});
 tool.down(c,a,{shift:true});tool.up(c);assert.equal(V.entries(w).length,3);
@@ -53,4 +57,4 @@ let args;for(const z of [.1,.6,1,2,4]){
   const context={imageSmoothingEnabled:false,imageSmoothingQuality:'low',drawImage(...a){args=a;assert.equal(this.imageSmoothingEnabled,true);assert.equal(this.imageSmoothingQuality,'high');}};
   V.draw(context,'im',200,300,z);assert.deepEqual(args,['im',200-128*z,300-256*z,256*z,384*z]);assert.equal(context.imageSmoothingEnabled,false);assert.equal(context.imageSmoothingQuality,'low');
 }
-console.log('PASS: ten PNGs & HD WebPs, DPR-aware loading/fallback, 4×4 snap, adjacency, 5 zoom levels, tool/erase/lock, preview isolation, unchanged map JSON.');
+console.log('PASS: twenty PNGs & HD WebPs, DPR-aware loading/fallback, 4×4 snap, adjacency, 5 zoom levels, tool/erase/lock, preview isolation, unchanged map JSON.');

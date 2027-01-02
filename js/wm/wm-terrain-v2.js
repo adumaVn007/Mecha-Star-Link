@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
   var SIZE = 4, DIR = 'assets/worldmap/terrain-v2/', states = new WeakMap();
-  var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ'];
+  var names = ['Cao nguyên & hồ thác', 'Rừng ven sông', 'Đồi bậc thang', 'Núi & thác lớn', 'Rừng mùa thu', 'Đầm nước', 'Rừng thông & đá', 'Ngã ba sông', 'Đầm liễu', 'Đồi đá & thác nhỏ', 'Núi đá xám có sương', 'Núi hai đỉnh', 'Núi đèo quanh co', 'Núi hang động', 'Núi thác nhiều tầng', 'Núi ruộng bậc thang', 'Núi linh thạch xanh', 'Núi linh thạch đỏ', 'Núi chùa cổ', 'Núi thung lũng chữ U'];
   var tiles = names.map(function (name, i) { var id = String(i + 1).padStart(2, '0'); return { id: id, name: name, path: DIR + id + '.png', hdPath: DIR + 'hd/' + id + '.webp' }; });
   var byId = Object.create(null); tiles.forEach(function (t) { byId[t.id] = t; });
   function state(w) { if (!states.has(w)) states.set(w, { stamps: new Map() }); return states.get(w); }
