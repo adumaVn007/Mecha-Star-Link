@@ -485,7 +485,9 @@
   /* Utopia: render the approved full-body idle only when every visible
      mechanical slot contains its canonical Utopia equipment. Pet/drone are
      independent companions; partial or mixed sets retain the modular view. */
-  // 4K source chunks remain archived; the battle/hangar renderer uses game-size assets.
+  // Keep the 4K roster image out of the battle preload path.
+  var UTOPIA_PIXEL = 'assets/mecha-sprites/utopia/pixel-gold.webp';
+  var UTOPIA_HANGAR = 'assets/prime/roster/08-utopia-4k.webp';
   var UTOPIA_IDLE = 'assets/mecha-sprites/utopia/combat.webp';
   var UTOPIA_ANIM = 'assets/mecha-sprites/utopia/combat-idle.webp';
   var FENRIR_IDLE = 'assets/mecha-sprites/fenrir/combat-768.webp';
@@ -494,7 +496,7 @@
   // Hint only: actual render still validates the equipped items against the loaded library.
   BG.preloadBattleMecha = function (ST) {
     var eq = (ST && ST.eq) || {}, src = '';
-    if (MECHANICAL.every(function (slot) { return eq[slot] === 'utopia_' + slot; })) src = UTOPIA_IDLE;
+    if (MECHANICAL.every(function (slot) { return eq[slot] === 'utopia_' + slot; })) src = UTOPIA_PIXEL;
     else if (MECHANICAL.every(function (slot) {
       return new RegExp('^fenrir_' + slot + '_t[1-6]$').test(eq[slot] || '');
     })) src = FENRIR_IDLE;
@@ -579,10 +581,13 @@
       var wrap = container.querySelector('.mm-wrap'), image = document.createElement('img');
       image.className = 'mm-full-set-idle';
       var fenrir = idle === FENRIR_IDLE;
+      var pixelBattle = options.battle && idle === UTOPIA_IDLE;
+      var hangar = options.holo && !options.battle && idle === UTOPIA_IDLE;
       image.alt = fenrir ? 'Fenrir' : 'Utopia';
       image.draggable = false;
       if (options.battle) image.fetchPriority = 'high';
       image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:9;pointer-events:none;image-rendering:auto;opacity:0';
+      if (pixelBattle) image.style.imageRendering = 'pixelated';
       if (options.holo) image.style.objectPosition = 'center center'; /* keep feet on the equipment hologram */
       // The battle waits for this actual equipped sprite, not for unrelated icons.
       // The hangar may keep its existing modular fallback while loading.
@@ -614,6 +619,19 @@
           wrap.appendChild(eye); eye.src = FENRIR_EYES;
         }
         settle(true);
+        if (hangar) return;
+        if (pixelBattle) {
+          if (image.animate && !(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            // One 5s cycle on the 640x360 stage. Keep combat's SVG offset intact.
+            var lifts = [0, 3, 0, 0, 60, 60, 0, 0];
+            var times = [0, 1, 2, 2.12, 3.2, 3.74, 4.88, 5];
+            image.animate(lifts.map(function (lift, i) {
+              return { offset: times[i] / 5, transform: 'translateY(' +
+                -(num(options.fullSetOffsetY || 0) + lift) + 'px)', easing: 'ease-in-out' };
+            }), { duration: 5000, iterations: Infinity });
+          }
+          return;
+        }
         // Upgrade the poster to a compact idle after it is visible. A failed
         // animation never replaces or hides the correct static mecha.
         if (!fenrir && !(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -635,7 +653,7 @@
       };
       image.onerror = function () { image.remove(); settle(false); };
       wrap.appendChild(image);
-      image.src = idle;
+      image.src = pixelBattle ? UTOPIA_PIXEL : hangar ? UTOPIA_HANGAR : idle;
     }
     var grid = container.closest ? container.closest('.stage-grid') : null;
     fitLines(grid);
